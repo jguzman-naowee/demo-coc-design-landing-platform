@@ -1,0 +1,81 @@
+{
+  "$schema": "../../motor/schema/proyecto.schema.json",
+  "motor": 1,
+  "nombre": "Landing · Eventos",
+  "fase": "Fase 1",
+  "etiqueta": "COC",
+  "descripcion": "Sitio público de eventos: calendario, resultados y medallería.",
+  "roles": [],
+  "capacidades": [],
+  "apps": [
+    {
+      "id": "landing",
+      "nombre": "Landing",
+      "sdk": "original",
+      "escenarios": [
+        {
+          "valor": "",
+          "etiqueta": "Habitual"
+        },
+        {
+          "valor": "2026-10-05",
+          "etiqueta": "Sin eventos en curso"
+        }
+      ],
+      "pantallas": [
+        {
+          "id": "portada",
+          "titulo": "Portada",
+          "hash": "#/"
+        },
+        {
+          "id": "evento-finalizado",
+          "titulo": "Evento finalizado",
+          "hash": "#/eventos/copa-coc-cali-2026"
+        },
+        {
+          "id": "evento-en-curso",
+          "titulo": "Evento en curso",
+          "hash": "#/eventos/jja-2026"
+        },
+        {
+          "id": "evento-proximo",
+          "titulo": "Evento próximo",
+          "hash": "#/eventos/intercolegiados-2026"
+        }
+      ],
+      "web": {
+        "inicio": "../../../landing/index.html#/"
+      },
+      "casos": "casos/landing.js"
+    }
+  ],
+  "docs": {
+    "fases": [],
+    "historias": "docs/historias.json"
+  },
+  "cambios": {
+    "pendiente": [],
+    "versiones": [
+      {
+        "version": "0.1.0",
+        "fecha": "2026-12-04",
+        "cambios": [
+          {
+            "id": "CH-001",
+            "tipo": "nuevo",
+            "texto": "Demo montada en el marco: portada, eventos y medallería pública",
+            "fecha": "2026-12-04"
+          },
+          {
+            "id": "CH-002",
+            "tipo": "ajuste",
+            "texto": "Imágenes oficiales de eventos y podio con banderas",
+            "fecha": "2026-12-04"
+          }
+        ]
+      }
+    ],
+    "repo": "https://github.com/jguzman-naowee/demo-coc-design-landing-platform"
+  }
+}

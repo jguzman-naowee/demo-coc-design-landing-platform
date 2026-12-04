@@ -1,0 +1,224 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "trabajos.schema.json",
+  "title": "Para qué existe (JTBD)",
+  "type": "object",
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "titulo": {
+      "type": "string"
+    },
+    "sub": {
+      "type": "string"
+    },
+    "fondo": {
+      "type": "object",
+      "properties": {
+        "titulo": {
+          "type": "string"
+        },
+        "texto": {
+          "type": "string"
+        },
+        "fuente": {
+          "type": "string"
+        }
+      }
+    },
+    "trabajos": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "grupo": {
+            "type": "string"
+          },
+          "titulo": {
+            "type": "string"
+          },
+          "cuando": {
+            "type": "string"
+          },
+          "quiero": {
+            "type": "string"
+          },
+          "para": {
+            "type": "string"
+          },
+          "bien": {
+            "type": "string"
+          },
+          "fuente": {
+            "type": "string"
+          },
+          "hu": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "vistas": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    "recorrido": {
+      "type": "object",
+      "description": "Página embebida debajo del mapa que recorre sus etapas. Recibe ?etapa=<id de la etapa de la pestaña>&embed=1 y avisa con postMessage { marco: 'etapa', etapa, ciclo } para mover «Estás aquí», y { marco: 'alto', alto } para ajustar su alto.",
+      "required": [
+        "url"
+      ],
+      "properties": {
+        "titulo": {
+          "type": "string"
+        },
+        "sub": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string",
+          "description": "Relativa a la carpeta del proyecto, como la url de una pestaña."
+        },
+        "alto": {
+          "type": "number",
+          "description": "Alto inicial en px mientras la página no avisa el suyo (720 por defecto)."
+        }
+      }
+    },
+    "porGrupo": {
+      "type": "object",
+      "description": "Por grupo de la pestaña: titulo, sub y fondo propios de esa fase.",
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "titulo": {
+            "type": "string"
+          },
+          "sub": {
+            "type": "string"
+          },
+          "fondo": {
+            "type": "object",
+            "properties": {
+              "titulo": {
+                "type": "string"
+              },
+              "texto": {
+                "type": "string"
+              },
+              "fuente": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    },
+    "mapa": {
+      "type": "object",
+      "description": "Mapa del proyecto: roles × etapas con su ciclo de vida. La etapa cuyo «grupo» filtra la pestaña sale como «Estás aquí» y abajo se detalla su ciclo por rol.",
+      "properties": {
+        "titulo": {
+          "type": "string"
+        },
+        "sub": {
+          "type": "string"
+        },
+        "roles": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "id",
+              "etiqueta"
+            ],
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "etiqueta": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "etapas": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "id",
+              "etiqueta"
+            ],
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "etiqueta": {
+                "type": "string"
+              },
+              "grupo": {
+                "type": "string",
+                "description": "Grupo de pestaña que la marca como «Estás aquí»."
+              },
+              "cuando": {
+                "type": "string"
+              },
+              "fuera": {
+                "type": "boolean",
+                "description": "Etapa que existe en el proceso pero no en la demo."
+              },
+              "ciclo": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "id",
+                    "etiqueta"
+                  ],
+                  "properties": {
+                    "id": {
+                      "type": "string"
+                    },
+                    "etiqueta": {
+                      "type": "string"
+                    },
+                    "nota": {
+                      "type": "string"
+                    }
+                  }
+                }
+              },
+              "hace": {
+                "type": "object",
+                "description": "Por id de rol: qué hace en la etapa.",
+                "additionalProperties": {
+                  "type": "string"
+                }
+              },
+              "detalle": {
+                "type": "object",
+                "description": "Por id de rol y id de estado del ciclo: qué ve y qué puede.",
+                "additionalProperties": {
+                  "type": "object",
+                  "additionalProperties": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "$schema": "../../../motor/schema/docs/historias.schema.json",
+  "origen": {
+    "fuente": "manual",
+    "detalle": "Provisional: títulos tomados de los casos para habilitar el recorrido; reemplazar por las historias reales"
+  },
+  "historias": [
+    {
+      "id": "HU-01",
+      "titulo": "Ver los eventos del ciclo en la portada",
+      "pantallas": [
+        "portada"
+      ]
+    },
+    {
+      "id": "HU-02",
+      "titulo": "Consultar la medallería de un evento",
+      "pantallas": [
+        "evento-finalizado"
+      ]
+    }
+  ]
+}
