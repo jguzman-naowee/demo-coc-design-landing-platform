@@ -184,3 +184,9 @@ Es lo que la demo ya consume (`OLC.datosDe`, `OLC.capturadas`); si la API real d
 - Dos proyectos (`plataforma`, `landing`, etiqueta COC). Roles `comite` (por defecto) y `admin` por `?rol=`; escenario `?hoy=`.
 - Ganchos en la app: `shared/embed.js` manda `demo-ruta` y define `window.DEMO.restablecer()`; `roles-panel.js` se oculta con `?marco=1`.
 - Correr: `cd marco && RAIZ=.. npm run dev`. Historial en la vista Cambios (v0.1.0).
+- **Metodólogos** (`metodologos/`, copia de `design-demo-metodologos@4db7df9`): app estática con versión móvil (`index.html`) y web (`web.html`) que comparten pantallas y datos.
+  En el marco: rol **Metodólogo** del proyecto Plataforma (segunda app `metodologos`, solo web) y proyecto «Metodólogos · App» (móvil, sin roles). Home: Landing, Metodólogos · App, Plataforma.
+- Ganchos de la app copiada (`js/demo-hooks.js`): `demo-ruta`, `demo-sim` (estados de la web), `DEMO.restablecer()`, `?marco=1` (sin panel de casos propio) y `?aviso=` (notificación al cargar, casos web 6.x).
+  La sesión de mentira se conserva en `localStorage` hasta cerrar sesión; `?sesion=0` parte sin ella y `?sesion=1` entra directo.
+- Límite: la Plataforma y Metodólogos son **dos bases de código** (shells, routers y datos distintos). El rol cambia de app en el marco; unificarlas en una sola plataforma es una segunda fase.
+- Casos de Metodólogos: se generan con `node metodologos/scripts/generar-casos-marco.cjs` (fusiona `casos.js` + `casos-web.js` y reescribe las URL al marco).
