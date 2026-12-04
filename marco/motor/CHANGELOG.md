@@ -2,6 +2,10 @@
 
 Versión en `motor/motor.json`. Patch: arreglo · minor: función nueva · major: cambia el contrato de `proyecto.json` (con migración en `registrar`).
 
+## 1.16.1 · sin publicar
+
+- Portada: la previa de una app móvil va dentro del mismo teléfono del visor (isla, barra de estado e indicador de inicio), entero y escalado al alto de la tarjeta. Una copia solo necesita `update-motor`.
+
 ## 1.16.0 · sin publicar
 
 - Portada: deja de agrupar por fase. Es una sola fila de proyectos y las flechas van a la derecha del filtro, solo cuando hay más de los que caben. La fase queda dentro de cada proyecto y de su documentación.

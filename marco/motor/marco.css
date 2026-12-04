@@ -405,7 +405,16 @@ body.con-pnl .pnl-velo { opacity: .32; visibility: visible; pointer-events: auto
 .tile .nwt-card__header { gap: 4px; }
 /* Alto fijo: la tarjeta toma el ancho sin crecer hacia abajo, así la fila cabe sin scroll. */
 .tile .pv { height: 200px; margin-bottom: 8px; }
-.tile .pv--movil iframe { height: 780px; transform: translateX(-50%) scale(var(--pv-esc, .3)); }
+/* Teléfono de la previa móvil: el del visor (390×844 + marco), escalado al alto de la caja. */
+.pv .tel { position: absolute; top: 8px; left: 50%; width: 414px; height: 868px; padding: 12px; box-sizing: border-box; border-radius: var(--r-xl); background: var(--ink); box-shadow: var(--sombra-2); transform: translateX(-50%) scale(var(--pv-esc, .2)); transform-origin: 50% 0; }
+.tel-pant { display: flex; flex-direction: column; width: 100%; height: 100%; border-radius: var(--r-lg); overflow: hidden; background: var(--card); }
+.tel-sbar { position: relative; flex: none; height: 44px; padding: 0 32px; display: flex; align-items: center; justify-content: space-between; color: var(--ink); font-size: 16px; font-weight: var(--w-semi); }
+.tel-isla { position: absolute; top: 9px; left: 50%; width: 112px; height: 32px; transform: translateX(-50%); border-radius: var(--r-pill); background: var(--ink); }
+.tel-ind { display: flex; align-items: center; gap: 5px; }
+.tel-vp { position: relative; flex: 1; min-height: 0; }
+.pv .tel-vp iframe { position: static; width: 100%; height: 100%; transform: none; }
+.tel-hbar { flex: none; height: 26px; display: flex; align-items: center; justify-content: center; }
+.tel-hbar span { width: 134px; height: 5px; border-radius: var(--r-pill); background: var(--ink); }
 .tile .titulo { font-size: 17px; }
 .tile .desc { margin: 0; font-size: 13.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .tile .nwt-card__content { justify-content: flex-start; padding-block: 12px; }
