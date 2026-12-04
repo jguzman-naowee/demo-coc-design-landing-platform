@@ -13,4 +13,5 @@ A partir de aquí se edita en este repo.
 - Rutas: `js/web.js` («Ver demo móvil» → `index.html`), `js/screens/login.js` (logo → `assets/images/naowee.svg`).
 - `js/ui.js`: los avisos no se cierran solos durante un caso del marco nuevo (`body.con-caso`).
 - `css/tokens.css`: sin los `@font-face` de Helvetica (no se usaban; `assets/fonts/` no se copió).
+- `js/demo-hooks.js`: `?aviso=<tipo>&d=<id>&idx=<n>` hace llegar una notificación al cargar (casos web 6.x).
 - Correo personal → `metodologo@ejemplo.co` en `js/data.js`, `casos-detalle.js` y `docs/app-inventario-pantallas.md`.

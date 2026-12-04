@@ -14,6 +14,9 @@
     const q = new URLSearchParams(location.search); q.set("sesion", "0");
     location.replace(location.pathname + "?" + q + "#/login");
   };
+  /* ?aviso=<tipo>&d=<deportista>&idx=<n>: hace llegar una notificación al cargar (los casos web 6.x; el runner no inyecta pasos). */
+  const qa = new URLSearchParams(location.search);
+  if (qa.get("aviso") && window.Alertas) { Alertas.llegar(qa.get("aviso"), qa.get("d"), +qa.get("idx") || 0); if (window.Ui && Ui.actualizarCampana) Ui.actualizarCampana(); }
   if (!EN_MARCO) return;
 
   /* Ruta: el marco conserva el hash al cambiar de rol o de app; si aquí no existe, se cae al listado. */
