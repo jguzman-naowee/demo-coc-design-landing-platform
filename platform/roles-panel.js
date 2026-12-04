@@ -1,6 +1,8 @@
 /* Panel flotante de «Configuraciones de la demo» solo para roles.html: rol y visibilidad de la tabla de países. */
 (function () {
   var R = window.MED_ROLES; if (!R) return;
+  /* Dentro del marco el panel único es el suyo (regla 25). */
+  if (/[?&]marco=1(&|$)/.test(location.search)) return;
   var set = function (k, v) { try { localStorage.setItem(k, v); } catch (e) { } location.reload(); };
   var d = document.createElement('div');
   d.className = 'nws-roles'; d.setAttribute('role', 'group'); d.setAttribute('aria-label', 'Configuraciones de la demo');

@@ -3,7 +3,7 @@
    Los demás eventos son sintéticos y deterministas, con la MISMA forma de prueba (ver SPEC.md > Datos).
    Uso: OLC.eventos(), OLC.datosDe(code) → { evento, estado, colombia, deportes, pruebas, dias, paises, medallero() } */
 (function () {
-  /* ?hoy=AAAA-MM-DD simula otra fecha (configuraciones de demo.html). */
+  /* ?hoy=AAAA-MM-DD simula otra fecha (lo manda el marco como escenario). */
   var HOY = ((window.location.search.match(/[?&]hoy=(\d{4}-\d{2}-\d{2})/) || [])[1]) || '2026-09-18';
   var CODE_REAL = 'suramericanos-sante-fe-2026';
   var REAL = window.OLC_REAL || null;

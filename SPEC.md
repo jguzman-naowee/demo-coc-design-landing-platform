@@ -153,7 +153,7 @@ Cuatro ítems (`Dashboards`, `Reportes`, `Gestión deportiva`, `Gestión de usua
 
 ## Revisión COC (oct 2026): parámetros y piezas añadidas
 
-- `?hoy=AAAA-MM-DD` simula la fecha (`OLC.HOY`); `demo.html` lo expone como «Escenario de la landing» (p. ej. 2026-10-05 = cero eventos en curso).
+- `?hoy=AAAA-MM-DD` simula la fecha (`OLC.HOY`); el marco lo expone como escenario (p. ej. 2026-10-05 = cero eventos en curso).
 - `?perfil=gestor|comite` (plataforma, se recuerda en `localStorage`): el Gestor Comité ve Dashboard y Eventos (todos), sin Ciudadanía ni Organismos ni «Carga masiva».
 - Orden de pestañas por estado: Finalizado = Información · Medallería · Deportes · (Nominal) · Calendario y resultados · Boletines; En curso = Información · Calendario y resultados · Deportes · (Nominal) · Medallería · Boletines.
 - Medalla pintada solo en rondas que premian (`OLC` `rondaPremia`, marca `premia` en filas); el dato queda intacto para el medallero.
@@ -177,3 +177,10 @@ Es lo que la demo ya consume (`OLC.datosDe`, `OLC.capturadas`); si la API real d
 - Regenerar el evento real: `cd design-landing-platform && node shared/real/build-model.cjs` (reescribe `shared/real/model.js` y reporta fases, truncados y medallero).
 - Servir: `python3 -m http.server 4300` desde `design-landing-platform` y abrir `/platform/` y `/landing/`; probar rutas como `#/eventos/jja-2026?tab=calendario-resultados&colombia=0`.
 - Verificación: hay un script de verificación en el scratchpad de la sesión, no versionado; no forma parte del repo.
+
+## Marco de demos (`marco/`)
+
+- Instalado con `new-demo --sobre` del `design-demo-framework`; no edita la app y apunta a `platform/` y `landing/` con `inicio`.
+- Dos proyectos (`plataforma`, `landing`, etiqueta COC). Roles `comite` (por defecto) y `admin` por `?rol=`; escenario `?hoy=`.
+- Ganchos en la app: `shared/embed.js` manda `demo-ruta` y define `window.DEMO.restablecer()`; `roles-panel.js` se oculta con `?marco=1`.
+- Correr: `cd marco && RAIZ=.. npm run dev`. Historial en la vista Cambios (v0.1.0).
