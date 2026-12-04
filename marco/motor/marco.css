@@ -65,7 +65,18 @@ code { padding: 1px 6px; border-radius: var(--r-sm); background: var(--bg); font
 .nwt-badge svg { width: 12px; height: 12px; margin-right: 4px; vertical-align: -2px; }
 
 /* NwtTagGroup mide 36 px por botón: el ::after lleva el objetivo a 44 sin cambiar el dibujo */
-.nwt-tag-group__tag::after { content: ""; position: absolute; inset: -6px 0; }
+.nwt-tag-group__tag::after { content: ""; position: absolute; inset: -6px -1px; }
+/* Objetivos de 44 px (regla del checklist): el ::after amplía el área de clic sin cambiar el dibujo, como en el tag-group */
+.top .nwt-tabs__tab::after, .tool .acc-l::after, .top .nwt-icon-button__content::after,
+.crumb .nwt-icon-button__content::after, .tool .nwt-icon-button__content::after, .doc .nwt-icon-button__content::after { content: ""; position: absolute; }
+.top .nwt-icon-button__content, .crumb .nwt-icon-button__content, .tool .nwt-icon-button__content, .doc .nwt-icon-button__content, .tool .acc-l { position: relative; }
+.top .nwt-tabs__tab::after { inset: -7px 0; }
+.tool .acc-l::after, .tool .nwt-icon-button__content::after, .doc .nwt-icon-button__content::after { inset: -4px; }
+.top .nwt-icon-button__content::after, .crumb .nwt-icon-button__content::after { inset: -3px; }
+/* nwt-button recorta con overflow:hidden, así que el ::after no sirve: sube a 44 px de alto */
+.entrar .nwt-button { min-height: 44px; }
+/* La barra recorta con overflow-x:auto: 4 px de relleno dejan sitio al ::after de sus botones */
+.tool { padding-block: 4px; }
 .nwt-select .nwt-input-box__control { cursor: pointer; }
 
 /* Segmentado a lo ancho (drawer y modo del recorrido) */
@@ -383,14 +394,6 @@ body.con-pnl .pnl-velo { opacity: .32; visibility: visible; pointer-events: auto
 /* Entrada por rol en la tarjeta del proyecto (DC-091). */
 .nwt-card__footer { flex-wrap: wrap; gap: 8px; }
 .nwt-card__footer .entrar { display: flex; flex-wrap: wrap; gap: 8px; }
-/* Botón dividido con los demás roles (DC-172). */
-.split { position: relative; display: inline-flex; gap: 1px; }
-.split .split-main { border-start-end-radius: 0; border-end-end-radius: 0; }
-.split .split-chev { border-start-start-radius: 0; border-end-start-radius: 0; padding-inline: 12px; }
-.split .split-chev svg { width: 20px; height: 20px; transition: transform var(--naotech-duration-base) var(--naotech-animation-standard); }
-.split .split-chev[aria-expanded="true"] svg { transform: rotate(180deg); }
-.split-menu { min-width: 100%; box-sizing: border-box; }
-.split-menu .nwt-button-dropdown__option { text-decoration: none; white-space: nowrap; }
 
 /* «Ver como» pegado debajo del rol (DC-098). */
 .pnl [data-secc="vercomo"]:not(:empty) { margin-top: 6px; }
@@ -445,7 +448,7 @@ body.con-pnl .pnl-velo { opacity: .32; visibility: visible; pointer-events: auto
 .sup-tx ul { padding-left: 18px; }
 .sup-tx .hus { display: flex; flex-wrap: wrap; gap: 4px; }
 
-/* Sección Flujos: lienzo con vistas en vivo (mismas medidas que el mapa de inscripción numérica). */
+/* Sección Flujos: lienzo con vistas en vivo (mismas medidas que el mapa de una demo previa). */
 .fx-sec { position: relative; display: flex; flex-direction: column; height: calc(100vh - 132px); min-height: 480px; }
 .fx-barra { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; padding: 12px 24px; border-bottom: 1px solid var(--line); background: var(--card); }
 .fx-barra .nwt-tag-group { width: auto; }
@@ -498,7 +501,7 @@ body.con-pnl .pnl-velo { opacity: .32; visibility: visible; pointer-events: auto
 @media (max-width: 900px) { .fx-ayuda { display: none; } .fx-der { margin-left: 0; } }
 .docfija table tr.sub th { padding-top: 16px; font-size: 12px; font-weight: var(--w-bold); color: var(--mut); background: var(--card); }
 
-/* Secciones de la fase 4 del plan (modelo IVC SVN): Para qué existe, Roles, Datos, Base técnica, Anexos, Responsive. */
+/* Secciones de la fase 4 del plan (modelo de una demo previa): Para qué existe, Roles, Datos, Base técnica, Anexos, Responsive. */
 .sec-doc .sec-h2 { margin: 8px 0 0; font-size: 18px; color: var(--ink); }
 /* Mapa del proyecto: la etapa que se está viendo resalta; las demás se apagan sin desaparecer. */
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }

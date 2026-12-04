@@ -4,15 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Proyectos · Demo</title>
-<link rel="stylesheet" href="motor/vendor/foundations/styles.css">
-<link rel="stylesheet" href="motor/vendor/foundations/components.css">
-<link rel="stylesheet" href="motor/tokens.css?v=1.4.4">
-<link rel="stylesheet" href="motor/marco.css?v=1.4.4">
+<link rel="stylesheet" href="motor/vendor/foundations/styles.css?v=1.14.2">
+<link rel="stylesheet" href="motor/vendor/foundations/components.css?v=1.14.2">
+<link rel="stylesheet" href="motor/tokens.css?v=1.14.2">
+<link rel="stylesheet" href="motor/marco.css?v=1.14.2">
 </head>
 <body class="marco">
 <div id="root"></div>
-<script src="proyectos/index.js?v=1.4.4"></script>
-<script src="motor/marco.js?v=1.4.4"></script>
+<script src="proyectos/index.js?v=1.14.2"></script>
+<script src="motor/marco.js?v=1.14.2"></script>
 <script>
 (() => {
   "use strict";
@@ -39,25 +39,8 @@
     const rs = p.roles || [], ops = [];
     (p.apps || []).forEach((a) => { const ids = (a.web && a.web.roles) || (a.mobile && a.mobile.roles) || rs.map((r) => r.id); rs.filter((r) => ids.includes(r.id)).forEach((r) => ops.push([a.id, r])); });
     if (!ops.length) return M.boton("Entrar", { href: url });
-    const ir = (o) => url + "&app=" + encodeURIComponent(o[0]) + "&rol=" + encodeURIComponent(o[1].id);
-    const pri = M.boton("Entrar como " + esc(ops[0][1].etiqueta), { href: ir(ops[0]), clase: "split-main", attrs: { "nwt-size": "medium" } });
-    if (ops.length === 1) return pri;
-    /* Botón dividido (DC-172): el cuerpo entra con el primer rol; el chevrón despliega los demás. */
-    return '<div class="split">' + pri +
-      '<button type="button" class="nwt-button split-chev" nwt-size="medium" aria-haspopup="menu" aria-expanded="false" aria-label="Entrar con otro rol"><span class="nwt-button__content">' + M.ICON.chev + "</span></button>" +
-      '<div class="nwt-button-dropdown__menu split-menu" role="menu" hidden>' +
-      ops.slice(1).map((o) => '<a class="nwt-button-dropdown__option" role="menuitem" href="' + esc(ir(o)) + '">Entrar como ' + esc(o[1].etiqueta) + "</a>").join("") + "</div></div>";
+    return ops.map((o) => M.boton("Entrar como " + esc(o[1].etiqueta), { href: url + "&app=" + encodeURIComponent(o[0]) + "&rol=" + encodeURIComponent(o[1].id), attrs: { "nwt-size": "medium" } })).join("");
   };
-  const splitAbrir = (s, on) => { s.querySelector(".split-menu").hidden = !on; s.querySelector(".split-chev").setAttribute("aria-expanded", String(on)); };
-  document.addEventListener("click", (e) => {
-    const s = e.target.closest(".split"), chev = e.target.closest(".split-chev");
-    document.querySelectorAll(".split").forEach((x) => { if (x !== s) splitAbrir(x, false); });
-    if (chev) { splitAbrir(s, s.querySelector(".split-menu").hidden); if (!s.querySelector(".split-menu").hidden) s.querySelector(".split-menu a").focus(); }
-  });
-  document.addEventListener("keydown", (e) => {
-    const s = e.target.closest && e.target.closest(".split");
-    if (e.key === "Escape" && s && !s.querySelector(".split-menu").hidden) { splitAbrir(s, false); s.querySelector(".split-chev").focus(); }
-  });
   const card = (p) => {
     const ks = M.plataformas(p), n = (p.apps || []).length, docs = ((p.docs || {}).fases || []).length, v = (((p.cambios || {}).versiones || [])[0] || {}).version, url = "proyecto/?p=" + encodeURIComponent(p.id);
     return '<article class="nwt-card" nwt-variant="quiet" nwt-size="large"><div class="nwt-card__body"><div class="nwt-card__header">' + vista(p) +
