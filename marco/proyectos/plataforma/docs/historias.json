@@ -28,6 +28,149 @@
       "pantallas": [
         "medalleria"
       ]
+    },
+    {
+      "id": "1.1",
+      "grupo": "met-mejoras",
+      "titulo": "Iniciar sesión",
+      "rol": "metodologo"
+    },
+    {
+      "id": "1.2",
+      "grupo": "met-mejoras",
+      "titulo": "Filtrar eventos por estado",
+      "rol": "metodologo"
+    },
+    {
+      "id": "1.3",
+      "grupo": "met-mejoras",
+      "titulo": "Abrir «Conoce más»",
+      "rol": "metodologo"
+    },
+    {
+      "id": "2.1",
+      "grupo": "met-mejoras",
+      "titulo": "Abrir un evento y filtrar deportistas",
+      "rol": "metodologo"
+    },
+    {
+      "id": "2.2",
+      "grupo": "met-mejoras",
+      "titulo": "Limpiar los filtros de deportistas",
+      "rol": "metodologo"
+    },
+    {
+      "id": "2.3",
+      "grupo": "met-mejoras",
+      "titulo": "Deportes individuales y de conjunto",
+      "rol": "metodologo"
+    },
+    {
+      "id": "2.4",
+      "grupo": "met-mejoras",
+      "titulo": "Ver los deportes a calificar",
+      "rol": "metodologo"
+    },
+    {
+      "id": "2.5",
+      "grupo": "met-prod-59",
+      "titulo": "Ver mis atletas en un evento programado",
+      "rol": "metodologo",
+      "jira": "PROD-59"
+    },
+    {
+      "id": "3.1",
+      "grupo": "met-mejoras",
+      "titulo": "Abrir el perfil de un deportista",
+      "rol": "metodologo"
+    },
+    {
+      "id": "3.2",
+      "grupo": "met-mejoras",
+      "titulo": "Perfil del deporte e integrante del equipo",
+      "rol": "metodologo"
+    },
+    {
+      "id": "3.3",
+      "grupo": "met-prod-59",
+      "titulo": "Descarga de historial del atleta",
+      "rol": "metodologo",
+      "jira": "PROD-59"
+    },
+    {
+      "id": "3.4",
+      "grupo": "met-prod-59",
+      "titulo": "Descarga de historial del atleta: deporte de conjunto",
+      "rol": "metodologo",
+      "jira": "PROD-59"
+    },
+    {
+      "id": "4.1",
+      "grupo": "met-mejoras",
+      "titulo": "Calificar una prueba individual: errores de validación",
+      "rol": "metodologo"
+    },
+    {
+      "id": "4.2",
+      "grupo": "met-mejoras",
+      "titulo": "Calificar un deporte de conjunto",
+      "rol": "metodologo"
+    },
+    {
+      "id": "4.4",
+      "grupo": "met-mejoras",
+      "titulo": "Calificar a un integrante del equipo",
+      "rol": "metodologo"
+    },
+    {
+      "id": "4.3",
+      "grupo": "met-mejoras",
+      "titulo": "Ver una evaluación en solo lectura",
+      "rol": "metodologo"
+    },
+    {
+      "id": "5.1",
+      "grupo": "met-mejoras",
+      "titulo": "Mi perfil y cerrar sesión",
+      "rol": "metodologo"
+    },
+    {
+      "id": "6.1",
+      "grupo": "met-prod-59",
+      "titulo": "Aviso: tu deportista va a competir",
+      "rol": "metodologo",
+      "jira": "PROD-59"
+    },
+    {
+      "id": "6.2",
+      "grupo": "met-prod-59",
+      "titulo": "Aviso: tu deportista terminó su prueba",
+      "rol": "metodologo",
+      "jira": "PROD-59"
+    },
+    {
+      "id": "6.3",
+      "grupo": "met-prod-59",
+      "titulo": "Aviso al gestor del comité: evaluación recibida",
+      "rol": "metodologo",
+      "jira": "PROD-59"
+    },
+    {
+      "id": "6.4",
+      "grupo": "met-prod-59",
+      "titulo": "Bandeja de notificaciones",
+      "rol": "metodologo",
+      "jira": "PROD-59"
+    }
+  ],
+  "grupos": [
+    {
+      "id": "met-prod-59",
+      "titulo": "HU · Solicitudes COC App"
+    },
+    {
+      "id": "met-mejoras",
+      "titulo": "Mejoras de interfaz"
     }
   ]
 }

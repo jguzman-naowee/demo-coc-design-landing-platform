@@ -1,0 +1,131 @@
+{
+  "$schema": "../../../motor/schema/docs/historias.schema.json",
+  "origen": {
+    "fuente": "manual",
+    "detalle": "Una historia por caso de design-demo-metodologos@4db7df9 (títulos, grupos y PROD-59 del origen); sin criterios"
+  },
+  "historias": [
+    {
+      "id": "1.1",
+      "grupo": "mejoras",
+      "titulo": "Iniciar sesión"
+    },
+    {
+      "id": "1.2",
+      "grupo": "mejoras",
+      "titulo": "Filtrar eventos por estado"
+    },
+    {
+      "id": "1.3",
+      "grupo": "mejoras",
+      "titulo": "Abrir «Conoce más»"
+    },
+    {
+      "id": "2.1",
+      "grupo": "mejoras",
+      "titulo": "Abrir un evento y filtrar deportistas"
+    },
+    {
+      "id": "2.2",
+      "grupo": "mejoras",
+      "titulo": "Limpiar los filtros de deportistas"
+    },
+    {
+      "id": "2.3",
+      "grupo": "mejoras",
+      "titulo": "Deportes individuales y de conjunto"
+    },
+    {
+      "id": "2.4",
+      "grupo": "mejoras",
+      "titulo": "Ver los deportes a calificar"
+    },
+    {
+      "id": "2.5",
+      "grupo": "prod-59",
+      "titulo": "Ver mis atletas en un evento programado",
+      "jira": "PROD-59"
+    },
+    {
+      "id": "3.1",
+      "grupo": "mejoras",
+      "titulo": "Abrir el perfil de un deportista"
+    },
+    {
+      "id": "3.2",
+      "grupo": "mejoras",
+      "titulo": "Perfil del deporte e integrante del equipo"
+    },
+    {
+      "id": "3.3",
+      "grupo": "prod-59",
+      "titulo": "Descarga de historial del atleta",
+      "jira": "PROD-59"
+    },
+    {
+      "id": "3.4",
+      "grupo": "prod-59",
+      "titulo": "Descarga de historial del atleta: deporte de conjunto",
+      "jira": "PROD-59"
+    },
+    {
+      "id": "4.1",
+      "grupo": "mejoras",
+      "titulo": "Calificar una prueba individual: errores de validación"
+    },
+    {
+      "id": "4.2",
+      "grupo": "mejoras",
+      "titulo": "Calificar un deporte de conjunto"
+    },
+    {
+      "id": "4.4",
+      "grupo": "mejoras",
+      "titulo": "Calificar a un integrante del equipo"
+    },
+    {
+      "id": "4.3",
+      "grupo": "mejoras",
+      "titulo": "Ver una evaluación en solo lectura"
+    },
+    {
+      "id": "5.1",
+      "grupo": "mejoras",
+      "titulo": "Mi perfil y cerrar sesión"
+    },
+    {
+      "id": "6.1",
+      "grupo": "prod-59",
+      "titulo": "Aviso: tu deportista va a competir",
+      "jira": "PROD-59"
+    },
+    {
+      "id": "6.2",
+      "grupo": "prod-59",
+      "titulo": "Aviso: tu deportista terminó su prueba",
+      "jira": "PROD-59"
+    },
+    {
+      "id": "6.3",
+      "grupo": "prod-59",
+      "titulo": "Aviso al gestor del comité: evaluación recibida",
+      "jira": "PROD-59"
+    },
+    {
+      "id": "6.4",
+      "grupo": "prod-59",
+      "titulo": "Bandeja de notificaciones",
+      "jira": "PROD-59"
+    }
+  ],
+  "grupos": [
+    {
+      "id": "prod-59",
+      "titulo": "HU · Solicitudes COC App"
+    },
+    {
+      "id": "mejoras",
+      "titulo": "Mejoras de interfaz"
+    }
+  ]
+}

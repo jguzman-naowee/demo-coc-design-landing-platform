@@ -11,7 +11,7 @@
     {
       "id": "landing",
       "nombre": "Landing",
-      "sdk": "original",
+      "sdk": "stencil",
       "escenarios": [
         {
           "valor": "",

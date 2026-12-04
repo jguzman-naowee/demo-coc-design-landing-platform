@@ -20,7 +20,7 @@ window.PROYECTOS = [
       {
         "id": "landing",
         "nombre": "Landing",
-        "sdk": "original",
+        "sdk": "stencil",
         "escenarios": [
           {
             "valor": "",
@@ -89,6 +89,118 @@ window.PROYECTOS = [
     }
   },
   {
+    "id": "metodologos-app",
+    "motor": 1,
+    "nombre": "Metodólogos · App",
+    "fase": "Fase 1",
+    "etiqueta": "COC",
+    "descripcion": "App móvil del metodólogo: eventos, deportistas y calificación.",
+    "roles": [],
+    "capacidades": [],
+    "apps": [
+      {
+        "id": "metodologos",
+        "nombre": "Metodólogos",
+        "sdk": "stencil",
+        "mobile": {
+          "inicio": "../../../metodologos/index.html"
+        },
+        "almacen": "naowee.",
+        "pantallas": [
+          {
+            "id": "met-login",
+            "titulo": "Inicio de sesión",
+            "hash": "#/login",
+            "query": {
+              "sesion": "0"
+            }
+          },
+          {
+            "id": "met-eventos",
+            "titulo": "Eventos",
+            "hash": "#/eventos",
+            "query": {
+              "sesion": "1"
+            }
+          },
+          {
+            "id": "met-evento",
+            "titulo": "Detalle de evento",
+            "hash": "#/evento/e1",
+            "query": {
+              "sesion": "1"
+            }
+          },
+          {
+            "id": "met-deportista",
+            "titulo": "Perfil del deportista",
+            "hash": "#/deportista/d1",
+            "query": {
+              "sesion": "1"
+            }
+          },
+          {
+            "id": "met-perfil",
+            "titulo": "Mi perfil",
+            "hash": "#/perfil",
+            "query": {
+              "sesion": "1"
+            }
+          },
+          {
+            "id": "met-notificaciones",
+            "titulo": "Notificaciones",
+            "hash": "#/notificaciones",
+            "query": {
+              "sesion": "1"
+            }
+          }
+        ],
+        "casos": "casos/metodologos.js"
+      }
+    ],
+    "docs": {
+      "fases": [],
+      "historias": "docs/historias.json"
+    },
+    "cambios": {
+      "pendiente": [],
+      "versiones": [
+        {
+          "version": "0.1.0",
+          "fecha": "2026-12-04",
+          "cambios": [
+            {
+              "id": "CH-001",
+              "tipo": "nuevo",
+              "texto": "Demo montada en el marco: app móvil de Metodólogos con 21 casos guiados",
+              "fecha": "2026-12-04"
+            },
+            {
+              "id": "CH-002",
+              "tipo": "nuevo",
+              "texto": "Calificar a cada integrante dentro de la prueba de conjunto; los integrantes heredan las pruebas del equipo",
+              "fecha": "2026-12-04"
+            },
+            {
+              "id": "CH-003",
+              "tipo": "ajuste",
+              "texto": "Pestañas del evento en dos líneas fijas, botón circular en la tarjeta del evento y etiqueta «Internacional»",
+              "fecha": "2026-12-04"
+            },
+            {
+              "id": "CH-004",
+              "tipo": "nuevo",
+              "texto": "La sesión se conserva hasta cerrar sesión",
+              "fecha": "2026-12-04"
+            }
+          ]
+        }
+      ],
+      "repo": "https://github.com/jguzman-naowee/demo-coc-design-landing-platform"
+    }
+  },
+  {
     "id": "plataforma",
     "motor": 1,
     "nombre": "Plataforma",
@@ -107,6 +219,12 @@ window.PROYECTOS = [
         "etiqueta": "Admin",
         "ini": "AD",
         "desc": "Además registra medallas."
+      },
+      {
+        "id": "metodologo",
+        "etiqueta": "Metodólogo",
+        "ini": "ME",
+        "desc": "Califica a los deportistas de un evento."
       }
     ],
     "apps": [
@@ -169,15 +287,122 @@ window.PROYECTOS = [
           }
         },
         "casos": "casos/plataforma.js"
+      },
+      {
+        "id": "metodologos",
+        "nombre": "Metodólogos",
+        "sdk": "stencil",
+        "web": {
+          "inicio": "../../../metodologos/web.html",
+          "roles": [
+            "metodologo"
+          ],
+          "diferencias": {
+            "metodologo": "Ve solo eventos y deportistas para calificar."
+          }
+        },
+        "rolInicial": "metodologo",
+        "almacen": "naowee.",
+        "pantallas": [
+          {
+            "id": "met-login",
+            "titulo": "Inicio de sesión",
+            "hash": "#/login",
+            "query": {
+              "sesion": "0"
+            }
+          },
+          {
+            "id": "met-eventos",
+            "titulo": "Eventos",
+            "hash": "#/eventos",
+            "query": {
+              "sesion": "1"
+            }
+          },
+          {
+            "id": "met-evento",
+            "titulo": "Detalle de evento",
+            "hash": "#/evento/e1",
+            "query": {
+              "sesion": "1"
+            }
+          },
+          {
+            "id": "met-deportista",
+            "titulo": "Perfil del deportista",
+            "hash": "#/deportista/d1",
+            "query": {
+              "sesion": "1"
+            }
+          },
+          {
+            "id": "met-perfil",
+            "titulo": "Mi perfil",
+            "hash": "#/perfil",
+            "query": {
+              "sesion": "1"
+            }
+          },
+          {
+            "id": "met-notificaciones",
+            "titulo": "Notificaciones",
+            "hash": "#/notificaciones",
+            "query": {
+              "sesion": "1"
+            }
+          }
+        ],
+        "casos": "casos/metodologos.js"
       }
     ],
     "docs": {
-      "fases": [],
+      "fases": [
+        {
+          "id": "f1",
+          "nombre": "Fase 1",
+          "actual": true,
+          "pestanas": [
+            {
+              "id": "prd-web",
+              "etiqueta": "PRD web Metodólogos",
+              "url": "../../../metodologos/docs/web-prd-calificacion-individual-conjunto.html"
+            }
+          ]
+        }
+      ],
       "historias": "docs/historias.json"
     },
     "cambios": {
       "pendiente": [],
       "versiones": [
+        {
+          "version": "0.2.0",
+          "fecha": "2026-12-04",
+          "cambios": [
+            {
+              "id": "CH-005",
+              "tipo": "nuevo",
+              "texto": "Rol Metodólogo: la web de Metodólogos (calificar deportistas) entra a la Plataforma como una app más",
+              "fecha": "2026-12-04",
+              "app": "metodologos"
+            },
+            {
+              "id": "CH-006",
+              "tipo": "nuevo",
+              "texto": "Perfil web en dos cards (deportista | datos) con pestañas Calificar / Historial",
+              "fecha": "2026-12-04",
+              "app": "metodologos"
+            },
+            {
+              "id": "CH-007",
+              "tipo": "nuevo",
+              "texto": "Estados de la web de Metodólogos (cargando, error, sin conexión, vacío) desde el panel",
+              "fecha": "2026-12-04",
+              "app": "metodologos"
+            }
+          ]
+        },
         {
           "version": "0.1.0",
           "fecha": "2026-12-04",
