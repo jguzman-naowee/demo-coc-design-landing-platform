@@ -1,6 +1,7 @@
 /* Generado por scripts/registrar.mjs: no editar a mano. */
 window.DEMO = {
-  "nombre": "Eventos Ciclo Olímpico",
+  "nombre": "Aplicativos Ciclo Olímpico",
+  "titulo": "Ciclo Olímpico",
   "cliente": "Comité Olímpico Colombiano",
   "iniciales": "EC",
   "sdk": "stencil"
@@ -9,7 +10,7 @@ window.PROYECTOS = [
   {
     "id": "landing",
     "motor": 1,
-    "nombre": "Landing · Eventos",
+    "nombre": "Landing",
     "fase": "Fase 1",
     "etiqueta": "COC",
     "descripcion": "Sitio público de eventos: calendario, resultados y medallería.",
@@ -90,7 +91,7 @@ window.PROYECTOS = [
   {
     "id": "plataforma",
     "motor": 1,
-    "nombre": "Plataforma · Eventos",
+    "nombre": "Plataforma",
     "fase": "Fase 1",
     "etiqueta": "COC",
     "descripcion": "Gestión de eventos, calendario, medallería y deportistas del Ciclo Olímpico.",

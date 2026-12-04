@@ -1,5 +1,6 @@
 {
-  "nombre": "Eventos Ciclo Olímpico",
+  "nombre": "Aplicativos Ciclo Olímpico",
+  "titulo": "Ciclo Olímpico",
   "cliente": "Comité Olímpico Colombiano",
   "iniciales": "EC",
   "sdk": "stencil"

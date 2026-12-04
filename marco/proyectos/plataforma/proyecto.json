@@ -1,7 +1,7 @@
 {
   "$schema": "../../motor/schema/proyecto.schema.json",
   "motor": 1,
-  "nombre": "Plataforma · Eventos",
+  "nombre": "Plataforma",
   "fase": "Fase 1",
   "etiqueta": "COC",
   "descripcion": "Gestión de eventos, calendario, medallería y deportistas del Ciclo Olímpico.",

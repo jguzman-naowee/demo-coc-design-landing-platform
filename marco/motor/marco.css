@@ -383,6 +383,14 @@ body.con-pnl .pnl-velo { opacity: .32; visibility: visible; pointer-events: auto
 /* Entrada por rol en la tarjeta del proyecto (DC-091). */
 .nwt-card__footer { flex-wrap: wrap; gap: 8px; }
 .nwt-card__footer .entrar { display: flex; flex-wrap: wrap; gap: 8px; }
+/* Botón dividido con los demás roles (DC-172). */
+.split { position: relative; display: inline-flex; gap: 1px; }
+.split .split-main { border-start-end-radius: 0; border-end-end-radius: 0; }
+.split .split-chev { border-start-start-radius: 0; border-end-start-radius: 0; padding-inline: 12px; }
+.split .split-chev svg { width: 20px; height: 20px; transition: transform var(--naotech-duration-base) var(--naotech-animation-standard); }
+.split .split-chev[aria-expanded="true"] svg { transform: rotate(180deg); }
+.split-menu { min-width: 100%; box-sizing: border-box; }
+.split-menu .nwt-button-dropdown__option { text-decoration: none; white-space: nowrap; }
 
 /* «Ver como» pegado debajo del rol (DC-098). */
 .pnl [data-secc="vercomo"]:not(:empty) { margin-top: 6px; }
