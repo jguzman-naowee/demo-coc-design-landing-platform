@@ -1,0 +1,68 @@
+/* Formulario de evaluación (evaluacion_formulario_page.dart) + OcTextField (atoms/oc_text_field.dart) + OcBanner
+   (molecules/oc_banner.dart) + OcConfirmScreen (molecules/oc_confirm_screen.dart) + OcLoadingIndicator (atoms/oc_loading_indicator.dart). */
+
+/* Scroll: padding 16/16/16/24 (spacingsMedium.M ×3, XL abajo) */
+.ef-scroll{flex:1 1 auto;min-height:0;padding:var(--sp-m-M) var(--sp-m-M) var(--sp-m-XL)}
+/* Barra compacta (DC-013) a sangre: el sticky respeta el padding del scroll, se compensa con top y márgenes negativos */
+.ef-scroll > .topbar{top:calc(-1 * var(--sp-m-M));margin:calc(-1 * var(--sp-m-M)) calc(-1 * var(--sp-m-M)) calc(var(--sp-m-M) - var(--topbar-h))}
+.ef-h1{margin:0 0 var(--sp-s-XL)}
+.ef-ev{display:block;margin-top:var(--sp-s-S);font-size:var(--fs-body);font-weight:var(--fw-regular);color:var(--gray-700)}
+.ef-desc{margin:0;font-size:var(--fs-label);color:var(--gray-700);text-align:justify}
+.ef-div{height:1px;margin:var(--sp-m-M) calc(-1 * var(--sp-m-M)) 0;background:var(--gray-200)}   /* extremo a extremo */
+/* Cada sección abre con una banda tonal: el formulario se lee por bloques */
+.ef-section{margin:var(--sp-m-L) 0 var(--sp-m-S);padding:var(--sp-s-XL) var(--sp-m-S);background:var(--blue-jic-50);border-radius:var(--r-small);font-size:var(--fs-body);font-weight:var(--fw-bold);color:var(--blue-jic-900)}
+.ef-section.first{margin-bottom:var(--sp-s-M)}
+.ef-caption{margin:0;font-size:var(--fs-caption);color:var(--gray-700)}
+.ef-pre{margin:0 0 var(--sp-m-S)}                                    /* caption «Datos precargados…» + 12 */
+.ef-hint{margin:var(--sp-s-M) 0 0}                                   /* SizedBox small.M + caption */
+.ef-gap{height:var(--sp-m-M)}
+.ef-ro-info{margin:var(--sp-s-XL) 0 0}   /* contiene un NwtAlert mute del SDK */
+.ef-banner-wrap{margin-top:var(--sp-m-M)}
+
+/* OcBanner (success): padding 12/8, radio 12, icono 20, gap 8, bodySmall 14 */
+.oc-banner{display:flex;align-items:center;gap:var(--sp-s-XL);width:100%;padding:var(--sp-s-XL) var(--sp-m-S);border-radius:var(--r-large);background:var(--success-100);color:var(--success-text)}
+.oc-banner span:last-child{flex:1 1 auto;font-size:var(--fs-body-small)}
+
+/* OcTextField: título (4 izq, 2 abajo), caja radio 12 con borde 1/2, padding horizontal 16, contador y caption */
+.ef-field{display:flex;flex-direction:column;align-items:stretch}
+.ef-title{display:flex;align-items:center;padding:0 0 var(--sp-s-S) var(--sp-s-M)}
+.ef-title label{flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:var(--fs-label);color:var(--negro)}
+.ef-req{margin-left:var(--sp-s-S);font-size:20px;font-weight:var(--fw-bold);color:var(--error-700);line-height:1} /* 400 daba 2.4:1 */
+.ef-box{position:relative;display:block;padding:0 var(--sp-m-M);background:var(--white-alpha-100);border:1px solid var(--gray-600);border-radius:var(--r-large)}
+.ef-box:focus-within{border-width:2px;border-color:var(--orange-700)}
+.ef-box.error,.ef-box.error:focus-within{border-color:var(--error-600)}
+/* Bloqueado (precargado o solo lectura) = contenido para leer: superficie tonal sin borde; lo editable conserva el borde */
+.ef-box.disabled{background:var(--gray-100);border-color:transparent}
+.ef-box.disabled:focus-within{border-width:1px}
+.ef-box input,.ef-box textarea{display:block;width:100%;margin:0;border:0;border-radius:0;background:transparent;outline:0;padding:var(--sp-m-S) 0;
+  font-family:var(--font);font-size:var(--fs-label);line-height:normal;color:var(--negro);caret-color:var(--orange-700)}
+.ef-box input::placeholder,.ef-box textarea::placeholder{color:var(--gray-700);opacity:1}
+.ef-box.disabled input,.ef-box.disabled textarea{font-size:var(--fs-body);color:var(--negro);-webkit-text-fill-color:var(--negro)}
+.ef-box.disabled input::placeholder,.ef-box.disabled textarea::placeholder{color:var(--gray-500);-webkit-text-fill-color:var(--gray-500)}
+.ef-box.ref{background:var(--gray-100)}
+.ef-box.ref input{color:var(--gray-700);-webkit-text-fill-color:var(--gray-700)}
+.ef-box.area{height:104px}
+.ef-box textarea{height:100%;resize:none;overflow-y:auto}
+.ef-grip{position:absolute;right:3px;bottom:3px;padding:var(--sp-s-M);cursor:ns-resize;touch-action:none;line-height:0}
+.ef-grip svg{display:block;width:12px;height:12px}
+.ef-counter{align-self:stretch;margin:var(--sp-s-M) var(--sp-s-M) 0 0;text-align:right;font-size:var(--fs-caption);color:var(--gray-700)}
+.ef-cap{display:flex;align-items:flex-start;gap:var(--sp-s-L);margin-top:var(--sp-s-XL);font-size:var(--fs-caption);color:var(--error-700)} /* 400 daba 2.4:1 */
+.ef-cap .icbox{margin-top:0}
+
+/* Acciones: Cancelar (flex 1) + Guardar evaluación (flex 2), separación 12; margen superior 24 */
+.ef-actions{display:flex;gap:var(--sp-m-S);margin-top:var(--sp-m-XL)}
+.ef-actions .btn:first-child{flex:1 1 0;width:auto}
+.ef-actions .btn:last-child{flex:2 1 0;width:auto}
+.ef-end{margin-top:var(--sp-m-XL)}
+
+/* OcConfirmScreen: pantalla completa, padding 24, círculo 48 naranja con «!» */
+.ef-confirm{position:absolute;inset:0;z-index:40;background:var(--white-alpha-100);overflow-y:auto;padding:var(--sp-m-XL)}
+.ef-confirm-in{padding-top:var(--sp-m-L)}
+.ef-confirm-ico{display:flex;align-items:center;justify-content:center;width:var(--sp-l-L);height:var(--sp-l-L);border-radius:50%;background:var(--orange-700);color:var(--white-alpha-100)}
+.ef-confirm h2{margin:var(--sp-m-M) 0 var(--sp-s-XL)}
+.ef-confirm p{margin:0 0 var(--sp-m-XL);font-size:var(--fs-body);line-height:1.4;color:var(--gray-700)}
+.ef-confirm .btn+.btn{margin-top:var(--sp-s-XL)}
+.ef-confirm .btn .icbox{transform:none}
+
+/* Pantalla de carga: usa el logo animado compartido (Ui.logoAnimado, estilos .login-logo en components.css) */
+.oc-loader{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}

@@ -1,0 +1,133 @@
+/* Perfil del deportista / del deporte (lib/features/deportistas/presentation/pages/deportista_perfil_page.dart).
+   Padding del scroll 16/16/16/24; OcCard = padding 22/20, borde gray300, radio 16. */
+.pf{padding:var(--sp-m-M) var(--sp-m-M) var(--sp-m-XL)}
+.pf .h2{margin:0}
+/* El rótulo de página baja un escalón; el nombre del sujeto manda */
+.pf h1.t-h1{font-size:var(--fs-subtitle)}
+/* DC-020: volver y título en la misma fila */
+/* DC-039: la fila es la barra fija del perfil (sombra al pegarse, a sangre; top −16 por el padding del scroll) */
+.pf-titlerow{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:var(--sp-s-M);height:52px;background:var(--white-alpha-100);
+  box-shadow:calc(-1 * var(--sp-m-M)) 0 0 var(--white-alpha-100),var(--sp-m-M) 0 0 var(--white-alpha-100)}
+.pf-titlerow h1{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pf-titlerow .backlink{margin:0 0 0 -10px;align-self:center}
+.pf-head .t-h2{font-size:var(--fs-sujeto)}
+.pf-gap-s{height:var(--sp-s-M)}.pf-gap-m{height:var(--sp-m-M)}.pf-gap-l{height:var(--sp-m-L)}.pf-gap-xl{height:var(--sp-s-XL)}.pf-gap-12{height:var(--sp-m-S)}
+/* Cards sin borde sobre superficie tonal; lo pendiente en cálido (.pf-prueba), lo bloqueado en reposo */
+.pf-card{width:100%;padding:22px var(--sp-m-L);background:var(--gray-100);border:0;border-radius:var(--r-xlarge)}
+.pf-card.row{display:flex;align-items:center}
+.pf-card.row.top{align-items:flex-start}
+
+/* Cabecera: avatar 88 (inicial 34) + nombre h2 + colegio */
+.pf-head{display:flex;align-items:center}
+.pf-avatar{flex:none;width:88px;height:88px;margin-right:var(--sp-m-S);border-radius:50%;background:var(--success-100);color:var(--success-text);
+  display:flex;align-items:center;justify-content:center;font-size:34px;font-weight:var(--fw-bold);line-height:1;overflow:hidden}
+/* DC-007: la inicial va centrada. La app original la baja 5.4px (Alignment 0,0.2); aquí solo se compensa 1.2px de la métrica de la fuente */
+.pf-avatar span{position:relative;top:1.2px}
+.pf-head-txt{flex:1 1 auto;min-width:0}
+.pf-colegio{display:flex;align-items:center;margin-top:var(--sp-s-S)}
+.pf-colegio .t-body{margin-left:var(--sp-s-M);min-width:0;color:var(--gray-700)}
+
+/* Info. Deportiva: grilla de 2 columnas, etiquetas arriba y valores abajo (12 entre columnas, 8 entre título y valor) */
+.pf-info-title{margin:0 0 18px;font-size:var(--fs-body)}
+.pf-info-rows{display:flex;flex-direction:column;gap:22px}
+.pf-irow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:var(--sp-m-S);row-gap:var(--sp-s-XL)}
+.pf-ilabel{align-self:start;font-size:var(--fs-caption);color:var(--gray-700);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.pf-ival{align-self:center;min-width:0;font-weight:var(--fw-bold)}
+.pf-ival.chipcell{font-weight:var(--fw-regular)}
+.pf-sportchip{display:inline-flex;align-items:center;max-width:100%;padding:var(--sp-s-L) var(--sp-s-XL);background:var(--white-alpha-100);border:2px solid var(--orange-600);
+  border-radius:var(--r-small);box-shadow:0 0 0 2px var(--orange-100)}
+.pf-sportchip .icbox{margin-right:var(--sp-s-M)}
+.pf-sportchip .t-tag{min-width:0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+
+/* Textos de sección */
+.pf-intro{margin:0;text-align:justify;line-height:1.4;font-size:var(--fs-body-small);color:var(--gray-700)}
+
+/* Tarjeta de prueba */
+.pf-prueba{margin-bottom:var(--sp-s-XL)}
+.pf-card.pf-prueba{background:var(--orange-50)}
+.pf-card:has(.pf-block){background:var(--white-alpha-100);box-shadow:inset 0 0 0 1px var(--gray-200)}
+.pf-grid{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center}
+.pf-grid > .l{padding-right:var(--sp-s-XL)}
+.pf-grid > .top{padding-bottom:var(--sp-s-XL)}
+.pf-ph .cap{color:var(--gray-700)}
+.pf-ph b{display:block;margin-top:var(--sp-s-S);font-size:17px;font-weight:var(--fw-bold);color:var(--negro)}
+.pf-flex1{flex:1 1 0;min-width:0}
+.pf-ph .chipgap{height:var(--sp-s-XL)}
+.pf-cta{flex:0 1 auto;min-width:0;margin-left:var(--sp-s-XL)}
+.pf .btn.small{position:relative;height:40px;max-width:100%}
+.pf .btn.small::after{content:"";position:absolute;inset:-2px 0} /* 44 táctil sin mover el diseño */
+.pf .btn.fit{width:auto}
+
+/* Acciones calificada: ojo / lápiz */
+.pf-acts{display:flex;justify-content:flex-end;gap:var(--sp-s-XL)}
+.pf-iconbtn{position:relative;display:flex;align-items:center;justify-content:center;width:var(--touch-target);height:var(--touch-target);background:var(--orange-100);border-radius:var(--r-small);color:var(--orange-700)}
+.pf-iconbtn::after{content:"";position:absolute;inset:-4px}
+.pf-iconbtn:active{filter:brightness(.94)}
+
+/* Metadata (fecha/autor) alineada a la derecha, icono a la derecha del texto */
+.pf-meta{display:flex;flex-direction:column;align-items:flex-end;gap:var(--sp-s-M)}
+.pf-mrow{display:flex;align-items:center}
+.pf-mrow > span.tx{min-width:0;text-align:end;font-size:var(--fs-caption-small);display:-webkit-box;-webkit-box-orient:vertical;overflow:hidden;-webkit-line-clamp:1}
+.pf-mrow.two > span.tx{-webkit-line-clamp:2}
+.pf-mrow > .icbox{margin-left:var(--sp-s-L)}
+.pf-mfila{display:flex;align-items:center;gap:var(--sp-s-XL);color:var(--gray-700)}
+.pf-mfila + .pf-mfila{margin-top:var(--sp-s-XL)}
+.pf-mfila .tx{min-width:0;font-size:var(--fs-caption);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+
+/* Bloqueado: motivo + «No se puede calificar» */
+.pf-block{display:flex;flex-direction:column;align-items:flex-end;text-align:end}
+.pf-block.start{align-items:flex-start;text-align:start;width:100%}
+.pf-block b{font-size:var(--fs-body-small);font-weight:var(--fw-bold);color:var(--gray-700);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.pf-block span{margin-top:var(--sp-s-S);font-size:var(--fs-caption);color:var(--gray-700);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+
+/* Integrantes */
+/* Integrantes: informativos, la calificación del equipo manda */
+.pf-miembro{display:flex;align-items:center;width:100%;padding:var(--sp-m-M) 0;border-bottom:1px solid var(--gray-200);color:var(--negro)}
+.pf-miembro b{flex:1 1 auto;min-width:0;font-size:var(--fs-label);font-weight:var(--fw-regular)}
+.pf-miembro .icbox{color:var(--orange-700)}
+.pf-empty{display:flex;flex-direction:column;align-items:center;padding:var(--sp-l-S) var(--sp-m-L);text-align:center}
+.pf-empty .icbox{color:var(--gray-400);margin-bottom:var(--sp-m-S)}
+.pf-empty p{margin:0;font-size:var(--fs-body-small);color:var(--gray-700)}
+.pf-aviso{display:flex;align-items:flex-start}
+.pf-aviso .icbox{color:var(--orange-700);margin-right:var(--sp-s-XL)}
+.pf-aviso p{margin:0;flex:1 1 auto;min-width:0}
+
+/* Pestañas del perfil individual (reusa .tabs/.tab) y rótulo de evento en el historial */
+/* DC-004: la línea gris queda con el margen del contenido (como en el detalle del evento), no a sangre */
+.pf .tabs{position:relative}
+/* DC-005: el subrayado naranja se desliza entre pestañas; el de cada pestaña se apaga para no duplicarlo */
+.pf .tab.on .tab-bar{background:transparent}
+.pf .tab-txt{transition:color .2s ease}
+.pf-tabind{position:absolute;left:0;bottom:0;height:2px;width:0;background:var(--orange-700);transform:translateX(0);transition:transform .28s cubic-bezier(.4,0,.2,1),width .28s cubic-bezier(.4,0,.2,1);pointer-events:none}
+.pf-tabind.sin-anim{transition:none}
+@media (prefers-reduced-motion:reduce){.pf-tabind,.pf .tab-txt{transition:none}}
+/* Grupos por evento separados por aire, rótulo discreto */
+.pf-evgrupo{display:flex;align-items:center;justify-content:space-between;gap:var(--sp-s-XL);margin:var(--sp-m-L) 0 var(--sp-s-XL)}
+.pf-evgrupo .nm{min-width:0;color:var(--gray-800);font-weight:var(--fw-bold);font-size:var(--fs-caption)} /* DC-006 pedía 14; baja a 13 con la jerarquía validada */
+
+/* Card compacta de prueba calificada (Calificar / Historial): una columna de lectura a la izquierda, acciones a la derecha */
+.pf-ccard{display:flex;align-items:center;gap:var(--sp-s-XL);width:100%;margin-bottom:var(--sp-s-XL);padding:14px 12px 14px var(--sp-m-L);background:var(--gray-100);border:0;border-radius:var(--r-xlarge)}
+/* Plazo vencido = en reposo */
+.pf-ccard:has(.nwt-alert[nwt-theme=negative]){background:var(--white-alpha-100);box-shadow:inset 0 0 0 1px var(--gray-200)}
+.pf-cmain{flex:1 1 auto;min-width:0}
+.pf-ctitle{display:flex;align-items:center;flex-wrap:wrap;gap:var(--sp-s-XL)}
+.pf-ctitle b{font-size:17px;font-weight:var(--fw-bold);color:var(--negro)}
+.pf-cmeta{display:flex;flex-direction:column;gap:var(--sp-s-S);margin-top:var(--sp-s-XL)}
+.pf-cmrow{display:flex;align-items:center;gap:var(--sp-s-L);font-size:var(--fs-caption);color:var(--gray-700)}
+.pf-cmrow .tx{min-width:0}
+
+.pf-block-ico{display:none}
+.pf-prog{display:none}
+
+/* Calificación individual en conjunto: fila de integrante y subtítulos del historial */
+.pf-fila-int{align-items:center;gap:var(--sp-s-XL);margin-bottom:var(--sp-s-XL)}
+.pf-fila-nombre{min-width:0;color:var(--negro);display:flex;flex-direction:column;align-items:flex-start;gap:var(--sp-s-XL)}
+.pf-fila-nombre b{font-size:var(--fs-label);font-weight:var(--fw-regular)}
+.pf-fila-acc{display:flex;align-items:center;flex-wrap:wrap;justify-content:flex-end;gap:var(--sp-s-XL);flex:none}
+.pf-sub{margin:0 0 var(--sp-s-XL);color:var(--negro)}
+.pf-int-hist{margin-bottom:var(--sp-m-L)}
+.pf-int-nm{margin:0 0 var(--sp-s-XL);color:var(--gray-800);font-weight:var(--fw-bold)}
+/* Móvil: el integrante agrupa eventos, así que pesa más que el rótulo del evento (13px gray-800) */
+.pf:not(:has(.pfw)) .pf-int-nm{font-size:var(--fs-body-small);color:var(--negro)}
+/* En reposo (bloqueado o vencido en solo lectura); las clases solo se ponen en móvil */
+.pf-card.pf-reposo,.pf-ccard.pf-reposo{background:var(--white-alpha-100);box-shadow:inset 0 0 0 1px var(--gray-200)}
