@@ -1,0 +1,41 @@
+/* Look compartido de las tablas de Plataforma sobre <nwt-datatable> (clase .nw-dt, la pone shared/datatable.js).
+   El SDK no trae zebra, alto de fila ni borde de contenedor: sdk-mejoras foundations-datatable-filas-y-zebra y stencil-datatable-zebra. */
+.nw-dt { display: flex; flex-direction: column; border: var(--naotech-app-border-1-200); border-radius: var(--naotech-radius-xl); overflow: hidden; background: var(--naotech-app-background); }
+.nw-dt .nwt-datatable__header { border-radius: 0; }
+
+/* Ancho por columna: lo fija el ayudante en --nw-dt-flex (el bundle vendorizado aún no tiene la prop `size`). */
+.nw-dt .nwt-datatable__title:not(.nwt-datatable__title--control),
+.nw-dt .nwt-datatable__cell:not(.nwt-datatable__cell--control) { flex: var(--nw-dt-flex, 1 1 0); }
+
+.nw-dt nwt-datatable-record.nwt-datatable__record { min-height: var(--naotech-sizing-64); align-items: center; }
+/* Zebra y hover a igual especificidad, hover después; :not([nwt-theme]) respeta las filas con tema (error, aviso). */
+.nw-dt nwt-datatable-record:nth-of-type(even):not([nwt-theme]) { background: var(--naotech-app-color-050); }
+.nw-dt nwt-datatable-record:hover:not([nwt-theme]) { background: color-mix(in srgb, var(--naotech-app-color-100) 60%, var(--naotech-app-background)); }
+.nw-dt .nwt-datatable__subheader { min-height: var(--naotech-sizing-48); align-items: center; border-bottom: var(--naotech-app-border-1-200); }
+.nw-dt .nwt-datatable__subheader .nwt-datatable__cell { font-weight: var(--naotech-font-weight-bold); color: var(--naotech-app-color-900); }
+
+/* Orden: botón dentro del título (el SDK vendorizado no pinta el suyo). */
+.nw-dt__sort { display: inline-flex; align-items: center; gap: var(--naotech-sizing-4); max-width: 100%; min-height: var(--naotech-sizing-40); margin: 0; padding: 0; border: 0; background: none; color: inherit; font: inherit; letter-spacing: inherit; text-transform: inherit; cursor: pointer; }
+.nw-dt__sort > span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.nw-dt__sort-ic { --naotech-icon-dimension: var(--naotech-sizing-14); opacity: .55; }
+.nw-dt__sort:hover, .nw-dt__sort.is-on { color: var(--naotech-app-color-900); }
+.nw-dt__sort.is-on .nw-dt__sort-ic { opacity: 1; }
+.nw-dt__sort:focus-visible { outline: var(--naotech-focus-ring-width) solid var(--naotech-color-orange-700); outline-offset: calc(-1 * var(--naotech-focus-ring-width)); border-radius: var(--naotech-radius-sm); }
+
+/* Fila que navega: toda la fila es clicable (delegado al enlace del nombre) y cierra con chevron naranja. */
+.nw-dt [data-dt-href], .nw-dt [data-dt-href] .nwt-datatable__cell { cursor: pointer; }
+.nw-dt__chev { --naotech-icon-color: var(--naotech-color-orange-700); --naotech-icon-dimension: var(--naotech-sizing-24); }
+.nw-dt [data-dt-href]:hover .nw-dt__chev { --naotech-icon-transform: translateX(var(--naotech-sizing-4)); }
+@media (prefers-reduced-motion: reduce) { .nw-dt [data-dt-href]:hover .nw-dt__chev { --naotech-icon-transform: none; } }
+
+/* Etiqueta de columna: solo en compacto, donde la cabecera se oculta. */
+.nw-dt .nw-dt__lbl { display: none; }
+@container nws (max-width: 720px) {
+  .nw-dt .nwt-datatable__head { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .nw-dt nwt-datatable-record.nwt-datatable__record { flex-wrap: wrap; row-gap: var(--naotech-sizing-8); padding-top: var(--naotech-sizing-12); padding-bottom: var(--naotech-sizing-12); }
+  .nw-dt .nwt-datatable__cell:not(.nwt-datatable__cell--control) { flex: 1 1 40%; flex-wrap: wrap; min-height: 0; padding: 0; }
+  .nw-dt nwt-datatable-record > .nwt-datatable__cell:first-child { flex-basis: 100%; }
+  .nw-dt .nw-dt__lbl { display: block; flex-basis: 100%; font-size: var(--naotech-caption-font-size); line-height: var(--naotech-caption-line-height); color: var(--naotech-app-color-700); }
+  .nw-dt [data-dt-href] { padding-right: var(--naotech-sizing-48); }
+  .nw-dt [data-dt-href] > .nwt-datatable__cell--control { position: absolute; top: 50%; right: var(--naotech-sizing-8); transform: translateY(-50%); }
+}

@@ -1,0 +1,44 @@
+/* Shell unificado: puentes sobre <nwt-sidebar> y <nwt-toolbar>. Cada bloque propio dice qué le faltó al SDK. */
+nwt-sidebar[hidden],.su-top[hidden]{display:none!important}
+/* Bug del SDK: el backdrop sube al top layer como popover y queda de ancho 0. Scrim propio; el clic fuera lo cierra shell.js */
+nwt-sidebar .nwt-sidebar__backdrop{display:none!important}
+body:has(nwt-sidebar.nwt-sidebar--mode-drawer.nwt-sidebar--open)::after{content:'';position:fixed;inset:0;z-index:calc(var(--naotech-z-drawer) - 1);background:var(--naotech-color-black-alpha-40)}
+nwt-sidebar.nwt-sidebar--mode-drawer:not(.nwt-sidebar--open){box-shadow:none}
+/* Secciones en mayúsculas: el SDK no trae variante tipográfica para el rótulo */
+nwt-sidebar .nwt-sidebar__menu__section span{text-transform:uppercase;letter-spacing:.06em}
+nwt-sidebar .nwt-sidebar__footer__logout[aria-disabled=true]{opacity:.5;cursor:not-allowed}
+
+/* Sin slot de marca en el SDK: logo · separador · nombre */
+.su-marca{display:flex;align-items:center;gap:var(--naotech-sizing-12);min-width:0;color:var(--naotech-app-color-900);text-decoration:none}
+.su-marca img{flex:none;width:44px;height:44px;object-fit:contain}
+.su-marca__sep{align-self:stretch;width:1px;margin:10px 0;background:var(--naotech-app-color-300)}
+.su-marca__nombre{font-size:var(--naotech-subtitle-font-size);font-weight:var(--naotech-subtitle-font-weight);white-space:nowrap}
+nwt-sidebar.nwt-sidebar--collapsed .su-marca__sep,nwt-sidebar.nwt-sidebar--collapsed .su-marca__nombre{display:none}
+
+/* nwt-toolbar no tiene slot de inicio para el botón del drawer: va a su lado */
+.su-top{position:sticky;top:0;z-index:41;display:flex;align-items:center;background:var(--naotech-app-background);border-bottom:var(--naotech-app-border-1-200)}
+.su-top__menu{margin-left:var(--naotech-sizing-8)}
+.su-top__menu[hidden]{display:none}
+nwt-sidebar .nwt-sidebar__menu__link[aria-disabled="true"]{pointer-events:none;opacity:.5}
+.su-top__volver{margin-left:var(--naotech-sizing-16)}
+/* DC-183: volver y breadcrumb a 8px, como una sola pieza: el hover de uno enciende al otro */
+.su-top:has(> .su-top__volver:not([hidden])) .su-top__bar.nwt-toolbar,.su-top:has(> .su-top__volver:not([hidden])) .su-top__bar > .nwt-toolbar{padding-inline-start:var(--naotech-sizing-8)}
+.su-top:has(> .su-top__volver:hover) .nwt-breadcrumb__item:nth-last-child(2) .nwt-breadcrumb__link{color:var(--naotech-primary-color-normal)}
+.su-top:has(.nwt-breadcrumb__item:nth-last-child(2) .nwt-breadcrumb__link:hover) .su-top__volver,.su-top:has(.nwt-breadcrumb__item:nth-last-child(2) .nwt-breadcrumb__link:hover) .su-top__volver .nwt-icon-button{--pvt-button-background:var(--naotech-secondary-color-hover)}
+.su-top__volver[hidden]{display:none}
+.su-top__bar{flex:1 1 auto;min-width:0;border-bottom:0}
+.su-top__actions{display:flex;align-items:center;gap:var(--naotech-sizing-12)}
+.su-usuario__btn{display:inline-flex;padding:0;border:0;border-radius:var(--naotech-radius-circle);background:none;cursor:pointer}
+.su-usuario__btn:focus-visible{outline:2px solid var(--naotech-primary-color-700);outline-offset:2px}
+/* nwt-popover pinta el contenido propio antes del encabezado: las opciones van debajo del nombre */
+.su-usuario .nwt-popover__custom{order:1;padding-top:0}
+/* DC-186: con el ancho mínimo del SDK (120px) el nombre se parte y el panel queda apretado */
+.su-usuario .nwt-popover__surface{min-width:260px}
+.su-usuario .nwt-popover__content{padding:var(--naotech-sizing-20)}
+.su-usuario__ops{display:flex;flex-direction:column;gap:var(--naotech-sizing-4);padding-top:var(--naotech-sizing-8);border-top:var(--naotech-app-border-1-200)}
+.su-usuario__op{display:flex;align-items:center;gap:var(--naotech-sizing-8);min-height:var(--naotech-sizing-40);padding:0 var(--naotech-sizing-8);border-radius:var(--naotech-radius-md);color:var(--naotech-app-color-900);text-decoration:none;--naotech-icon-dimension:20px}
+.su-usuario__op:hover{background:var(--naotech-app-color-200)}
+.su-usuario__op:focus-visible{outline:2px solid var(--naotech-primary-color-700);outline-offset:-2px}
+.su-campana{position:relative;display:inline-flex}
+.su-campana__n{position:absolute;top:-6px;right:-6px;pointer-events:none}
+.su-campana__n[hidden]{display:none}

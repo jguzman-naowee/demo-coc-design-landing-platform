@@ -1,0 +1,67 @@
+/* Listado de eventos unificado: solo layout y puentes --pvt-*; el aspecto lo ponen los <nwt-*>. Cada bloque propio dice qué le faltó al SDK. */
+.eu-page{box-sizing:border-box;width:100%;padding:var(--naotech-sizing-32) var(--naotech-sizing-32) var(--naotech-sizing-48)} /* DC-195: ocupa el ancho, 32px a los lados */
+.eu-page [hidden]{display:none!important}
+.eu-page__title{margin:0 0 var(--naotech-sizing-4);font-size:clamp(28px,2.4vw,36px);line-height:1.15;letter-spacing:-.01em;color:var(--naotech-app-color-900)}
+.eu-page__title:focus{outline:none}
+.eu-page__lead{margin:0 0 var(--naotech-sizing-24);font-size:var(--naotech-smalltext-font-size);color:var(--naotech-app-color-700)}
+.eu-alcance{display:block;margin-bottom:var(--naotech-sizing-16)}
+/* Foundations no tiene utilidades flex: fila de filtros con estilo propio */
+.eu-filtros{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--naotech-sizing-12)}
+.eu-filtros .eu-buscar{flex:1 1 320px;max-width:420px;--naotech-searchbox-width:100%}
+.eu-filtros__der{display:flex;flex-wrap:wrap;align-items:center;gap:var(--naotech-sizing-12)}
+/* DC-199/200: fuera de la vista, pero el lector de pantalla sigue oyendo el total al filtrar */
+.eu-page__count{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.eu-resultados{margin-top:var(--naotech-sizing-16)}
+
+.eu-grupo + .eu-grupo{margin-top:var(--naotech-sizing-32)}
+.eu-grupo__t{display:flex;align-items:center;gap:var(--naotech-sizing-8);margin:var(--naotech-sizing-8) 0 var(--naotech-sizing-16);font-size:var(--naotech-smalltext-font-size);font-weight:var(--naotech-font-weight-bold);color:var(--naotech-app-color-900)}
+
+/* Tarjeta sobre nwt-card: sin slot de portada, se puentea el padding y la imagen va en header */
+.eu-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:var(--naotech-sizing-16)}
+.eu-ev{position:relative;display:flex}
+.eu-ev nwt-card{flex:1;--nwt-card-width:100%}
+.eu-ev .nwt-card__body{overflow:hidden}
+.eu-ev:hover .nwt-card__body{box-shadow:var(--naotech-shadow-medium)}
+/* DC-180: el sobrante de alto lo toma la imagen, no el contenido: los textos quedan alineados al fondo en toda la fila */
+.eu-ev .nwt-card__header{flex:1 1 auto;padding:0}
+.eu-ev .nwt-card__content{flex:none;gap:var(--naotech-sizing-12)}
+.eu-ev .nwt-card__footer{flex:none}
+.eu-ev__media{position:relative;flex:1 1 auto;display:flex;min-height:140px}
+.eu-ev__img{display:block;width:100%;height:auto;min-height:140px;flex:1;object-fit:cover}
+.eu-ev--finalizado .eu-ev__img{filter:saturate(.45)}
+.eu-ev__aviso{position:absolute;right:var(--naotech-sizing-12);bottom:var(--naotech-sizing-12)}
+.eu-ev__tags{display:flex;flex-wrap:wrap;gap:var(--naotech-sizing-8)}
+.eu-ev__titulo{margin:0;font-size:20px;line-height:1.3;font-weight:var(--naotech-font-weight-bold);color:var(--naotech-app-color-900)}
+.eu-ev__link{color:inherit;text-decoration:none}
+/* Toda la tarjeta navega: el enlace del título se estira (sin enlaces anidados) */
+.eu-ev__link::after{content:'';position:absolute;inset:0;z-index:1;border-radius:var(--naotech-radius-xxl)}
+.eu-ev__link:focus-visible{outline:none}
+.eu-ev:has(.eu-ev__link:focus-visible) .nwt-card__body{outline:2px solid var(--naotech-primary-color-700);outline-offset:2px}
+.eu-ev__pie{flex:1;min-width:0;position:relative;display:flex;flex-direction:column;gap:var(--naotech-sizing-8);padding-right:48px}
+.eu-ev__datos{display:flex;flex-direction:column;gap:6px;margin:0;padding:0;list-style:none;font-size:var(--naotech-smalltext-font-size);color:var(--naotech-app-color-700)}
+.eu-ev__datos li{display:flex;align-items:center;gap:var(--naotech-sizing-8);--naotech-icon-dimension:18px}
+.eu-ev__datos li:first-child{font-weight:var(--naotech-font-weight-bold);color:var(--naotech-app-color-900)}
+.eu-ev__extra{position:relative;z-index:2;align-self:flex-start}
+/* Botones al ancho de su contenido (hug): el .nwt-button interno es flex y llena el host */
+.eu-ev__extra,.eu-tabla nwt-button{display:inline-block;width:fit-content}
+.eu-ev__extra .nwt-button,.eu-tabla nwt-button .nwt-button{display:inline-flex}
+/* Sin «icon-button» decorativo en el SDK: círculo con flecha, con el color del tema */
+.eu-ev__ir{position:absolute;right:0;bottom:0;display:grid;place-items:center;width:32px;height:32px;border:1.5px solid var(--naotech-primary-color-700);border-radius:50%;color:var(--naotech-primary-color-700);--naotech-icon-color:var(--naotech-primary-color-700);--naotech-icon-dimension:18px;transition:transform .2s ease}
+.eu-ev:hover .eu-ev__ir{transform:translateX(3px)}
+
+.eu-tabla{display:block}
+.eu-tabla__evento{display:flex;align-items:center;gap:var(--naotech-sizing-16);min-width:0}
+.eu-tabla__img{flex:none;width:160px;height:80px;object-fit:cover;border-radius:var(--naotech-radius-md)}
+@media (max-width:640px){.eu-tabla__img{width:96px;height:48px}}
+.eu-tabla__nombre{color:inherit;font-weight:var(--naotech-font-weight-medium);text-decoration:none}
+.eu-vacio{display:block;margin-top:var(--naotech-sizing-24)}
+.eu-calendario{display:block}
+.eu-cal__mini{flex:none;width:32px;height:16px;border-radius:var(--naotech-radius-sm);background:center/cover no-repeat;font-size:0}
+.eu-paginas{display:flex;justify-content:center;margin-top:var(--naotech-sizing-24)}
+
+@media (max-width:640px){
+  .eu-page{padding:var(--naotech-sizing-20) var(--naotech-sizing-16) var(--naotech-sizing-32)}
+  .eu-filtros .eu-buscar{max-width:none;flex-basis:100%}
+  .eu-grid{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){.eu-ev__ir,.eu-ev nwt-card{transition:none}}
