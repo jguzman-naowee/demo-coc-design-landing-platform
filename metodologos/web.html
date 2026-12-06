@@ -10,6 +10,10 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&display=swap">
 <link rel="stylesheet" href="css/sdk-naowee.css">
+<!-- SDK completo para los <nwt-*> del shell y el listado unificados: sus tokens faltantes y componentes, sin las reglas globales de styles.css -->
+<link rel="stylesheet" href="css/web-sdk-tokens.css">
+<link rel="stylesheet" href="../vendor/foundations/dist/components.css">
+<link rel="stylesheet" href="../vendor/foundations/dist/icons.css">
 <link rel="stylesheet" href="css/tokens.css">
 <link rel="stylesheet" href="css/components.css">
 <link rel="stylesheet" href="css/screens/deportista.css">
@@ -21,9 +25,14 @@
 <link rel="stylesheet" href="css/screens/celular.css">
 <link rel="stylesheet" href="css/sdk-adaptador.css">
 <link rel="stylesheet" href="css/motion.css">
+<link rel="stylesheet" href="../shared/shell/shell.css">
+<link rel="stylesheet" href="../shared/datatable.css">
+<link rel="stylesheet" href="../shared/eventos/eventos.css">
 <link rel="stylesheet" href="css/web.css">
 <link rel="stylesheet" href="css/web-estados.css">
 <link rel="stylesheet" href="css/web-casos.css">
+<!-- Bundle clásico de los componentes Stencil (el mismo de Plataforma): un type="module" no carga con file://. -->
+<script defer src="../vendor/stencil/nwt.bundle.js"></script>
 </head>
 <body>
 <div id="app"></div>
@@ -38,6 +47,10 @@
 <script src="js/xlsx.js"></script>
 <script src="js/ui.js"></script>
 <script src="js/router.js"></script>
+<!-- Shell y listado de eventos compartidos con Plataforma (antes de las pantallas: /eventos los usa al primer render) -->
+<script src="../shared/shell/shell.js"></script>
+<script src="../shared/datatable.js"></script>
+<script src="../shared/eventos/eventos.js"></script>
 <!-- pantallas -->
 <script src="js/screens/login.js"></script>
 <script src="js/screens/eventos.js"></script>

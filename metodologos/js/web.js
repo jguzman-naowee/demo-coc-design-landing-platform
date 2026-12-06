@@ -1,25 +1,17 @@
-/* Capa web (web.html): la MISMA app del metodólogo en escritorio. No duplica pantallas ni datos: web.css las reacomoda
-   y este archivo arma, con componentes del SDK de Naowee (sdk-react-components → clases de sdk-frontend-foundations):
-     · NwtSidebar (organisms/Sidebar, modo fixed, colapsable), con rótulos de sección; NwtAvatar (usuario) y NwtBadge (avisos sin leer) en el encabezado
-     · NwtModal   (organisms/Modal) en lugar de las hojas inferiores (Ui.openSheet), solo en escritorio
-   Los íconos son los SVG de la demo (el SDK usa una fuente de íconos). Por debajo de 900 px todo vuelve a verse como la app móvil. */
+/* Capa web (web.html): la MISMA app del metodólogo en escritorio. No duplica pantallas ni datos: web.css las reacomoda y este archivo arma
+     · el shell unificado con Plataforma (shared/shell): <nwt-sidebar> + barra <nwt-toolbar> con campana y usuario, drawer bajo 1024 px
+     · NwtModal en lugar de las hojas inferiores (Ui.openSheet), solo en escritorio (≥ 900 px, el corte de las pantallas) */
 (() => {
   "use strict";
   const MARCO = /[?&]marco=1(&|$)/.test(location.search); /* dentro del marco el panel de casos es el suyo (regla 25) */
   const SIN_MENU = ["/login", "/celular", "/actualizar"]; /* pantallas a sangre: sin menú lateral */
   const ESCRITORIO = "(min-width: 900px)";
   const NAV = [
-    { id: "eventos", route: "#/eventos", label: "Eventos", icon: "calendario", section: "Evaluación" },
-    { id: "perfil", route: "#/perfil", label: "Perfil", icon: "usuario", section: "Mi cuenta" },
+    { id: "eventos", route: "#/eventos", label: "Eventos", icon: "calendar", section: "Evaluación" },
+    { id: "perfil", route: "#/perfil", label: "Perfil", icon: "user", section: "Mi cuenta" },
   ];
   const esc = Ui.esc, root = document.documentElement;
-  let colapsado = false;
-
-  const host = document.createElement("div");
-  host.className = "wside"; host.setAttribute("data-testid", "web-menu");
-  document.body.appendChild(host);
-  /* Encabezado (campana + usuario), como en los portales Naowee */
-  const top = document.createElement("header"); top.className = "wtop"; top.setAttribute("data-testid", "web-encabezado"); document.body.appendChild(top);
+  const u = Data.usuario || {};
 
   /* Barras fijas del formulario: sombra solo cuando el contenido de verdad pasa por detrás (DC-069) */
   const sombras = () => {
@@ -36,55 +28,49 @@
   /* Sección del menú que corresponde a la ruta: el detalle de un evento, el deportista y la evaluación cuelgan de «Eventos» */
   const seccion = (p) => (p === "/perfil" ? "perfil" : p === "/notificaciones" ? null : "eventos");
 
-  /* NwtBadge: tema «negative» (rojo), tamaño pequeño; se oculta sin avisos */
-  const insignia = (n) => '<span class="nwt-badge wside-badge" role="status" nwt-theme="caution" nwt-size="small" nwt-variant="loud" data-testid="web-campana-insignia"' + (n ? "" : " hidden") + '><div class="nwt-badge__content"><div class="nwt-badge__label">' + (n || "") + "</div></div></span>";
+  /* Shell: se crea UNA vez; recrear el nwt-sidebar reiniciaría su colapso (persist-key) y sus listeners */
+  const side = document.createElement("nwt-sidebar");
+  side.id = "wside"; side.className = "wside"; side.setAttribute("data-testid", "web-menu");
+  side.setAttribute("mode", "responsive"); side.setAttribute("persist-key", "met:web:sidebar:colapsado"); side.setAttribute("logout-label", "Cerrar sesión");
+  const top = document.createElement("header"); top.className = "wtop"; top.setAttribute("data-testid", "web-encabezado");
+  document.body.appendChild(side); document.body.appendChild(top);
+  Ui.registerIcon("nwt-casos", '<svg viewBox="0 0 24 24"><path d="M4 6.5h16M4 12h16M4 17.5h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>');
+  Ui.registerIcon("nwt-celular", '<svg viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><rect x="10.5" y="18" width="3" height="1.6" rx=".8" fill="currentColor"/></svg>');
+  const acciones =
+    (MARCO ? "" : '<button type="button" class="wtop-movil wtop-casos" data-act="casos" aria-expanded="false" aria-controls="wc-panel" data-testid="web-casos">' + Ui.icon("nwt-casos", { size: 20, color: "currentColor" }) + "<span>Casos</span></button>") +
+    (window.self === window.top ? '<a class="wtop-movil" href="index.html" data-testid="web-ver-movil">' + Ui.icon("nwt-celular", { size: 20, color: "currentColor" }) + "<span>Ver demo móvil</span></a>" : ""); /* dentro del marco web se cambia de experiencia desde el panel de inicio */
+  const shell = ShellUnificado.montar({
+    side, head: top,
+    marca: { logo: "../shared/assets/coc_logo.png", nombre: "Metodólogos", href: "#/eventos", label: "Ir a Eventos", testid: "web-logo" },
+    usuario: { nombre: u.name || "Metodólogo", rol: u.rol || "Metodólogo", testid: "web-usuario", opciones: [{ href: "#/perfil", label: "Perfil", icon: "user", testid: "web-menu-perfil" }] },
+    campana: { act: "web-avisos", testid: "web-campana", insigniaTestid: "web-campana-insignia" },
+    accionesHtml: acciones,
+    onMenu: (m) => { if (m.route) Router.go(m.route.replace(/^#/, "")); },
+    onLogout: () => { avisos(false); Session.logout(); Router.go("/login"); },
+    testids: { colapsar: "web-colapsar", logout: "web-cerrar-sesion", nav: (m) => "web-nav-" + m.id },
+  });
+  /* El panel de avisos es propio (el SDK no trae bandeja de notificaciones): va bajo la campana del shell */
+  top.querySelector(".su-campana").insertAdjacentHTML("beforeend", '<div class="wtop-avisos" role="dialog" aria-label="Notificaciones" data-testid="web-avisos" hidden></div>');
 
-  const item = (m, activo, n) => {
-    const visual = '<div class="nwt-sidebar__menu__content"><span class="nwt-sidebar__menu__icon">' + Ui.icon(m.icon, { size: 22, color: "currentColor" }) + '</span><span class="nwt-sidebar__menu__label">' + esc(m.label) + "</span>" + (m.badge ? insignia(n) : "") + "</div>";
-    const cls = "nwt-sidebar__menu__link", tip = '<span aria-hidden="true" class="nwt-sidebar__tooltip">' + esc(m.label) + "</span>";
-    const enlace = m.route
-      ? '<a class="' + cls + '" href="' + m.route + '" data-testid="web-nav-' + m.id + '" aria-label="' + esc(m.label) + '">' + visual + "</a>"
-      : '<button type="button" class="' + cls + '" data-act="' + m.accion + '" data-testid="web-nav-' + m.id + '" aria-label="' + esc(m.label) + '">' + visual + "</button>";
-    const sec = m.section ? '<li class="nwt-sidebar__menu__section"><span>' + esc(m.section) + "</span></li>" : "";
-    return sec + '<li class="nwt-sidebar__menu__item' + (activo ? " nwt-sidebar__menu__item--active" : "") + '">' + (activo ? '<span aria-hidden="true" class="nwt-sidebar__menu__indicator"></span>' : "") + enlace + (colapsado ? tip : "") + "</li>";
+  /* Miga de la barra superior, como en Plataforma: la sección y, si la hay, la entidad abierta (solo con datos que ya existen) */
+  const miga = (p) => {
+    const seg = p.split("/"), q = new URLSearchParams(location.hash.split("?")[1] || ""), eventos = { label: "Eventos", route: "#/eventos" };
+    if (p === "/perfil" || p === "/notificaciones") return [{ label: p === "/perfil" ? "Perfil" : "Notificaciones", active: true }];
+    if (seg[1] === "evento") { const ev = Data.evento(decodeURIComponent(seg[2] || "")); return [eventos, { label: ev ? ev.nombre : "Evento", active: true }]; }
+    const ev = Data.evento(q.get("evento") || ""), base = ev ? [eventos, { label: ev.nombre, route: "#/evento/" + encodeURIComponent(ev.id) }] : [eventos];
+    if (seg[1] === "deportista") { const d = Data.deportista(decodeURIComponent(seg[2] || "")); return base.concat({ label: d ? d.nombre : "Deportista", active: true }); }
+    if (/^evaluacion/.test(seg[1] || "")) return base.concat({ label: "Evaluación", active: true });
+    return [{ label: "Eventos", active: true }];
   };
 
   const pintar = () => {
-    const p = rutaActual(), visible = Session.isLoggedIn && !SIN_MENU.includes(p);
+    const p = rutaActual(), visible = Session.isLoggedIn && !SIN_MENU.includes(p), act = seccion(p);
     root.classList.toggle("con-menu", visible);
-    root.classList.toggle("menu-colapsado", visible && colapsado);
-    if (!visible) { host.innerHTML = ""; top.innerHTML = ""; return; }
-    const n = Alertas.sinLeer(), act = seccion(p), u = Data.usuario || {}, nombre = u.name || "Metodólogo";
-    const iniciales = nombre.split(/\s+/).filter(Boolean).slice(0, 2).map((x) => x[0].toUpperCase()).join("");
-    host.innerHTML =
-      '<aside class="nwt-sidebar nwt-sidebar--mode-fixed nwt-sidebar--open' + (colapsado ? " nwt-sidebar--collapsed" : "") + '" aria-label="Navegación principal">' +
-        '<div class="nwt-sidebar__toolbar">' +
-          '<button type="button" class="nwt-sidebar__toolbar__button" data-act="web-colapsar" data-testid="web-colapsar" aria-label="' + (colapsado ? "Expandir menú" : "Colapsar menú") + '" aria-pressed="' + colapsado + '">' +
-            Ui.icon("m-menu", { size: 26, color: "currentColor" }) + "</button>" +
-          '<div class="nwt-sidebar__toolbar__logo"><a class="wside-marca" href="#/eventos" data-testid="web-logo" aria-label="Ir a Eventos"><img src="assets/images/coc_logo.png" alt="" width="44" height="44"><span class="wside-sep" aria-hidden="true"></span><span class="wside-nombre">Metodólogos</span></a></div>' +
-        "</div>" +
-        '<div class="nwt-sidebar__content">' +
-          '<nav class="nwt-sidebar__menu" aria-label="Menú principal"><ul class="nwt-sidebar__menu__list">' + NAV.map((m) => item(m, m.id === act, n)).join("") + "</ul></nav>" +
-          '<div class="nwt-sidebar__footer"><button type="button" class="nwt-sidebar__footer__logout" data-act="web-salir" data-testid="web-cerrar-sesion"' + (colapsado ? ' aria-label="Cerrar sesión"' : "") + ">" +
-            '<span class="nwt-sidebar__menu__icon">' + Ui.icon("cerrar-sesion", { size: 22, color: "currentColor" }) + '</span><span class="nwt-sidebar__footer__logout__label">Cerrar sesión</span>' +
-            (colapsado ? '<span aria-hidden="true" class="nwt-sidebar__tooltip">Cerrar sesión</span>' : "") + "</button></div>" +
-        "</div></aside>";
-    Ui.registerIcon("nwt-casos", '<svg viewBox="0 0 24 24"><path d="M4 6.5h16M4 12h16M4 17.5h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>');
-    Ui.registerIcon("nwt-celular", '<svg viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><rect x="10.5" y="18" width="3" height="1.6" rx=".8" fill="currentColor"/></svg>');
-    top.innerHTML =
-      (MARCO ? "" : '<button type="button" class="wtop-movil wtop-casos" data-act="casos" aria-expanded="false" aria-controls="wc-panel" data-testid="web-casos">' + Ui.icon("nwt-casos", { size: 20, color: "currentColor" }) + "<span>Casos</span></button>") +
-      (window.self === window.top ? '<a class="wtop-movil" href="index.html" data-testid="web-ver-movil">' + Ui.icon("nwt-celular", { size: 20, color: "currentColor" }) + "<span>Ver demo móvil</span></a>" : "") + /* dentro del marco web se cambia de experiencia desde el panel de inicio */
-      '<div class="wtop-bellw"><button type="button" class="wtop-bell" data-act="web-avisos" data-testid="web-campana" aria-haspopup="dialog" aria-expanded="false" aria-label="Notificaciones' + (n ? ", " + n + " sin leer" : "") + '">' + Ui.icon("nwt-campana", { size: 26, color: "currentColor" }) + insignia(n) + "</button>" +
-        '<div class="wtop-avisos" role="dialog" aria-label="Notificaciones" data-testid="web-avisos" hidden></div></div>' +
-      '<div class="wtop-user"><button type="button" class="wtop-chip" data-act="web-usuario" data-testid="web-usuario" aria-haspopup="menu" aria-expanded="false" aria-label="Cuenta de ' + esc(nombre) + '">' +
-        '<div class="nwt-avatar wtop-av" nwt-size="tiny" nwt-color="blue"><div class="nwt-avatar__content"><span>' + esc(iniciales) + '</span></div></div><span class="wtop-en" aria-hidden="true"></span>' +
-        '<span class="wtop-flecha">' + Ui.icon("m-keyboard_arrow_down", { size: 22, color: "currentColor" }) + "</span>" + "</button>" +
-        '<div class="wtop-menu" role="menu" hidden><div class="nwt-popover__surface"><div class="nwt-popover__content">' +
-          '<div class="wtop-quien"><div class="nwt-avatar" nwt-size="small" nwt-color="blue"><div class="nwt-avatar__content"><span>' + esc(iniciales) + '</span></div></div>' +
-            '<span class="wtop-id"><b>' + esc(nombre) + "</b><small>" + esc(u.rol || "Metodólogo") + "</small></span></div>" +
-          '<span class="wtop-seccion">Mi cuenta</span>' +
-          '<a class="nwt-dropdown__option wtop-perfil" role="menuitem" href="#/perfil" data-testid="web-menu-perfil">' + Ui.icon("usuario", { size: 22, color: "currentColor" }) + "<span>Perfil</span></a>" +
-        "</div></div></div></div>";
+    shell.visible(visible);
+    if (!visible) { avisos(false); return; }
+    shell.setMenus(NAV.map((m) => Object.assign({}, m, { active: m.id === act })));
+    shell.setBreadcrumbs(miga(p));
+    shell.insignia(Alertas.sinLeer());
   };
 
   /* Notificaciones en web: panel bajo la campana (mismo origen de datos que la bandeja móvil, Alertas) */
@@ -103,11 +89,11 @@
         '<button type="button" class="wav-del" data-act="web-aviso-borrar" data-id="' + esc(n.id) + '" data-testid="web-aviso-borrar-' + esc(n.id) + '" aria-label="Eliminar notificación" title="Eliminar">' + Ui.icon("papelera", { size: 20, color: "currentColor" }) + "</button></div>").join("")
         : '<p class="wav-vacio">' + (tabAvisos === "recientes" ? "No tienes avisos nuevos." : "No tienes notificaciones.") + "</p>") + "</div>";
   };
-  const avisos = (abrir) => {
-    const p = panelAvisos(), c = top.querySelector(".wtop-bell"); if (!p) return;
-    if (abrir) { menuUsuario(false); pintarAvisos(); }
-    p.hidden = !abrir; c.setAttribute("aria-expanded", String(abrir));
-  };
+  function avisos(abrir) {
+    const p = panelAvisos(), c = shell.campanaBoton(); if (!p) return;
+    if (abrir) pintarAvisos();
+    p.hidden = !abrir; if (c) c.setAttribute("aria-expanded", String(abrir));
+  }
   document.addEventListener("click", (e) => {
     const t = e.target;
     if (t.closest("[data-act=web-avisos]")) { const p = panelAvisos(); avisos(p.hidden); }
@@ -127,20 +113,10 @@
     else if (!t.closest(".wtop-avisos")) avisos(false);
   });
   document.addEventListener("keydown", (e) => { if (e.key === "Escape") avisos(false); });
-  /* En escritorio la campana abre el panel; en móvil la campana de la app sigue llevando a la pantalla */
 
-  const menuUsuario = (abrir) => { const m = top.querySelector(".wtop-menu"), c = top.querySelector(".wtop-chip"); if (!m) return; m.hidden = !abrir; c.setAttribute("aria-expanded", String(abrir)); };
-  document.addEventListener("click", (e) => {
-    if (e.target.closest("[data-act=web-colapsar]")) { colapsado = !colapsado; pintar(); }
-    else if (e.target.closest("[data-act=web-salir]")) { menuUsuario(false); Session.logout(); Router.go("/login"); }
-    else if (e.target.closest("[data-act=web-usuario]")) { const m = top.querySelector(".wtop-menu"); avisos(false); menuUsuario(m.hidden); }
-    else menuUsuario(false);
-  });
-  document.addEventListener("keydown", (e) => { if (e.key === "Escape") menuUsuario(false); });
-
-  /* La insignia se actualiza sola: Ui.actualizarCampana() corre al leer avisos; aquí se refleja el mismo conteo en el menú */
+  /* La insignia se actualiza sola: Ui.actualizarCampana() corre al leer avisos; aquí se refleja el mismo conteo en la campana del shell */
   const baseCampana = Ui.actualizarCampana;
-  Ui.actualizarCampana = () => { baseCampana(); const b = top.querySelector(".wside-badge"), n = Alertas.sinLeer(); if (b) { b.querySelector(".nwt-badge__label").textContent = n || ""; b.hidden = !n; } const pa = panelAvisos(); if (pa && !pa.hidden) pintarAvisos(); };
+  Ui.actualizarCampana = () => { baseCampana(); shell.insignia(Alertas.sinLeer()); const pa = panelAvisos(); if (pa && !pa.hidden) pintarAvisos(); };
 
   /* NwtModal en lugar de la hoja inferior (showModalBottomSheet) — solo en escritorio. Mismo contrato que Ui.openSheet:
      {title, body, onMount(el, close), onClose} → {el, close}; el cuerpo queda en .sheet-pad como en la hoja. */
