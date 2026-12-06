@@ -29,6 +29,11 @@
     return '<span class="nwtab-cc" title="' + t + '">' + (b ? '<img class="nwtab-cc__f" src="' + b.src + '" srcset="' + b.srcset + '" width="20" height="15" alt="" loading="lazy" decoding="async" onerror="this.remove()">' : '') + '<span>' + N.esc(String(iso).toUpperCase()) + '</span></span>';
   };
   /* Bandera sola para filas de resultado; sin imagen (país null o error de carga) queda el ISO en texto pequeño. */
+  /* Los equipos llegan como «País (equipo)»: el sufijo se pinta como icono de varias personas, con texto para lectores de pantalla. */
+  N.nom = function (n) {
+    var m = /^(.*) \(equipo\)$/.exec(n == null ? '' : String(n));
+    return m ? N.esc(m[1]) + '<span class="nwtab-eq" role="img" aria-label="equipo"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="8" r="3"/><circle cx="5.5" cy="9.5" r="2.2"/><circle cx="18.5" cy="9.5" r="2.2"/><path d="M6.5 19v-1.5a5.5 5.5 0 0 1 11 0V19M1.5 18v-1a3.5 3.5 0 0 1 4.2-3.4M22.5 18v-1a3.5 3.5 0 0 0-4.2-3.4"/></svg></span>' : N.esc(n);
+  };
   N.flag = function (iso, nombre) {
     if (!iso) return '';
     var b = OLC.bandera(iso, 20), c = N.esc(String(iso).toUpperCase());
@@ -194,23 +199,43 @@
     return '<span class="nwtab-pos">' + (m ? '<span class="nwtab-pm-m" title="' + esc(med) + '">' + OLC.medalla(MET[m], f.puesto, 34) + '</span><span class="nwtab-sr">' + esc(med) + '</span>' : '<span class="nwtab-pm nwtab-pm--n">' + f.puesto + '</span>') + '</span>';
   }
   function lado(l, gana, rev) {
-    var co = l.pais === 'CO', cc = N.flag(l.pais, l.paisNombre), nm = '<span class="nwtab-dn">' + esc(l.nombre) + '</span>';
+    var co = l.pais === 'CO', cc = N.flag(l.pais, l.paisNombre), nm = '<span class="nwtab-dn">' + N.nom(l.nombre) + '</span>';
     return '<span class="nwtab-mt__s' + (rev ? ' nwtab-mt__s--b' : '') + (gana ? ' is-win' : '') + (co ? ' is-co' : '') + '">' + (cc + nm) + (gana ? '<span class="nwtab-sr"> (ganador)</span>' : '') + '</span>';
   }
   function filaMatch(f) {
     return '<div class="nwtab-mt' + (f.colombiano ? ' nwtab-mt--co' : '') + '" role="group" aria-label="Combate">' + lado(f.a, f.ganador === 'a', false) + '<b class="nwtab-mt__m">' + esc(f.marcador || 'vs') + '</b>' + lado(f.b, f.ganador === 'b', true) + '</div>';
   }
+  /* Podio de la prueba (COC 13c): 1.º–3.º con bandera y medalla, como en JIN; la tabla sigue desde el 4.º. */
+  function podioPrueba(rows) {
+    var top = [1, 2, 3].map(function (k) { return rows.filter(function (f) { return f.tipo !== 'separador' && f.puesto === k && f.premia !== false; })[0]; });
+    return top[0] && top[1] && top[2] ? top : null;
+  }
+  function podioHtml(top, p) {
+    return '<ol class="nwtab-pp" aria-label="Podio de ' + esc(p.nombre) + ', ' + esc(p.sexoNombre) + '">' + top.map(function (f, i) {
+      var k = i + 1, med = ['Oro', 'Plata', 'Bronce'][i], pais = f.paisNombre || OLC.paisNombre(f.pais);
+      return '<li class="nwtab-pp__i nwtab-pp__i--' + k + (f.colombiano ? ' nwtab-pp__i--co' : '') + '"><span class="nwtab-pp__m">' + OLC.medalla(MET[med.toLowerCase()], k, k === 1 ? 136 : 104) + '</span>' +
+        '<span class="nwtab-sr">' + k + '.º lugar, medalla de ' + med.toLowerCase() + ': </span><b class="nwtab-pp__n">' + N.nom(f.deportista) + '</b>' +
+        '<span class="nwtab-pp__p">' + N.flag(f.pais, pais) + esc(pais) + '</span>' + (f.marca ? '<span class="nwtab-pp__k">' + esc(f.marca) + '</span>' : '') + '</li>';
+    }).join('') + '</ol>';
+  }
   function tablaPodio(p, completo) {
     var rows = OLC.resultadoFilas(p, completo ? p.filas.length : 5);
     if (rows[0] && rows[0].tipo === 'match') return '<div class="nwtab-mw">' + filaMatch(rows[0]) + '</div>';
+    var top = N.estadoPrueba(p) === 'Finalizado' ? podioPrueba(rows) : null, pod = '';
+    if (top) {
+      pod = podioHtml(top, p);
+      rows = rows.filter(function (f) { return top.indexOf(f) < 0; });
+      if (rows[0] && rows[0].tipo === 'separador') rows.shift();
+      if (!rows.length) return pod;
+    }
     var h = '<div class="nwtab-tw"><table class="nwtab-tb nwtab-tb--res"><caption class="nwtab-sr">Resultado de ' + esc(p.nombre) + ', ' + esc(p.sexoNombre) + '</caption><thead><tr><th scope="col" class="nwtab-c1">Puesto</th><th scope="col">Deportista</th><th scope="col" class="nwtab-r">Marca</th></tr></thead><tbody>';
     rows.forEach(function (f) {
       if (f.tipo === 'separador') { h += '<tr class="nwtab-out"><td colspan="3"><span class="nwtab-sr">Colombianos fuera del top</span></td></tr>'; return; }
       var col = f.colombiano;
-      h += '<tr' + (col ? ' class="nwtab-co"' : '') + '><td class="nwtab-c1">' + puesto(f) + '</td><td><span class="nwtab-dg">' + N.flag(f.pais, f.paisNombre) + '<span class="nwtab-dn">' + esc(f.deportista) + '</span>' +
+      h += '<tr' + (col ? ' class="nwtab-co"' : '') + '><td class="nwtab-c1">' + puesto(f) + '</td><td><span class="nwtab-dg">' + N.flag(f.pais, f.paisNombre) + '<span class="nwtab-dn">' + N.nom(f.deportista) + '</span>' +
         '</span></td><td class="nwtab-r"><span class="nwtab-mk">' + (esc(f.marca) || '—') + '</span></td></tr>';
     });
-    return h + '</tbody></table></div>';
+    return pod + h + '</tbody></table></div>';
   }
   /* DC-200: botón que abre el resultado completo en un modal, sin cambiar la vista. */
   function verCompleto(p) {

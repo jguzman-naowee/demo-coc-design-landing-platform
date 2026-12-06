@@ -1,9 +1,8 @@
 /* Shell de la plataforma (Naowee Suite): router hash, listado, detalle y ctx de las tabs. */
 (function () {
   'use strict';
-  var OLC = window.OLC;
+  var OLC = window.OLC, EU = window.EventosUnificados;
   var $main = document.getElementById('nws-main');
-  var $top = document.getElementById('nws-topbar');
 
   var TABS = [
     { id: 'informacion', label: 'Información' },
@@ -18,9 +17,10 @@
   var MENU = [
     { id: 'olympic-cycle-dashboard', label: 'Dashboard Ciclo Olímpico', route: '#/dashboards', icon: 'view-columns', section: 'ANALÍTICA' },
     // Sin enlaces vacíos: solo se listan secciones con contenido (DC-151)
-    { id: 'events', label: 'Eventos', route: '#/eventos', icon: 'categories', section: 'EVENTOS' },
-    { id: 'citizens', label: 'Ciudadanía', route: '#/users/citizens', icon: 'user', section: 'GESTIÓN', perfiles: ['gestor'] },
-    { id: 'bodies', label: 'Organismos', route: '#/users/bodies', icon: 'categories', perfiles: ['gestor'] }
+    { id: 'events', label: 'Eventos', route: '#/eventos', icon: 'calendar', section: 'EVENTOS' },
+    // DC-194: sin contenido en la demo, se ven pero no se pueden abrir.
+    { id: 'citizens', label: 'Ciudadanía', route: '#/users/citizens', icon: 'user', section: 'GESTIÓN', perfiles: ['gestor'], disabled: true },
+    { id: 'bodies', label: 'Organismos', route: '#/users/bodies', icon: 'categories', perfiles: ['gestor'], disabled: true }
   ];
   /* Perfiles de la demo: el Gestor Comité ve el dashboard y los eventos, no Ciudadanía ni Organismos. Cambia con ?perfil=comite o gestor y se recuerda. */
   var PERFILES = { gestor: { nombre: 'Laura Marcela Ortiz', rol: 'Gestor de eventos' }, comite: { nombre: 'Paulo Restrepo', rol: 'Gestor Comité' } };
@@ -42,39 +42,17 @@
   function icon(name, cls) {
     return '<span class="nwt-icon ' + (cls || '') + '" aria-hidden="true"><i class="naotech-icon-' + name + '"></i></span>';
   }
-  var ESTADO_TEMA = { 'En curso': 'informative', 'Próximo': 'neutral', 'Finalizado': 'positive' };
+  /* Estado del evento → clave del mapa único de shared/eventos (Próximo verde, En curso azul, Finalizado gris). */
+  var DE_OLC = { 'En curso': 'enCurso', 'Próximo': 'proximo', 'Finalizado': 'finalizado' };
   function badge(texto, tema, extra) {
     return '<span class="nwt-badge nwt-badge--vignette nws-badge ' + (extra || '') + '" nwt-variant="quiet" nwt-theme="' + tema +
       '"><span class="nwt-badge__content"><span class="nwt-badge__label">' + esc(texto) + '</span></span></span>';
   }
   function badgeEstado(est, sinPunto) {
-    var b = badge(est, ESTADO_TEMA[est] || 'neutral', sinPunto ? 'nws-badge--nodot' : '');
+    var b = badge(est, (EU.ESTADOS[DE_OLC[est]] || {}).tema || 'neutral', sinPunto ? 'nws-badge--nodot' : '');
     return sinPunto ? b.replace(' nwt-badge--vignette', '') : b;
   }
-  function badgeCiclo() {
-    return '<span class="nwt-badge nws-badge nws-badge--ciclo" nwt-variant="quiet" nwt-theme="secondary"><span class="nwt-badge__content"><span class="nwt-badge__label">Ciclo Olímpico</span></span></span>';
-  }
-  /* DC-102/103: estado, alcance y ciclo como badges con texto (mismo badge que el detalle) */
-  function chip(svg, txt, cls) {
-    return '<span class="nwt-badge nws-badge nws-badge--chip ' + cls + '" nwt-variant="quiet" nwt-theme="neutral"><span class="nwt-badge__content">' + svg +
-      '<span class="nwt-badge__label">' + esc(txt) + '</span></span></span>';
-  }
-  function dotEstado(est) { return badgeEstado(est, true).replace('nws-badge ', 'nws-badge nws-st '); }
-  function icoCiclo() {
-    return chip('<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="6.5" cy="9" r="4"/><circle cx="12" cy="9" r="4"/><circle cx="17.5" cy="9" r="4"/><circle cx="9.25" cy="15" r="4"/><circle cx="14.75" cy="15" r="4"/></svg>', 'Ciclo Olímpico', 'nws-chip--ciclo');
-  }
-  function icoAlcance(e) {
-    return chip('<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg>', 'Internacional', 'nws-chip--alc');
-  }
-  /* Tiempo del evento, siempre derivado de las fechas contra OLC.HOY. */
   function dif(a, b) { return Math.round((new Date(b + 'T12:00:00') - new Date(a + 'T12:00:00')) / 86400000); }
-  function corta(iso) { return OLC.fechaCorta(iso).replace(/ \d{4}$/, ''); }
-  function tiempoEvento(e) {
-    var est = e.estado || OLC.estado(e); e = Object.assign({}, e, { estado: est });
-    if (e.estado === 'Finalizado') return 'Finalizó el ' + corta(e.fin);
-    if (e.estado === 'Próximo') { var n = dif(OLC.HOY, e.inicio); return n === 1 ? 'Falta 1 día' : 'Faltan ' + n + ' días'; }
-    return 'Día ' + (dif(e.inicio, OLC.HOY) + 1) + ' de ' + (dif(e.inicio, e.fin) + 1);
-  }
   function ciudad(lugar) { return String(lugar || '').split(',')[0]; }
   function alcanceTxt(e) { var n = e.paises; return 'Internacional' + (n > 0 ? ' · ' + n + (n === 1 ? ' país' : ' países') : ''); }
   function iniciales(n) { return String(n).split(/\s+/).filter(Boolean).slice(0, 2).map(function (w) { return w[0]; }).join('').toUpperCase(); }
@@ -132,72 +110,39 @@
 
   /* ---------- estado del shell ---------- */
   var state = { code: null, view: null };
-  var listUi = { scope: PERFIL === 'comite' ? 'all' : 'mine', estado: 'todos', q: '', page: 1, vista: 'tarjetas', mes: '2026-10' };
+  var listUi = { alcance: PERFIL === 'comite' ? 'all' : 'mine' }; // lo completa y lo conserva shared/eventos
   var tabUi = {}; // ctx.ui por evento: sobrevive a los re-render
-  var PAGE_SIZE = 12; // cabe todo el catálogo (11): «Todos» no esconde en pág. 2 los de «Mis eventos»
 
+  /* ---------- shell unificado (shared/shell): nwt-sidebar + nwt-toolbar; sin campana en Plataforma ---------- */
+  var shell = window.ShellUnificado.montar({
+    side: document.getElementById('nws-sidebar'), head: document.getElementById('nws-head'),
+    marca: { logo: '../shared/assets/coc_logo.png', nombre: 'Eventos', href: '#/eventos', label: 'Colombia Comité Olímpico · Eventos, ir al inicio' },
+    usuario: { nombre: PERFILES[PERFIL].nombre, rol: PERFILES[PERFIL].rol },
+    // DC-184: cerrar sesión vuelve al inicio de la demo (el listado de eventos), con la vista limpia.
+    onLogout: function () {
+      state.view = null; state.code = null; listUi.pagina = 1; tabUi = {};
+      if (location.hash === '#/eventos') render(); else location.hash = '#/eventos';
+    },
+    onMenu: function (m) {
+      if (!m.route || m.disabled) return;
+      // Entrar por el menú siempre lleva a la primera página: vista nueva, scroll arriba y paginación en 1 (DC-147)
+      state.view = null; state.code = null; listUi.pagina = 1;
+      if (m.route === location.hash) render(); else location.hash = m.route;
+    }
+  });
   function setTop(partes) {
-    var h = '<div class="nws-topbar__in">';
-    partes.forEach(function (p, i) {
-      if (i) h += '<span class="nws-topbar__sep" aria-hidden="true">/</span>';
-      h += p.href ? '<a href="' + p.href + '">' + esc(p.t) + '</a>' : '<span aria-current="page">' + esc(p.t) + '</span>';
-    });
-    $top.innerHTML = '<nav aria-label="Miga de pan">' + h + '</div></nav>';
+    // El volver lleva al último nivel con enlace del breadcrumb (DC-181).
+    var padre = partes.filter(function (p) { return p.href; }).pop();
+    shell.setVolver(padre ? { href: padre.href, label: 'Volver a ' + padre.t.toLowerCase() } : null);
+    shell.setBreadcrumbs(partes.map(function (p) { return p.href ? { label: p.t, route: p.href } : { label: p.t, active: true }; }));
   }
-
-  /* ---------- side panel (nwt-sidebar) ---------- */
-  var $side = document.getElementById('nws-sidebar');
-  var $menuBtn = document.getElementById('nws-menubtn');
-  var viaMenu = false; // el drawer se cerró por navegar: el foco va al contenido, no al botón
   function menuActivo(route) {
     return route.view === 'dashboard' ? 'olympic-cycle-dashboard' : route.view === 'vacia' ? (MENU.filter(function (m) { return m.route === '#' + route.code; })[0] || {}).id : 'events';
   }
   function syncMenu(route) {
     var act = menuActivo(route);
-    $side.menus = MENU.filter(function (m) { return !m.perfiles || m.perfiles.indexOf(PERFIL) >= 0; }).map(function (m) { return Object.assign({}, m, { active: m.id === act }); });
+    shell.setMenus(MENU.filter(function (m) { return !m.perfiles || m.perfiles.indexOf(PERFIL) >= 0; }).map(function (m) { return Object.assign({}, m, { active: m.id === act }); }));
   }
-  function drawerMode() { return window.matchMedia('(max-width:960px)').matches; }
-  function syncInert(open) { if (drawerMode() && !open) $side.setAttribute('inert', ''); else $side.removeAttribute('inert'); }
-  function marcarActivo() {
-    $side.querySelectorAll('.nwt-sidebar__menu__link[aria-current]').forEach(function (a) { a.removeAttribute('aria-current'); });
-    var a = $side.querySelector('.nwt-sidebar__menu__item--active > .nwt-sidebar__menu__link');
-    if (a) a.setAttribute('aria-current', 'page');
-    var o = $side.querySelector('.nwt-sidebar__footer__logout'); // sin sesión: inerte, no oculto
-    if (o && !o.hasAttribute('aria-disabled')) { o.setAttribute('aria-disabled', 'true'); o.title = 'No incluido en este prototipo'; }
-  }
-  new MutationObserver(marcarActivo).observe($side, { childList: true, subtree: true, attributes: true, attributeFilter: ['class'] });
-  $side.addEventListener('nwtMenuClick', function (e) {
-    var r = e.detail && e.detail.route;
-    if (!r) return;
-    viaMenu = true;
-    // Entrar por el menú siempre lleva a la primera página: vista nueva, scroll arriba y paginación en 1 (DC-147)
-    state.view = null; state.code = null; listUi.page = 1;
-    if (r === location.hash) render(); else location.hash = r;
-    if ($side.closeDrawer) $side.closeDrawer();
-  });
-    $side.addEventListener('nwtOpenChange', function (e) {
-    var open = !!e.detail;
-    $menuBtn.setAttribute('aria-expanded', String(open));
-    syncInert(open);
-    if (open) { var f = $side.querySelector('.nwt-sidebar__toolbar__button'); if (f) f.focus(); }
-    else if (!viaMenu && drawerMode()) $menuBtn.focus();
-    viaMenu = false;
-  });
-  /* Foco atrapado mientras el drawer está abierto. */
-  $side.addEventListener('keydown', function (e) {
-    if (e.key !== 'Tab' || !drawerMode() || $menuBtn.getAttribute('aria-expanded') !== 'true') return;
-    var fs = $side.querySelectorAll('a[href],button:not([disabled])');
-    if (!fs.length) return;
-    var first = fs[0], last = fs[fs.length - 1];
-    if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
-    else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
-  });
-  document.addEventListener('click', function (e) {
-    if ($menuBtn.getAttribute('aria-expanded') === 'true' && !$side.contains(e.target) && !$menuBtn.contains(e.target)) $side.closeDrawer();
-  });
-  $menuBtn.addEventListener('click', function () { if ($side.openDrawer) { $side.removeAttribute('inert'); $side.openDrawer(); } });
-  window.matchMedia('(max-width:960px)').addEventListener('change', function () { $menuBtn.setAttribute('aria-expanded', 'false'); syncInert(false); });
-  syncInert(false);
 
   /* ---------- vistas del menú sin pantalla propia ---------- */
   function renderSimple(route) {
@@ -217,220 +162,27 @@
     document.title = titulo + ' · Naowee Suite';
   }
 
-  /* ---------- listado ---------- */
-  var EST_KEY = { curso: 'En curso', proximo: 'Próximo', finalizado: 'Finalizado' };
-  var EST_ORD = { 'En curso': 0, 'Próximo': 1, 'Finalizado': 2 };
-  var EST_SEC = { 'En curso': 'En curso', 'Próximo': 'Próximos', 'Finalizado': 'Finalizados' };
-  function eventosFiltrados(sinEstado) {
-    var q = listUi.q.trim().toLowerCase();
-    return OLC.eventos().filter(function (e) {
-      if (listUi.scope === 'mine' && e.gestor.nombre !== YO) return false;
-      if (!sinEstado && listUi.estado !== 'todos' && e.estado !== EST_KEY[listUi.estado]) return false;
-      if (q) {
-        var hay = [e.nombre, e.lugar, e.organismo, alcanceTxt(e)].concat(e.sedes || []);
-        if (!hay.some(function (s) { return String(s).toLowerCase().indexOf(q) >= 0; })) return false;
-      }
-      return true;
-    }).sort(function (a, b) {
-      // En curso, luego Próximos (el más cercano primero) y al final Finalizados (el más reciente primero)
-      if (a.estado !== b.estado) return EST_ORD[a.estado] - EST_ORD[b.estado];
-      return a.estado === 'Finalizado' ? (a.inicio < b.inicio ? 1 : -1) : (a.inicio < b.inicio ? -1 : 1);
-    });
-  }
-  /* Solo los filtros de estado que tienen eventos en el alcance y la búsqueda actuales. */
-  function itemsEstado() {
-    var ex = {}; eventosFiltrados(true).forEach(function (e) { ex[e.estado] = 1; });
-    var items = [{ id: 'todos', label: 'Todos', value: 'todos' }];
-    [['curso', 'En curso'], ['proximo', 'Próximos'], ['finalizado', 'Finalizados']].forEach(function (x) { if (ex[EST_KEY[x[0]]]) items.push({ id: x[0], label: x[1], value: x[0] }); });
-    return items.length > 2 ? items : [];
-  }
-  function syncEstado() {
-    var tg = document.querySelector('#nws-estado nwt-tag-group'), items = itemsEstado();
-    if (listUi.estado !== 'todos' && !items.some(function (i) { return i.value === listUi.estado; })) listUi.estado = 'todos';
-    var box = document.getElementById('nws-estado'); if (box) box.hidden = !items.length;
-    if (tg && items.length) { tg.items = items; tg.value = listUi.estado; }
-  }
-
-  function cardHtml(e) {
-    return '<article class="ec nws-ec" ><div class="ec-body">' +
-      '<div class="ec-top"><div class="ec-t"><h3 class="ec-title nwt-smalltext-font-bold"><a class="ec-main" href="#/eventos/' + encodeURIComponent(e.code) + '">' + esc(e.nombre) + '</a></h3>' +
-      '<div class="ec-sub">' + icoAlcance(e) + (e.ciclo ? icoCiclo() : '') + '</div></div>' +
-      dotEstado(e.estado) + '</div>' +
-      '<div class="ec-meta">' +
-      '<div class="ec-row">' + icon('calendar') + '<span><strong>' + OLC.fechaCorta(e.inicio) + '</strong> — ' + OLC.fechaCorta(e.fin) + '</span></div>' +
-      '<div class="ec-row">' + icon('gps-pin') + '<span>' + esc(ciudad(e.lugar)) + '</span></div>' +
-      '<div class="ec-row ec-when ec-when--' + { 'En curso': 'on', 'Próximo': 'next', 'Finalizado': 'end' }[e.estado] + '">' + icon('dispatch-time') + '<span>' + esc(tiempoEvento(e)) + '</span></div>' +
-      '</div></div>' +
-      '<div class="ec-foot' + (e.estado === 'Finalizado' ? ' ec-foot--two' : '') + '">' +
-      (e.estado === 'Finalizado' ? '<a class="ec-link ec-link--med" href="#/eventos/' + encodeURIComponent(e.code) + '?tab=medalleria">Ver medallería ' + icon('arrow-right') + '</a>' : '') +
-      '<span class="ec-link">Ver detalle ' + icon('arrow-right') + '</span></div></article>';
-  }
-
-  function filaHtml(e) {
-    var href = '#/eventos/' + encodeURIComponent(e.code);
-    return '<li class="nws-row"><span class="nws-row__st">' + dotEstado(e.estado) + '</span>' +
-      '<a class="nws-row__name nwt-smalltext-font-bold" href="' + href + '">' + esc(e.nombre) + '</a>' +
-      '<span class="nws-row__ciclo">' + (e.ciclo ? icoCiclo() : '') + '</span>' +
-      '<span class="nws-row__fechas nwt-caption-font-regular">' + icon('calendar') + '<span><strong>' + OLC.fechaCorta(e.inicio) + '</strong> – ' + OLC.fechaCorta(e.fin) + '</span></span>' +
-      '<span class="nws-row__lugar nwt-caption-font-regular">' + icon('gps-pin') + '<span>' + esc(ciudad(e.lugar)) + '</span></span>' +
-      '<span class="nws-row__alc">' + icoAlcance(e) + '</span>' +
-      '<a class="ec-link nws-row__ver" href="' + href + '" aria-label="Ver detalle de ' + esc(e.nombre) + '">Ver detalle ' + icon('arrow-right') + '</a></li>';
-  }
-  function itemsHtml(arr) {
-    return listUi.vista === 'lista' ? '<ul class="nws-lista" aria-label="Eventos">' + arr.map(filaHtml).join('') + '</ul>' : '<div class="nws-cards">' + arr.map(cardHtml).join('') + '</div>';
-  }
-
-  /* calendario mensual con barras que abarcan días */
-  function calendarHtml(evs) {
-    var p = listUi.mes.split('-'), y = +p[0], m = +p[1] - 1;
-    var MESES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
-    function iso(d) { return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
-    var first = new Date(y, m, 1, 12);
-    var start = new Date(first); start.setDate(1 - ((first.getDay() + 6) % 7)); // lunes
-    var weeks = [];
-    for (var w = 0; w < 6; w++) {
-      var days = [];
-      for (var d = 0; d < 7; d++) { var dt = new Date(start); dt.setDate(start.getDate() + w * 7 + d); days.push(dt); }
-      if (w >= 4 && days[0].getMonth() !== m) break;
-      weeks.push(days);
-    }
-    var tema = { 'En curso': 'on', 'Próximo': 'next', 'Finalizado': 'end' };
-    var h = '<div class="nws-cal"><div class="nws-cal__nav"><button type="button" class="nws-iconbtn" data-mes="-1" aria-label="Mes anterior">' + icon('chevron-left') + '</button>' +
-      '<h3 class="nwt-smalltext-font-bold" aria-live="polite">' + MESES[m][0].toUpperCase() + MESES[m].slice(1) + ' de ' + y + '</h3>' +
-      '<button type="button" class="nws-iconbtn" data-mes="1" aria-label="Mes siguiente">' + icon('chevron-right') + '</button>' +
-      '<button type="button" class="nws-linkbtn" data-mes="hoy">Hoy</button></div>';
-    h += '<div class="nws-cal__dow" aria-hidden="true">' + ['Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb', 'Dom'].map(function (x) { return '<span>' + x + '</span>'; }).join('') + '</div>';
-    weeks.forEach(function (days) {
-      var a = iso(days[0]), b = iso(days[6]);
-      var bars = evs.filter(function (e) { return e.inicio <= b && e.fin >= a; }).sort(function (x, z) { return x.inicio < z.inicio ? -1 : 1; });
-      var lanes = [];
-      bars.forEach(function (e) {
-        var c0 = Math.max(0, days.findIndex(function (dd) { return iso(dd) >= e.inicio; })), c1 = 6;
-        for (var i = 0; i < 7; i++) if (iso(days[i]) <= e.fin) c1 = i;
-        if (e.inicio > a) { for (var j = 0; j < 7; j++) if (iso(days[j]) === e.inicio) c0 = j; } else c0 = 0;
-        var lane = 0;
-        while (lanes[lane] && lanes[lane].some(function (r) { return !(c1 < r[0] || c0 > r[1]); })) lane++;
-        (lanes[lane] = lanes[lane] || []).push([c0, c1]);
-        e._p = { c0: c0, c1: c1, lane: lane, ini: e.inicio >= a, fin: e.fin <= b };
+  /* ---------- listado: el mismo de Metodólogos (shared/eventos); aquí solo datos, textos y permisos ---------- */
+  function eventosUnificados() {
+    return OLC.eventos().map(function (e) {
+      var est = DE_OLC[e.estado], href = '#/eventos/' + encodeURIComponent(e.code);
+      return EU.evento({
+        id: e.code, nombre: e.nombre, estado: est, inicio: e.inicio, fin: e.fin, hoy: OLC.HOY, lugar: ciudad(e.lugar),
+        internacional: e.alcance === 'INTERNACIONAL', ciclo: e.ciclo, responsable: e.gestor.nombre, href: href,
+        extra: est === 'finalizado' ? { label: 'Ver medallería', href: href + '?tab=medalleria' } : null,
+        buscar: [e.nombre, e.lugar, e.organismo, alcanceTxt(e)].concat(e.sedes || [])
       });
-      h += '<div class="nws-cal__week" style="--lanes:' + Math.max(lanes.length, 1) + '"><div class="nws-cal__days">' +
-        days.map(function (dd) {
-          var out = dd.getMonth() !== m, hoy = iso(dd) === OLC.HOY;
-          return '<div class="nws-cal__day' + (out ? ' is-out' : '') + '"><span class="' + (hoy ? 'is-today' : '') + '"' + (hoy ? ' aria-label="Hoy, ' + dd.getDate() + '"' : '') + '>' + dd.getDate() + '</span></div>';
-        }).join('') + '</div>';
-      bars.forEach(function (e) {
-        var r = e._p;
-        h += '<a class="nws-cal__bar nws-cal__bar--' + tema[e.estado] + (r.ini ? ' is-start' : '') + (r.fin ? ' is-end' : '') + '" href="#/eventos/' + encodeURIComponent(e.code) +
-          '" style="grid-column:' + (r.c0 + 1) + '/' + (r.c1 + 2) + ';grid-row:' + (r.lane + 1) + '" title="' + esc(e.nombre + ' · ' + e.estado) + '">' + esc(e.nombre) + '<span class="nws-sr"> · ' + e.estado + '</span></a>';
-      });
-      h += '</div>';
     });
-    return h + '</div>';
-  }
-
-  function renderResultados() {
-    var box = document.getElementById('nws-results');
-    var evs = eventosFiltrados();
-    var cuenta = document.getElementById('nws-count');
-    if (listUi.vista === 'calendario') {
-      cuenta.textContent = evs.length + (evs.length === 1 ? ' evento' : ' eventos');
-      box.innerHTML = evs.length ? calendarHtml(evs) : emptyHtml();
-      box.querySelectorAll('[data-mes]').forEach(function (b) {
-        b.addEventListener('click', function () {
-          var v = b.getAttribute('data-mes'), p = listUi.mes.split('-'), d;
-          if (v === 'hoy') d = new Date(OLC.HOY + 'T12:00:00'); else d = new Date(+p[0], +p[1] - 1 + (+v), 1, 12);
-          listUi.mes = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0');
-          var f = b.getAttribute('data-mes');
-          renderResultados();
-          var again = box.querySelector('[data-mes="' + f + '"]'); if (again) again.focus();
-        });
-      });
-      return;
-    }
-    var pages = Math.max(1, Math.ceil(evs.length / PAGE_SIZE));
-    if (listUi.page > pages) listUi.page = pages;
-    var slice = evs.slice((listUi.page - 1) * PAGE_SIZE, listUi.page * PAGE_SIZE);
-    cuenta.textContent = evs.length + (evs.length === 1 ? ' evento' : ' eventos');
-    if (!evs.length) { box.innerHTML = emptyHtml(); return; }
-    var h = '';
-    if (listUi.estado === 'todos') {
-      // secciones por estado: solo las que tienen eventos
-      var cont = {}; evs.forEach(function (e) { cont[e.estado] = (cont[e.estado] || 0) + 1; });
-      var ult = null, abierto = false, grupo = [];
-      var cerrar = function () { if (abierto) h += itemsHtml(grupo) + '</section>'; };
-      slice.forEach(function (e) {
-        if (e.estado !== ult) {
-          cerrar();
-          h += '<section class="nws-sec" aria-labelledby="nws-sec-' + EST_ORD[e.estado] + '"><h2 class="nws-sec__t nwt-smalltext-font-bold" id="nws-sec-' + EST_ORD[e.estado] + '">' + EST_SEC[e.estado] + '<span class="nws-sec__n">' + cont[e.estado] + '</span></h2>';
-          ult = e.estado; abierto = true; grupo = [];
-        }
-        grupo.push(e);
-      });
-      cerrar();
-    } else h = itemsHtml(slice);
-    h += '<div class="nws-bar">';
-    if (pages > 1) {
-      h += '<nav class="nw-pager nw-pager--nums" aria-label="Paginación"><button type="button" data-pg="' + (listUi.page - 1) + '" aria-label="Página anterior"' + (listUi.page === 1 ? ' disabled' : '') + '>' + icon('chevron-left') + '</button>';
-      for (var i = 1; i <= pages; i++) h += '<button type="button" data-pg="' + i + '"' + (i === listUi.page ? ' aria-current="page"' : '') + '>' + i + '</button>';
-      h += '<button type="button" data-pg="' + (listUi.page + 1) + '" aria-label="Página siguiente"' + (listUi.page === pages ? ' disabled' : '') + '>' + icon('chevron-right') + '</button></nav>';
-    }
-    box.innerHTML = h + '</div>';
-    box.querySelectorAll('[data-pg]').forEach(function (b) {
-      b.addEventListener('click', function () { listUi.page = +b.getAttribute('data-pg'); renderResultados(); var s = box.querySelector('.nws-cards a, .nws-lista a'); if (s) s.focus(); });
-    });
-    // tarjeta entera clicable: el enlace del título hace de ancla accesible
-    box.querySelectorAll('.nws-ec').forEach(function (c) {
-      c.addEventListener('click', function (ev) { if (ev.target.closest('a')) return; location.hash = c.querySelector('a.ec-main').getAttribute('href'); });
-    });
-  }
-
-  function emptyHtml() {
-    return '<div class="nws-empty"><p class="nwt-smalltext-font-bold">No hay eventos con estos criterios</p><p class="nwt-caption-font-regular nws-muted">Prueba con otro estado o borra la búsqueda.</p></div>';
   }
 
   function renderListado() {
     setTop([{ t: 'Eventos' }]);
-    $main.innerHTML =
-      '<div class="nws-page nws-events-list">' +
-      '<div class="nws-events-header"><div class="nws-events-header__description"><h1 class="nwt-h5-font-bold" id="nws-h1" tabindex="-1">Eventos</h1>' +
-      '<small class="nwt-smalltext-font-regular">Consulta los eventos a los que tienes acceso.</small></div></div>' +
-      '<div class="nws-events-catalog">' +
-      '<div class="nws-scope" id="nws-scope"></div>' +
-      '<div class="nws-events-catalog__header">' +
-      '<div class="nwt-searchbox nws-search"><label class="nwt-searchbox__container">' + icon('search') +
-      '<input class="nwt-searchbox__input" type="search" id="nws-q" placeholder="Buscar evento, lugar u organismo…" aria-label="Buscar evento, lugar u organismo" value="' + esc(listUi.q) + '"></label></div>' +
-      '<div class="nws-events-catalog__filters"><div id="nws-estado"></div>' +
-      '<div class="nws-seg" role="group" aria-label="Vista">' + [['tarjetas', 'view-grid', 'Vista de tarjetas'], ['lista', 'view-list', 'Vista de lista'], ['calendario', 'calendar', 'Vista de calendario']].map(function (v) {
-        return '<button type="button" data-vista="' + v[0] + '" aria-pressed="' + (listUi.vista === v[0]) + '" aria-label="' + v[2] + '" title="' + v[2] + '">' + icon(v[1]) + '</button>';
-      }).join('') + '</div></div></div>' +
-      '<p class="nwt-caption-font-regular nws-muted" id="nws-count" role="status" aria-live="polite"></p>' +
-      '<div id="nws-results"></div></div></div>';
-
-    var scope = document.getElementById('nws-scope');
-    scope.innerHTML = '<nwt-tabs auto-width></nwt-tabs>';
-    var tabs = scope.firstChild;
-    whenDefined('nwt-tabs', function () {
-      tabs.items = [{ id: 'mine', label: 'Mis eventos', value: 'mine' }, { id: 'all', label: 'Todos los eventos', value: 'all' }];
-      tabs.value = listUi.scope;
-      tabs.addEventListener('nwtChange', function (e) { listUi.scope = e.detail; listUi.page = 1; syncEstado(); renderResultados(); });
+    // nws-q: el caso del marco de Plataforma resalta el buscador por ese id.
+    EU.montar($main, {
+      eventos: eventosUnificados(), usuario: YO, titulo: 'Eventos', lead: 'Consulta los eventos a los que tienes acceso.',
+      h1Id: 'nws-h1', buscarId: 'nws-q', buscarEn: 'Buscar evento, lugar u organismo',
+      permisos: { verTodos: true, calendario: true }, ui: listUi
     });
-    var est = document.getElementById('nws-estado');
-    est.innerHTML = '<nwt-tag-group nwt-size="medium" aria-label="Filtrar por estado"></nwt-tag-group>';
-    var tg = est.firstChild;
-    whenDefined('nwt-tag-group', function () {
-      syncEstado();
-      tg.addEventListener('nwtChange', function (e) { listUi.estado = e.detail; listUi.page = 1; renderResultados(); });
-    });
-    document.getElementById('nws-q').addEventListener('input', function (e) { listUi.q = e.target.value; listUi.page = 1; syncEstado(); renderResultados(); });
-    $main.querySelectorAll('[data-vista]').forEach(function (b) {
-      b.addEventListener('click', function () {
-        listUi.vista = b.getAttribute('data-vista');
-        $main.querySelectorAll('[data-vista]').forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
-        renderResultados();
-      });
-    });
-    syncEstado();
-    renderResultados();
   }
 
   /* ---------- detalle ---------- */
@@ -447,10 +199,6 @@
 
   /* La descripción del fixture trae una nota técnica entre paréntesis: no es texto de usuario. */
   function limpiarDesc(t) { return String(t || '').replace(/\s*\(descripción derivada[^)]*\)/i, ''); }
-  // DC-035: "Volver" va fuera de la card, en su propia fila sobre el fondo de la página.
-  function volverHtml() {
-    return '<a class="nws-iconbtn nws-iconbtn--lg nws-event-detail__back" href="#/eventos" aria-label="Volver a eventos">' + icon('arrow-left') + '<span class="nws-event-detail__back-label">Volver</span></a>';
-  }
   /* DC-114: mismo contador del landing (texto + chip con la cifra); el aria-label lleva la frase completa. */
   function contadorHtml(e, est) {
     var w, c, l;
@@ -499,7 +247,7 @@
       return;
     }
     setTop([{ t: 'Eventos', href: '#/eventos' }, { t: data.evento.nombre }]);
-    $main.innerHTML = '<div class="nws-page nws-event-detail">' + volverHtml() +
+    $main.innerHTML = '<div class="nws-page nws-event-detail">' +
       '<h1 class="nws-sr" id="nws-h1" tabindex="-1">' + esc(data.evento.nombre) + '</h1>' + heroHtml(data) +
       '<div class="nws-event-detail-tabs"><div class="nws-tabnav__sent" aria-hidden="true"></div>' +
       '<nav class="nws-tabnav" aria-label="Secciones del evento"><div class="nws-tabnav__row">' +

@@ -69,12 +69,8 @@
 .nwtab-in-tp__k { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 16px; padding-bottom: 20px; font-size: 14px; } /* DC-022 */
 .nwtab-in-tp__k span { display: inline-flex; align-items: center; gap: 6px; }
 .nwtab-in-tp__k i { width: 10px; height: 10px; border-radius: 2px; }
-.nwtab-in-mini { width: 100%; border-collapse: collapse; font-size: 14px; }
-.nwtab-in-mini caption { text-align: left; padding-bottom: 16px; font-size: 16px; line-height: 24px; font-weight: 700; color: var(--naotech-app-font-color); } /* DC-042 */
-.nwtab-in-mini tr { border-top: var(--naotech-app-border-1-200); }
-.nwtab-in-mini th { text-align: left; font-weight: 500; padding: 8px 0; }
-.nwtab-in-mini th, .nwtab-in-mini td { height: 64px; }
-.nwtab-in-mini td { text-align: right; font-weight: 700; padding: 8px 0; font-variant-numeric: tabular-nums; }
+.nwtab-in-mini__t { margin: 0; padding-bottom: 16px; font-size: 16px; line-height: 24px; font-weight: 700; color: var(--naotech-app-font-color); } /* DC-042 */
+.nwtab-in-mini b { font-variant-numeric: tabular-nums; }
 
 /* Género: totales a la izquierda, divergente F | M a la derecha */
 .nwtab-in-gg { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 24px; align-items: start; }
@@ -121,9 +117,8 @@
 .nwtab-in-fi { min-height: 44px; box-sizing: border-box; padding: 0 12px; border: 1px solid var(--naotech-app-color-300); border-radius: 8px; background-color: var(--naotech-app-background); color: var(--in-ink); font: 400 15px/1 inherit; font-family: inherit; min-width: 9rem; }
 .nwtab-in-fl--q .nwtab-in-fi { width: 100%; }
 .nwtab-md-card__h.has-info > .nwtab-in-fl--h { margin-left: auto; align-self: center; }
-.nwtab-in-ti { width: 100%; border-collapse: collapse; font-size: 14px; }
-.nwtab-in-ti td small { display: block; font-size: 14px; font-weight: 450; color: var(--nwtab-mut); } /* DC-030 */
-.nwtab-in-ti__n { font-weight: 600; }
+.nwtab-in-ti__p small { display: block; font-size: 14px; font-weight: 450; color: var(--nwtab-mut); } /* DC-030 */
+.nwtab-in-ti__nm { min-width: 0; font-weight: 600; }
 .nwtab-in-st--eq { margin-left: 6px; background: #e6f0ff; color: #0a3f9e; }
 .nwtab-in-md { display: inline-block; padding: 2px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; }
 .nwtab-in-md--oro { background: #fff4cc; color: #6b4700; }
@@ -199,23 +194,14 @@
 .nwtab-in-dchip__s { display: none; }
 .nwtab-in-dsum { font-size: 15px; color: #434565; }
 .nwtab-in-dsum strong { font-size: 18px; color: #282834; }
-.nwtab-in-d thead th:first-child { padding-left: 24px; }
-.nwtab-in-d thead th:last-child { padding-right: 24px; }
-.nwtab-in-d .l { text-align: left; } .nwtab-in-d .r { text-align: right; width: 120px; } .nwtab-in-d th.r:nth-child(3) { width: 140px; }
-.nwtab-in-d .q { text-align: left; width: 300px; padding-left: 40px; } .nwtab-in-d .e { text-align: left; width: 170px; } /* tamaños de referencia: la tabla se ajusta si falta ancho */
-.nwtab-in-dth { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0; border: 0; background: transparent; cursor: pointer; font: inherit; letter-spacing: inherit; text-transform: inherit; color: inherit; }
-.nwtab-in-dth.is-on { color: var(--naotech-app-color-900); }
-.nwtab-in-d__gr th { padding: 14px 24px; text-align: left; background: var(--nwtab-soft); border-top: var(--naotech-app-border-1-200); border-bottom: var(--naotech-app-border-1-200); font-size: 14px; font-weight: 700; }
-.nwtab-in-d__gr th span { margin-left: 6px; font-weight: 500; color: var(--nwtab-mut); }
-.nwtab-in-d__n { height: 64px; padding: 0 12px 0 24px; text-align: left; font-size: 16px; font-weight: 600; }
-.nwtab-in-d__a { padding: 0 12px; text-align: right; font-size: 16px; font-variant-numeric: tabular-nums; }
-.nwtab-in-d__a b { font-weight: 400; }
+/* Por deporte sobre nwt-datatable (shared/datatable.js): aquí solo el contenido de cada celda. */
+.nwtab-in-d__gr > span { margin-left: 6px; font-weight: 500; color: var(--nwtab-mut); }
+.nwtab-in-d__n { font-size: 16px; font-weight: 600; }
+.nwtab-in-d__a { font-size: 16px; font-weight: 400; font-variant-numeric: tabular-nums; }
 .nwtab-in-d__a.is-na { color: #8a8fa8; }
-.nwtab-in-d__i { padding: 0 12px; text-align: right; font-variant-numeric: tabular-nums; }
+.nwtab-in-d__i { font-variant-numeric: tabular-nums; }
 .nwtab-in-d__i b { font-size: 16px; font-weight: 700; }
 .nwtab-in-d__i small { display: block; margin-top: 2px; font-size: 12px; color: #646587; }
-.nwtab-in-d__q { padding: 0 12px 0 40px; }
-.nwtab-in-d__e { padding: 0 24px 0 12px; }
 .nwtab-in-dq { display: flex; gap: 3px; }
 .nwtab-in-dq i { display: block; width: 12px; height: 16px; box-sizing: border-box; border-radius: 3px; border: 1.5px solid #8a8fa8; background: #fff; }
 .nwtab-in-dq i.is-on { border-color: #1f55b8; background: #1f55b8; }
@@ -229,33 +215,7 @@
   .nwtab-in-dtools { padding: 0 0 12px; border: 0; }
   .nwtab-in-dchip { padding: 0 16px; }
   .nwtab-in-dchip__l { display: none; } .nwtab-in-dchip__s { display: inline; }
-  .nwtab-in-d thead { display: none; }
-  .nwtab-in-d, .nwtab-in-d tbody { display: block; }
-  .nwtab-in-d__gr { display: block; margin-top: 8px; }
-  .nwtab-in-d__gr th { display: block; padding: 8px 0; background: transparent; border: 0; }
-  .nwtab-in-d tbody tr:not(.nwtab-in-d__gr) { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "n e" "q q" "a i"; gap: 12px; align-items: center; margin-bottom: 12px; padding: 16px; background: #fff; border: 1px solid #e7e9f3; border-radius: 16px; }
-  .nwtab-in-d tbody tr:not(.nwtab-in-d__gr) > * { padding: 0; height: auto; text-align: left; background: transparent; }
-  .nwtab-in-d__n { grid-area: n; font-size: 16px; font-weight: 700; }
-  .nwtab-in-d__e { grid-area: e; }
-  .nwtab-in-d__q { grid-area: q; }
-  .nwtab-in-d__a { grid-area: a; font-size: 14px; color: #434565; }
-  .nwtab-in-d__i { grid-area: i; font-size: 14px; color: #434565; }
-  .nwtab-in-d__a b, .nwtab-in-d__i b { font-size: 14px; font-weight: 700; color: #282834; }
-  .nwtab-in-d__a::after { content: ' deportistas'; }
-  .nwtab-in-d__i b::after { content: ' inscripciones'; font-weight: 400; color: #434565; }
-  .nwtab-in-d__i small { display: inline; margin: 0 0 0 4px; font-size: 14px; color: #434565; }
-  .nwtab-in-d__i small::before { content: '· '; }
-  .nwtab-in-d__a.is-na { display: none; }
   .nwtab-in-dq { flex-wrap: wrap; }
-  .nwtab-in-ti thead { display: none; }
-  .nwtab-in-ti, .nwtab-in-ti tbody { display: block; }
-  .nwtab-in-ti tbody tr { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "n r" "p p" "c f"; gap: 6px 12px; padding: 16px 20px; }
-  .nwtab-in-ti tbody tr > * { padding: 0; }
-  .nwtab-in-ti__n { grid-area: n; }
-  .nwtab-in-ti__r { grid-area: r; text-align: right; }
-  .nwtab-in-ti__p { grid-area: p; }
-  .nwtab-in-ti__c { grid-area: c; color: var(--nwtab-mut); }
-  .nwtab-in-ti__f { grid-area: f; color: var(--nwtab-mut); text-align: right; }
 }
 
 /* DC-062: KPI como los de Medallería: icono, rótulo y hint a la izquierda, valor a la derecha. */
@@ -265,8 +225,7 @@
 .nwtab-in-kpi__l { grid-area: l; align-self: end; font-size: 13px; line-height: 16px; font-weight: 600; color: var(--naotech-app-font-color); }
 .nwtab-in-kpi__hint { grid-area: h; align-self: start; text-align: left; font-size: 12px; line-height: 16px; }
 .nwtab-in-kpi__v { grid-area: v; font-size: 26px; line-height: 30px; text-align: right; }
-/* DC-063/064: columnas numéricas centradas (encabezado y celdas). */
-.nwtab-in-d th.r, .nwtab-in-d__a, .nwtab-in-d__i { text-align: center; }
+/* DC-063/064: columnas numéricas centradas; ahora con align:'center' en las columnas (inscripciones/deportes.js). */
 /* DC-065: etiqueta «Sin participación» a la derecha de cada fila. */
 .nwtab-in-pl li { align-items: center; }
 .nwtab-in-pl li em { margin-left: auto; }
@@ -284,29 +243,12 @@
 .nwtab-in-tools { display: grid; grid-template-columns: repeat(auto-fit, minmax(0, 1fr)); gap: 12px; align-items: end; }
 .nwtab-in-tools > .nwtab-in-fl { min-width: 0; }
 .nwtab-in-tools .nwtab-in-fi { width: 100%; min-width: 0; }
-.nwtab-in-tw { min-width: 0; }
-.nwtab-in-ti { table-layout: fixed; }
-.nwtab-in-ti th, .nwtab-in-ti td { padding: 12px 8px; overflow: hidden; overflow-wrap: anywhere; }
-.nwtab-in-ti thead th { padding: 8px; white-space: nowrap; font-size: 13px; font-weight: 700; color: var(--naotech-app-font-color); }
-.nwtab-in-ti thead th:first-child, .nwtab-in-ti tbody th, .nwtab-in-ti td:first-child { padding-left: 16px; }
-.nwtab-in-ti thead th:nth-child(1) { width: 27%; } .nwtab-in-ti thead th:nth-child(2) { width: 29%; }
-.nwtab-in-ti thead th:nth-child(3) { width: 15%; } .nwtab-in-ti thead th:nth-child(4) { width: 14%; }
-.nwtab-in-ti--fut thead th:nth-child(1) { width: 32%; } .nwtab-in-ti--fut thead th:nth-child(2) { width: 34%; }
-.nwtab-in-ti--fut thead th:nth-child(3) { width: 18%; } .nwtab-in-ti--fut thead th:nth-child(4) { width: 16%; }
-.nwtab-in-th { display: inline-flex; align-items: center; gap: 4px; max-width: 100%; min-height: 32px; margin: 0; padding: 0; border: 0; background: none; color: inherit; font: inherit; font-weight: inherit; cursor: pointer; }
-.nwtab-in-th > span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.nwtab-in-th svg { flex: none; opacity: .55; }
-.nwtab-in-th.is-on svg { opacity: 1; color: var(--naotech-app-color-500); }
-.nwtab-in-th:focus-visible { outline: 2px solid var(--naotech-app-color-500); outline-offset: 2px; border-radius: 4px; }
-.nwtab-in-ti__n { display: table-cell; }
+/* Nómina sobre nwt-datatable: anchos en tabla.js; aquí solo el contenido de las celdas. */
 .nwtab-in-ti__t { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.nwtab-in-ti__n .nwtab-in-st--eq { margin: 4px 0 0; padding: 2px 10px; font-size: 12px; }
+.nwtab-in-ti__nm .nwtab-in-st--eq { display: inline-flex; margin: 4px 0 0; padding: 2px 10px; font-size: 12px; }
+.nwtab-in-ti__p { min-width: 0; }
 .nwtab-in-ti__p small, .nwtab-in-ti__p b { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 @container nws (max-width: 720px) {
-  .nwtab-in-ti { table-layout: auto; }
-  .nwtab-in-ti tbody th, .nwtab-in-ti td:first-child { padding-left: 0; }
-  .nwtab-in-ti__n { display: block; }
-  .nwtab-in-ti__n .nwtab-in-st--eq { display: inline-flex; margin: 4px 0 0; }
   .nwtab-in-ti__p small, .nwtab-in-ti__p b { white-space: normal; }
 }
 @container nws (max-width: 480px) {

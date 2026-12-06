@@ -271,14 +271,14 @@ button.nwtab-cal__d:hover { background: var(--nwtab-soft); }
 .nwtab-pt:not(.nwtab-pt--dt) th { padding-top: 0; padding-bottom: 0; height: 34px; font-size: 11px; font-weight: 800; letter-spacing: .12em; }
 .nwtab-pt:not(.nwtab-pt--dt) tbody tr + tr td { border-top: 8px solid var(--naotech-app-color-100); }
 .nwtab-pt:not(.nwtab-pt--dt) tbody tr td { background: var(--naotech-app-background); }
-.nwtab-pt .nwtab-st--prog { display: inline-flex; align-items: center; gap: 6px; } .nwtab-pt .nwtab-st__ic { flex: none; color: var(--nwtab-mut); }
+.nwtab-pt .nwtab-st--prog, .nwtab-dp__tabla .nwtab-st--prog { display: inline-flex; align-items: center; gap: 6px; } .nwtab-pt .nwtab-st__ic, .nwtab-dp__tabla .nwtab-st__ic { flex: none; color: var(--nwtab-mut); }
 .nwtab-pt tbody tr:hover td { background: var(--naotech-app-color-100); }
 .nwtab-dps .nwtab-dp__sb .nwtab-lbl { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .nwtab-dp__sb { flex-wrap: nowrap; }
 .nwtab-dp__sb .nwtab-search--w { flex: 1 1 auto; max-width: none; min-width: 0; }
 .nwtab-dp__nx { display: flex; flex-wrap: wrap; align-items: center; gap: 0 8px; }
 .nwtab-btn--cal { text-decoration: none; gap: 8px; min-height: 40px; padding: 0 12px; margin-left: auto; flex: 0 0 auto; }
-.nwtab-pt .nwtab-c-pr b, .nwtab-pn b { font-weight: 700; } /* DC-204 */
+.nwtab-pt .nwtab-c-pr b, .nwtab-dp__tabla .nwtab-pi__n, .nwtab-pn b { font-weight: 700; } /* DC-204 */
 /* DC-026: caja del nombre (fondo de la cabecera del deporte, --nwtab-soft) + columna género / recuento con elipsis */
 .nwtab-pt td.nwtab-c-pr { max-width: 0; }
 .nwtab-pi { display: flex; flex-wrap: nowrap; align-items: stretch; gap: 6px 10px; min-width: 0; }
@@ -583,9 +583,7 @@ dialog.nwtab-dpm::backdrop { background: rgb(10 10 10 / .6); }
 .nwtab-cm__lk { border: 0; background: none; padding: 0; color: #d74009; font: inherit; font-weight: 700; text-decoration: underline; cursor: pointer; }
 .nwtab-cm__f { display: grid; gap: 6px; margin: 12px 0; font-weight: 600; }
 .nwtab-cm__e { color: #b3261e; }
-.nwtab-cm__t { max-height: 220px; overflow: auto; border: 1px solid #e3e5ea; border-radius: 8px; }
-.nwtab-cm__t table { width: 100%; border-collapse: collapse; font-size: 13px; } .nwtab-cm__t th, .nwtab-cm__t td { padding: 6px 10px; text-align: left; border-bottom: 1px solid #eef0f3; }
-.nwtab-cm__t .is-err td { background: #fdecea; }
+.nwtab-cm__t { max-height: 220px; overflow: auto; } /* el borde y las filas los pone shared/datatable.css */
 .nwtab-cm__a { display: flex; justify-content: flex-end; gap: 8px; margin-top: 16px; }
 .nwtab-cm__b h2 { margin: 0 0 8px; font: 700 22px/1.2 inherit; font-family: inherit; }
 
@@ -594,3 +592,17 @@ dialog.nwtab-dpm::backdrop { background: rgb(10 10 10 / .6); }
 
 /* Medallas nuevas en puestos 1.º–3.º */
 .nwtab-pm-m, .nwtab-md-rkm { display: inline-flex; align-items: center; justify-content: center; width: 34px; height: 34px; line-height: 0; }
+
+/* Podio dentro de la prueba (COC 13c): 2-1-3 en escritorio, 1-2-3 apilado en móvil; sin fondo, el aire hace de marco */
+.nwtab-pp { list-style: none; margin: 0 auto; max-width: 760px; padding: 32px 0 40px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: end; gap: 40px; }
+.nwtab-pp__i { display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center; min-width: 0; }
+.nwtab-pp__i--1 { order: 2; } .nwtab-pp__i--2 { order: 1; } .nwtab-pp__i--3 { order: 3; }
+.nwtab-pp__m { display: inline-flex; line-height: 0; margin-bottom: 8px; }
+.nwtab-pp__n { font-size: var(--naotech-sizing-16); line-height: 1.3; overflow-wrap: anywhere; }
+.nwtab-pp__i--1 .nwtab-pp__n { font-size: var(--naotech-sizing-18, 18px); }
+.nwtab-pp__i--co .nwtab-pp__n { color: var(--nwtab-co-ink, inherit); }
+.nwtab-pp__p { display: inline-flex; align-items: center; gap: 8px; font-size: var(--naotech-sizing-14); color: var(--nwtab-mut); }
+.nwtab-pp__k { margin-top: 4px; font-size: var(--naotech-sizing-20, 20px); font-weight: var(--naotech-font-weight-bold); }
+@media (max-width: 560px) { .nwtab-pp { grid-template-columns: 1fr; gap: 40px; padding: 24px 0 32px; } .nwtab-pp__i--1, .nwtab-pp__i--2, .nwtab-pp__i--3 { order: 0; } }
+
+.nwtab-eq { display: inline-flex; vertical-align: middle; margin-left: 6px; color: var(--nwtab-mut); }

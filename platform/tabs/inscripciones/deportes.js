@@ -4,16 +4,19 @@
   var ORD = { dep: 'Deporte', ath: 'Deportistas', ins: 'Participaciones', cob: 'Pruebas' };
   var DIR = { dep: 'asc', ath: 'desc', ins: 'desc', cob: 'desc' };
 
-  function fila(s, maxP) {
+  function fila(s) {
     var nota = s.conj ? (s.ins === 1 ? '1 equipo' : s.ins + ' equipos') : s.eq ? s.eq + ' de equipo' : '';
-    return '<tr><th scope="row" class="nwtab-in-d__n">' + esc(s.nombre) + '</th>' +
-      '<td class="nwtab-in-d__a' + (s.conj ? ' is-na' : '') + '">' + (s.conj ? '<span aria-label="No aplica">—</span>' : '<b>' + num(s.athN) + '</b>') + '</td>' +
-      '<td class="nwtab-in-d__i"><b>' + num(s.ins) + '</b>' + (nota ? '<small>' + nota + '</small>' : '') + '</td>' +
-      '<td class="nwtab-in-d__q"><b>' + num(s.pc) + '</b></td></tr>';
+    return { cells: [
+      '<span class="nwtab-in-d__n">' + esc(s.nombre) + '</span>',
+      s.conj ? '<span class="nwtab-in-d__a is-na" aria-label="No aplica">—</span>' : '<b class="nwtab-in-d__a">' + num(s.athN) + '</b>',
+      '<div class="nwtab-in-d__i"><b>' + num(s.ins) + '</b>' + (nota ? '<small>' + nota + '</small>' : '') + '</div>',
+      '<b>' + num(s.pc) + '</b>'
+    ] };
   }
 
+  /* Grupo = subencabezado del datatable; la paridad de la zebra no lo cuenta (nth-of-type). */
   function grupo(nombre, nota, arr) {
-    return arr.length ? '<tr class="nwtab-in-d__gr"><th scope="rowgroup" colspan="4">' + nombre + ' <span>' + arr.length + (arr.length === 1 ? ' deporte' : ' deportes') + nota + '</span></th></tr>' + arr.map(fila).join('') : '';
+    return arr.length ? [{ group: '<span class="nwtab-in-d__gr">' + nombre + ' <span>' + arr.length + (arr.length === 1 ? ' deporte' : ' deportes') + nota + '</span></span>' }].concat(arr.map(fila)) : [];
   }
 
   function porDeporte(c, ui) {
@@ -34,13 +37,16 @@
 
     var tools = '<div class="nwtab-in-dtools"><div class="nwtab-in-dsum"><strong>' + num(con.length) + '</strong> deportes · <strong>' + num(c.pruebasCol) + '</strong> pruebas</div></div>';
 
-    var th = function (key, al) {
-      var on = k === key, arrow = on ? (d === 'desc' ? '↓' : '↑') : '↕';
-      return '<th scope="col" class="' + al + '" aria-sort="' + (on ? (d === 'desc' ? 'descending' : 'ascending') : 'none') + '"><button type="button" class="nwtab-in-dth' + (on ? ' is-on' : '') + '" data-k="in-orden-' + key + '" data-in-orden="' + key + '">' + ORD[key] + ' <span aria-hidden="true">' + arrow + '</span></button></th>';
+    /* data-in-orden y data-k los cablea inscripciones.js (orden y foco). */
+    var col = function (key, size, align) {
+      return { title: ORD[key], size: size, align: align, sort: { dir: k === key ? d : 'none', attrs: 'data-k="in-orden-' + key + '" data-in-orden="' + key + '"' } };
     };
-    var cuerpo = tools + '<table class="nw-table nwtab-in-d"><caption class="nwtab-vh">Deportistas, participaciones y pruebas de Colombia en cada deporte</caption><thead><tr>' + th('dep', 'l') + th('ath', 'r') + th('ins', 'r') + th('cob', 'r') + '</tr></thead><tbody>' +
-      grupo('Deportes individuales', '', orden(con.filter(function (s) { return !s.conj; }))) +
-      grupo('Deportes de conjunto', ' · participan equipos, no deportistas', orden(con.filter(function (s) { return s.conj; }))) + '</tbody></table>';
+    var cuerpo = tools + window.NwDatatable.html({
+      className: 'nwtab-in-d', label: 'Deportistas, participaciones y pruebas de Colombia en cada deporte',
+      columns: [col('dep', '2fr'), col('ath', '120px', 'center'), col('ins', '140px', 'center'), col('cob', '120px', 'center')],
+      rows: grupo('Deportes individuales', '', orden(con.filter(function (s) { return !s.conj; })))
+        .concat(grupo('Deportes de conjunto', ' · participan equipos, no deportistas', orden(con.filter(function (s) { return s.conj; }))))
+    });
     return card('dep', tit, paras, cuerpo, '', 'nwtab-in-card--dep');
   }
   C.deportes = porDeporte;

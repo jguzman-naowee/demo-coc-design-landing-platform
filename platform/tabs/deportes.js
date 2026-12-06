@@ -219,12 +219,16 @@
     if (!vis.length) {
       hp += '<div class="nwtab-emptyb">' + (q ? '<b>Ninguna prueba coincide con «' + esc(q) + '».</b><button type="button" class="nwtab-btn" data-k="clr" data-clr="1">Limpiar búsqueda</button>' : '<b>Ninguna prueba con este filtro.</b><span>Pruebe con otro género.</span>') + '</div>';
     } else {
-      hp += '<table class="nwtab-pt"><thead><tr><th scope="col">Prueba</th><th scope="col">Próxima competencia</th><th scope="col">Estado</th>' + (conIns ? '<th scope="col" class="nwtab-r">Inscritos</th>' : '') + '</tr></thead><tbody>';
-      rows.forEach(function (g, z) {
-        var sec = (q ? g.deporteNombre + ' · ' : '') + nFases(g.fases);
-        hp += '<tr><td class="nwtab-c-pr"><div class="nwtab-pi"><b class="nwtab-pi__n">' + resaltar(g.nombre, q) + '</b><span class="nwtab-pi__m">' + N.sexTag(g.sexo) + '<span class="nwtab-pi__s" title="' + esc(sec) + '">' + (q ? resaltar(g.deporteNombre, q) + ' · ' : '') + nFases(g.fases) + '</span></span></div></td><td class="nwtab-c-dia">' + celdaDia(g) + '</td><td class="nwtab-c-st">' + estBadge(g) + '</td>' + (conIns ? '<td class="nwtab-c-ins nwtab-r">' + inscritos(g) + '</td>' : '') + '</tr>';
+      /* DC-089: Prueba se lleva el ancho; día, estado e inscritos con ancho fijo. */
+      hp += window.NwDatatable.html({
+        className: 'nwtab-dp__tabla', label: 'Pruebas de ' + sel.nombre,
+        columns: [{ title: 'Prueba', size: '1fr' }, { title: 'Próxima competencia', size: '10rem' }, { title: 'Estado', size: '9rem' }].concat(conIns ? [{ title: 'Inscritos', size: '6rem', align: 'end' }] : []),
+        rows: rows.map(function (g) {
+          var sec = (q ? g.deporteNombre + ' · ' : '') + nFases(g.fases);
+          return { cells: ['<div class="nwtab-pi"><b class="nwtab-pi__n">' + resaltar(g.nombre, q) + '</b><span class="nwtab-pi__m">' + N.sexTag(g.sexo) + '<span class="nwtab-pi__s" title="' + esc(sec) + '">' + (q ? resaltar(g.deporteNombre, q) + ' · ' : '') + nFases(g.fases) + '</span></span></div>',
+            celdaDia(g), estBadge(g), conIns ? '<span class="nwtab-c-ins">' + inscritos(g) + '</span>' : ''] };
+        })
       });
-      hp += '</tbody></table>';
       if (pages > 1) hp += '<nav class="nwtab-pg" aria-label="Paginación">' + /* DC-141/142: tamaño fijo 10, sin paginar si cabe en una página */
         '<div class="nwtab-pg__b"><button type="button" class="nwtab-btn nwtab-btn--i" data-k="pg-prev" data-pg="' + (ui.page - 1) + '" aria-label="Página anterior"' + (ui.page <= 1 ? ' disabled' : '') + '>' + N.ico('left') + '</button><span class="nwtab-pg__n">Página <b>' + ui.page + '</b> de ' + pages + '</span><button type="button" class="nwtab-btn nwtab-btn--i" data-k="pg-next" data-pg="' + (ui.page + 1) + '" aria-label="Página siguiente"' + (ui.page >= pages ? ' disabled' : '') + '>' + N.ico('right') + '</button></div></nav>';
     }
@@ -237,6 +241,7 @@
     h += abierto ? '<dialog class="nwtab-dpm' + (fresh ? ' nwtab-dpm--in' : '') + '" aria-modal="true" aria-labelledby="nwtab-dpm-h">' + hp + '</dialog>' : compact ? '' : hp;
     h += '</div></section>';
     el.innerHTML = h;
+    window.NwDatatable.mount(el);
     N.bindBar(el, ctx); N.bindLinks(el, ctx);
 
     var inD = el.querySelector('[data-in="dep"]'), inP = el.querySelector('[data-in="pru"]');

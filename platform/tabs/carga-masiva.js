@@ -44,8 +44,15 @@
         if (p.faltan.length) { prev.innerHTML = '<p class="nwtab-cm__e" role="alert">Al archivo le faltan columnas: ' + esc(p.faltan.join(', ')) + '.</p>'; ok.disabled = true; return; }
         var malas = p.filas.length - validas;
         prev.innerHTML = '<p><b>' + validas + '</b> de ' + p.filas.length + ' competencias listas' + (malas ? ' · <span class="nwtab-cm__e">' + malas + ' con errores</span>' : '') + '</p>' +
-          '<div class="nwtab-cm__t"><table><thead><tr><th>Fila</th><th>Fecha</th><th>Deporte</th><th>Prueba</th><th>Estado</th></tr></thead><tbody>' +
-          p.filas.slice(0, 50).map(function (x) { return '<tr class="' + (x.err ? 'is-err' : '') + '"><td>' + x.n + '</td><td>' + esc(x.fecha) + '</td><td>' + esc(x.deporte) + '</td><td>' + esc(x.prueba) + '</td><td>' + (x.err ? esc(x.err) : 'Lista') + '</td></tr>'; }).join('') + '</tbody></table></div>';
+          '<div class="nwtab-cm__t">' + window.NwDatatable.html({
+            label: 'Vista previa de las competencias del archivo',
+            columns: [{ title: 'Fila', size: '4rem' }, { title: 'Fecha', size: '7rem' }, { title: 'Deporte', size: '1fr' }, { title: 'Prueba', size: '1.5fr' }, { title: 'Estado', size: '2fr' }],
+            // La fila con error usa el tema negative del record (nativo del SDK) en lugar de un fondo propio.
+            rows: p.filas.slice(0, 50).map(function (x) {
+              return { theme: x.err ? 'negative' : '', cells: [String(x.n), esc(x.fecha), esc(x.deporte), esc(x.prueba), x.err ? esc(x.err) : '<nwt-badge nwt-theme="positive" nwt-variant="quiet" nwt-size="small">Lista</nwt-badge>'] };
+            })
+          }) + '</div>';
+        window.NwDatatable.mount(prev);
         ok.disabled = !validas;
       };
       r.readAsText(f);

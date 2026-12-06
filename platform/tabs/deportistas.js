@@ -165,16 +165,20 @@
     if (!vis.length) {
       h += '<div class="nwtab-emptyb"><b>' + (all.length ? 'Ningún deportista coincide con la búsqueda.' : 'Aún no hay deportistas con resultados en este evento.') + '</b>' + (filtrado ? '<button type="button" class="nwtab-btn" data-k="dt-clr" data-clr="1">Limpiar filtros</button>' : '') + '</div>';
     } else {
-      h += '<table class="nwtab-pt nwtab-pt--dt"><thead><tr><th scope="col">Deportista</th><th scope="col">País</th><th scope="col">Deporte</th><th scope="col">Prueba</th></tr></thead><tbody>';
-      rows.forEach(function (a) {
-        h += '<tr><td class="nwtab-c-nm"><b>' + esc(a.nombre) + '</b></td><td class="nwtab-c-del">' + (a.pais ? N.cc(a.pais) : '') + '</td><td class="nwtab-c-dep">' + esc(a.deporteNombre) + '</td><td class="nwtab-c-pru"><span class="nwtab-pn"><span>' + esc(a.prueba.nombre) + '</span>' + N.sexTag(a.prueba.sexo) + (a.n > 1 ? '<span class="nwtab-chip">+' + (a.n - 1) + (a.n === 2 ? ' fase' : ' fases') + '</span>' : '') + '</span></td></tr>';
+      h += window.NwDatatable.html({
+        label: 'Deportistas con resultados en el evento',
+        columns: [{ title: 'Deportista', size: '2.6fr' }, { title: 'País', size: '2fr' }, { title: 'Deporte', size: '1.8fr' }, { title: 'Prueba', size: '3.6fr' }],
+        rows: rows.map(function (a) {
+          return { cells: ['<b>' + esc(a.nombre) + '</b>', a.pais ? N.cc(a.pais) : '', esc(a.deporteNombre),
+            '<span class="nwtab-pn"><span>' + esc(a.prueba.nombre) + '</span>' + N.sexTag(a.prueba.sexo) + (a.n > 1 ? '<span class="nwtab-chip">+' + (a.n - 1) + (a.n === 2 ? ' fase' : ' fases') + '</span>' : '') + '</span>'] };
+        })
       });
-      h += '</tbody></table>';
       if (pages > 1) h += '<nav class="nwtab-pg" aria-label="Paginación">' + /* DC-141/142: tamaño fijo 10, sin paginar si cabe en una página */
         '<div class="nwtab-pg__b"><button type="button" class="nwtab-btn nwtab-btn--i" data-k="pg-prev" data-pg="' + (ui.page - 1) + '" aria-label="Página anterior"' + (ui.page <= 1 ? ' disabled' : '') + '>' + N.ico('left') + '</button><span class="nwtab-pg__n">Página <b>' + ui.page + '</b> de ' + N.num(pages) + '</span><button type="button" class="nwtab-btn nwtab-btn--i" data-k="pg-next" data-pg="' + (ui.page + 1) + '" aria-label="Página siguiente"' + (ui.page >= pages ? ' disabled' : '') + '>' + N.ico('right') + '</button></div></nav>';
     }
     h += '</section>';
     el.innerHTML = h;
+    window.NwDatatable.mount(el);
 
     var again = function (k, c) { window.Tabs['deportistas'].render(el, ctx); N.refocus(k, c); };
     var inp = el.querySelector('[data-in]'); inp.addEventListener('input', function () { var c = inp.selectionStart; ui.q = inp.value; ui.page = 1; again('q-dt', c); });
