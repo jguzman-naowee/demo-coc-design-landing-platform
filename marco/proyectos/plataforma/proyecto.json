@@ -4,6 +4,7 @@
   "nombre": "Plataforma",
   "fase": "Fase 1",
   "etiqueta": "COC",
+  "orden": 2,
   "descripcion": "Gestión de eventos, calendario, medallería y deportistas del Ciclo Olímpico.",
   "roles": [
     {

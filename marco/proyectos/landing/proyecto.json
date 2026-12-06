@@ -4,6 +4,7 @@
   "nombre": "Landing",
   "fase": "Fase 1",
   "etiqueta": "COC",
+  "orden": 1,
   "descripcion": "Sitio público de eventos: calendario, resultados y medallería.",
   "roles": [],
   "capacidades": [],

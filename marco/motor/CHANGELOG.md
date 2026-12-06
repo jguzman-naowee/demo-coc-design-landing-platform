@@ -2,6 +2,10 @@
 
 Versión en `motor/motor.json`. Patch: arreglo · minor: función nueva · major: cambia el contrato de `proyecto.json` (con migración en `registrar`).
 
+## 1.17.0 · sin publicar
+
+- Portada: `proyecto.json → orden` (entero) fija el lugar de cada tarjeta; sin él, el proyecto va después, por nombre de carpeta, como hasta ahora. Antes el orden era solo alfabético por carpeta y no había cómo cambiarlo. Opcional y sin cambio de contrato: una copia solo necesita `update-motor`, y después `orden` en los `proyecto.json` que quiera ordenar.
+
 ## 1.16.1 · sin publicar
 
 - Portada: la previa de una app móvil va dentro del mismo teléfono del visor (isla, barra de estado e indicador de inicio), entero y escalado al alto de la tarjeta. Una copia solo necesita `update-motor`.

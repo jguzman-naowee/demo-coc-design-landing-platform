@@ -13,6 +13,7 @@ window.PROYECTOS = [
     "nombre": "Landing",
     "fase": "Fase 1",
     "etiqueta": "COC",
+    "orden": 1,
     "descripcion": "Sitio público de eventos: calendario, resultados y medallería.",
     "roles": [],
     "capacidades": [],
@@ -89,123 +90,12 @@ window.PROYECTOS = [
     }
   },
   {
-    "id": "metodologos-app",
-    "motor": 1,
-    "nombre": "Metodólogos · App",
-    "fase": "Fase 1",
-    "etiqueta": "COC",
-    "descripcion": "App móvil del metodólogo: eventos, deportistas y calificación.",
-    "roles": [],
-    "capacidades": [],
-    "apps": [
-      {
-        "id": "metodologos",
-        "nombre": "Metodólogos",
-        "sdk": "stencil",
-        "mobile": {
-          "inicio": "../../../metodologos/index.html"
-        },
-        "almacen": "naowee.",
-        "pantallas": [
-          {
-            "id": "met-login",
-            "titulo": "Inicio de sesión",
-            "hash": "#/login",
-            "query": {
-              "sesion": "0"
-            }
-          },
-          {
-            "id": "met-eventos",
-            "titulo": "Eventos",
-            "hash": "#/eventos",
-            "query": {
-              "sesion": "1"
-            }
-          },
-          {
-            "id": "met-evento",
-            "titulo": "Detalle de evento",
-            "hash": "#/evento/e1",
-            "query": {
-              "sesion": "1"
-            }
-          },
-          {
-            "id": "met-deportista",
-            "titulo": "Perfil del deportista",
-            "hash": "#/deportista/d1",
-            "query": {
-              "sesion": "1"
-            }
-          },
-          {
-            "id": "met-perfil",
-            "titulo": "Mi perfil",
-            "hash": "#/perfil",
-            "query": {
-              "sesion": "1"
-            }
-          },
-          {
-            "id": "met-notificaciones",
-            "titulo": "Notificaciones",
-            "hash": "#/notificaciones",
-            "query": {
-              "sesion": "1"
-            }
-          }
-        ],
-        "casos": "casos/metodologos.js"
-      }
-    ],
-    "docs": {
-      "fases": [],
-      "historias": "docs/historias.json"
-    },
-    "cambios": {
-      "pendiente": [],
-      "versiones": [
-        {
-          "version": "0.1.0",
-          "fecha": "2026-12-04",
-          "cambios": [
-            {
-              "id": "CH-001",
-              "tipo": "nuevo",
-              "texto": "Demo montada en el marco: app móvil de Metodólogos con 21 casos guiados",
-              "fecha": "2026-12-04"
-            },
-            {
-              "id": "CH-002",
-              "tipo": "nuevo",
-              "texto": "Calificar a cada integrante dentro de la prueba de conjunto; los integrantes heredan las pruebas del equipo",
-              "fecha": "2026-12-04"
-            },
-            {
-              "id": "CH-003",
-              "tipo": "ajuste",
-              "texto": "Pestañas del evento en dos líneas fijas, botón circular en la tarjeta del evento y etiqueta «Internacional»",
-              "fecha": "2026-12-04"
-            },
-            {
-              "id": "CH-004",
-              "tipo": "nuevo",
-              "texto": "La sesión se conserva hasta cerrar sesión",
-              "fecha": "2026-12-04"
-            }
-          ]
-        }
-      ],
-      "repo": "https://github.com/jguzman-naowee/demo-coc-design-landing-platform"
-    }
-  },
-  {
     "id": "plataforma",
     "motor": 1,
     "nombre": "Plataforma",
     "fase": "Fase 1",
     "etiqueta": "COC",
+    "orden": 2,
     "descripcion": "Gestión de eventos, calendario, medallería y deportistas del Ciclo Olímpico.",
     "roles": [
       {
@@ -429,6 +319,119 @@ window.PROYECTOS = [
               "id": "CH-004",
               "tipo": "ajuste",
               "texto": "Imágenes oficiales de eventos y logo Colombia | Eventos en el menú",
+              "fecha": "2026-12-04"
+            }
+          ]
+        }
+      ],
+      "repo": "https://github.com/jguzman-naowee/demo-coc-design-landing-platform"
+    }
+  },
+  {
+    "id": "metodologos-app",
+    "motor": 1,
+    "nombre": "Metodólogos · App",
+    "fase": "Fase 1",
+    "etiqueta": "COC",
+    "orden": 3,
+    "descripcion": "App móvil del metodólogo: eventos, deportistas y calificación.",
+    "roles": [],
+    "capacidades": [],
+    "apps": [
+      {
+        "id": "metodologos",
+        "nombre": "Metodólogos",
+        "sdk": "stencil",
+        "mobile": {
+          "inicio": "../../../metodologos/index.html"
+        },
+        "almacen": "naowee.",
+        "pantallas": [
+          {
+            "id": "met-login",
+            "titulo": "Inicio de sesión",
+            "hash": "#/login",
+            "query": {
+              "sesion": "0"
+            }
+          },
+          {
+            "id": "met-eventos",
+            "titulo": "Eventos",
+            "hash": "#/eventos",
+            "query": {
+              "sesion": "1"
+            }
+          },
+          {
+            "id": "met-evento",
+            "titulo": "Detalle de evento",
+            "hash": "#/evento/e1",
+            "query": {
+              "sesion": "1"
+            }
+          },
+          {
+            "id": "met-deportista",
+            "titulo": "Perfil del deportista",
+            "hash": "#/deportista/d1",
+            "query": {
+              "sesion": "1"
+            }
+          },
+          {
+            "id": "met-perfil",
+            "titulo": "Mi perfil",
+            "hash": "#/perfil",
+            "query": {
+              "sesion": "1"
+            }
+          },
+          {
+            "id": "met-notificaciones",
+            "titulo": "Notificaciones",
+            "hash": "#/notificaciones",
+            "query": {
+              "sesion": "1"
+            }
+          }
+        ],
+        "casos": "casos/metodologos.js"
+      }
+    ],
+    "docs": {
+      "fases": [],
+      "historias": "docs/historias.json"
+    },
+    "cambios": {
+      "pendiente": [],
+      "versiones": [
+        {
+          "version": "0.1.0",
+          "fecha": "2026-12-04",
+          "cambios": [
+            {
+              "id": "CH-001",
+              "tipo": "nuevo",
+              "texto": "Demo montada en el marco: app móvil de Metodólogos con 21 casos guiados",
+              "fecha": "2026-12-04"
+            },
+            {
+              "id": "CH-002",
+              "tipo": "nuevo",
+              "texto": "Calificar a cada integrante dentro de la prueba de conjunto; los integrantes heredan las pruebas del equipo",
+              "fecha": "2026-12-04"
+            },
+            {
+              "id": "CH-003",
+              "tipo": "ajuste",
+              "texto": "Pestañas del evento en dos líneas fijas, botón circular en la tarjeta del evento y etiqueta «Internacional»",
+              "fecha": "2026-12-04"
+            },
+            {
+              "id": "CH-004",
+              "tipo": "nuevo",
+              "texto": "La sesión se conserva hasta cerrar sesión",
               "fecha": "2026-12-04"
             }
           ]

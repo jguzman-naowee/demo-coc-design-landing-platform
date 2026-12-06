@@ -4,6 +4,7 @@
   "nombre": "Metodólogos · App",
   "fase": "Fase 1",
   "etiqueta": "COC",
+  "orden": 3,
   "descripcion": "App móvil del metodólogo: eventos, deportistas y calificación.",
   "roles": [],
   "capacidades": [],
