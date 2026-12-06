@@ -1,10 +1,11 @@
 /* Generado por scripts/registrar.mjs: no editar a mano. */
 window.DEMO = {
   "nombre": "Aplicativos Ciclo Olímpico",
-  "titulo": "Ciclo Olímpico",
+  "titulo": "Aplicativos Ciclo Olímpico",
   "cliente": "Comité Olímpico Colombiano",
   "iniciales": "EC",
-  "sdk": "stencil"
+  "sdk": "stencil",
+  "icono": "../shared/assets/coc_logo.png"
 };
 window.PROYECTOS = [
   {

@@ -2,6 +2,10 @@
 
 Versión en `motor/motor.json`. Patch: arreglo · minor: función nueva · major: cambia el contrato de `proyecto.json` (con migración en `registrar`).
 
+## 1.17.2 · sin publicar
+
+- Demo: con la ventana más baja el teléfono se dibuja más chico, pero las barras tenían medidas fijas y la isla tapaba la hora y los iconos. Ahora la barra de estado, la isla y el indicador de inicio miden en proporción al ancho del teléfono (unidades de contenedor sobre 390 px). Una copia solo necesita `update-motor`.
+
 ## 1.17.1 · sin publicar
 
 - Portada: `proyecto.json → orden` (entero) fija el lugar de cada tarjeta; sin él, el proyecto va después, por nombre de carpeta, como hasta ahora. Opcional y sin cambio de contrato. Viene de una copia que lo había hecho dentro de su motor como 1.17.0; por eso la plantilla salta a 1.17.1, para que esa copia reciba también 1.16.2 y 1.16.3. Qué tiene que hacer una copia: solo `update-motor`, y después `orden` en los `proyecto.json` que quiera ordenar.

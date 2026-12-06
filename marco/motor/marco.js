@@ -143,8 +143,9 @@
   /* Cabecera: nombre del demo y cliente (NwtToolbar). Lo de abajo (proyectos) deriva de él. */
   /* o.antes va antes de la marca (volver) y o.acciones antes del logo de Naowee (Configuraciones). */
   const header = (raiz, medio, tabs, o) =>
-    '<header class="nwt-toolbar top"><div class="nwt-toolbar__content"><div class="nwt-toolbar__body">' + ((o && o.antes) || "") + '<a class="brand" href="' + raiz + 'index.html?todos">' +
-    (DEMO.logo ? '<img class="logo-demo" src="' + raiz + esc(DEMO.logo) + '" alt="' + esc(DEMO.cliente || DEMO.nombre) + '" height="40">'
+    '<header class="nwt-toolbar top' + ((o && o.compacta) ? " top--compacta" : "") + '"><div class="nwt-toolbar__content"><div class="nwt-toolbar__body">' + ((o && o.antes) || "") + '<a class="brand" href="' + raiz + 'index.html?todos" aria-label="' + esc(DEMO.nombre + (DEMO.cliente ? " · " + DEMO.cliente : "")) + '">' +
+    (DEMO.icono ? '<span class="brand-app"><img src="' + raiz + esc(DEMO.icono) + '" alt="" width="30" height="30"></span>'
+      : DEMO.logo ? '<img class="logo-demo" src="' + raiz + esc(DEMO.logo) + '" alt="' + esc(DEMO.cliente || DEMO.nombre) + '" height="40">'
       : '<span class="nwt-avatar" nwt-size="small" nwt-variant="loud"><span class="nwt-avatar__content"><span>' + esc(ini) + "</span></span></span>") +
     '<span class="brand-txt"><span>' + esc(DEMO.nombre) + "</span>" + (DEMO.cliente ? '<span class="cli">' + esc(DEMO.cliente) + "</span>" : "") + "</span></a>" +
     (medio ? divisor(true) + medio : "") + "</div>" +
