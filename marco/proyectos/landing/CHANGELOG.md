@@ -1,6 +1,15 @@
-# Changelog · Landing · Eventos
+# Changelog · Landing
 
 Generado desde `proyecto.json → cambios` con `npm run cambio`; no se edita a mano.
+
+## Sin publicar
+
+### Demo
+
+- `CH-006` **Nuevo**: Cada deporte, prueba, ronda, deportista, delegación, escenario, sede y ciudad tiene su ficha, con migas de pan y listados — Las fichas se enlazan entre sí en los dos sentidos. _(landing)_ · 2026-12-07 · [abrir en la demo](../../../landing/index.html#/eventos/suramericanos-sante-fe-2026/deportistas/giraldo-montoya-juan-jose-co)
+- `CH-005` **Nuevo**: Tres casos guiados: del medallero al deportista, dónde se juega y supuestos a la vista · 2026-12-07
+- `CH-004` **Nuevo**: Los datos que la API aún no trae llevan una marca «Supuesto» con lo que falta, y se pueden ocultar con ?supuestos=0 · 2026-12-07 · [abrir en la demo](../../../landing/index.html#/eventos/suramericanos-sante-fe-2026/deportistas/giraldo-montoya-juan-jose-co)
+- `CH-003` **Ajuste**: Todo nombre en resultados, podios, medallería y deportes lleva a su ficha · 2026-12-07 · [abrir en la demo](../../../landing/index.html#/eventos/suramericanos-sante-fe-2026?tab=medalleria)
 
 ## v0.1.0 · 2026-12-04
 

@@ -56,7 +56,37 @@
     "historias": "docs/historias.json"
   },
   "cambios": {
-    "pendiente": [],
+    "pendiente": [
+      {
+        "id": "CH-003",
+        "tipo": "ajuste",
+        "texto": "Todo nombre en resultados, podios, medallería y deportes lleva a su ficha",
+        "fecha": "2026-12-07",
+        "ver": "../../../landing/index.html#/eventos/suramericanos-sante-fe-2026?tab=medalleria"
+      },
+      {
+        "id": "CH-004",
+        "tipo": "nuevo",
+        "texto": "Los datos que la API aún no trae llevan una marca «Supuesto» con lo que falta, y se pueden ocultar con ?supuestos=0",
+        "fecha": "2026-12-07",
+        "ver": "../../../landing/index.html#/eventos/suramericanos-sante-fe-2026/deportistas/giraldo-montoya-juan-jose-co"
+      },
+      {
+        "id": "CH-005",
+        "tipo": "nuevo",
+        "texto": "Tres casos guiados: del medallero al deportista, dónde se juega y supuestos a la vista",
+        "fecha": "2026-12-07"
+      },
+      {
+        "id": "CH-006",
+        "tipo": "nuevo",
+        "texto": "Cada deporte, prueba, ronda, deportista, delegación, escenario, sede y ciudad tiene su ficha, con migas de pan y listados",
+        "detalle": "Las fichas se enlazan entre sí en los dos sentidos.",
+        "fecha": "2026-12-07",
+        "app": "landing",
+        "ver": "../../../landing/index.html#/eventos/suramericanos-sante-fe-2026/deportistas/giraldo-montoya-juan-jose-co"
+      }
+    ],
     "versiones": [
       {
         "version": "0.1.0",
