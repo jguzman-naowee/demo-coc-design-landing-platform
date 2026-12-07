@@ -58,6 +58,11 @@
     if (q >= 0) new URLSearchParams(h.slice(q + 1)).forEach(function (v, k) { if (v !== '') params[k] = v; });
     var m = path.match(/^\/eventos\/([^/]+)\/?$/);
     if (m) return { view: 'detail', code: decodeURIComponent(m[1]), params: params, path: path };
+    /* Fichas del explorador: /eventos/:code/<tipo>[/:id[/:ronda]] y /ciudades/:slug (fichas/fichas.js). */
+    var mf = path.match(/^\/eventos\/([^/]+)\/(deportes|pruebas|deportistas|delegaciones|escenarios|sedes)(?:\/([^/]+))?(?:\/([^/]+))?\/?$/);
+    if (mf) return { view: 'ficha', tipo: mf[2], code: decodeURIComponent(mf[1]), id: mf[3] ? decodeURIComponent(mf[3]) : '', sub: mf[4] ? decodeURIComponent(mf[4]) : '', params: params, path: path };
+    var mc = path.match(/^\/ciudades\/([^/]+)\/?$/);
+    if (mc) return { view: 'ficha', tipo: 'ciudades', code: '', id: decodeURIComponent(mc[1]), sub: '', params: params, path: path };
     if (path === '/eventos') return { view: 'list', params: params, path: path };
     return { view: 'home', params: params, path: path };
   }
@@ -79,6 +84,9 @@
   var uiStore = {};
   var lastPath = null;
   var lastTab = null;
+  /* Al volver con «atrás» se restaura el scroll de la página a la que se vuelve (el calendario es largo). */
+  var scrolls = {}, lastHash = '', backNav = false;
+  window.addEventListener('popstate', function () { backNav = true; });
 
   /* DC-047: con los tabs ya pegados, al cambiar de pestaña el scroll queda donde empieza su contenido; si aún se ve el hero no se mueve. */
   function alInicio(y) {
@@ -95,10 +103,13 @@
     var r = parseHash();
     var changed = r.path !== lastPath;
     var y = window.scrollY;
-    var out = r.view === 'detail' ? detailView(r) : r.view === 'list' ? listView(r) : homeView(r);
+    var out = r.view === 'detail' ? detailView(r) : r.view === 'ficha' ? fichaView(r) : r.view === 'list' ? listView(r) : homeView(r);
+    if (out.redirect) { location.replace(out.redirect); return; }
+    if (lastHash) scrolls[lastHash] = y;
+    var volver = backNav ? scrolls[location.hash] : null; backNav = false;
     /* Mismo evento: solo cambia el panel; la nav pegada y el header no se reemplazan (DC-092). */
     if (!changed && out.panel && document.getElementById('lp-panel') && document.querySelector('.lp-tabnav')) {
-      var cambio = out.panel(); window.scrollTo({ top: cambio ? alInicio(y) : y, behavior: 'instant' }); lastPath = r.path; return;
+      var cambio = out.panel(); window.scrollTo({ top: cambio ? alInicio(y) : y, behavior: 'instant' }); lastPath = r.path; lastHash = location.hash; return;
     }
     timers.forEach(clearInterval); timers = [];
     document.title = out.title + ' · Ciclo Olímpico';
@@ -106,7 +117,8 @@
     document.body.classList.remove('lp-lock');
     wireChrome();
     if (out.after) out.after();
-    window.scrollTo(0, changed ? 0 : y);
+    window.scrollTo(0, volver != null ? volver : changed ? 0 : y);
+    lastHash = location.hash;
     if (pendingGo) { var t = $(pendingGo); pendingGo = null; if (t) t.scrollIntoView(); }
     lastPath = r.path;
   }
@@ -699,6 +711,7 @@
         '<a class="lp-cta" href="#/eventos">Volver a eventos</a></div></div>' };
     }
     var ev = data.evento, estado = data.estado;
+    if (window.LPX) { window.LPX.code = ev.code; window.LPX.ver = r.params.supuestos !== '0'; } /* los nombres de las pestañas enlazan a sus fichas */
     /* Medallería solo existe si ya hay medallas (un evento Próximo no tiene). */
     var orden = (ORDEN_POR_ESTADO[estado] || ORDEN_TABS).filter(function (t) { return t === 'boletines' ? OLC.boletines(data).length > 0 : (t !== 'medalleria' || data.medallero().length > 0); });
     var tab = orden.indexOf(r.params.tab) >= 0 ? r.params.tab : orden[0];
@@ -706,7 +719,7 @@
     var nav = orden.map(function (t) {
       return '<a href="' + build(r.path, merge(r.params, { tab: t })) + '"' + (t === tab ? ' aria-current="page"' : '') + '>' + (t === 'calendario-resultados' ? etiquetaCalendario(estado) : TABS[t]) + '</a>';
     }).join('');
-    var sedes = ev.sedes || [];
+    var sedes = window.OLCX ? window.OLCX.de(ev.code).sedes() : (ev.sedes || []); /* sedes del índice (en Santa Fe son ilustrativas y van marcadas) */
     /* DC-112: el hero va entre el breadcrumb y la nav, fuera del panel; el contador sube a la fila de badges. */
     var hero =
       '<section class="lp-dhero" aria-label="Encabezado del evento"><div class="lp-ph' + variante(ev.code) + '">' + (HERO_FOTO[ev.code] ? fotoImg(ev.code, true) : '') + '</div>' + (HERO_CREDITO[ev.code] ? '<span class="lp-dhero__credit">' + esc(HERO_CREDITO[ev.code]) + '</span>' : '') +
@@ -715,10 +728,10 @@
       '<h2 class="lp-dhero__title">' + esc(ev.nombre) + '</h2><p>' + esc(limpiarDesc(ev.descripcion)) + '</p></div></div></section>';
     var info =
       '<section class="lp-facts" aria-label="Datos del evento"><div class="lp-wrap"><div class="lp-facts__card"><dl class="lp-dl">' +
-      fact(IC.cal, 'Fecha de inicio', OLC.fechaCorta(ev.inicio)) + fact(IC.cal, 'Fecha final', '<span class="lp-fact__row">' + OLC.fechaCorta(ev.fin) + pill(estado) + '</span>') + fact(IC.pin, 'Lugar', esc(ev.lugar)) +
+      fact(IC.cal, 'Fecha de inicio', OLC.fechaCorta(ev.inicio)) + fact(IC.cal, 'Fecha final', '<span class="lp-fact__row">' + OLC.fechaCorta(ev.fin) + pill(estado) + '</span>') + fact(IC.pin, 'Lugar', window.LPX ? window.LPX.ciudad(ev.lugar) : esc(ev.lugar)) +
       fact(IC.org, 'Organismo', esc(ev.organismo)) + fact(IC.globe, 'Alcance', 'Internacional · ' + data.evento.paises + ' países') +
-      (sedes.length ? '<div class="lp-fact lp-fact--full"><dt>' + IC.pin + 'Sedes <b>' + sedes.length + '</b></dt><dd><ul class="lp-fsedes" aria-label="Sedes del evento">' +
-      sedes.map(function (x) { return '<li class="lp-chip">' + esc(x) + '</li>'; }).join('') + '</ul></dd></div>' : '') + '</dl></div></div></section>';
+      (sedes.length ? '<div class="lp-fact lp-fact--full"><dt>' + IC.pin + 'Sedes <b>' + sedes.length + '</b>' + (window.LPX ? window.LPX.marcaSedes() : '') + '</dt><dd><ul class="lp-fsedes" aria-label="Sedes del evento">' +
+      (window.LPX ? window.LPX.sedes(ev.code) : sedes.map(function (x) { return '<li class="lp-chip">' + esc(x) + '</li>'; }).join('')) + '</ul></dd></div>' : '') + '</dl></div></div></section>';
     var html =
       '<div class="lp-crumb"><div class="lp-wrap"><nav aria-label="Migas de pan"><ol><li><a href="#/eventos" aria-label="Volver a eventos">' + IC.prev + 'Eventos</a></li>' +
       '<li><span class="lp-crumb__sep" aria-hidden="true">/</span><span class="lp-crumb__cur" aria-current="page">' + esc(ev.nombre) + '</span></li></ol></nav></div></div>' +
@@ -773,6 +786,13 @@
       el.setAttribute('data-tab', tab);
       pintar(el);
     } };
+  }
+  /* Ficha de una entidad (deportista, prueba, escenario…): la pinta landing/fichas/fichas.js. */
+  function fichaView(r) {
+    var f = window.Fichas && window.Fichas.view(r);
+    if (!f) return { title: 'Ficha', html: '<div class="lp-wrap" style="padding-block:48px"><div class="lp-wip">Las fichas no están disponibles.</div></div>' };
+    if (f.redirect) return f;
+    return { title: f.title, html: f.html, after: function () { wireTabnav(); f.after(); } };
   }
   /* Ruta de hijos hasta el control enfocado, para devolverle el foco tras repintar el panel. */
   function rutaDe(raiz, n) {

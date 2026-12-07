@@ -10,8 +10,15 @@
   <link href="https://fonts.googleapis.com/css2?family=Mulish:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
   <!-- brand.css / base.css son Tailwind v4 (@theme): no ejecutan como CSS plano.
        Sus valores se copiaron a variables --lp-* en shell.css. -->
+  <!-- Stencil solo para las fichas: tokens (sin las reglas globales de styles.css) + componentes + íconos. -->
+  <link rel="stylesheet" href="fichas/naotech-tokens.css">
+  <link rel="stylesheet" href="../vendor/foundations/dist/components.css">
+  <link rel="stylesheet" href="../vendor/foundations/dist/icons.css">
+  <link rel="stylesheet" href="../shared/datatable.css">
   <link rel="stylesheet" href="shell.css">
   <link rel="stylesheet" href="tabs/tabs.css">
+  <link rel="stylesheet" href="fichas/fichas.css">
+  <script defer src="../vendor/stencil/nwt.bundle.js"></script>
 </head>
 <body>
   <a class="lp-skip" href="#lp-main" data-skip>Ir al contenido</a>
@@ -20,12 +27,16 @@
   <script type="module" src="../shared/awards.js"></script>
   <script src="../shared/real/model.js"></script>
   <script src="../shared/data.js"></script>
+  <script src="../shared/explorador/supuestos.js"></script>
+  <script src="../shared/explorador/indice.js"></script>
+  <script src="../shared/datatable.js"></script>
   <script src="../shared/sport-icons.js"></script>
   <script src="../shared/boletines.js"></script>
   <script src="tabs/calendario-resultados.js"></script>
   <script src="tabs/deportes.js"></script>
   <script src="tabs/medalleria.js"></script>
   <script src="tabs/boletines.js"></script>
+  <script src="fichas/fichas.js"></script>
   <script src="app.js"></script>
 <script src="../shared/embed.js"></script>
 </body>
