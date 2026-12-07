@@ -80,7 +80,7 @@
       h += '</ul></nav>';
 
       /* panel */
-      var hp = '<section class="lp-dp-p" aria-labelledby="lp-dp-h"><div class="lp-dp-ph"><span class="lp-dp-ic lp-dp-ic-l">' + L.sportIcon(sel.codigo) + '</span><div class="lp-dp-t"><h2 id="lp-dp-h">' + esc(sel.nombre) + '</h2>' +
+      var hp = '<section class="lp-dp-p" aria-labelledby="lp-dp-h"><div class="lp-dp-ph"><span class="lp-dp-ic lp-dp-ic-l">' + L.sportIcon(sel.codigo) + '</span><div class="lp-dp-t"><h2 id="lp-dp-h">' + (window.LPX ? window.LPX.dep(sel.codigo, sel.nombre) : esc(sel.nombre)) + '</h2>' +
         '<div class="lp-dp-sum"><b>' + delSel.length + (delSel.length === 1 ? ' prueba' : ' pruebas') + '</b>' + (fSel > delSel.length ? nFases(fSel) : '') + '</div></div>' +
         '<a class="lp-ibtn lp-ibtn-cal" href="' + esc(ctx.href({ tab: 'calendario-resultados', deporte: sel.codigo, sexo: sexo, modal: '' })) + '" aria-label="Ver en Calendario y resultados" title="Ver en Calendario y resultados"><span>Calendario y resultados</span>' + ICO_CAL + '</a>' + (abierto ? '<button type="button" class="lp-dp-mx" data-mclose autofocus aria-label="Cerrar">' + L.svg('x') + '</button>' : '') + '</div>' +
         (abierto ? '<div class="lp-dp-body">' : '') +
@@ -94,7 +94,7 @@
         hp += '<table class="lp-pt"><thead><tr><th scope="col">Prueba</th><th scope="col">Estado</th><th scope="col"><span class="lp-sr">Ver en Calendario y resultados</span></th></tr></thead>';
         pagina.forEach(function (g, i) {
           var conRes = g.vivo || !g.pend; /* DC-190: sin resultados no hay flecha */
-          hp += '<tbody><tr' + (i % 2 || !conRes ? ' class="' + (i % 2 ? 'lp-z' : '') + (conRes ? '' : (i % 2 ? ' ' : '') + 'lp-nogo') + '"' : '') + '><td class="lp-c-pr"><span class="lp-pn lp-pn-id"><span class="lp-pn-bx"><b>' + resaltar(g.nombre) + '</b></span><span class="lp-rr-mt"><span class="lp-pn-tg">' + sexIco(g.sexo, g.sexoNombre) + (buscando ? '<span class="lp-chipd">' + esc(g.deporteNombre) + '</span>' : '') + '</span><span class="lp-fs" title="' + nPruebas(g.fases) + '">' + nPruebas(g.fases) + '</span></span></span></td>' +
+          hp += '<tbody><tr' + (i % 2 || !conRes ? ' class="' + (i % 2 ? 'lp-z' : '') + (conRes ? '' : (i % 2 ? ' ' : '') + 'lp-nogo') + '"' : '') + '><td class="lp-c-pr"><span class="lp-pn lp-pn-id"><span class="lp-pn-bx"><b>' + (window.LPX ? window.LPX.prueba(g.deporte, g.nombre, g.sexo, resaltar(g.nombre)) : resaltar(g.nombre)) + '</b></span><span class="lp-rr-mt"><span class="lp-pn-tg">' + sexIco(g.sexo, g.sexoNombre) + (buscando ? '<span class="lp-chipd">' + esc(g.deporteNombre) + '</span>' : '') + '</span><span class="lp-fs" title="' + nPruebas(g.fases) + '">' + nPruebas(g.fases) + '</span></span></span></td>' +
             '<td class="lp-c-st">' + L.estadoBadge(estG(g), true) + '</td><td class="lp-c-go">' + (conRes ? '<a class="lp-ibtn lp-ibtn-s" href="' + esc(ctx.href({ tab: 'calendario-resultados', dia: g.pend || g.ult, deporte: g.deporte, sexo: g.sexo, prueba: '', modal: '' })) + '" aria-label="Ver resultado de ' + esc(g.nombre) + ' ' + esc(g.sexoNombre) + '" title="Ver resultado">' + L.svg('right', 'lp-i-s') + '</a>' : '') + '</td></tr></tbody>';
         });
         hp += '</table>';
