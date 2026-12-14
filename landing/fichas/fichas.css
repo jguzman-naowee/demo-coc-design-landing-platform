@@ -5,11 +5,15 @@
 .lpx-page { padding-block: 28px 72px; font-family: var(--lp-font); color: var(--lp-ink); }
 .lpx-page nwt-datatable, .lpx-page nwt-stat-card, .lpx-page nwt-empty-state { font-family: var(--lp-font); }
 
-/* Migas con el componente del SDK: hereda el pegado de .lp-crumb */
-.lp-crumb nwt-breadcrumb { display: block; }
+/* Migas del SDK: las reglas .lp-crumb a/li son del markup viejo y cortaban el texto (altura fija + overflow-y hidden). */
+.lp-crumb nwt-breadcrumb { display: block; --naotech-breadcrumb-height: 44px; }
+.lp-crumb .nwt-breadcrumb { overflow: visible; }
 .lp-crumb .nwt-breadcrumb__list { flex-wrap: wrap; row-gap: 0; }
-.lp-crumb .nwt-breadcrumb__item { min-width: 0; }
-.lp-crumb .nwt-breadcrumb__text--active { font-weight: 700; color: var(--lp-ink); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.lp-crumb .nwt-breadcrumb__item { min-width: 0; flex: none; }
+.lp-crumb .nwt-breadcrumb__link { display: inline-flex; align-items: center; min-height: 0; margin: 0; padding: 0; font-size: 16px; color: var(--lp-ink); }
+.lp-crumb .nwt-breadcrumb__link:hover { color: var(--lp-primary); text-decoration: underline; text-underline-offset: 4px; }
+.lp-crumb .nwt-breadcrumb__text { font-size: 16px; }
+.lp-crumb .nwt-breadcrumb__text--active { font-weight: 700; color: var(--lp-ink); }
 
 /* Cabecera */
 .lpx-head { display: flex; gap: 20px; align-items: center; padding-bottom: 20px; }
@@ -38,8 +42,8 @@
 .lpx-mas__n { font-weight: 500; color: var(--lp-muted); }
 
 /* Enlaces entre fichas */
-a.lpx { color: var(--lp-primary); font-weight: 700; text-decoration: none; text-underline-offset: 3px; }
-a.lpx:hover { color: var(--lp-primary-dark); text-decoration: underline; }
+a.lpx { color: var(--lp-ink); font-weight: 700; text-decoration: none; text-underline-offset: 3px; }
+a.lpx:hover { color: var(--lp-primary); text-decoration: underline; }
 a.lpx:focus-visible { outline: 2px solid var(--lp-primary); outline-offset: 2px; border-radius: 3px; }
 a.lpx-del, a.lpx-dep { display: inline-flex; align-items: center; gap: 8px; }
 .lpx-dic { display: inline-flex; width: 20px; height: 20px; color: var(--lp-primary); }
@@ -64,6 +68,15 @@ a.lpx-del, a.lpx-dep { display: inline-flex; align-items: center; gap: 8px; }
 .lpx-in:focus-visible { outline: 2px solid var(--lp-primary); outline-offset: 1px; }
 .lpx-cnt { margin: 0 0 10px; font-size: 14px; color: var(--lp-muted); }
 .lpx-nf { padding: 48px 0; display: grid; gap: 20px; justify-items: center; text-align: center; }
+
+/* Ida y vuelta: enlace al evento en cada ficha, accesos de la ficha del evento y Volver */
+.lpx-kind a.lpx { color: var(--lp-primary); }
+.lpx-page > .lp-volver { margin-bottom: 8px; }
+.lpx-gos { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+.lpx-go { display: inline-flex; align-items: center; min-height: 44px; padding: 0 20px; border: 1px solid var(--lp-primary); border-radius: 999px; background: #fff; color: var(--lp-primary); font: 700 15px var(--lp-font); text-decoration: none; }
+.lpx-go:hover { background: var(--lp-primary-50); }
+.lpx-go:focus-visible { outline: 2px solid var(--lp-primary); outline-offset: 2px; }
+.lp-med-ev { margin: 0 0 12px; font-size: 15px; color: var(--lp-ink-soft); }
 
 @media (max-width: 760px) {
   .lpx-head { flex-direction: column; align-items: flex-start; gap: 14px; }

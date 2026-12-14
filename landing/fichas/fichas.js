@@ -87,9 +87,24 @@
     var id = 'lpx-s' + (++secN);
     return '<section class="lpx-sec" aria-labelledby="' + id + '"><div class="lpx-sec__h"><h2 id="' + id + '">' + esc(titulo) + '</h2>' + (extra || '') + '</div>' + cuerpo + '</section>';
   }
+  /* Toda ficha de un evento nombra y enlaza a su evento (ida y vuelta con la ficha del evento). */
+  function evLink() {
+    var x = LPX.code && idx();
+    return x ? ' · ' + a('#/eventos/' + encodeURIComponent(x.code), esc(x.evento.nombre)) : '';
+  }
+  /* Enlaces al evento: medallería (solo si ya hay medallas) y calendario; `prueba` abre esa ronda. */
+  function medLink(x, txt) {
+    return x.data.medallero().length ? '<a class="lpx-all" href="#/eventos/' + encodeURIComponent(x.code) + '?tab=medalleria">' + esc(txt || 'Ver la medallería del evento') + '</a>' : '';
+  }
+  function calLink(x, rondaIds, txt) {
+    var col = {}; window.OLC.soloColombia(x.data).pruebas.forEach(function (p) { col[p.id] = 1; });
+    var ids = rondaIds ? rondaIds.filter(function (id) { return col[id]; }) : [];
+    if (rondaIds && !ids.length) return '';
+    return '<a class="lpx-all" href="#/eventos/' + encodeURIComponent(x.code) + '?tab=calendario-resultados' + (ids.length ? '&prueba=' + encodeURIComponent(ids[0]) : '') + '">' + esc(txt || 'Ver en Calendario y resultados') + '</a>';
+  }
   function cab(tipo, titulo, o) {
     o = o || {};
-    return '<header class="lpx-head">' + (o.icon ? '<div class="lpx-ic">' + o.icon + '</div>' : '') + '<div class="lpx-hd"><p class="lpx-kind">' + esc(tipo) + '</p>' +
+    return '<header class="lpx-head">' + (o.icon ? '<div class="lpx-ic">' + o.icon + '</div>' : '') + '<div class="lpx-hd"><p class="lpx-kind">' + esc(tipo) + evLink() + '</p>' +
       '<h1 class="lpx-t" id="lpx-h" tabindex="-1">' + titulo + '</h1>' + (o.meta ? '<div class="lpx-meta">' + o.meta + '</div>' : '') + (o.marks ? '<div class="lpx-marks">' + o.marks + '</div>' : '') + '</div></header>';
   }
   function vacio(t, d, accion) {
@@ -147,7 +162,7 @@
       sec('Pruebas', tabla('pruebas', { label: 'Pruebas de ' + d.nombre, cols: [{ title: 'Prueba', size: '3fr' }, { title: 'Rondas', size: '1fr', align: 'end' }, { title: 'Estado', size: '1.4fr' }, { title: 'Escenario', size: '2fr' }], rows: rows, vacio: vacio('Sin pruebas', 'Este deporte aún no tiene pruebas.') }), '');
     if (med.length) {
       body += sec('Medallero del deporte', tabla('med', { label: 'Medallero de ' + d.nombre, n: 10, cols: [{ title: 'Pos.', size: '.6fr' }, { title: 'Delegación', size: '3fr' }, { title: 'Oro', size: '1fr', align: 'end' }, { title: 'Plata', size: '1fr', align: 'end' }, { title: 'Bronce', size: '1fr', align: 'end' }, { title: 'Total', size: '1fr', align: 'end' }],
-        rows: med.map(function (m) { var dl = x.delegacion('pais-' + m.pais.toLowerCase()); return { cells: [String(m.pos), dl ? delLink(dl) : esc(m.paisNombre), String(m.oro), String(m.plata), String(m.bronce), String(m.total)] }; }) }));
+        rows: med.map(function (m) { var dl = x.delegacion('pais-' + m.pais.toLowerCase()); return { cells: [String(m.pos), dl ? delLink(dl) : esc(m.paisNombre), String(m.oro), String(m.plata), String(m.bronce), String(m.total)] }; }) }), medLink(x));
     }
     var deps = d.deportistas.map(x.deportista);
     body += sec('Deportistas', tabla('deps', { label: 'Deportistas de ' + d.nombre, n: 12, cols: [{ title: 'Deportista', size: '3fr' }, { title: 'Delegación', size: '2fr' }],
@@ -174,7 +189,7 @@
       sec('Medallistas', conMedalla.length ? tabla('medallistas', { label: 'Medallistas de ' + p.nombre, cols: [{ title: 'Medalla', size: '1fr' }, { title: 'Participante', size: '3fr' }, { title: 'Marca', size: '1.4fr' }, { title: 'Ronda', size: '1.6fr' }],
         rows: conMedalla.map(function (m) { return { cells: [medalla(m.pp.medalla), refHtml(x, m.pp), esc(m.pp.marca || '—'), a(href('ronda', m.q.id), esc(m.q.ronda))] }; }) })
         : vacio(rs.every(function (q) { return q.estado !== 'Finalizado'; }) ? 'Aún no hay resultados' : 'Sin medallas en esta prueba', rs.every(function (q) { return q.estado !== 'Finalizado'; }) ? 'Se compite el ' + OLC.fechaLarga(rs[0].fecha) + '.' : 'Ninguna de las rondas disputadas entrega medalla.')) +
-      sec('Rondas', tabla('rondas', { label: 'Rondas de ' + p.nombre, cols: [{ title: 'Ronda', size: '2fr' }, { title: 'Fecha', size: '1.2fr' }, { title: 'Hora', size: '1fr' }, { title: 'Escenario', size: '2fr' }, { title: 'Estado', size: '1.4fr' }], rows: rows }), sinHora ? marca('ronda-hora') : '');
+      sec('Rondas', tabla('rondas', { label: 'Rondas de ' + p.nombre, cols: [{ title: 'Ronda', size: '2fr' }, { title: 'Fecha', size: '1.2fr' }, { title: 'Hora', size: '1fr' }, { title: 'Escenario', size: '2fr' }, { title: 'Estado', size: '1.4fr' }], rows: rows }), (sinHora ? marca('ronda-hora') : '') + calLink(x, p.rondas));
     return { title: p.nombre + ' ' + p.sexoNombre, crumb: migas(x, [['Deportes', '#/eventos/' + encodeURIComponent(x.code) + '?tab=deportes'], [d.nombre, href('deporte', d.id)], [p.nombre + ' · ' + p.sexoNombre]]), body: body };
   };
 
@@ -218,7 +233,7 @@
     }
     var otras = p.rondas.filter(function (id) { return id !== q.id; }).map(function (id) { var o = x.ronda(id); return a(href('ronda', id), esc(o.ronda) + ' · ' + esc(OLC.fechaCorta(o.fecha))); });
     var body = cab('Ronda', esc(p.nombre) + ' ' + LPT().sexoTag(p.sexo, p.sexoNombre) + ' · ' + esc(q.ronda), { meta: meta, marks: marcas(q.supuestos) }) +
-      sec('Resultado', cuerpo) + (otras.length ? sec('Otras rondas de esta prueba', chips(otras)) : '');
+      sec('Resultado', cuerpo, calLink(x, [q.id])) + (otras.length ? sec('Otras rondas de esta prueba', chips(otras)) : '');
     return { title: p.nombre + ' · ' + q.ronda, crumb: migas(x, [['Deportes', '#/eventos/' + encodeURIComponent(x.code) + '?tab=deportes'], [d.nombre, href('deporte', d.id)], [p.nombre + ' · ' + p.sexoNombre, href('prueba', p.id)], [q.ronda]]), body: body };
   };
 
@@ -239,7 +254,7 @@
     var ordenF = function (u, v) { return u.fecha.localeCompare(v.fecha); };
     var body = cab('Deportista', esc(p.nombre), { icon: '<nwt-avatar nwt-size="large" nwt-color="blue">' + esc(iniciales(p.nombre)) + '</nwt-avatar>', meta: (dl ? delLink(dl) : '<span>Delegación no registrada</span>') + (deps.length ? ' · ' + deps.map(depLink).join(' · ') : ''), marks: marcas(p.supuestos) }) +
       stats([['Rondas disputadas', String(fin.length)], ['Medallas', String(p.medallas.total), medTxt], ['Mejor puesto', p.mejorPuesto ? p.mejorPuesto + '.º' : '—'], ['Por competir', String(prog.length)]]) +
-      sec('Resultados', fin.length ? tabla('res', { label: 'Resultados de ' + p.nombre, cols: cols, rows: fin.sort(ordenF).map(fila) }) : vacio('Aún sin resultados', 'Esta persona todavía no ha disputado rondas finalizadas.')) +
+      sec('Resultados', fin.length ? tabla('res', { label: 'Resultados de ' + p.nombre, cols: cols, rows: fin.sort(ordenF).map(fila) }) : vacio('Aún sin resultados', 'Esta persona todavía no ha disputado rondas finalizadas.'), calLink(x)) +
       (prog.length ? sec('Por competir', tabla('prog', { label: 'Próximas rondas de ' + p.nombre, cols: cols, rows: prog.sort(ordenF).map(fila) })) : '');
     return { title: p.nombre, crumb: migas(x, [['Deportistas', X.href.deportistas(x.code)], [p.nombre]]), body: body };
   };
@@ -273,9 +288,30 @@
   }
 
   /* Delegación */
+  function banderaGrande(d) {
+    if (d.tipo !== 'pais') return '<span class="lpx-ini lpx-ini--l" aria-hidden="true">' + esc(d.nombre.slice(0, 2).toUpperCase()) + '</span>';
+    var b = OLC.bandera(d.pais, 40);
+    return b ? '<img class="lpx-flag" src="' + esc(b.src) + '" srcset="' + esc(b.srcset) + '" width="64" height="48" alt="" onerror="this.remove()">' : '';
+  }
+  /* Países que el evento declara (data.paises) pero aún sin resultados: no entran al índice, tienen ficha mínima. */
+  function delSinIndice(x) {
+    return (x.data.paises || []).filter(function (p) { return !x.delegacion('pais-' + p.pais.toLowerCase()); })
+      .map(function (p) { return { id: 'pais-' + p.pais.toLowerCase(), nombre: p.paisNombre, tipo: 'pais', pais: p.pais }; });
+  }
+  function delMinima(x, d) {
+    var evs = OLC.eventos().filter(function (e) { var y = X.de(e.code); return y && (y.data.paises || []).some(function (p) { return p.pais === d.pais; }); });
+    var body = cab('Delegación · País', esc(d.nombre), { icon: banderaGrande(d), meta: 'Sin resultados todavía', marks: marca('delegacion-entidad') }) +
+      sec('Eventos donde aparece', chips(evs.map(function (e) { return a('#/eventos/' + encodeURIComponent(e.code), esc(e.nombre)); }))) +
+      sec('Información', vacio('Aún no hay más información', ''));
+    return { title: d.nombre, crumb: migas(x, [['Delegaciones', X.href.delegaciones(x.code)], [d.nombre]]), body: body };
+  }
   V.delegaciones = function (x, r) {
     if (!r.id) return listaDelegaciones(x);
     var d = x.delegacion(r.id);
+    if (!d) {
+      var sin = delSinIndice(x).filter(function (q) { return q.id === r.id; })[0];
+      if (sin) return delMinima(x, sin);
+    }
     if (!d) return noEncontrada('Delegación no encontrada', 'No encontramos esta delegación en ' + x.evento.nombre + '.', X.href.delegaciones(x.code), 'Ver todas las delegaciones');
     var TIPO = { pais: 'País', municipio: 'Municipio', departamento: 'Departamento', independiente: 'Independiente' };
     var porDep = d.tipo === 'pais' ? x.data.medallasDePais(d.pais) : [];
@@ -284,11 +320,11 @@
     var orden = { Oro: 1, Plata: 2, Bronce: 3 };
     destacadas.sort(function (u, v) { return orden[u.q.medalla] - orden[v.q.medalla] || u.q.fecha.localeCompare(v.q.fecha); });
     var deps = d.deportistas.map(x.deportista);
-    var bandera = d.tipo === 'pais' ? (function () { var b = OLC.bandera(d.pais, 40); return b ? '<img class="lpx-flag" src="' + esc(b.src) + '" srcset="' + esc(b.srcset) + '" width="64" height="48" alt="" onerror="this.remove()">' : ''; })() : '<span class="lpx-ini lpx-ini--l" aria-hidden="true">' + esc(d.nombre.slice(0, 2).toUpperCase()) + '</span>';
+    var bandera = banderaGrande(d);
     var body = cab('Delegación · ' + TIPO[d.tipo], esc(d.nombre) + (d.pais === 'CO' ? ' <span class="lp-mtg">Nuestro país</span>' : ''), { icon: bandera, meta: d.pos ? 'Puesto ' + d.pos + ' en el medallero' : 'Sin medallas todavía', marks: marcas(d.supuestos) }) +
       stats([['Oro', String(d.medallas.oro)], ['Plata', String(d.medallas.plata)], ['Bronce', String(d.medallas.bronce)], ['Deportistas', nf(deps.length)]]) +
       sec('Medallas por deporte', porDep.length ? tabla('pordep', { label: 'Medallas de ' + d.nombre + ' por deporte', cols: [{ title: 'Deporte', size: '3fr' }, { title: 'Oro', size: '1fr', align: 'end' }, { title: 'Plata', size: '1fr', align: 'end' }, { title: 'Bronce', size: '1fr', align: 'end' }, { title: 'Total', size: '1fr', align: 'end' }],
-        rows: porDep.map(function (m) { var dp = x.deporte(m.deporte); return { cells: [dp ? depLink(dp) : esc(m.deporteNombre), String(m.oro), String(m.plata), String(m.bronce), String(m.total)] }; }) }) : vacio('Sin medallas por deporte', 'Esta delegación aún no tiene medallas.')) +
+        rows: porDep.map(function (m) { var dp = x.deporte(m.deporte); return { cells: [dp ? depLink(dp) : esc(m.deporteNombre), String(m.oro), String(m.plata), String(m.bronce), String(m.total)] }; }) }) : vacio('Sin medallas por deporte', 'Esta delegación aún no tiene medallas.'), medLink(x)) +
       (destacadas.length ? sec('Resultados destacados', tabla('dest', { label: 'Medallistas de ' + d.nombre, n: 12, cols: [{ title: 'Medalla', size: '1fr' }, { title: 'Deportista', size: '2.4fr' }, { title: 'Prueba', size: '3fr' }, { title: 'Ronda', size: '1.6fr' }],
         rows: destacadas.map(function (m) { var pr = x.prueba(m.q.prueba); return { cells: [medalla(m.q.medalla), a(href('deportista', m.p.id), esc(m.p.nombre)), a(href('prueba', pr.id), esc(pr.nombre)) + ' ' + LPT().sexoTag(pr.sexo, pr.sexoNombre), a(href('ronda', m.q.ronda), esc(x.ronda(m.q.ronda).ronda))] }; }) })) : '') +
       sec('Deportistas', tabla('deps', { label: 'Deportistas de ' + d.nombre, n: 12, cols: [{ title: 'Deportista', size: '3fr' }, { title: 'Deportes', size: '3fr' }],
@@ -299,7 +335,7 @@
   function listaDelegaciones(x) {
     var rows = x.delegaciones().map(function (d) {
       return { cells: [d.pos ? String(d.pos) : '—', delLink(d), String(d.medallas.oro), String(d.medallas.plata), String(d.medallas.bronce), String(d.medallas.total), nf(d.deportistas.length)], href: href('delegacion', d.id) };
-    });
+    }).concat(delSinIndice(x).map(function (d) { return { cells: ['—', delLink(d), '—', '—', '—', '—', '—'], href: href('delegacion', d.id) }; }));
     var body = cab('Listado', 'Delegaciones', { meta: plural(rows.length, 'delegación', 'delegaciones') + ' en ' + esc(x.evento.nombre), marks: marca('delegacion-entidad') + (x.real ? marca('medallero-parcial') : '') }) +
       tabla('dels', { label: 'Delegaciones', n: 100, cols: [{ title: 'Pos.', size: '.6fr' }, { title: 'Delegación', size: '3fr' }, { title: 'Oro', size: '1fr', align: 'end' }, { title: 'Plata', size: '1fr', align: 'end' }, { title: 'Bronce', size: '1fr', align: 'end' }, { title: 'Total', size: '1fr', align: 'end' }, { title: 'Deportistas', size: '1.4fr', align: 'end' }], rows: rows });
     return { title: 'Delegaciones', crumb: migas(x, [['Delegaciones']]), body: body };
@@ -368,9 +404,11 @@
       return { title: v.title, html: wrap(v), after: afterFicha(v) };
     }
   };
+  /* «Volver» regresa a la página de la que se venía (app.js); sin historial previo cae al padre de las migas. */
   function wrap(v) {
+    var c = v.crumb || [], up = c.length > 1 ? c[c.length - 2][1] : '';
     return '<div class="lp-crumb"><div class="lp-wrap"><nwt-breadcrumb id="lpx-bc" aria-label="Migas de pan"></nwt-breadcrumb></div></div>' +
-      '<div class="lp-wrap lpx-page">' + v.body + '</div>';
+      '<div class="lp-wrap lpx-page">' + (up ? '<a class="lp-volver" href="' + esc(up) + '" data-volver>← Volver</a>' : '') + v.body + '</div>';
   }
   function afterFicha(v) {
     return function () {

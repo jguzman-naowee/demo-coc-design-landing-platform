@@ -23,7 +23,8 @@
       var titulo = porDep ? 'Medallería por deporte · ' + depNom : 'Medallería general';
 
       var h = '<div class="lp-tab lp-med"><div class="lp-med-bar"><div class="lp-med-t"><span class="lp-med-ic">' + L.svg('medal') + '</span><h2>' + esc(porDep ? 'Medallería podio · ' + depNom : 'Medallería podio') + '</h2></div>' +
-        (corte ? '<div class="lp-seg lp-seg-txt" role="group" aria-label="Corte del medallero"><button type="button" data-modo="general" aria-pressed="' + !porDep + '">General</button><button type="button" data-modo="deporte" aria-pressed="' + porDep + '">Por deporte</button></div>' : '') + '</div>';
+        (corte ? '<div class="lp-seg lp-seg-txt" role="group" aria-label="Corte del medallero"><button type="button" data-modo="general" aria-pressed="' + !porDep + '">General</button><button type="button" data-modo="deporte" aria-pressed="' + porDep + '">Por deporte</button></div>' : '') + '</div>' +
+        '<p class="lp-med-ev">Evento: <a class="lpx" href="#/eventos/' + encodeURIComponent(ctx.event.code) + '">' + esc(ctx.event.nombre) + '</a></p>';
 
       if (porDep) {
         h += '<div class="lp-fld lp-med-sel"><label for="lp-med-dep">Deporte</label><div class="lp-sel"><select id="lp-med-dep">' +

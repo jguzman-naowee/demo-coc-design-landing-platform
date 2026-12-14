@@ -338,9 +338,9 @@ body.lp-lock { overflow: hidden; }
 .lp-crumb__sep { margin-inline: 4px 8px; color: var(--lp-muted); }
 .lp-crumb__cur { min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font-weight: 700; color: var(--lp-ink); }
 /* DC-112: hero a media altura (200px escritorio / 180px móvil) entre el breadcrumb y la nav. */
-.lp-dhero { position: relative; display: flex; align-items: center; height: 180px; overflow: hidden; background: var(--lp-veil); }
+.lp-dhero { position: relative; display: flex; align-items: center; min-height: 180px; overflow: hidden; background: var(--lp-veil); } /* min-height: con badges en 2 filas el texto ya no se recorta */
 .lp-dhero > .lp-ph { position: absolute; inset: 0; }
-.lp-dhero__in { position: relative; width: 100%; padding-top: 16px; padding-bottom: 16px; }
+.lp-dhero__in { position: relative; width: 100%; padding-top: 16px; padding-bottom: 28px; } /* 28px: libera la línea del crédito de foto */
 .lp-dhero__copy { color: #fff; }
 .lp-dhero__badges { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
 .lp-dhero__title { margin-top: 8px; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; font-size: 22px; font-weight: 900; line-height: 1.12; letter-spacing: -0.02em; }
@@ -350,8 +350,11 @@ body.lp-lock { overflow: hidden; }
 .lp-ctd__w { font-size: 12px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; line-height: 1.2; text-shadow: 0 1px 2px rgb(0 0 0 / .5); }
 .lp-ctd__n { display: inline-flex; align-items: center; justify-content: center; min-width: 28px; min-height: 28px; padding: 2px 8px; background: #232299; border: 1px solid rgb(255 255 255 / .25); border-radius: 6px; color: #fff; font-size: 16px; font-weight: 800; line-height: 1.2; font-variant-numeric: tabular-nums; }
 .lp-dhero p { margin-top: 6px; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; font-size: 14px; line-height: 1.4; color: rgb(255 255 255 / .85); }
-@media (min-width: 640px) { .lp-dhero { height: 200px; } .lp-dhero__title { font-size: 28px; -webkit-line-clamp: 1; } .lp-ctd__w { font-size: 13px; } }
+@media (min-width: 640px) { .lp-dhero { min-height: 200px; } .lp-dhero__title { font-size: 28px; } .lp-ctd__w { font-size: 13px; } }
 @media (min-width: 768px) { .lp-dhero__copy { width: 70%; padding-right: 40px; } }
+/* Velo propio del hero de evento: la regla de .lp-hero no lo alcanza y el texto quedaba sobre el arte y el logo de la foto. */
+.lp-dhero .lp-hero__veil { background: linear-gradient(to bottom, rgb(10 10 10 / .88), rgb(10 10 10 / .94)); }
+@media (min-width: 768px) { .lp-dhero .lp-hero__veil { background: linear-gradient(to right, rgb(10 10 10 / .94) 0, rgb(10 10 10 / .9) 62%, rgb(10 10 10 / .4) 88%, transparent 100%); } }
 .lp-dhero .lp-ph__tag { display: none; }
 
 .lp-facts { position: relative; padding-top: 32px; padding-bottom: 32px; scroll-margin-top: 180px; }

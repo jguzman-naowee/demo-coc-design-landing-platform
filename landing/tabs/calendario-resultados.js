@@ -291,7 +291,7 @@
       de.style.overflow = ''; document.body.style.paddingRight = pad;
       if (dlg.open) dlg.close();
       dlg.remove();
-      if (limpiaUrl && ctx.params.prueba) history.replaceState(null, '', ctx.href({ prueba: '' }));
+      if (limpiaUrl && ctx.params.prueba) history.replaceState(history.state, '', ctx.href({ prueba: '' }));
       if (foco !== false && opener && opener.isConnected) opener.focus({ preventScroll: true });
     }
     function alHash() { cerrar(false); }
@@ -354,7 +354,7 @@
       var P2 = P1.filter(function (p) { return !ui.prueba || p.nombre === ui.prueba; });
       var sexosOp = ['F', 'M', 'X'].filter(function (k) { return P2.some(function (p) { return p.sexo === k; }); });
       var sexo = sexosOp.length > 1 && sexosOp.indexOf(pr.sexo) >= 0 ? pr.sexo : '';
-      if (pr.sexo && !sexo) { try { history.replaceState(null, '', ctx.href({ sexo: '' })); } catch (e) { /* sin historial: queda el param, la vista ya lo ignora */ } }
+      if (pr.sexo && !sexo) { try { history.replaceState(history.state, '', ctx.href({ sexo: '' })); } catch (e) { /* sin historial: queda el param, la vista ya lo ignora */ } }
       var P3 = P2.filter(function (p) { return !sexo || p.sexo === sexo; });
       var rondas = uniq(P3, function (p) { return p.ronda; });
       if (rondas.length < 2 || rondas.indexOf(ui.ronda) < 0) ui.ronda = '';

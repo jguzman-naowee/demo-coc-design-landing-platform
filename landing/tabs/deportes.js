@@ -132,7 +132,7 @@
       el.querySelectorAll('[data-clear]').forEach(function (b) { b.addEventListener('click', function () { ui.q = ''; again('lp-q', 0); }); });
 
       /* DC-197: modal, controles de deporte vecino y adaptación al ancho del contenedor */
-      var cambiar = function (patch) { history.replaceState(null, '', ctx.href(patch)); ctx.go({}); };
+      var cambiar = function (patch) { history.replaceState(history.state, '', ctx.href(patch)); ctx.go({}); };
       el.querySelectorAll('[data-dep]').forEach(function (b) { b.addEventListener('click', function () { ui.fresh = true; ctx.go({ deporte: b.getAttribute('data-dep'), modal: '1' }); }); });
       el.querySelectorAll('[data-vec]').forEach(function (b) { b.addEventListener('click', function () { ui.foc = '[data-k="' + b.getAttribute('data-k') + '"]'; cambiar({ deporte: b.getAttribute('data-vec'), modal: '1' }); }); });
       var dlg = el.querySelector('dialog.lp-dp-m');
@@ -159,7 +159,7 @@
           if (!el.isConnected || !el.querySelector('.lp-dep')) { el.__dpRO.disconnect(); el.__dpRO = null; return; }
           var ahora = esCompacto();
           if (ahora === el.__dpC) return;
-          if (!ahora && c.params.modal === '1') { history.replaceState(null, '', c.href({ modal: '' })); c.go({}); } else window.Tabs['deportes'].render(el, c);
+          if (!ahora && c.params.modal === '1') { history.replaceState(history.state, '', c.href({ modal: '' })); c.go({}); } else window.Tabs['deportes'].render(el, c);
         });
         el.__dpRO.observe(el);
       }
