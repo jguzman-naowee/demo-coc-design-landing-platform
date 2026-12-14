@@ -92,7 +92,7 @@
       "nombre": "Metodólogos",
       "sdk": "stencil",
       "web": {
-        "inicio": "../../../metodologos/web.html",
+        "inicio": "../../../metodologos/web.html?sesion=1#/eventos",
         "roles": [
           "metodologo"
         ],
@@ -173,7 +173,283 @@
     "historias": "docs/historias.json"
   },
   "cambios": {
-    "pendiente": [],
+    "pendiente": [
+      {
+        "id": "CH-008",
+        "tipo": "ajuste",
+        "texto": "La pestaña «Potencial» del dashboard pasa a llamarse «Efectividad» y ordena los deportes de mayor a menor efectividad",
+        "fecha": "2026-12-07"
+      },
+      {
+        "id": "CH-009",
+        "tipo": "nuevo",
+        "texto": "El gráfico de dispersión del dashboard tiene el filtro «Solo deportes con priorizados»",
+        "fecha": "2026-12-07"
+      },
+      {
+        "id": "CH-010",
+        "tipo": "ajuste",
+        "texto": "Género y Deportistas se unen en una sola pestaña del dashboard: «Deportistas y género»",
+        "fecha": "2026-12-07"
+      },
+      {
+        "id": "CH-011",
+        "tipo": "nuevo",
+        "texto": "Medallería: consulta de medallas por deportista, deporte, modalidad y prueba, con el evento, la etiqueta Olímpico y el detalle de cada medalla",
+        "fecha": "2026-12-07"
+      },
+      {
+        "id": "CH-012",
+        "tipo": "nuevo",
+        "texto": "Asignaciones: el Comité asigna deportes a metodólogos, en general o por evento, con resumen e historial",
+        "fecha": "2026-12-07"
+      },
+      {
+        "id": "CH-013",
+        "tipo": "nuevo",
+        "texto": "Clasificación del ciclo olímpico (priorizado y estratégico) y etiqueta Olímpico: el metodólogo marca desde el perfil y se ve y se filtra en los listados",
+        "fecha": "2026-12-07",
+        "app": "metodologos"
+      },
+      {
+        "id": "CH-014",
+        "tipo": "nuevo",
+        "texto": "Perfil del deportista con trayectoria en línea de tiempo y bloque de evaluaciones ligadas a evento, prueba y fecha",
+        "fecha": "2026-12-07",
+        "app": "metodologos"
+      },
+      {
+        "id": "CH-015",
+        "tipo": "nuevo",
+        "texto": "Mis asignaciones y filtro «Mis deportes» en el detalle del evento",
+        "fecha": "2026-12-07",
+        "app": "metodologos"
+      },
+      {
+        "id": "CH-016",
+        "tipo": "ajuste",
+        "texto": "Asignaciones: el rol Admin ahora la ve en modo consulta, sin editar; un indicador en app.js abre la edición si lo piden",
+        "fecha": "2026-12-09",
+        "app": "plataforma"
+      },
+      {
+        "id": "CH-017",
+        "tipo": "nuevo",
+        "texto": "Seguimiento de evaluaciones: el Comité y el Admin ven por metodólogo cuántas evaluaciones tienen asignadas, hechas y pendientes, con filtro por evento y deporte",
+        "fecha": "2026-12-09",
+        "app": "plataforma"
+      },
+      {
+        "id": "CH-018",
+        "tipo": "nuevo",
+        "texto": "El Comité ve la clasificación del ciclo (Priorizado o Estratégico) de cada deportista en la nómina, en Medallería y en los resultados, y puede filtrar por ella",
+        "fecha": "2026-12-09",
+        "app": "plataforma"
+      },
+      {
+        "id": "CH-019",
+        "tipo": "nuevo",
+        "texto": "Selector «Olímpico / No olímpico / Todos» en Deportes, Nominal y Medallería",
+        "fecha": "2026-12-09",
+        "app": "plataforma"
+      },
+      {
+        "id": "CH-020",
+        "tipo": "ajuste",
+        "texto": "La etiqueta «Olímpico» de Medallería y el nuevo selector usan el mismo criterio",
+        "fecha": "2026-12-09",
+        "app": "plataforma"
+      },
+      {
+        "id": "CH-021",
+        "tipo": "nuevo",
+        "texto": "El dashboard abre con «Periodo y eventos» en dos pasos: atajos por año, rango y lista de eventos con casillas",
+        "fecha": "2026-12-09",
+        "app": "plataforma"
+      },
+      {
+        "id": "CH-022",
+        "tipo": "nuevo",
+        "texto": "Cada gráfica del dashboard tiene debajo un texto visible que explica qué se ve y cómo se calcula",
+        "fecha": "2026-12-09",
+        "app": "plataforma"
+      },
+      {
+        "id": "CH-023",
+        "tipo": "nuevo",
+        "texto": "Filtros «Olímpico / No olímpico» y de género en Deportes, Efectividad y Deportistas y género",
+        "fecha": "2026-12-09",
+        "app": "plataforma"
+      },
+      {
+        "id": "CH-024",
+        "tipo": "nuevo",
+        "texto": "Pestaña «Olímpico 2028» con aviso de pendiente del levantamiento de requerimientos",
+        "fecha": "2026-12-09",
+        "app": "plataforma"
+      },
+      {
+        "id": "CH-025",
+        "tipo": "ajuste",
+        "texto": "«Solo deportes con priorizados» pasa a la barra de filtros de Efectividad",
+        "fecha": "2026-12-09",
+        "app": "plataforma"
+      },
+      {
+        "id": "CH-026",
+        "tipo": "nuevo",
+        "texto": "Eventos: botón «Nuevo chequeo» y chequeos con etiqueta «No oficial» en tarjetas y tabla",
+        "fecha": "2026-12-09",
+        "app": "metodologos"
+      },
+      {
+        "id": "CH-027",
+        "tipo": "nuevo",
+        "texto": "Formulario de chequeo o competencia no oficial, con deportistas de «Mis deportes», y detalle de chequeo con registro de resultados no oficiales",
+        "fecha": "2026-12-09",
+        "app": "metodologos"
+      },
+      {
+        "id": "CH-028",
+        "tipo": "nuevo",
+        "texto": "Enfrentamientos con marcador y ganador también en el detalle de evento de la web",
+        "fecha": "2026-12-09",
+        "app": "metodologos"
+      },
+      {
+        "id": "CH-029",
+        "tipo": "nuevo",
+        "texto": "Deportistas y género: edad promedio por deporte con el promedio general y la reserva joven marcada (edades de muestra)",
+        "fecha": "2026-12-09",
+        "app": "plataforma"
+      },
+      {
+        "id": "CH-030",
+        "tipo": "nuevo",
+        "texto": "Efectividad: columna de edad promedio por deporte",
+        "fecha": "2026-12-09",
+        "app": "plataforma"
+      },
+      {
+        "id": "CH-031",
+        "tipo": "nuevo",
+        "texto": "Deportes: vista «Comparar» con evento contra evento, deporte contra deporte y Colombia contra otros países",
+        "fecha": "2026-12-09",
+        "app": "plataforma"
+      },
+      {
+        "id": "CH-032",
+        "tipo": "nuevo",
+        "texto": "Deportistas del dashboard: clasificación junto al nombre y filtro por clasificación (Comité y Admin)",
+        "fecha": "2026-12-09",
+        "app": "plataforma"
+      },
+      {
+        "id": "CH-033",
+        "tipo": "nuevo",
+        "texto": "Deportistas recurrentes: cada nombre lleva a sus resultados en el evento",
+        "fecha": "2026-12-09",
+        "app": "plataforma"
+      },
+      {
+        "id": "CH-034",
+        "tipo": "ajuste",
+        "texto": "Etiqueta del deporte (Prioritario, Estratégico, En desarrollo) junto al nombre en el mapa de calor y las tablas",
+        "fecha": "2026-12-09",
+        "app": "plataforma"
+      },
+      {
+        "id": "CH-035",
+        "tipo": "nuevo",
+        "texto": "El listado de eventos suma el selector Olímpico / No olímpico / Todos (regla provisional: más de la mitad de los deportes son olímpicos)",
+        "fecha": "2026-12-09",
+        "app": "plataforma"
+      },
+      {
+        "id": "CH-036",
+        "tipo": "nuevo",
+        "texto": "Etiqueta provisional del deporte (Prioritario, Estratégico, En desarrollo) en Deportes, Nominal, Medallería y Asignaciones",
+        "fecha": "2026-12-09",
+        "app": "plataforma"
+      },
+      {
+        "id": "CH-037",
+        "tipo": "nuevo",
+        "texto": "Perfiles de deporte y de delegación dentro de la plataforma, enlazados desde las listas",
+        "fecha": "2026-12-09",
+        "app": "plataforma"
+      },
+      {
+        "id": "CH-038",
+        "tipo": "ajuste",
+        "texto": "El Admin también ve la clasificación del ciclo, en modo consulta",
+        "fecha": "2026-12-09",
+        "app": "plataforma"
+      },
+      {
+        "id": "CH-039",
+        "tipo": "nuevo",
+        "texto": "De la nómina a los resultados de un deportista, y del resultado a su fila en Nominal",
+        "fecha": "2026-12-09",
+        "app": "plataforma"
+      },
+      {
+        "id": "CH-040",
+        "tipo": "nuevo",
+        "texto": "Nominal suma el filtro por prueba",
+        "fecha": "2026-12-09",
+        "app": "plataforma"
+      },
+      {
+        "id": "CH-041",
+        "tipo": "nuevo",
+        "texto": "Calendario y resultados muestra lo registrado desde la app (muestra) y Seguimiento lo suma a las evaluaciones hechas",
+        "fecha": "2026-12-09",
+        "app": "plataforma"
+      },
+      {
+        "id": "CH-042",
+        "tipo": "nuevo",
+        "texto": "Perfil del deportista: datos generales (identificación, contacto, documentos y complementaria) y foto de muestra en el avatar",
+        "fecha": "2026-12-09",
+        "app": "metodologos"
+      },
+      {
+        "id": "CH-043",
+        "tipo": "nuevo",
+        "texto": "Perfil del deportista: pestaña «Progresión» con gráfica de línea (oficial sólida, no oficial punteada), referencias y comparación con otro deportista",
+        "fecha": "2026-12-09",
+        "app": "metodologos"
+      },
+      {
+        "id": "CH-044",
+        "tipo": "nuevo",
+        "texto": "Perfil del deportista: «Registrar resultado» en modal; la marca aparece en Progresión",
+        "fecha": "2026-12-09",
+        "app": "metodologos"
+      },
+      {
+        "id": "CH-045",
+        "tipo": "nuevo",
+        "texto": "Menú: «Trayectoria», tablero con filtros de evento, deporte, modalidad y prueba, tendencia del grupo y detalle por deportista",
+        "fecha": "2026-12-09",
+        "app": "metodologos"
+      },
+      {
+        "id": "CH-046",
+        "tipo": "ajuste",
+        "texto": "Dashboard general: el CSS del panel de filtros, leyendas y comparador usa tokens --naotech-* en vez de colores y medidas sueltas",
+        "fecha": "2026-12-09",
+        "app": "plataforma"
+      },
+      {
+        "id": "CH-047",
+        "tipo": "ajuste",
+        "texto": "Dashboard general: «Medallistas recurrentes» y las tres vistas de «Comparar» pasan a nwt-datatable, y los badges de constancia a nwt-badge",
+        "fecha": "2026-12-09",
+        "app": "plataforma"
+      }
+    ],
     "versiones": [
       {
         "version": "0.2.0",

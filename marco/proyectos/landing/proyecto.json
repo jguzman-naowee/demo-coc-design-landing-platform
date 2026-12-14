@@ -97,6 +97,48 @@
         "commits": [
           "494060b"
         ]
+      },
+      {
+        "id": "CH-007",
+        "tipo": "arreglo",
+        "texto": "El texto de los banners principales ya no se encima con el arte ni con el logo de la foto",
+        "fecha": "2026-12-09"
+      },
+      {
+        "id": "CH-008",
+        "tipo": "arreglo",
+        "texto": "Los eventos sin foto propia muestran el degradado de marca en el banner, sin el rótulo «EVENTOS» horneado en la imagen",
+        "fecha": "2026-12-09"
+      },
+      {
+        "id": "CH-009",
+        "tipo": "ajuste",
+        "texto": "El banner de cada evento crece según su contenido y deja de recortar títulos y etiquetas largos",
+        "fecha": "2026-12-09"
+      },
+      {
+        "id": "CH-010",
+        "tipo": "nuevo",
+        "texto": "Toda delegación declarada por un evento tiene ficha; las 11 sin resultados muestran una ficha mínima con sus eventos y «Aún no hay más información»",
+        "fecha": "2026-12-09"
+      },
+      {
+        "id": "CH-011",
+        "tipo": "nuevo",
+        "texto": "La ficha del evento enlaza a su medallería, delegaciones y deportistas, y la medallería y toda ficha enlazan de vuelta al evento",
+        "fecha": "2026-12-09"
+      },
+      {
+        "id": "CH-012",
+        "tipo": "nuevo",
+        "texto": "Las fichas de deportista, prueba y ronda enlazan a su ronda en Calendario y resultados",
+        "fecha": "2026-12-09"
+      },
+      {
+        "id": "CH-013",
+        "tipo": "arreglo",
+        "texto": "«Volver» regresa a la página de la que se venía y el scroll se restaura solo con atrás o adelante, no con un clic nuevo",
+        "fecha": "2026-12-09"
       }
     ],
     "versiones": [
