@@ -60,7 +60,7 @@
   /* Solo esta región se repinta al filtrar, así el campo de búsqueda conserva el foco. */
   function resultados(rows, t, tp) {
     var f = filtrar(rows, t), list = ordenar(f.vis, t), total = list.length, pages = Math.max(1, Math.ceil(total / PS)), page = Math.min(Math.max(1, t.page), pages), vis = list.slice((page - 1) * PS, page * PS);
-    t.page = page;
+    t.page = page; t.pages = pages;
     if (tp === 'futuro' && t.sortK === 'res') t.sortK = 'fecha';
     if (tp === 'futuro' && t.chip === 'med') t.chip = 'todas';
     var fut = tp === 'futuro', w = fut ? ['3.2fr', '3.4fr', '1.8fr', '1.6fr'] : ['2.7fr', '2.9fr', '1.5fr', '1.4fr', '1.5fr'];
@@ -78,7 +78,7 @@
       label: plural(total, 'participación', 'participaciones') + ', ordenadas por ' + COLS[t.sortK].toLowerCase(),
       empty: C.vacio('Sin resultados', 'Ninguna participación coincide con la búsqueda o los filtros.')
     });
-    var pie = total && pages > 1 ? '<nav class="nw-pager" aria-label="Paginación"><button type="button" data-tk="pg-prev" data-in-page="-1" aria-label="Página anterior"' + (page <= 1 ? ' disabled' : '') + '><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M12 5l-5 5 5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><span>Página <b>' + page + '</b> de ' + pages + '</span><button type="button" data-tk="pg-next" data-in-page="1" aria-label="Página siguiente"' + (page >= pages ? ' disabled' : '') + '><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M8 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></nav>' : '';
+    var pie = total && pages > 1 ? NwsPager.html() : '';
     return tabla + pie;
   }
 
@@ -139,7 +139,7 @@
     }
     function wire() {
       res.querySelectorAll('[data-in-sort]').forEach(function (b) { b.addEventListener('click', function () { var k = b.getAttribute('data-in-sort'); t.sortD = t.sortK === k && t.sortD === 'asc' ? 'desc' : 'asc'; t.sortK = k; t.page = 1; pintar(b.getAttribute('data-tk')); }); });
-      res.querySelectorAll('[data-in-page]').forEach(function (b) { b.addEventListener('click', function () { t.page += +b.getAttribute('data-in-page'); pintar(b.getAttribute('data-tk')); }); });
+      NwsPager.wire(res, t.page, t.pages, function (n) { t.page = n; pintar(); });
     }
     sec.querySelector('[data-in-q]').addEventListener('input', function (e) { t.q = e.target.value; t.page = 1; pintar(); });
     sec.querySelectorAll('[data-in-f]').forEach(function (s) {

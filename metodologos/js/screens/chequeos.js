@@ -28,7 +28,7 @@
   /* Estado de la tarjeta según la fecha frente al «hoy» de la demo */
   const estadoDe = (c) => (c.fecha < hoy() ? "finalizado" : c.fecha === hoy() ? "enCurso" : "proximo");
   window.Chequeos = {
-    lista,
+    lista, abrirNuevo: () => abrirNuevo(),
     /* Contrato de shared/eventos para el listado de Eventos; el id lleva prefijo para no chocar con e1…e5 */
     comoEvento: (c) => window.EventosUnificados.evento({
       id: "chq-" + c.id, nombre: c.nombre, estado: estadoDe(c), inicio: c.fecha, fin: c.fecha, hoy: hoy(), lugar: c.lugar || null,
@@ -38,39 +38,35 @@
 
   const cab = (titulo) => '<div class="chq-cab"><a class="backlink" href="#/eventos" data-act="volver" data-testid="chequeo-volver" aria-label="Volver a eventos">' + Ui.icon("m-chevron_left", { size: 32, color: "var(--orange-700)" }) + "</a>" +
     '<h1 class="t-h1" tabindex="-1">' + esc(titulo) + "</h1></div>";
-  const avisoMuestra = () => '<nwt-alert class="chq-aviso" visible closable="false" nwt-theme="informative" nwt-variant="mute" data-testid="chequeo-aviso">Muestra, no pasa a producción. Los chequeos y competencias no oficiales no entran a medallería ni al dashboard.</nwt-alert>';
+  const avisoMuestra = () => Ui.alertaMute("informative", "Muestra, no pasa a producción. Los chequeos y competencias no oficiales no entran a medallería ni al dashboard.", "chequeo-aviso").replace('nwt-variant="mute"', 'nwt-variant="quiet"');
   const volver = (root) => Ui.on(root, "click", "[data-act=volver]", (e) => { e.preventDefault(); Router.back("/eventos"); });
   const confirmarTrasNavegar = (titulo, msg) => { const mostrar = () => { window.removeEventListener("hashchange", mostrar); setTimeout(() => Ui.toast(msg, "success", 6000, titulo), 30); }; window.addEventListener("hashchange", mostrar); };
 
-  /* ── Nuevo chequeo ── */
-  Router.add("/chequeo/nuevo", {
-    render() {
-      return Ui.page({
-        nav: "eventos", testid: "pantalla-chequeo-nuevo", scroll: true,
-        body: '<div class="chq">' + cab("Nuevo chequeo") +
+  /* ── Nuevo chequeo ──
+     El formulario sirve en dos sitios: como pop up desde el botón de Eventos (web) y como página en #/chequeo/nuevo (enlace directo y app móvil). */
+  const cuerpoNuevo = () =>
           '<p class="chq-lead">Registra un chequeo o una competencia no oficial con tus deportistas. Aparecerá en Eventos con la etiqueta «No oficial».</p>' + avisoMuestra() +
           '<form class="chq-form" novalidate data-testid="chequeo-form">' +
             '<div data-slot="resumen"></div>' +
+            '<h2 class="chq-sec">Datos del chequeo</h2>' +
             '<nwt-radio-group class="chq-f" nwt-direction="horizontal" label="Tipo" data-f="tipo" data-testid="chequeo-tipo"></nwt-radio-group>' +
-            '<nwt-text-field class="chq-f" label="Nombre" required nwt-size="large" placeholder="Ej. Chequeo de gimnasia, semana 3" data-f="nombre" data-testid="chequeo-nombre"></nwt-text-field>' +
-            '<nwt-date-field class="chq-f" label="Fecha" required data-f="fecha" data-testid="chequeo-fecha"></nwt-date-field>' +
+            '<div class="chq-par"><nwt-text-field class="chq-f" label="Nombre" required nwt-size="large" placeholder="Ej. Chequeo de gimnasia, semana 3" data-f="nombre" data-testid="chequeo-nombre"></nwt-text-field>' +
+            '<nwt-date-field class="chq-f" label="Fecha" required data-f="fecha" data-testid="chequeo-fecha"></nwt-date-field></div>' +
             '<div class="chq-alcance"><nwt-tag-group nwt-size="medium" aria-label="Deportes a mostrar" data-testid="chequeo-alcance"></nwt-tag-group></div>' +
-            '<nwt-select class="chq-f" label="Deporte" required nwt-size="large" data-f="deporte" data-testid="chequeo-deporte"></nwt-select>' +
-            '<section class="chq-deps" aria-labelledby="chq-deps-t"><div class="chq-deps-cab"><h2 class="co-tit" id="chq-deps-t">Deportistas</h2><nwt-button nwt-variant="quiet" nwt-size="small" data-act="todos" data-testid="chequeo-elegir-todos">Elegir todos</nwt-button></div>' +
+            '<div class="chq-par"><nwt-select class="chq-f" label="Deporte" required nwt-size="large" data-f="deporte" data-testid="chequeo-deporte"></nwt-select>' +
+            '<nwt-text-field class="chq-f" label="Lugar" nwt-size="large" placeholder="Ej. Coliseo Cubierto" data-f="lugar" data-testid="chequeo-lugar"></nwt-text-field></div>' +
+            '<section class="chq-deps" aria-labelledby="chq-deps-t"><div class="chq-deps-cab"><h2 class="chq-sec" id="chq-deps-t">Deportistas</h2><nwt-button nwt-variant="quiet" nwt-size="small" data-act="todos" data-testid="chequeo-elegir-todos">Elegir todos</nwt-button></div>' +
               '<div data-slot="deps" data-testid="chequeo-deportistas"></div></section>' +
-            '<nwt-text-field class="chq-f" label="Lugar" nwt-size="large" placeholder="Ej. Coliseo Cubierto" data-f="lugar" data-testid="chequeo-lugar"></nwt-text-field>' +
-            '<nwt-text-area class="chq-f" label="Observaciones" rows="4" nwt-size="large" data-f="observaciones" data-testid="chequeo-observaciones"></nwt-text-area>' +
-            '<div class="chq-acciones"><nwt-button nwt-variant="quiet" data-act="cancelar" data-testid="chequeo-cancelar">Cancelar</nwt-button><nwt-button data-act="guardar" data-testid="chequeo-guardar">Guardar chequeo</nwt-button></div>' +
-          "</form></div>",
-      });
-    },
-    mount(root) {
+            '<h2 class="chq-sec">Notas</h2>' +
+            '<nwt-text-area class="chq-f" label="Observaciones" rows="3" nwt-size="large" data-f="observaciones" data-testid="chequeo-observaciones"></nwt-text-area>' +
+            '<div class="chq-acciones"><nwt-button nwt-variant="mute" data-act="cancelar" data-testid="chequeo-cancelar">Cancelar</nwt-button><nwt-button data-act="guardar" data-testid="chequeo-guardar">Guardar chequeo</nwt-button></div>' +
+          "</form>";
+  const montarNuevo = (root, op) => {
       const s = { tipo: "chequeo", nombre: "", fecha: deIso(hoy()), deporte: null, ids: new Set(), lugar: "", observaciones: "" };
       let soloMis = !!Data.alcance.mis, intento = false;
       const $ = (f) => root.querySelector('[data-f="' + f + '"]'), slot = (n) => root.querySelector('[data-slot="' + n + '"]');
       const alcance = root.querySelector(".chq-alcance nwt-tag-group");
-      volver(root);
-      Ui.on(root, "click", "[data-act=cancelar]", () => Router.back("/eventos"));
+      Ui.on(root, "click", "[data-act=cancelar]", () => op.cancelar());
 
       const ponerError = (el, malo, txt) => { el.error = !!malo; el.message = malo ? { description: txt } : undefined; };
       const validar = () => {
@@ -109,10 +105,29 @@
         intento = true;
         if (!validar()) return;
         const c = R().agregarChequeo({ nombre: s.nombre.trim(), tipo: s.tipo, fecha: iso(s.fecha), deporte: s.deporte, deportistas: [...s.ids], lugar: s.lugar.trim(), observaciones: s.observaciones.trim(), metodologo: Data.usuario.name });
-        confirmarTrasNavegar("Chequeo registrado", "«" + c.nombre + "» quedó en Eventos como no oficial. No entra a medallería ni al dashboard.");
-        Router.go("/eventos");
+        op.guardado(c);
       });
       pintarDeportes();
+  };
+  const guardadoNuevo = (c) => { confirmarTrasNavegar("Chequeo registrado", "«" + c.nombre + "» quedó en Eventos como no oficial. No entra a medallería ni al dashboard."); Router.go("/eventos"); };
+  Router.add("/chequeo/nuevo", {
+    render() {
+      return Ui.page({
+        nav: "eventos", testid: "pantalla-chequeo-nuevo", scroll: true,
+        body: '<div class="chq">' + cab("Nuevo chequeo") + cuerpoNuevo() + "</div>",
+      });
+    },
+    mount(root) {
+      volver(root);
+      montarNuevo(root, { cancelar: () => Router.back("/eventos"), guardado: guardadoNuevo });
+    },
+  });
+  /* Pop up (NwtModal en web, hoja en móvil): al guardar se cierra y el listado de Eventos se repinta con el chequeo nuevo */
+  const abrirNuevo = () => Ui.openSheet({
+    title: "Nuevo chequeo",
+    body: '<div class="chq chq-modal">' + cuerpoNuevo() + "</div>",
+    onMount(el, close) {
+      montarNuevo(el, { cancelar: close, guardado: (c) => { close(); Router.refresh(); setTimeout(() => Ui.toast("«" + c.nombre + "» quedó en Eventos como no oficial. No entra a medallería ni al dashboard.", "success", 6000, "Chequeo registrado"), 60); } });
     },
   });
 

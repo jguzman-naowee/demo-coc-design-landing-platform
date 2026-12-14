@@ -13,4 +13,4 @@
 .seg__n { font-variant-numeric: tabular-nums; font-weight: 600; }
 .seg__cum { display: inline-flex; align-items: center; gap: var(--naotech-sizing-8); min-width: 9rem; }
 .seg__cum nwt-progress-bar { flex: 1 1 5rem; min-width: 4rem; }
-.seg__pag { display: flex; justify-content: center; margin-top: var(--naotech-sizing-12); }
+.seg__pag { display: flex; justify-content: flex-end; margin-top: var(--naotech-sizing-12); }

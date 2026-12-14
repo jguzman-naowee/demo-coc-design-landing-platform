@@ -6,11 +6,13 @@
 .perf__flag { border-radius: var(--naotech-sizing-2); }
 .perf__chips { display: flex; flex-wrap: wrap; align-items: center; gap: var(--naotech-sizing-8); }
 .perf__chips:empty { display: none; }
+.perf__chips + .perf__mut { margin-top: var(--naotech-sizing-12); } /* aire entre las etiquetas y la nota de la clasificación */
 .perf__mut { color: var(--naotech-app-color-700); font-size: var(--naotech-sizing-14); }
 .perf__t { margin-bottom: var(--naotech-sizing-12); font-size: var(--naotech-sizing-18); font-weight: 700; }
 .perf__sec .perf__mut { margin-bottom: var(--naotech-sizing-12); }
 .perf__n { font-variant-numeric: tabular-nums; font-weight: 600; }
-.perf__pag { display: flex; justify-content: center; margin-top: var(--naotech-sizing-12); }
+.perf__pag { display: flex; justify-content: flex-end; margin-top: var(--naotech-sizing-12); }
+.perf__pag--der { justify-content: flex-end; } /* perfil del deporte: paginado a la derecha */
 /* Enlace de nombre dentro de listas y tablas: sutil, subrayado al enfocar. */
 .perf-lk { color: inherit; font-weight: 600; text-decoration: none; }
 .perf-lk:hover, .perf-lk:focus-visible { text-decoration: underline; }

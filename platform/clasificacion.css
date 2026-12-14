@@ -8,4 +8,6 @@
 .nwtab-cq__filtros .plc-olim { align-self: end; }
 /* Regla visible del selector «Olímpico» del listado de eventos y etiqueta del deporte. */
 .eu-page__regla { margin: var(--naotech-sizing-8) 0 0; color: var(--naotech-app-color-700); font-size: var(--naotech-sizing-14); }
+.plc-olimpico { display: inline-flex; align-items: center; gap: var(--naotech-sizing-6); font-size: 12px; font-weight: 600; line-height: 1; white-space: nowrap; color: var(--naotech-app-color-700); background: none; }
+.plc-olimpico::before { content: ""; flex: none; width: 8px; height: 8px; border-radius: 50%; background: #F2A900; }
 .plc-dep { vertical-align: middle; margin-inline-start: var(--naotech-sizing-6); }

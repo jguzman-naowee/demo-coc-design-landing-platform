@@ -7144,7 +7144,7 @@ body,.shell,.main,.page{background:var(--naotech-app-color-050)}
 .ath-q{display:flex;flex-direction:column;gap:4px;font-size:12px;font-weight:600;color:var(--naowee-color-text-secondary)}
 .ath-q input{min-height:44px;box-sizing:border-box;width:100%;padding:0 12px;border:1px solid var(--naotech-app-color-300,#d0d4e6);border-radius:8px;background:#fff;color:var(--naowee-color-text-primary);font:400 15px/1 inherit;font-family:inherit}
 .ath-q input:focus-visible{outline:2px solid var(--o-700);outline-offset:1px}
-.ath-pg{padding:12px 22px 16px}
+.ath-pg{display:flex;justify-content:flex-end;padding:12px 22px 16px}
 @media(max-width:760px){
   .ath-tools,.ath-pg{padding-left:16px;padding-right:16px}
   .ath-dt{padding-left:var(--naotech-sizing-16);padding-right:var(--naotech-sizing-16)}
@@ -7210,6 +7210,7 @@ body,.shell,.main,.page{background:var(--naotech-app-color-050)}
 .co-fbar{display:flex;flex-wrap:wrap;align-items:flex-end;gap:var(--naotech-sizing-12) var(--naotech-sizing-24);margin-top:var(--naotech-sizing-20);padding:var(--naotech-sizing-14) var(--naotech-sizing-18);border:1px solid var(--naotech-color-gray-200);border-radius:14px;background:var(--naotech-color-white-alpha-100)}
 .co-fbar__f{display:flex;flex-direction:column;gap:var(--naotech-sizing-6)}
 .co-fbar__f .plc-clasif{flex:none;width:16rem}
+.co-fbar__f:has(>nwt-checkbox){justify-content:center;min-height:var(--naotech-sizing-40)} /* check alineado al centro de los controles de filtro, no a su base */
 .co-fbar__l{font-size:12px;font-weight:700;color:var(--naotech-color-gray-700)}
 .co-fbar nwt-button[hidden]{display:none}
 .co-fbar__n{flex:1 1 100%;margin:0;font-size:12px;line-height:18px;color:var(--naotech-color-gray-700)}
@@ -7222,8 +7223,9 @@ body,.shell,.main,.page{background:var(--naotech-app-color-050)}
 .co-cap--c{border-top:0;padding:0;text-align:center;max-width:62ch}
 .co-cap b{color:var(--naotech-color-gray-900);font-weight:600}
 .co-cap__f{display:block;margin-top:var(--naotech-sizing-4);color:var(--naotech-color-orange-900)}
-.o28{display:flex;flex-direction:column;align-items:center;gap:var(--naotech-sizing-16);padding:var(--naotech-sizing-32) 22px}
-.o28 nwt-alert{width:100%;max-width:560px}
+.o28{display:flex;flex-direction:column;align-items:center;gap:var(--naotech-sizing-16);padding:var(--naotech-sizing-64) 22px}
+.o28 .nwt-empty-state__container{padding-block:0;min-height:0} /* sin hueco entre el texto y la alerta: título, texto y alerta juntos */
+.o28 nwt-alert{display:block;width:fit-content;max-width:100%;margin-inline:auto} /* el fondo se ajusta al texto y la alerta queda centrada */
 </style>
 <style id="olc-embed">
 /* Modo incrustado (platform/#/dashboards): el shell de la plataforma ya aporta sidebar y migaja. */
@@ -7249,6 +7251,8 @@ html.is-embed .main, html.is-embed .page { overflow: visible; }
 .section-nav .naowee-tab--selected::before{content:"";position:absolute;left:0;right:0;bottom:0;height:var(--naotech-sizing-2);background:var(--naotech-color-orange-700);border-radius:var(--naotech-radius-sm) var(--naotech-radius-sm) 0 0}
 .section-nav__ind{position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--naotech-color-gray-300);pointer-events:none}
 .section-nav.is-stuck{box-shadow:none;background:var(--naotech-color-white-alpha-100)} /* DC-140 */
+/* Suelto (con .page como scroller) el sticky se detiene en el borde del padding: se compensa para que no quede un hueco por donde asoma el contenido. Incrustado scrollea el documento y top:0 ya es el borde. */
+html:not(.is-embed) .section-nav{top:calc(-1 * var(--page-pt,20px))}
 @media(max-width:560px){.section-nav .naowee-tab{flex:0 0 auto;justify-content:center;height:var(--naotech-sizing-48);padding:0 var(--naotech-sizing-16)}}
 /* DC-123: «Cerca del podio» con el lenguaje de «Medallas que estuvieron cerca» (Medallería) */
 .pdm{display:flex;flex-direction:column;gap:var(--naotech-sizing-16)}
@@ -7324,8 +7328,10 @@ html.is-embed .main, html.is-embed .page { overflow: visible; }
 .co-kpi .co-kpi__body{grid-area:body;align-self:end;padding-right:0}
 /* Etiqueta del deporte (provisional), Comparar, Edad promedio y enlace a resultados */
 .co-sec[hidden],.co-fbar__f[hidden]{display:none}
-.sp-et{display:inline-flex;vertical-align:middle;margin-left:var(--naotech-sizing-6)}
-.co-top .sp-n{display:inline-flex;align-items:center;gap:0;font-size:14px;color:inherit}
+.sp-olim{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;line-height:1;white-space:nowrap;color:var(--naotech-app-color-700)}.sp-olim::before{content:"";width:8px;height:8px;border-radius:50%;background:#F2A900}
+.sp-et{display:inline-flex;gap:var(--naotech-sizing-4);vertical-align:middle;margin-left:var(--naotech-sizing-6)}
+.co-top .sp-n{display:inline-flex;flex-wrap:wrap;align-items:center;gap:4px 0;min-width:0;font-size:14px;color:inherit}
+.co-top li>span:last-child{flex:none;white-space:nowrap}
 .pdm-l1{display:flex;align-items:center;gap:var(--naotech-sizing-6);flex-wrap:wrap}.pdm-l1 .sp-et{margin-left:0}
 .pdm-muestra{display:block;font-size:10px;font-weight:400;text-transform:none;letter-spacing:0;color:var(--naotech-color-gray-700)}
 .co-view{display:flex;flex-wrap:wrap;align-items:center;gap:var(--naotech-sizing-8) var(--naotech-sizing-16);margin-top:var(--naotech-sizing-16)}
@@ -7339,9 +7345,12 @@ html.is-embed .main, html.is-embed .page { overflow: visible; }
 .cmp__dt .cmp__rh{font-weight:600;color:var(--naotech-color-gray-900)}
 .cmp__dt .is-tot nwt-datatable-cell{font-weight:800}
 .cmp__dt nwt-datatable-title,.ath__dt nwt-datatable-cell{flex-direction:column;align-items:flex-start}
-.cmp__dt nwt-datatable-title{align-items:flex-end}
-.cmp__dt nwt-datatable-title:first-child{align-items:flex-start}
+.cmp__dt nwt-datatable-title,.cmp__dt nwt-datatable-title:first-child{align-items:center;justify-content:center;align-self:stretch;text-align:center} /* títulos centrados en horizontal y en vertical */
+.cmp__dt--izq nwt-datatable-title:first-child{align-items:flex-start;justify-content:center;text-align:left} /* la primera columna (etiquetas de fila) va a la izquierda, sobre sus etiquetas */
+.cmp__dt nwt-datatable-cell:not(:first-child){justify-content:center;align-items:center;text-align:center} /* cifras centradas bajo su encabezado */
 .cmp__dt nwt-datatable-title small{display:block;font-weight:400;color:var(--naotech-color-gray-700)}
+.cmp__dt nwt-datatable-title{min-width:0;max-width:100%}
+.cmp__dt .cmp__tt,.cmp__dt nwt-datatable-title small{display:block;max-width:100%;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap} /* título largo: «…» y el nombre completo al pasar el cursor */
 .cmp__empty{padding:var(--naotech-sizing-12) 22px var(--naotech-sizing-20)}
 .cmp__empty nwt-empty-state{display:block}
 .age{display:flex;flex-direction:column;gap:var(--naotech-sizing-14);padding:var(--naotech-sizing-18) 22px var(--naotech-sizing-6)}
@@ -7778,7 +7787,7 @@ const filtTxt = f => [OLIM_TXT[f.olim], GEN_TXT[f.gen]].filter(Boolean).join(' �
 
 /* ═══ Etiqueta del deporte, rol, clasificación y enlace a resultados ═══ */
 // Etiqueta provisional (COC_PRIO), sutil para no competir con «Olímpico»; no pasa a prod.
-const etq = name => { if(!window.COC_PRIO) return ''; const t = COC_PRIO.etiquetaDeporte(name); return `<span class="sp-et" title="Etiqueta provisional del deporte"><nwt-badge nwt-theme="${t.tema}" nwt-variant="quiet" nwt-size="small">${esc(t.texto)}</nwt-badge></span>`; };
+const etq = name => { if(!window.COC_PRIO) return ''; const t = COC_PRIO.etiquetaDeporte(name); const o = COC_PRIO.esOlimpico(name) ? `<span class="sp-olim" title="Deporte olímpico (lista provisional)">Olímpico</span>` : ''; return `<span class="sp-et" title="Etiqueta provisional del deporte">${o}<nwt-badge nwt-theme="${t.tema}" nwt-variant="quiet" nwt-size="small">${esc(t.texto)}</nwt-badge></span>`; };
 const embedded = /[?&]embed=1\b/.test(location.search);
 // El iframe no recibe ?rol= ni ?perfil=: se leen del padre (misma origen) y se reenvían tal cual al enlace.
 const platQS = () => { let q = location.search; try { if(embedded && parent !== window) q = parent.location.search; } catch(e) {} const u = new URLSearchParams(q); u.delete('embed'); const t = u.toString(); return t ? '?' + t : ''; };
@@ -8170,7 +8179,7 @@ function renderAthletes(A){
   // El buscador se pinta una sola vez por selección; al escribir solo se repinta el cuerpo (conserva el foco)
   $('athBody').innerHTML = `<div class="ath-tools"><label class="ath-q"><span>Buscar</span><input type="search" id="athSearch" placeholder="Deportista o deporte" autocomplete="off" value="${esc(ATH.q)}"></label></div>
     <div class="ath-dt" id="athTable"></div>
-    <div class="nw-pager ath-pg" id="athPager"></div>`;
+    <div class="ath-pg" id="athPager"></div>`;
   paintAth();
   const fx = [filtTxt(state.f), state.fc ? fcName() : ''].filter(Boolean).join(' · ');
   const lk = ' Cada nombre lleva a sus resultados en la plataforma cuando el evento existe allá.';
@@ -8199,7 +8208,9 @@ function paintAth(){
     empty: `<div class="empty-inline">${ATH.list.length ? 'Ningún deportista coincide con la búsqueda.' : 'Ningún deportista ganó medalla en dos de los eventos elegidos.'}</div>`
   });
   NwDatatable.mount($('athTable'));
-  $('athPager').innerHTML = pages > 1 ? `<button type="button" data-ath-page="-1" aria-label="Página anterior"${page <= 1 ? ' disabled' : ''}><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M12 5l-5 5 5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><span aria-live="polite">Página <b>${page}</b> de ${pages}</span><button type="button" data-ath-page="1" aria-label="Página siguiente"${page >= pages ? ' disabled' : ''}><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M8 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>` : '';
+  $('athPager').innerHTML = pages > 1 ? '<nwt-pagination nwt-size="small"></nwt-pagination>' : '';
+  const pg = $('athPager').querySelector('nwt-pagination');
+  if(pg) when('nwt-pagination', () => { pg.totalPages = pages; pg.currentPage = page; pg.labelPage = 'Página'; pg.labelOf = 'de'; });
 }
 
 /* ═══ Deportes · Comparar (evento contra evento, deporte contra deporte, Colombia contra países) ═══ */
@@ -8209,10 +8220,10 @@ const CMODES = [{id:'ev', label:'Evento contra evento', value:'ev'}, {id:'sp', l
 const dlt = (a, b) => { const d = b - a; return d === 0 ? '<span class="delta-eq">Igual</span>' : `<span class="${d > 0 ? 'delta-up' : 'delta-down'}"><span aria-hidden="true">${d > 0 ? '▲' : '▼'}</span> ${nf(Math.abs(d))}<span class="co-sr"> ${d > 0 ? 'más' : 'menos'}</span></span>`; };
 const mdot = k => `<i class="co-mdot co-mdot--${k}" aria-hidden="true"></i>`;
 // Tabla de Comparar sobre nwt-datatable. El título del SDK es texto plano: «|» parte la línea (subtítulo) y «{G}» pone el punto de medalla.
-function cmpDt(label, cols, rows){
+function cmpDt(label, cols, rows, cls = 'cmp__dt--izq'){
   const dots = t => t.replace(/\{([GSB])\}/g, (m, k) => mdot(k));
-  let h = NwDatatable.html({ className: 'cmp__dt', label, columns: cols, rows });
-  h = h.replace(/(<nwt-datatable-title[^>]*>)([^<]*)(<\/nwt-datatable-title>)/g, (m, a, t, z) => a + dots(t).replace(/\|(.*)$/, '<small>$1</small>') + z)
+  let h = NwDatatable.html({ className: 'cmp__dt' + (cls ? ' ' + cls : ''), label, columns: cols, rows });
+  h = h.replace(/(<nwt-datatable-title[^>]*>)([^<]*)(<\/nwt-datatable-title>)/g, (m, a, t, z) => { const [main, sub] = t.split('|'), full = esc((main + (sub ? ' ' + sub : '')).replace(/\{[GSB]\}/g, '').trim()); return a + `<span class="cmp__tt" title="${full}">${dots(main)}</span>` + (sub ? `<small title="${full}">${sub}</small>` : '') + z; })
     .replace(/(<span class="nw-dt__lbl">)([^<]*)(<\/span>)/g, (m, a, t, z) => a + t.replace(/\{[GSB]\}/g, '').replace('|', ' ') + z);
   return `<div class="cmp__tw" style="--cmp-n:${cols.length}">${h}</div>`;
 }
@@ -8518,7 +8529,7 @@ document.addEventListener('click', e => {
 // Embebido en la plataforma: se cambia el hash del padre (sin recargarla ni perder el marco).
 $('athBody').addEventListener('click', e => { const a = e.target.closest('[data-res]'); if(!a || !embedded || parent === window) return; try { parent.location.hash = a.dataset.res; e.preventDefault(); } catch(x) {} });
 $('athBody').addEventListener('input', e => { if(e.target.id !== 'athSearch') return; ATH.q = e.target.value; ATH.page = 1; paintAth(); });
-$('athBody').addEventListener('click', e => { const b = e.target.closest('[data-ath-page]'); if(!b || b.disabled) return; ATH.page += +b.dataset.athPage; paintAth(); const n = $('athPager').querySelector(`[data-ath-page="${b.dataset.athPage}"]:not(:disabled)`) || $('athSearch'); n.focus(); });
+$('athBody').addEventListener('nwtChange', e => { if(!e.target.closest('#athPager')) return; const n = +e.detail || 1; if(n === ATH.page) return; ATH.page = n; paintAth(); });
 
 // Tooltip flotante
 const tipEl = $('chart-tooltip');
@@ -8541,7 +8552,7 @@ if(document.fonts) document.fonts.ready.then(() => document.querySelectorAll('.n
 document.addEventListener('click', e => document.querySelectorAll('.co-info[open]').forEach(d => { if(!d.contains(e.target)) d.removeAttribute('open'); }));
 document.addEventListener('keydown', e => { if(e.key === 'Escape') document.querySelectorAll('.co-info[open]').forEach(d => { d.removeAttribute('open'); d.querySelector('summary').focus(); }); });
 // Olímpico 2028: solo estado vacío con aviso; no hay métricas hasta el levantamiento de requerimientos
-when('nwt-alert', () => { const a = $('o28Alert'); a.closable = false; a.visible = true; });
+when('nwt-alert', () => { const a = $('o28Alert'); a.icon = 'info'; a.closable = false; a.visible = true; });
 try { showTab(sessionStorage.getItem('co-dash-tab') || 'resumen'); } catch(e) { showTab('resumen'); }
 renderAll();
 window.__CO = {EVENTS, persons, parts, units, finals,

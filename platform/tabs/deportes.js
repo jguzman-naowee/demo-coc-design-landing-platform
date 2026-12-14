@@ -226,7 +226,7 @@
     });
     var fSel = ix.fases[sel.codigo] || 0;
     h += '</ul></aside>';
-    var hp = '<div class="nwtab-dp__p"><header class="nwtab-dp__ph"><span class="nwtab-dp__ic nwtab-dp__ic--lg">' + N.depIco(sel.codigo) + '</span><div class="nwtab-dp__t"><h2 class="nwtab-h nwtab-h--lg" id="nwtab-dpm-h">' + esc(sel.nombre) + '</h2>' + etq(sel.nombre) + '<span class="nwtab-tag nwtab-tag--n">' + nPruebas(propias.length) + (fSel > propias.length ? ' · ' + nFases(fSel) : '') + '</span>' + lkPerfil(sel.nombre) + '</div>' +
+    var hp = '<div class="nwtab-dp__p"><header class="nwtab-dp__ph"><span class="nwtab-dp__ic nwtab-dp__ic--lg">' + N.depIco(sel.codigo) + '</span><div class="nwtab-dp__t"><div class="nwtab-dp__tr"><h2 class="nwtab-h nwtab-h--lg" id="nwtab-dpm-h">' + esc(sel.nombre) + '</h2>' + etq(sel.nombre) + '</div><div class="nwtab-dp__mr"><span class="nwtab-tag nwtab-tag--n">' + nPruebas(propias.length) + (fSel > propias.length ? ' · ' + nFases(fSel) : '') + '</span></div></div>' + lkPerfil(sel.nombre) +
       '<a class="nwtab-btn nwtab-btn--cal" data-k="lk-cal" aria-label="Ver en Calendario y resultados" title="Ver en Calendario y resultados" href="' + esc(ctx.href({ tab: 'calendario-resultados', deporte: sel.codigo, sexo: pr.sexo || '', modal: '' })) + '" data-patch=\'' + esc(JSON.stringify({ tab: 'calendario-resultados', deporte: sel.codigo, sexo: pr.sexo || '', modal: '' })) + '\'><span>Calendario y resultados</span>' + ICO_CAL + '</a>' + (abierto ? '<button type="button" class="nwtab-dpm__x" data-mclose data-k="dpm-x" autofocus aria-label="Cerrar">' + ICO_X + '</button>' : '') + '</header>' + (abierto ? '<div class="nwtab-dpm__body">' : '');
     /* DC-095: la palabra del filtro es «Género». */
     hp += '<div class="nwtab-dp__sb">' + (conBuscador ? '<label class="nwtab-search nwtab-search--w"><span class="nwtab-sr">Buscar prueba</span>' + N.ico('search') + '<input type="search" class="nwtab-in" data-k="q-pru" data-in="pru" placeholder="Buscar prueba" value="' + esc(q) + '" autocomplete="off"></label>' : '') + N.sexBar(pr) + '</div>';
@@ -239,12 +239,11 @@
         columns: [{ title: 'Prueba', size: '1fr' }, { title: 'Próxima competencia', size: '10rem' }, { title: 'Estado', size: '9rem' }].concat(conIns ? [{ title: 'Inscritos', size: '6rem', align: 'end' }] : []),
         rows: rows.map(function (g) {
           var sec = (q ? g.deporteNombre + ' · ' : '') + nFases(g.fases);
-          return { cells: ['<div class="nwtab-pi"><b class="nwtab-pi__n">' + resaltar(g.nombre, q) + '</b><span class="nwtab-pi__m">' + N.sexTag(g.sexo) + '<span class="nwtab-pi__s" title="' + esc(sec) + '">' + (q ? resaltar(g.deporteNombre, q) + ' · ' : '') + nFases(g.fases) + '</span></span></div>',
+          return { cells: ['<div class="nwtab-pi"><b class="nwtab-pi__n" title="' + esc(g.nombre) + '"><span class="nwtab-pi__t">' + resaltar(g.nombre, q) + '</span></b><span class="nwtab-pi__m">' + N.sexTag(g.sexo) + '<span class="nwtab-pi__s" title="' + esc(sec) + '">' + (q ? resaltar(g.deporteNombre, q) + ' · ' : '') + nFases(g.fases) + '</span></span></div>',
             celdaDia(g), estBadge(g), conIns ? '<span class="nwtab-c-ins">' + inscritos(g) + '</span>' : ''] };
         })
       });
-      if (pages > 1) hp += '<nav class="nwtab-pg" aria-label="Paginación">' + /* DC-141/142: tamaño fijo 10, sin paginar si cabe en una página */
-        '<div class="nwtab-pg__b"><button type="button" class="nwtab-btn nwtab-btn--i" data-k="pg-prev" data-pg="' + (ui.page - 1) + '" aria-label="Página anterior"' + (ui.page <= 1 ? ' disabled' : '') + '>' + N.ico('left') + '</button><span class="nwtab-pg__n">Página <b>' + ui.page + '</b> de ' + pages + '</span><button type="button" class="nwtab-btn nwtab-btn--i" data-k="pg-next" data-pg="' + (ui.page + 1) + '" aria-label="Página siguiente"' + (ui.page >= pages ? ' disabled' : '') + '>' + N.ico('right') + '</button></div></nav>';
+      if (pages > 1) hp += NwsPager.html(); /* DC-141/142: tamaño fijo 10, sin paginar si cabe en una página */
     }
     /* Pie fijo con los deportes vecinos, cíclicos (el anillo respeta el buscador de deportes). */
     if (!abierto) hp += '</div>';
@@ -263,7 +262,7 @@
     inD.addEventListener('input', function () { var c = inD.selectionStart; ui.q = inD.value; render(el, ctx); N.refocus('q-dep', c); });
     if (inP) inP.addEventListener('input', function () { var c = inP.selectionStart; ctx.go({ q: inP.value }); N.refocus('q-pru', c); });
     var clr = el.querySelector('[data-clr]'); if (clr) clr.addEventListener('click', function () { N.go(ctx, { q: '' }, 'q-pru'); });
-    el.querySelectorAll('[data-pg]').forEach(function (b) { b.addEventListener('click', function () { ui.page = +b.getAttribute('data-pg'); render(el, ctx); N.refocus(b.getAttribute('data-k')); }); });
+    NwsPager.wire(el, ui.page, pages, function (n) { ui.page = n; render(el, ctx); });
 
     /* Modal de pruebas: abrir/cambiar/cerrar viven en la URL; el foco vuelve a la tarjeta que lo abrió. */
     var cambiar = function (patch) { history.replaceState(null, '', ctx.href(patch)); ctx.go({}); };

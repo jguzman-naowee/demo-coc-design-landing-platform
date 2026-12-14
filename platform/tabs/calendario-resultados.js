@@ -302,7 +302,7 @@
       var gp = by[d.codigo]; if (!gp) return;
       var key = pref + d.codigo, ab = grupoAbierto(key, ui), gid = 'nwtab-g-' + (pref ? pref.replace('|', '-') : '') + d.codigo;
       h += '<section class="nwtab-gr"><h3 class="nwtab-gh"><button type="button" class="nwtab-gb" data-gr="' + key + '" data-k="gr-' + key + '" aria-expanded="' + ab + '" aria-controls="' + gid + '">' + N.ico('chev').replace('nwtab-i', 'nwtab-i nwtab-chev') +
-        '<span class="nwtab-gb__i">' + N.depIco(d.codigo) + '</span><span class="nwtab-gb__t"><span class="nwtab-gb__n">' + esc(d.nombre) + '</span><span class="nwtab-gb__e">' + esc(d.escenario) + '</span></span><span class="nwtab-gs">' + resumenGrupo(gp) + '</span></button></h3>' +
+        '<span class="nwtab-gb__i">' + N.depIco(d.codigo) + '</span><span class="nwtab-gb__t"><span class="nwtab-gb__nr"><span class="nwtab-gb__n">' + esc(d.nombre) + '</span>' + (window.PlatClasif ? PlatClasif.etiquetaDeporte(d.nombre) : '') + '</span><span class="nwtab-gb__e">' + esc(d.escenario) + '</span></span><span class="nwtab-gs">' + resumenGrupo(gp) + '</span></button></h3>' +
         '<div class="nwtab-gr__bd" id="' + gid + '"' + (ab ? '>' + gp.map(function (p) { return prueba(p, ctx, ui); }).join('') : ' hidden>') + '</div></section>';
     });
     return h;

@@ -5,10 +5,22 @@
 .chq-nuevo{display:block;margin:0 0 var(--naotech-sizing-12)}
 @media (min-width:900px){
   html.web .evs-web .eu-page{position:relative}
-  html.web .chq-nuevo{position:absolute;top:var(--naotech-sizing-32);right:var(--naotech-sizing-32);margin:0}
+  html.web .chq-nuevo{display:block;position:absolute;top:var(--naotech-sizing-32);right:var(--naotech-sizing-32);margin:0}
 }
 .chq-etiqueta{align-self:flex-start}
 .eu-tabla__evento .chq-etiqueta{margin-left:var(--naotech-sizing-8)}
+
+/* Nuevo chequeo como pop up: NwtModal del SDK (cabecera, cuerpo con scroll); los botones quedan fijos abajo, separados por una línea */
+html.web .nwt-modal:has(.chq-modal){--naotech-modal-max-width:48rem;--naotech-modal-component-padding:0 var(--naotech-sizing-32)}
+html.web .nwt-modal:has(.chq-modal) .nwt-modal__content{width:calc(100% - 48px);row-gap:var(--naotech-sizing-16);padding:var(--naotech-sizing-32) var(--naotech-sizing-8) var(--naotech-sizing-24)}
+html.web .nwt-modal:has(.chq-modal) .nwt-modal__header{padding:0 var(--naotech-sizing-32)}
+html.web .nwt-modal:has(.chq-modal) .wside-titulo{font-size:var(--fs-h2);font-weight:var(--fw-bold)}
+html.web .nwt-modal:has(.chq-modal) .sheet-pad{padding:0}
+html.web .chq.chq-modal,.chq-modal{max-width:none;padding:0;gap:var(--naotech-sizing-12)}
+.chq-modal .chq-aviso{width:100%;box-sizing:border-box}
+.chq-modal .chq-form{gap:var(--naotech-sizing-16)}
+.chq-modal .chq-acciones{position:sticky;bottom:0;z-index:2;align-items:center;margin-top:var(--naotech-sizing-4);padding:var(--naotech-sizing-16) 0 0;background:var(--naotech-app-background);border-top:var(--naotech-app-border-1-300)}
+.chq-sec{margin:0;font-size:var(--fs-caption);font-weight:var(--fw-bold);letter-spacing:.06em;text-transform:uppercase;color:var(--naotech-app-color-600)}
 
 /* Páginas del chequeo (nuevo y detalle) */
 .chq{display:flex;flex-direction:column;gap:var(--naotech-sizing-16);padding:var(--naotech-sizing-16);max-width:56rem}

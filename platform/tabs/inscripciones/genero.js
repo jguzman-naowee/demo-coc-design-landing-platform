@@ -23,7 +23,7 @@
     var seg = function (n) { return n ? '<i style="width:calc(' + n + ' * var(--u))">' + n + '</i>' : ''; };
     var lista = '<ul class="nwtab-in-gl" style="--w:' + W + ';--x:' + WX + '" aria-label="Participaciones por género en cada deporte">' + rows.map(function (s) {
       var x = s.X + s.U;
-      return '<li class="nwtab-in-gr"><span class="nwtab-in-gr__f">' + seg(s.F) + '</span><span class="nwtab-in-gr__n" title="' + esc(s.nombre) + '">' + esc(s.nombre) + '</span><span class="nwtab-in-gr__m">' + seg(s.M) + '</span><span class="r nwtab-in-gr__x" title="' + (x ? x + ' mixta' + (x > 1 ? 's' : '') : '') + '">' + seg(x) + '</span></li>';
+      return '<li class="nwtab-in-gr"><span class="nwtab-in-gr__f">' + seg(s.F) + '</span><span class="nwtab-in-gr__n" title="' + esc(s.nombre) + '">' + esc(s.nombre) + (window.PlatClasif ? '<span class="nwtab-in-gr__e">' + PlatClasif.etiquetaDeporte(s.nombre) + '</span>' : '') + '</span><span class="nwtab-in-gr__m">' + seg(s.M) + '</span><span class="r nwtab-in-gr__x" title="' + (x ? x + ' mixta' + (x > 1 ? 's' : '') : '') + '">' + seg(x) + '</span></li>';
     }).join('') + '</ul>';
     /* Mismo recorte que Medallería: filas en el DOM, fundido encima y el botón centrado debajo. */
     var clip = rows.length > INICIAL;

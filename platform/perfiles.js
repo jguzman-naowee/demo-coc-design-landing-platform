@@ -111,9 +111,9 @@
   function lkDeporte(nombre) { return '<a class="perf-lk" href="' + esc(hrefDeporte(nombre)) + '">' + esc(baseDe(nombre)) + '</a>'; }
 
   /* Tabla con paginación propia: cols = columnas de NwDatatable, fila(item) = celdas. */
-  function tablaPaginada(host, items, cols, fila, label) {
+  function tablaPaginada(host, items, cols, fila, label, pagDer) {
     var pag = 1, pags = Math.max(1, Math.ceil(items.length / POR_PAG));
-    host.innerHTML = '<div class="perf__tabla"></div><div class="perf__pag"><nwt-pagination nwt-size="small" hidden></nwt-pagination></div>';
+    host.innerHTML = '<div class="perf__tabla"></div><div class="perf__pag' + (pagDer ? ' perf__pag--der' : '') + '"><nwt-pagination nwt-size="small" hidden></nwt-pagination></div>';
     var cuerpo = host.querySelector('.perf__tabla'), np = host.querySelector('nwt-pagination');
     function pintar() {
       cuerpo.innerHTML = window.NwDatatable.html({ className: 'perf__dt', label: label, columns: cols, rows: items.slice((pag - 1) * POR_PAG, pag * POR_PAG).map(function (it) { return { cells: fila(it) }; }) });
@@ -137,7 +137,7 @@
     var d = datosDeporte(cfg.clave), nombre = d.nombre, base = nombre;
     cfg.titulo(nombre);
     var conf = P && P.deportes[base] ? P.deportes[base] : null;
-    var chips = (PC ? PC.etiquetaDeporte(base, 'medium') : '') + (conf && conf.olimpico ? badge('Olímpico', 'secondary') : '');
+    var chips = (PC ? PC.etiquetaDeporte(base, 'medium') : '');
     var sub = d.hay ? 'Aparece en ' + plural(d.eventos.length, 'evento', 'eventos') + ' de la plataforma.' : 'Todavía no aparece en ningún evento de la plataforma.';
     var h = marco(cfg, nombre, esc(sub) + (chips ? ' <span class="perf__mut">La etiqueta es provisional.</span>' : ''), chips,
       seccion('perf-ev', 'Eventos donde aparece') + seccion('perf-med', 'Medallas de Colombia') + seccion('perf-at', 'Deportistas de Colombia', 'Los que figuran en las pruebas cargadas de cada evento.') +
@@ -164,7 +164,7 @@
           var codes = Object.keys(a.eventos).sort(function (x, y) { return a.eventos[x] < a.eventos[y] ? 1 : -1; }), tot = a.oro + a.plata + a.bronce;
           return ['<a class="perf-lk" href="' + esc(hrefEvento(codes[0], { tab: 'calendario-resultados', deportista: a.nombre })) + '">' + esc(a.nombre) + '</a>', num(codes.length),
             tot ? medallasBadges(a) : '<span class="perf__mut">Sin medallas</span>'];
-        }, 'Deportistas de Colombia en ' + nombre);
+        }, 'Deportistas de Colombia en ' + nombre, true);
       } else vacio(q$('perf-at'), 'Aún no hay más información', 'Ningún evento cargado trae deportistas de Colombia en este deporte.');
     }
     if (conf && q$('perf-cl')) {

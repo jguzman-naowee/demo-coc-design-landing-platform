@@ -84,7 +84,7 @@
 .nwtab-in-gt i { width: 10px; height: 10px; border-radius: 2px; }
 .nwtab-in-gt b { font-size: 20px; font-variant-numeric: tabular-nums; }
 .nwtab-in-gg__r { --u: 20px; } /* px por unidad, igual en F, M y mixtas */
-.nwtab-in-gr { display: grid; grid-template-columns: calc(var(--w) * var(--u)) 6.5rem calc(var(--w) * var(--u)) max(4.2rem, calc(var(--x) * var(--u) + 29px)); justify-content: center; gap: 6px; align-items: center; min-height: 32px; }
+.nwtab-in-gr { display: grid; grid-template-columns: calc(var(--w) * var(--u)) 9.5rem calc(var(--w) * var(--u)) max(4.2rem, calc(var(--x) * var(--u) + 29px)); justify-content: center; gap: 6px; align-items: center; min-height: 32px; padding-block: 3px; }
 .nwtab-in-gr--h { min-height: 0; font-size: 12px; font-weight: 600; color: var(--nwtab-mut); align-items: end; }
 .nwtab-in-gr .l, .nwtab-in-gr .r { font-size: 12px; }
 .nwtab-in-gr .l { text-align: right; }
@@ -98,6 +98,8 @@
 .nwtab-in-gr__f i { background: #9c1f85; border-radius: 4px 0 0 4px; }
 .nwtab-in-gr__m i { background: #3d86f5; border-radius: 0 4px 4px 0; }
 .nwtab-in-gr__x i { display: flex; align-items: center; justify-content: center; box-sizing: border-box; height: 22px; font-style: normal; font-size: 12px; font-weight: 800; color: #fff; background: var(--naotech-app-color-500); border-radius: 4px; font-variant-numeric: tabular-nums; }
+.nwtab-in-gr__e { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px; margin-top: 2px; }
+.nwtab-in-gr__e .plc-dep { margin-inline-start: 0; }
 .nwtab-in-gr__n { font-size: 13px; line-height: 15px; text-align: center; overflow-wrap: anywhere; }
 .nwtab-in-gl { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 0; }
 .nwtab-in-clipw { position: relative; min-width: 0; }

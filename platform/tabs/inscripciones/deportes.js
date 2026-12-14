@@ -7,7 +7,7 @@
   function fila(s) {
     var nota = s.conj ? (s.ins === 1 ? '1 equipo' : s.ins + ' equipos') : s.eq ? s.eq + ' de equipo' : '';
     return { cells: [
-      '<span class="nwtab-in-d__n">' + esc(s.nombre) + '</span>',
+      '<span class="nwtab-in-d__n">' + esc(s.nombre) + '</span>' + (window.PlatClasif ? PlatClasif.etiquetaDeporte(s.nombre) : ''),
       s.conj ? '<span class="nwtab-in-d__a is-na" aria-label="No aplica">—</span>' : '<b class="nwtab-in-d__a">' + num(s.athN) + '</b>',
       '<div class="nwtab-in-d__i"><b>' + num(s.ins) + '</b>' + (nota ? '<small>' + nota + '</small>' : '') + '</div>',
       '<b>' + num(s.pc) + '</b>'

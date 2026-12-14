@@ -181,7 +181,7 @@
       if (w) avisos.push(String(r.nombre).toLowerCase());
       var txt = r.nombre + ': ' + plural(r.g, 'ganada', 'ganadas') + ', ' + r.c4 + ' en ' + ordDe(4) + ' puesto y ' + r.c58 + ' entre ' + ordDe(5) + ' y ' + ordDe(8) + ', de ' + plural(r.t, 'final', 'finales') + '. Efectividad ' + r.ef + ' %.';
       function seg(n, cls) { return n ? '<span class="nwtab-md-seg nwtab-md-seg--' + cls + '" style="flex-grow:' + n + '">' + n + '</span>' : ''; }
-      h += '<tr><th scope="row" class="nwtab-md-ct__d"><span>' + esc(r.nombre) + '</span>' +
+      h += '<tr><th scope="row" class="nwtab-md-ct__d"><span>' + esc(r.nombre) + '</span>' + etq(r.nombre) +
         (w ? '<span class="nwtab-md-warn" title="Dos bronces: no existe el 4.º puesto">' + ICO_AVISO + '<span class="nwtab-sr">Dos bronces en este deporte: no existe el 4.º puesto</span></span>' : '') + '</th>' +
         '<td class="nwtab-md-ct__n nwtab-md-hide-m">' + r.t + '</td><td class="nwtab-md-ct__n nwtab-md-hide-m">' + r.g + '</td>' +
         '<td><div class="nwtab-md-segs" style="width:' + Math.max(14, Math.round(r.t / maxFin * 100)) + '%" role="img" aria-label="' + esc(txt) + '">' + seg(r.g, 'ok') + seg(r.c4, 'c4') + seg(r.c58, 'c58') + '</div></td>' +
@@ -326,7 +326,7 @@
     var tg = '<div class="nwtab-tw"><table class="nwtab-tb nwtab-md-tb nwtab-md-tb--gen"><caption class="nwtab-sr">Medallas de Colombia por deporte y género</caption><thead><tr><th scope="col">Deporte</th><th scope="col" class="nwtab-md-hide-s">Medallas por género</th>' +
       '<th scope="col" class="nwtab-r">' + sx('F', 'Mujeres') + '</th><th scope="col" class="nwtab-r">' + sx('M', 'Hombres') + '</th><th scope="col" class="nwtab-r">' + sx('X', 'Mixtas') + '</th><th scope="col" class="nwtab-r">Total</th></tr></thead><tbody>';
     shown.forEach(function (r) {
-      tg += '<tr><td><span class="nwtab-dn">' + esc(r.nombre) + '</span></td><td class="nwtab-md-hide-s"><span class="nwtab-md-s100" style="width:' + (r.t / maxT * 100) + '%" aria-hidden="true">' +
+      tg += '<tr><td><span class="nwtab-dn">' + esc(r.nombre) + '</span>' + etq(r.nombre) + '</td><td class="nwtab-md-hide-s"><span class="nwtab-md-s100" style="width:' + (r.t / maxT * 100) + '%" aria-hidden="true">' +
         [['F', 'f'], ['M', 'm'], ['X', 'x'], ['U', 'u']].map(function (p) { return r[p[0]] ? '<span style="width:' + (r[p[0]] / r.t * 100) + '%;background:var(--md-' + p[1] + ')"></span>' : ''; }).join('') + '</span></td>' +
         ['F', 'M', 'X'].map(function (k) { return '<td class="nwtab-r"><span class="nwtab-n' + (r[k] ? '' : ' is-0') + '">' + r[k] + '</span></td>'; }).join('') +
         '<td class="nwtab-r"><b class="nwtab-n nwtab-n--t">' + r.t + '</b></td></tr>';
@@ -473,7 +473,7 @@
         columns: [{ title: 'Medalla', size: '0.9fr' }, { title: 'Deportista', size: '1.8fr' }, { title: 'Deporte', size: '1.6fr' }, { title: 'Prueba', size: '1.6fr' }, { title: 'Evento', size: '2fr' }, { title: 'Tipo', size: '1fr' }, { title: 'Detalle', size: '0.9fr', compactLabel: false }],
         rows: rows.map(function (r) {
           return { cells: [celdaMed(r), '<span class="nwtab-cq__dep"><span class="nwtab-dn">' + esc(r.deportista) + '</span>' + (window.PlatClasif ? PlatClasif.etiqueta(clasifDe(r)) : '') + '</span>',
-            '<span class="nwtab-cq__dep"><span>' + lkDep(r.deporte) + (r.olimpico ? ' ' + nbadge('Olímpico', 'secondary') : '') + etq(r.deporte) + '</span>' + (r.modalidad ? '<small class="nwtab-md-mut">' + esc(r.modalidad) + '</small>' : '') + '</span>',
+            '<span class="nwtab-cq__dep"><span>' + lkDep(r.deporte) + etq(r.deporte) + '</span>' + (r.modalidad ? '<small class="nwtab-md-mut">' + esc(r.modalidad) + '</small>' : '') + '</span>',
             '<span class="nwtab-cq__dep"><span>' + esc(r.prueba) + '</span><small class="nwtab-md-mut">' + esc(r.rama || 'Sin rama') + '</small></span>',
             '<span class="nwtab-cq__dep"><span>' + esc(r.evento.nombre) + '</span><small class="nwtab-md-mut">' + esc(r.fecha ? OLC.fechaCorta(r.fecha) : rangoEv(r.evento)) + '</small></span>',
             nbadge(TIPO_COMP[r.tipo].label, TIPO_COMP[r.tipo].tema),

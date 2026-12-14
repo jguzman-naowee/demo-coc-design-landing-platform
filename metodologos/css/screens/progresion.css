@@ -4,6 +4,9 @@
 /* Foto de muestra en el avatar y fila de «Registrar resultado» sobre las pestañas */
 .pf-foto{display:block;width:100%;height:100%;object-fit:cover}
 .pf-regrow{display:flex;justify-content:flex-end;margin-bottom:var(--naotech-sizing-8)}
+html:not(.web) .pf-regrow{display:block;margin-bottom:var(--naotech-sizing-24)}
+html:not(.web) .pf-regrow nwt-button{display:block;width:100%}
+html:not(.web) .pf-regrow nwt-button::part(button),html:not(.web) .pf-regrow nwt-button button{width:100%;justify-content:center}
 
 /* Datos generales: una tarjeta por tema, pares etiqueta-valor */
 .dg-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--naotech-sizing-12)}

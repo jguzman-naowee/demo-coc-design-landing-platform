@@ -276,6 +276,9 @@ window.PROYECTOS = [
             "metodologo": "Ve solo eventos y deportistas para calificar."
           }
         },
+        "mobile": {
+          "inicio": "../../../metodologos/index.html?sesion=1#/eventos"
+        },
         "rolInicial": "metodologo",
         "almacen": "naowee.",
         "pantallas": [
@@ -315,6 +318,14 @@ window.PROYECTOS = [
             "id": "met-perfil",
             "titulo": "Mi perfil",
             "hash": "#/perfil",
+            "query": {
+              "sesion": "1"
+            }
+          },
+          {
+            "id": "met-asignaciones",
+            "titulo": "Mis asignaciones",
+            "hash": "#/asignaciones",
             "query": {
               "sesion": "1"
             }
@@ -744,6 +755,14 @@ window.PROYECTOS = [
             "id": "met-perfil",
             "titulo": "Mi perfil",
             "hash": "#/perfil",
+            "query": {
+              "sesion": "1"
+            }
+          },
+          {
+            "id": "met-asignaciones",
+            "titulo": "Mis asignaciones",
+            "hash": "#/asignaciones",
             "query": {
               "sesion": "1"
             }

@@ -65,7 +65,7 @@
         className: 'asg__dt', label: 'Deportes asignados a cada metodólogo',
         columns: [{ title: 'Deporte', size: '2fr' }].concat(METS.map(function (m) { return { title: P.nombreMetodologo(m), size: '1fr', align: 'center' }; }), [{ title: 'Cobertura', size: '1.3fr' }]),
         rows: DEPS.map(function (d) {
-          return { cells: ['<span class="asg__dep">' + (window.Perfiles ? '<a class="perf-lk" href="' + esc(window.Perfiles.hrefDeporte(d)) + '">' + esc(d) + '</a>' : esc(d)) + (P.esOlimpico(d) ? ' ' + badge('Olímpico', 'secondary') : '') + (window.PlatClasif ? window.PlatClasif.etiquetaDeporte(d) : '') + '</span>'].concat(METS.map(function (m) {
+          return { cells: ['<span class="asg__dep">' + (window.Perfiles ? '<a class="perf-lk" href="' + esc(window.Perfiles.hrefDeporte(d)) + '">' + esc(d) + '</a>' : esc(d)) + (window.PlatClasif ? window.PlatClasif.etiquetaDeporte(d) : '') + '</span>'].concat(METS.map(function (m) {
             var on = (a[m] || []).indexOf(d) >= 0;
             return '<nwt-checkbox nwt-size="medium" data-met="' + esc(m) + '" data-dep="' + esc(d) + '"' + (on ? ' checked' : '') + (cfg.soloLectura ? ' disabled' : '') + ' aria-label="Asignar ' + esc(d) + ' a ' + esc(P.nombreMetodologo(m)) + '"></nwt-checkbox>';
           }), ['<span data-cob="' + esc(d) + '">' + cobertura(a, d) + '</span>']) };

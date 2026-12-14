@@ -200,6 +200,61 @@
     }).join("");
   }
 
+  /* Edición del perfil (muestra): los cambios de identificación, contacto e información complementaria se guardan en el navegador
+     por deportista y se leen desde Data.datosGenerales, así que la web y la app los ven igual. Salud y consentimientos quedan fuera (pendiente de PMO). */
+  const CLAVE_PERFIL = "coc-perfil-editado";
+  const leerEdiciones = () => { try { return JSON.parse(localStorage.getItem(CLAVE_PERFIL) || "{}") || {}; } catch (e) { return {}; } };
+  const GRUPOS_EDITABLES = [["identificacion", "Identificación"], ["contacto", "Contacto"], ["complementaria", "Información complementaria"]];
+  if (Data.datosGenerales && !Data.datosGenerales.editable) {
+    const base = Data.datosGenerales;
+    Data.datosGenerales = (d) => {
+      const g = base(d), o = leerEdiciones()[d.id];
+      if (o) GRUPOS_EDITABLES.forEach(([k]) => { g[k] = g[k].map(([l, v]) => [l, o[l] != null ? o[l] : v]); });
+      return g;
+    };
+    Data.datosGenerales.editable = true;
+  }
+
+  function abrirEditarPerfil(d) {
+    const g = Data.datosGenerales(d);
+    const campos = GRUPOS_EDITABLES.map(([k, titulo]) => '<h2 class="chq-sec">' + titulo + '</h2><div class="chq-par">' +
+      g[k].map(([l, v]) => '<nwt-text-field class="chq-f" nwt-size="large" label="' + esc(l) + '" data-l="' + esc(l) + '"></nwt-text-field>').join("") + "</div>").join("");
+    Ui.openSheet({
+      title: "Editar perfil",
+      body: '<div class="chq chq-modal"><p class="chq-lead">Cambia los datos de ' + esc(d.nombre) + '. Son datos de muestra: no pasan a producción.</p><form class="chq-form" novalidate data-testid="perfil-editar-form">' + campos +
+        '<div class="chq-acciones"><nwt-button nwt-variant="mute" data-act="cancelar" data-testid="perfil-editar-cancelar">Cancelar</nwt-button><nwt-button data-act="guardar" data-testid="perfil-editar-guardar">Guardar cambios</nwt-button></div></form></div>',
+      onMount(el, close) {
+        const vals = {};
+        Ui.cuando("nwt-text-field", () => el.querySelectorAll("nwt-text-field[data-l]").forEach((f) => {
+          const l = f.dataset.l, orig = GRUPOS_EDITABLES.flatMap(([k]) => g[k]).find((x) => x[0] === l);
+          vals[l] = orig ? orig[1] : ""; f.value = vals[l];
+          f.addEventListener("nwtChange", (e) => { vals[l] = String(e.detail == null ? "" : e.detail); });
+        }));
+        Ui.on(el, "click", "[data-act=cancelar]", () => close());
+        Ui.on(el, "click", "[data-act=guardar]", () => {
+          const todo = leerEdiciones(); todo[d.id] = Object.assign({}, todo[d.id], vals);
+          try { localStorage.setItem(CLAVE_PERFIL, JSON.stringify(todo)); } catch (e) { /* sin almacenamiento: queda solo en esta vista */ }
+          close(); Router.refresh();
+          setTimeout(() => Ui.toast("Los datos de " + d.nombre + " quedaron actualizados.", "success", 3500, "Perfil actualizado"), 60);
+        });
+      },
+    });
+  }
+
+  /* Descarga del perfil: un .xlsx con identidad, contacto, documentos e información complementaria (sin salud ni consentimientos). */
+  function descargarPerfil(d) {
+    const g = Data.datosGenerales(d), T = (v) => ({ v, s: "texto" });
+    const DOC_TXT = { ok: "Entregado", pendiente: "Pendiente", vencido: "Vencido" };
+    const sec = (t, xs) => [[], [{ v: t, s: "negrita" }]].concat(xs.map(([k, v]) => [k, T(v)]));
+    const filas = [[{ v: "Perfil del deportista", s: "titulo" }],
+      [{ v: "Deportista", s: "negrita" }, d.nombre], [{ v: "Deporte", s: "negrita" }, d.deporte], [{ v: "Categoría", s: "negrita" }, d.categoria || ""], [{ v: "Colegio o institución", s: "negrita" }, d.colegio || ""],
+      [{ v: "Generado", s: "negrita" }, Evaluaciones.formatFechaHora(new Date()) + " · " + (Data.metodologo ? Data.metodologo.nombre : "")]]
+      .concat(sec("Identificación", g.identificacion), sec("Contacto", g.contacto), sec("Documentos", g.documentos.map(([k, v]) => [k, DOC_TXT[v] || v])), sec("Información complementaria", g.complementaria));
+    const slug = Data.norm(d.nombre).replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+    Xlsx.descargar("perfil-" + slug + ".xlsx", { hoja: "Perfil", columnas: [30, 48], filas });
+    Ui.toast("El archivo quedó en tu dispositivo.", "success", 3500, "Perfil descargado");
+  }
+
   /* Descarga del historial: un .xlsx con una fila por evaluación completada, de todos los eventos del ciclo. */
   const completadas = (d) => d.pruebas.map((_, i) => i).filter((i) => calificada(d, i));
   /* El Excel es del deportista: sus evaluaciones individuales y, si es integrante, la del equipo (es el mismo registro del equipo, no una copia). */
@@ -228,8 +283,8 @@
   function panelCalificar(d, evId) {
     const idx = d.pruebas.map((_, i) => i).filter((i) => (d.pruebas[i].eventoId || "e1") === evId && (!calificada(d, i) || puedeEditar(d, i)));
     return h2("Calificar deportista") + gap("s") +
-      '<p class="t-body pf-intro">Diligencia la evaluación técnico-metodológica por cada prueba, compuesta por las calificaciones psicológica, táctica y técnica.</p>' + gap("m") +
-      (idx.length ? idx.map((i) => pruebaCard(d, i)).join("") : '<div class="pf-empty" data-testid="perfil-calificar-vacio">' + ico("m-info_outline", 40, "var(--gray-400)") + "<p>No hay evaluaciones pendientes. Las completadas están en el historial.</p></div>");
+      (idx.length ? '<p class="t-body pf-intro">Diligencia la evaluación técnico-metodológica por cada prueba, compuesta por las calificaciones psicológica, táctica y técnica.</p>' : "") + gap("m") +
+      (idx.length ? idx.map((i) => pruebaCard(d, i)).join("") : '<div class="pf-empty" data-testid="perfil-calificar-vacio">' + ico("m-info_outline", 40, "var(--gray-400)") + "<p>No hay evaluaciones por calificar. Las completadas están en el historial.</p></div>");
   }
 
   /* Web: historial como tabla (NwtDatatable), una fila por evaluación completada */
@@ -258,15 +313,15 @@
 
   function panelHistorial(d) {
     const idx = d.pruebas.map((_, i) => i).filter((i) => calificada(d, i));
-    const intro = '<p class="t-body pf-intro">Evaluaciones completadas a este deportista a lo largo de los eventos del ciclo.</p>';
+    const intro = idx.length ? '<p class="t-body pf-intro">Evaluaciones completadas a este deportista a lo largo de los eventos del ciclo.</p>' : "";
     if (esWeb()) return histCabeceraWeb(h2("Historial de evaluaciones") + gap("s") + intro, idx.length) + gap("m") +
       (idx.length ? tablaHistorial(d, idx, false)
-        : '<div class="pf-empty" data-testid="perfil-historial-vacio">' + ico("m-info_outline", 40, "var(--gray-400)") + "<p>Aún no hay evaluaciones completadas.</p></div>");
+        : '<div class="pf-empty" data-testid="perfil-historial-vacio">' + ico("m-info_outline", 40, "var(--gray-400)") + "<p>Aún no hay evaluaciones completadas en los eventos del ciclo.</p></div>");
     return h2("Historial de evaluaciones") + gap("s") + intro + gap("m") +
       (idx.length ? Ui.button({ title: "Descargar historial", variant: "cream-outlined", leftIcon: "m-download", act: "descargar-historial", testid: "perfil-descargar-historial" }) + gap("m") : "") +
       (idx.length
         ? '<div data-testid="perfil-historial-lista">' + porEvento(d, idx, true) + "</div>"
-        : '<div class="pf-empty" data-testid="perfil-historial-vacio">' + ico("m-info_outline", 40, "var(--gray-400)") + "<p>Aún no hay evaluaciones completadas.</p></div>");
+        : '<div class="pf-empty" data-testid="perfil-historial-vacio">' + ico("m-info_outline", 40, "var(--gray-400)") + "<p>Aún no hay evaluaciones completadas en los eventos del ciclo.</p></div>");
   }
 
   const conTabs = (d, miembro, evId) => { const k = claveTab(d, miembro);
@@ -349,15 +404,37 @@
   const esWeb = () => document.documentElement.classList.contains("web") && window.matchMedia("(min-width:900px)").matches;
   const tabsWeb = (d, miembro) => tabsDe(d, miembro);
 
-  /* Card de datos a la derecha de la card del deportista (antes era la pestaña «Datos») */
+  /* Franja de datos clave bajo la cabecera (web): etiqueta pequeña en mayúsculas, valor grande. «Estado» ya va junto al nombre. */
   function cardDatos(d, miembro) {
-    const campos = celdas(d, miembro).map((c) => [c[0], c[1], c[3]]);
-    campos[0][1] = '<span class="pfw-dep">' + Ui.icon(Data.deporteIcono(d.deporte), { size: 20, color: "var(--orange-600)" }) + "<span>" + esc(d.deporte) + "</span></span>";
-    if (d.colegio) campos.splice(1, 0, ["Colegio o institución", esc(d.colegio), "perfil-info-colegio"]);
-    if (d.categoria) campos.splice(2, 0, ["Categoría", esc(d.categoria), "perfil-info-categoria"]);
-    return '<section class="pfw-datos" data-testid="perfil-info"><h2 class="t-subtitle pfw-datos-tit">' + (!miembro && d.esEquipo ? "Datos del deporte" : "Datos del deportista") + "</h2>" +
-      '<div class="pfw-grid">' + campos.map((c) => '<div class="pfw-campo"><span class="pfw-label">' + esc(c[0]) + '</span><div class="pfw-valor" data-testid="' + c[2] + '">' + c[1] + "</div></div>").join("") + "</div></section>";
+    const campos = celdas(d, miembro).filter((c) => c[3] !== "perfil-info-estado").map((c) => [c[0], c[1], c[3]]);
+    campos[0][1] = '<span class="pfw-dep">' + Ui.icon(Data.deporteIcono(d.deporte), { size: 22, color: "var(--orange-700)" }) + "<span>" + esc(d.deporte) + "</span></span>";
+    if (d.categoria) campos.splice(1, 0, ["Categoría", esc(d.categoria), "perfil-info-categoria"]);
+    return '<div class="pfw-strip" data-testid="perfil-info" aria-label="' + (!miembro && d.esEquipo ? "Datos del deporte" : "Datos del deportista") + '">' +
+      campos.map((c) => '<div class="pfw-campo"><span class="pfw-label">' + esc(c[0]) + '</span><div class="pfw-valor" data-testid="' + c[2] + '">' + c[1] + "</div></div>").join("") + "</div>";
   }
+
+  /* Datos generales (web, muestra): Identificación y Contacto en una tarjeta ancha; Documentos con avance; Información complementaria */
+  function datosWeb(d) {
+    const g = Data.datosGenerales(d);
+    const par = (k, v, t, ancho) => '<div class="pfw-par' + (ancho ? " ancho" : "") + '"><dt>' + esc(k) + "</dt><dd" + (t ? ' data-testid="' + t + '"' : "") + ">" + v + "</dd></div>";
+    const ancho = (x) => /correo|e-?mail/i.test(x[0]), lista = (xs, id) => xs.slice().sort((x, y) => ancho(x) - ancho(y)).map((x, i) => par(x[0], esc(x[1]), "perfil-dg-" + id + "-" + i, ancho(x))).join("");
+    const entregados = g.documentos.filter((x) => x[1] === "ok").length, tot = g.documentos.length;
+    const docs = g.documentos.map((x, i) => { const e = DOC[x[1]];
+      return '<li class="pfw-doc"><span>' + esc(x[0]) + '</span><span class="dg-est ' + e[2] + '" data-testid="perfil-dg-doc-' + i + '">' + Ui.icon(e[0], { size: 16, color: "currentColor" }) + "<span>" + e[1] + "</span></span></li>"; }).join("");
+    const comp = g.complementaria, medida = (x) => { const m = /^([\d.,]+)\s*(.*)$/.exec(String(x[1])); return m ? '<b>' + esc(m[1]) + "</b>" + (m[2] ? "<small>" + esc(m[2]) + "</small>" : "") : "<b>" + esc(x[1]) + "</b>"; };
+    const nums = comp.filter((x) => /^[\d.,]+\s*\S*$/.test(String(x[1]))), resto = comp.filter((x) => nums.indexOf(x) < 0);
+    return '<section class="pfw-dg" data-testid="perfil-datos-generales"><div class="pfw-dg-izq">' +
+      '<div class="pfw-card"><h2 class="pfw-h">Identificación</h2><dl class="pfw-pares">' + lista(g.identificacion, "id") + "</dl>" +
+        '<hr class="pfw-sep"><h2 class="pfw-h">Contacto</h2><dl class="pfw-pares">' + lista(g.contacto, "ct") + "</dl></div>" + "@@CLASIF@@" + "</div>" +
+      '<div class="pfw-dg-der"><div class="pfw-card" data-testid="perfil-dg-documentos"><div class="pfw-hrow"><h2 class="pfw-h">Documentos</h2><span class="pfw-prog"><b>' + entregados + " de " + tot + "</b> entregados</span></div>" +
+        '<div class="pfw-bar" role="progressbar" aria-valuemin="0" aria-valuemax="' + tot + '" aria-valuenow="' + entregados + '"><i style="width:' + (tot ? Math.round(entregados / tot * 100) : 0) + '%"></i></div><ul class="pfw-docs">' + docs + "</ul></div>" +
+      '<div class="pfw-card pfw-comp" data-testid="perfil-dg-complementaria"><h2 class="pfw-h">Información complementaria</h2>' +
+        (nums.length ? '<div class="pfw-medidas">' + nums.map((x) => '<div class="pfw-medida"><span>' + esc(x[0]) + "</span><p>" + medida(x) + "</p></div>").join("") + "</div>" : "") +
+        resto.map((x) => '<div class="pfw-obs"><span>' + esc(x[0]) + "</span><p>" + esc(x[1]) + "</p></div>").join("") + "</div></div></section>" +
+      '<p class="co-nota dg-muestra">Datos de muestra: no pasan a producción.</p>';
+  }
+
+  const datosWebConClasif = (d, miembro) => datosWeb(d).replace("@@CLASIF@@", clasificable(d, miembro) ? bloqueClasif(d) : "");
 
   const panelWeb = (d, miembro, key, evId) => key === "historial" ? panelHistorialSujeto(d, miembro) : key === "progresion" ? Progresion.panel(d) : panelCalificarSujeto(d, miembro, evId);
 
@@ -365,15 +442,17 @@
     const ev = Data.evento(evId), esDeporte = !miembro && d.esEquipo, titulo = esDeporte ? d.deporte : d.nombre, tab = claveTab(d, miembro);
     return '<div class="pfw" data-testid="perfil-web">' +
       '<a class="web-volver" href="#/eventos" data-act="volver" data-testid="perfil-volver">' + ico("m-arrow_back", 24, "currentColor") + "<span>" + (miembro ? "Volver al deporte" : ev ? "Volver al evento" : "Volver a eventos") + "</span></a>" +
-      '<div class="pfw-top"><section class="pfw-head' + (esDeporte ? " deporte" : "") + '" data-testid="perfil-header">' +
+      '<section class="pfw-head' + (esDeporte ? " deporte" : "") + '" data-testid="perfil-header"><div class="pfw-head-top">' +
         (esDeporte ? '<div class="pf-avatar pfw-av-deporte" data-testid="perfil-avatar" aria-hidden="true">' + ico(Data.deporteIcono(d.deporte), 44, "var(--orange-700)") + "</div>"
           : '<div class="pf-avatar" data-testid="perfil-avatar" aria-hidden="true">' + avatarInterior(d, titulo || "") + "</div>") +
         '<div class="pfw-id"><p class="pfw-eyebrow" data-testid="perfil-tipo">' + (miembro ? "Perfil del deportista" : esDeporte ? "Perfil del deporte" : "Perfil del deportista") + "</p>" +
-        '<div class="pfw-name"><h1 class="t-h2" data-testid="perfil-nombre">' + esc(titulo) + "</h1>" + Ui.chip(estadoEfectivo(d)) + Ui.clasificacion(d, { size: "medium" }) +
+        '<div class="pfw-name"><h1 class="t-h2" data-testid="perfil-nombre">' + esc(titulo) + '</h1><span data-testid="perfil-estado">' + Ui.chip(estadoEfectivo(d)) + "</span>" + Ui.clasificacion(d, { size: "medium" }) +
         (esDeporte ? '<span class="pfw-meta">' + d.miembros.length + (d.miembros.length === 1 ? " integrante" : " integrantes") + "</span>" : miembro ? '<span class="pfw-meta">Integrante del equipo</span>' : "") +
         "</div>" +
-        (d.colegio ? '<p class="pfw-sub">' + esc(d.colegio) + "</p>" : "") + "</div></section>" + cardDatos(d, miembro) + "</div>" +
-        (d.esEquipo ? "" : gap("m") + datosGenerales(d)) + (clasificable(d, miembro) ? gap("m") + bloqueClasif(d) : "") +
+        (d.colegio ? '<p class="pfw-sub">' + esc(d.colegio) + "</p>" : "") + "</div>" +
+        (esDeporte ? "" : '<div class="pfw-botones"><nwt-button nwt-variant="quiet" nwt-size="medium" icon="edit" data-act="editar-perfil" data-testid="perfil-editar">Editar</nwt-button><nwt-button nwt-size="medium" icon="download" data-act="descargar-perfil" data-testid="perfil-descargar">Descargar perfil</nwt-button></div>') +
+        "</div>" + cardDatos(d, miembro) + "</section>" +
+        (d.esEquipo ? (clasificable(d, miembro) ? gap("m") + bloqueClasif(d) : "") : gap("m") + datosWebConClasif(d, miembro)) +
         '<section class="pfw-main' + (tab === "historial" ? " sin-card" : "") + '">' + registrar(d, miembro) + tabsHtml(tabsWeb(d, miembro), tab) + gap("m") + '<div data-panel>' + panelWeb(d, miembro, tab, evId) + "</div></section>" + cicloOlimpico(d) + "</div>";
   }
 
@@ -436,6 +515,8 @@
       });
       Ui.on(root, "click", "[data-act=registrar-resultado]", () => { if (d) Registrar.abrir(d, { alGuardar: () => { const t = root.querySelector(".tab[data-key=progresion]"); if (t) t.click(); } }); });
       Ui.on(root, "click", "[data-act=descargar-historial]", () => { if (!d) return; descargarHistorial(d); });
+      Ui.on(root, "click", "[data-act=editar-perfil]", () => { if (d) abrirEditarPerfil(d); });
+      Ui.on(root, "click", "[data-act=descargar-perfil]", () => { if (d) descargarPerfil(d); });
       Ui.on(root, "click", "[data-act=volver]", (e) => { e.preventDefault(); const eq = esMiembro(d) ? Data.equipoDeMiembro(d.id) : null; Router.back(eq ? "/deportista/" + encodeURIComponent(eq.id) + (ev ? "?evento=" + encodeURIComponent(ev.id) : "") : ev ? "/evento/" + ev.id : "/eventos"); });
       if (!d) return;
       /* Ciclo olímpico: el select guarda la marca (COC_PRIO) y el aviso confirma; las etiquetas se repintan al cambiar */

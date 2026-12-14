@@ -85,8 +85,8 @@
         });
         const caja = root.querySelector(".evs-web");
         /* Chequeos y competencias no oficiales: el botón vive sobre el título, a la derecha */
-        const nuevo = Ui.html('<nwt-button class="chq-nuevo" icon="plus" nwt-size="large" data-testid="eventos-nuevo-chequeo">Nuevo chequeo</nwt-button>');
-        nuevo.addEventListener("click", () => Router.go("/chequeo/nuevo"));
+        const nuevo = Ui.html('<div class="chq-nuevo"><nwt-button icon="add" nwt-size="large" data-testid="eventos-nuevo-chequeo">Nuevo chequeo</nwt-button></div>');
+        nuevo.querySelector("nwt-button").addEventListener("click", () => window.Chequeos.abrirNuevo());
         const pagina = caja.querySelector(".eu-page"); if (pagina) pagina.insertAdjacentElement("afterbegin", nuevo);
         marcarNoOficiales(caja);
         return;

@@ -59,6 +59,14 @@
           }
         },
         {
+          "id": "met-asignaciones",
+          "titulo": "Mis asignaciones",
+          "hash": "#/asignaciones",
+          "query": {
+            "sesion": "1"
+          }
+        },
+        {
           "id": "met-notificaciones",
           "titulo": "Notificaciones",
           "hash": "#/notificaciones",

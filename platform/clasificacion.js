@@ -77,11 +77,18 @@
   /* Etiqueta del deporte (Prioritario / Estratégico / En desarrollo), provisional y sutil. Sin deporte en la lista
      del COC no hay dato y no se pinta nada: «En desarrollo» sería inventar. Un solo sitio para decidir quién la ve. */
   var VE_ETIQUETA_DEPORTE = true;
+  /* Etiqueta «Olímpico» del deporte (requerimiento 4 de Vanessa Angulo): sale en TODO lugar donde se muestre el deporte,
+     junto a la de prioridad. Sale de la lista provisional de deportes olímpicos; un sitio solo para decidirlo. */
+  function olimpicoBadge(nombre, tam) {
+    if (!partir(nombre).olimpico) return '';
+    return '<span class="plc-dep plc-olimpico" title="Deporte olímpico (lista provisional)">Olímpico</span>';
+  }
   function etiquetaDeporte(nombre, tam) {
     var base = partir(nombre).deporte;
-    if (!VE_ETIQUETA_DEPORTE || !P.deportes[base]) return '';
+    var olim = olimpicoBadge(nombre, tam);
+    if (!VE_ETIQUETA_DEPORTE || !P.deportes[base]) return olim;
     var e = P.etiquetaDeporte(base);
-    return '<nwt-badge class="plc-dep" title="Etiqueta provisional del deporte: no pasa a prod" nwt-theme="' + esc(e.tema) + '" nwt-variant="quiet" nwt-size="' + (tam || 'small') + '">' + esc(e.texto) + '</nwt-badge>';
+    return olim + '<nwt-badge class="plc-dep" title="Etiqueta provisional del deporte: no pasa a prod" nwt-theme="' + esc(e.tema) + '" nwt-variant="quiet" nwt-size="' + (tam || 'small') + '">' + esc(e.texto) + '</nwt-badge>';
   }
 
   /* Criterio PROVISIONAL de «evento olímpico»: más de la mitad de sus deportes (por nombre base, sin modalidades) lo son.

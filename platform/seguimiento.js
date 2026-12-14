@@ -111,7 +111,7 @@
         className: 'seg__dt', label: 'Evaluaciones por evento, deporte y metodólogo',
         columns: [{ title: 'Evento', size: '2.6fr' }, { title: 'Deporte', size: '1.6fr' }, { title: 'Metodólogo', size: '1.6fr' }, { title: 'Asignadas', size: '1fr', align: 'end' }, { title: 'Hechas', size: '1fr', align: 'end' }, { title: 'Pendientes', size: '1fr', align: 'end' }],
         rows: orden.slice((ui.pag - 1) * POR_PAG, ui.pag * POR_PAG).map(function (r) {
-          return { cells: ['<span class="seg__met"><span>' + esc(r.evento) + '</span>' + badge(r.estado, TEMA_EST[r.estado] || 'neutral') + '</span>', esc(r.dep), esc(P.nombreMetodologo(r.met)), num(r.asig), num(r.hechas) + (r.app ? ' <small class="seg__mut">(' + r.app + ' desde la app)</small>' : ''), num(r.pend)] };
+          return { cells: ['<span class="seg__met"><span>' + esc(r.evento) + '</span>' + badge(r.estado, TEMA_EST[r.estado] || 'neutral') + '</span>', '<span class="perf-dep"><span>' + esc(r.dep) + '</span>' + (window.PlatClasif ? PlatClasif.etiquetaDeporte(r.dep) : '') + '</span>', esc(P.nombreMetodologo(r.met)), num(r.asig), num(r.hechas) + (r.app ? ' <small class="seg__mut">(' + r.app + ' desde la app)</small>' : ''), num(r.pend)] };
         })
       });
       window.NwDatatable.mount(det);

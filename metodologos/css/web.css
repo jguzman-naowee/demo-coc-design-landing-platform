@@ -249,7 +249,7 @@ html.web.con-menu .appbar,html.web.con-menu .bnav{display:none}
   /* Unificado: todos los «Volver a…» web llevan flecha + texto 16 px en negrita naranja (perfil, evento, notificaciones) */
   html.web.con-menu .backlink.evd-hero-back{top:calc(-1 * var(--naotech-sizing-40));left:0;width:auto;height:auto;gap:8px;padding:0;margin:0 0 0 -4px;border-radius:0;background:transparent;color:var(--orange-700);font-weight:var(--fw-bold);font-size:var(--fs-body)}
   html.web.con-menu .backlink.evd-hero-back:hover{text-decoration:underline}
-  html.web .pfw-head{display:flex;align-items:center;gap:20px;padding:24px 32px;background:var(--white-alpha-100);border:1px solid var(--gray-200);border-radius:var(--r-xlarge)}
+  html.web .pfw-head{display:flex;flex-direction:column;padding:0;background:var(--white-alpha-100);border:1px solid var(--gray-200);border-radius:var(--r-xlarge);overflow:hidden}
   html.web .pfw-head .pf-avatar{margin:0}
   html.web .pfw-id{min-width:0}
   html.web .pfw-eyebrow{margin:0 0 4px;font-size:var(--fs-caption);font-weight:var(--fw-bold);letter-spacing:.06em;text-transform:uppercase;color:var(--gray-700)}
@@ -308,18 +308,56 @@ html.web.con-menu .appbar,html.web.con-menu .bnav{display:none}
 @media (min-width:900px) and (max-width:1100px){
   html.web .pfw-cols{grid-template-columns:1fr}
 }
-@media (min-width:900px){
-  html.web .pfw-top{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:24px;align-items:stretch;margin-bottom:24px}
-  html.web .pfw-top .pfw-head{flex-direction:column;align-items:flex-start;justify-content:center}
-  html.web .pfw-dep{display:inline-flex;align-items:center;gap:8px}
-  html.web .pfw-dep .icbox{position:relative;top:-1px}
-  html.web .pfw-datos .chip{position:relative;top:-2px}
-  html.web .pfw-datos{padding:24px 32px;background:var(--gray-100);border:0;border-radius:var(--r-xlarge)}
-  html.web .pfw-datos-tit{margin:0 0 20px;color:var(--negro)}
-}
-@media (min-width:900px) and (max-width:1100px){
-  html.web .pfw-top{grid-template-columns:1fr}
-}
+@media (max-width:1100px){html.web .pfw-dg{grid-template-columns:1fr}}
+
+/* Perfil web: jerarquía tipográfica y aire (propuesta punto 11) */
+html.web .pfw-head{margin-bottom:var(--naotech-sizing-24)}
+html.web .pfw-head-top{display:flex;align-items:center;gap:20px;padding:24px 32px}
+html.web .pfw-botones{display:flex;align-items:center;gap:var(--naotech-sizing-8);margin-left:auto}
+html.web .pfw-eyebrow{margin:0 0 4px}
+html.web .pfw-name{gap:8px 14px}
+html.web .pfw-strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:24px 32px;padding:20px 32px;background:var(--gray-100);border-top:1px solid var(--gray-200)}
+html.web .pfw-strip .pfw-label{font-size:var(--fs-caption);color:var(--gray-700)}
+html.web .pfw-strip .pfw-valor{font-size:var(--fs-body);font-weight:var(--fw-bold)}
+html.web .pfw-dep{display:inline-flex;align-items:center;gap:8px}
+html.web .pfw-dg+.dg-muestra{margin:12px 0 var(--naotech-sizing-24)}
+html.web .pfw-dg{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:24px;align-items:stretch}
+html.web .pfw-dg-izq,html.web .pfw-dg-der{display:flex;flex-direction:column;gap:24px;min-width:0}
+html.web .pfw-dg-izq>*,html.web .pfw-dg-der>*{flex:0 0 auto}
+html.web .pfw-dg-izq>:last-child,html.web .pfw-dg-der>:last-child{flex:1 1 auto}
+html.web .pfw-card{box-sizing:border-box;padding:24px 32px;background:var(--white-alpha-100);border:1px solid var(--gray-200);border-radius:var(--r-xlarge)}
+html.web .pfw-h{margin:0;font-size:var(--fs-subtitle);line-height:1.3;font-weight:var(--fw-bold);color:var(--negro)}
+html.web .pfw-pares{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 32px;margin:20px 0 0}
+html.web .pfw-par{display:flex;flex-direction:column;gap:4px;min-width:0}
+html.web .pfw-par.ancho{grid-column:1 / -1}
+html.web .pfw-par dt{font-size:var(--fs-caption);color:var(--gray-700)}
+html.web .pfw-par dd{margin:0;font-size:var(--fs-body);font-weight:var(--fw-bold);line-height:22px;color:var(--negro);overflow-wrap:anywhere}
+html.web .pfw-sep{height:1px;margin:28px 0;border:0;background:var(--gray-200)}
+html.web .pfw-hrow{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap}
+html.web .pfw-prog{font-size:var(--fs-body-small);color:var(--gray-800)}
+html.web .pfw-prog b{color:var(--negro)}
+html.web .pfw-bar{height:6px;margin:18px 0 6px;border-radius:999px;background:var(--gray-200);overflow:hidden}
+html.web .pfw-bar i{display:block;height:100%;border-radius:999px;background:var(--naotech-positive-color-700)}
+html.web .pfw-docs{list-style:none;margin:0;padding:0}
+html.web .pfw-doc{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 0;border-bottom:1px solid var(--gray-200);font-weight:var(--fw-medium,500)}
+html.web .pfw-doc:last-child{border-bottom:0;padding-bottom:0}
+html.web .pfw-doc .dg-est{padding:4px 12px 4px 10px;border-radius:999px;font-size:var(--fs-caption);font-weight:var(--fw-bold);white-space:nowrap}
+html.web .pfw-doc .dg-est.ok{background:var(--naotech-positive-color-100,#e3f4ea)}
+html.web .pfw-doc .dg-est.pend{background:var(--orange-50)}
+html.web .pfw-doc .dg-est.venc{background:var(--naotech-negative-color-100,#fdeaea)}
+html.web .pfw-comp{display:flex;flex-direction:column;gap:20px}
+html.web .pfw-medidas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+html.web .pfw-medida{display:flex;flex-direction:column;gap:2px;padding:16px 20px;border-radius:16px;background:var(--gray-100)}
+html.web .pfw-medida span,html.web .pfw-obs span{font-size:var(--fs-caption);color:var(--gray-700)}
+html.web .pfw-medida p{margin:0;color:var(--negro)}
+html.web .pfw-medida b{font-size:var(--fs-h2);line-height:1.3;font-weight:var(--fw-bold);font-variant-numeric:tabular-nums}
+html.web .pfw-medida small{margin-left:4px;font-size:var(--fs-body-small);font-weight:var(--fw-bold);color:var(--gray-800)}
+html.web .pfw-obs{display:flex;flex-direction:column;gap:6px}
+html.web .pfw-obs p{margin:0;font-weight:var(--fw-medium,500)}
+html.web .pfw-dg .dg-muestra{margin:0}
+html.web .pfw-dg-izq>.co-card{display:flex;flex-direction:column}
+html.web .pfw-dg-izq>.co-card .co-def{margin-top:var(--naotech-sizing-16);padding:14px 18px;border-radius:14px;background:var(--gray-100)}
+@media (max-width:640px){html.web .pfw-head-top{padding:20px;gap:16px;flex-wrap:wrap}html.web .pfw-botones{margin-left:0;width:100%}html.web .pfw-strip{padding:20px}html.web .pfw-pares{grid-template-columns:1fr}html.web .pfw-card{padding:20px}}
 
 /* Formulario de evaluación por pasos (web): stepper arriba, tarjetas numeradas por sección y pie fijo con Continuar.
    Mismo patrón que el wizard de Incentivos. El marcado lo genera pintarWeb() en js/screens/evaluacion.js. */
@@ -386,6 +424,9 @@ html.web.con-menu .appbar,html.web.con-menu .bnav{display:none}
 
 /* Modal «Deportes a calificar»: NwtModal (título + descripción en la cabecera) con los deportes en cuadrícula de fichas */
 @media (min-width:900px){
+  html.web .nwt-modal:has(.rg){--naotech-modal-max-width:44rem}
+  html.web .nwt-modal:has(.rg) .nwt-modal__content{width:calc(100% - 48px)}
+  html.web .nwt-modal:has(.rg) .sheet-pad{padding:0}
   html.web .nwt-modal:has([data-testid=deportes-sheet-lista]){--naotech-modal-max-width:34rem}
   html.web .nwt-modal:has([data-testid=deportes-sheet-lista]) .nwt-modal__content{width:calc(100% - 48px);padding:var(--naotech-sizing-24) var(--naotech-sizing-8);row-gap:var(--naotech-sizing-20)}
   html.web .nwt-modal:has([data-testid=deportes-sheet-lista]) .sheet-pad{padding:0}
