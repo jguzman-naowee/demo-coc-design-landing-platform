@@ -1,5 +1,5 @@
 /* Tokens de @naowee-tech/sdk-frontend-foundations (vendor/foundations/dist/styles.css) que components.css usa y sdk-naowee.css no trae.
-   Generado por script, sin reglas globales (h1–h6, p, body): solo para web.html, la demo móvil no lo carga. */
+   Generado por script, sin reglas globales (h1–h6, p, body). Lo cargan web.html y, por los <nwt-*> del ciclo olímpico, index.html. */
 :root {
   --naotech-focus-ring-offset: 2px;
   --naotech-focus-ring-width: 2px;

@@ -8,6 +8,8 @@
   const ESCRITORIO = "(min-width: 900px)";
   const NAV = [
     { id: "eventos", route: "#/eventos", label: "Eventos", icon: "calendar", section: "Evaluación" },
+    { id: "asignaciones", route: "#/asignaciones", label: "Mis asignaciones", icon: "categories" },
+    { id: "trayectoria", route: "#/trayectoria", label: "Trayectoria", icon: "history" },
     { id: "perfil", route: "#/perfil", label: "Perfil", icon: "user", section: "Mi cuenta" },
   ];
   const esc = Ui.esc, root = document.documentElement;
@@ -26,7 +28,7 @@
 
   const rutaActual = () => (location.hash.replace(/^#/, "").split("?")[0] || "/");
   /* Sección del menú que corresponde a la ruta: el detalle de un evento, el deportista y la evaluación cuelgan de «Eventos» */
-  const seccion = (p) => (p === "/perfil" ? "perfil" : p === "/notificaciones" ? null : "eventos");
+  const seccion = (p) => (p === "/perfil" ? "perfil" : p === "/asignaciones" ? "asignaciones" : p === "/trayectoria" ? "trayectoria" : p === "/notificaciones" ? null : "eventos");
 
   /* Shell: se crea UNA vez; recrear el nwt-sidebar reiniciaría su colapso (persist-key) y sus listeners */
   const side = document.createElement("nwt-sidebar");
@@ -56,6 +58,8 @@
   const miga = (p) => {
     const seg = p.split("/"), q = new URLSearchParams(location.hash.split("?")[1] || ""), eventos = { label: "Eventos", route: "#/eventos" };
     if (p === "/perfil" || p === "/notificaciones") return [{ label: p === "/perfil" ? "Perfil" : "Notificaciones", active: true }];
+    if (p === "/asignaciones") return [{ label: "Mis asignaciones", active: true }];
+    if (p === "/trayectoria") return [{ label: "Trayectoria", active: true }];
     if (seg[1] === "evento") { const ev = Data.evento(decodeURIComponent(seg[2] || "")); return [eventos, { label: ev ? ev.nombre : "Evento", active: true }]; }
     const ev = Data.evento(q.get("evento") || ""), base = ev ? [eventos, { label: ev.nombre, route: "#/evento/" + encodeURIComponent(ev.id) }] : [eventos];
     if (seg[1] === "deportista") { const d = Data.deportista(decodeURIComponent(seg[2] || "")); return base.concat({ label: d ? d.nombre : "Deportista", active: true }); }

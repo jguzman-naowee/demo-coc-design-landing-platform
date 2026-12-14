@@ -1,0 +1,61 @@
+/* Datos generales, Progresión (gráfica de línea SVG), Registrar resultado y Trayectoria. Solo tokens del SDK.
+   Foundations no trae gráficas ni utilidades de layout: se anota en sdk-mejoras. */
+
+/* Foto de muestra en el avatar y fila de «Registrar resultado» sobre las pestañas */
+.pf-foto{display:block;width:100%;height:100%;object-fit:cover}
+.pf-regrow{display:flex;justify-content:flex-end;margin-bottom:var(--naotech-sizing-8)}
+
+/* Datos generales: una tarjeta por tema, pares etiqueta-valor */
+.dg-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--naotech-sizing-12)}
+@media (min-width:900px){html.web .dg-grid{grid-template-columns:repeat(auto-fill,minmax(17rem,1fr))}}
+.dg-pares{display:grid;gap:var(--naotech-sizing-8);margin:var(--naotech-sizing-8) 0 0}
+.dg-par{display:flex;justify-content:space-between;align-items:baseline;gap:var(--naotech-sizing-12)}
+.dg-par dt{flex:none;font-size:var(--naotech-smalltext-font-size);line-height:var(--naotech-smalltext-line-height);color:var(--naotech-app-color-700)}
+.dg-par dd:has(.dg-est){flex:none;white-space:nowrap}
+.dg-par:has(.dg-est) dt{flex:0 1 auto;min-width:0}
+.dg-par dd{margin:0;min-width:0;text-align:right;font-size:var(--naotech-smalltext-font-size);line-height:var(--naotech-smalltext-line-height);font-weight:var(--naotech-font-weight-bold);color:var(--naotech-app-color-900);overflow-wrap:anywhere}
+.dg-est{display:inline-flex;align-items:center;gap:var(--naotech-sizing-4)}
+.dg-est.ok{color:var(--naotech-positive-color-700)}
+.dg-est.pend{color:var(--naotech-caution-color-800)}
+.dg-est.venc{color:var(--naotech-negative-color-700)}
+.dg-muestra{margin-top:var(--naotech-sizing-8)}
+
+/* Progresión: filtros, gráfica, tabla */
+.pg-filtros,.tr-filtros{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--naotech-sizing-12);margin:var(--naotech-sizing-16) 0}
+@media (min-width:900px){html.web .pg-filtros{grid-template-columns:repeat(3,minmax(0,1fr))}html.web .tr-filtros{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.pg-grafica{min-width:0}
+.pg-tabla{margin-top:var(--naotech-sizing-16)}
+.pg-muestra{margin-top:var(--naotech-sizing-12)}
+@media (max-width:600px){.pg-tabla nwt-datatable-cell,.pg-tabla nwt-datatable-title{font-size:var(--naotech-caption-font-size);line-height:var(--naotech-caption-line-height)}} /* 4 columnas en 390 px */
+.pg-vacio{display:block;margin-top:var(--naotech-sizing-16)}
+.gr-svg{display:block;max-width:100%;height:auto}
+.gr-rej{stroke:var(--naotech-app-color-300);stroke-width:1}
+.gr-txt{fill:var(--naotech-app-color-700);font-size:var(--naotech-caption-font-size)}
+.gr-ref{stroke-width:1.5;stroke-dasharray:2 4}
+.gr-tramo{fill:none;stroke-width:2.5;stroke-linecap:round}
+.gr-tramo.pun{stroke-dasharray:6 5}
+.gr-dot{stroke-width:2}
+.gr-dot.hueco{fill:var(--naotech-app-color-050)}
+.gr-aro{fill:none;stroke-width:2;opacity:.45}
+.gr-hit{fill:transparent;stroke:transparent;stroke-width:2}
+.gr-pt{cursor:pointer;outline:none}
+.gr-pt:focus-visible .gr-hit{stroke:var(--naotech-informative-color-700)}
+.gr-leyenda{display:flex;flex-wrap:wrap;gap:var(--naotech-sizing-4) var(--naotech-sizing-16);margin-top:var(--naotech-sizing-8);font-size:var(--naotech-caption-font-size);line-height:var(--naotech-caption-line-height);color:var(--naotech-app-color-800)}
+.gr-sw{display:inline-block;width:var(--naotech-sizing-16);height:3px;margin-right:var(--naotech-sizing-4);vertical-align:middle;border-radius:2px}
+.gr-sw.ref{height:0;background:none;border-top:2px dotted}
+.gr-sw.sol{background:var(--naotech-app-color-700)}
+.gr-sw.pun{background:repeating-linear-gradient(90deg,var(--naotech-app-color-700) 0 4px,transparent 4px 7px)}
+.gr-nota,.gr-vacio{margin:var(--naotech-sizing-8) 0 0;font-size:var(--naotech-smalltext-font-size);line-height:var(--naotech-smalltext-line-height);color:var(--naotech-app-color-700)}
+.gr-lectura{margin-top:var(--naotech-sizing-12);padding:var(--naotech-sizing-12);border-radius:var(--naotech-sizing-8);background:var(--naotech-app-color-100);font-size:var(--naotech-smalltext-font-size);line-height:var(--naotech-smalltext-line-height);color:var(--naotech-app-color-900)}
+
+/* Registrar resultado (hoja en la app, modal en la web) */
+.rg{display:flex;flex-direction:column;gap:var(--naotech-sizing-16)}
+.rg-ctx{margin:0;font-size:var(--naotech-smalltext-font-size);line-height:var(--naotech-smalltext-line-height);color:var(--naotech-app-color-700)}
+.rg-err{margin:0;font-size:var(--naotech-smalltext-font-size);line-height:var(--naotech-smalltext-line-height);color:var(--naotech-negative-color-700)}
+.rg-acc{display:flex;justify-content:flex-end;gap:var(--naotech-sizing-8)}
+
+/* Trayectoria (reusa .asg de Mis asignaciones para el marco de la página) */
+.tr-bloque{display:flex;flex-direction:column;gap:var(--naotech-sizing-8)}
+.tr-resumen{margin:0}
+.tr-tabla a{color:var(--naotech-app-color-900);text-decoration:none}
+.tr-tabla a:hover{text-decoration:underline}

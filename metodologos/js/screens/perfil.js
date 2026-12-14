@@ -26,6 +26,8 @@ Router.add("/perfil", {
           '<div class="mp-id"><p class="mp-name" data-testid="perfil-nombre">' + esc(nombre) + '</p><p class="mp-role" data-testid="perfil-rol">' + esc(rol) + "</p></div></div>" +
         '<section class="mp-card" data-testid="perfil-info-personal"><h2 class="t-subtitle">Info. Personal</h2>' +
           '<p class="mp-label">Email</p><p class="mp-value" data-testid="perfil-email">' + esc(email || "—") + "</p></section>" +
+        /* En el móvil no hay menú lateral: las asignaciones del ciclo se abren desde aquí */
+        Ui.button({ title: "Mis asignaciones", variant: "cream-outlined", href: "#/asignaciones", leftIcon: "trofeo", testid: "perfil-mis-asignaciones" }) +
         '<button type="button" class="btn cream-outlined" data-testid="perfil-cerrar-sesion" data-act="cerrar-sesion"><span class="flip">' + Ui.icon("cerrar-sesion", { size: 20, color: "currentColor" }) + "</span><span>Cerrar sesión</span></button></div>",
     });
   },

@@ -10,8 +10,8 @@
   /* ---------- web: listado unificado ---------- */
   /* Metodólogos no trae año ni ISO: se completan con el año de sus nombres (supuesto aprobado), y «hoy» es el 9 ago 2026,
      el único día en que sus dos eventos «En curso» coinciden. El Festival (e2) es Próximo con fechas pasadas: la línea de tiempo queda TBD. */
-  const FECHAS = { e1: ["2026-08-09", "2026-08-23"], e2: ["2026-04-12", "2026-04-25"], e3: ["2026-03-03", "2026-03-08"], e4: ["2026-08-01", "2026-08-09"], e5: ["2026-10-31", "2026-11-13"] };
-  const HOY = "2026-08-09";
+  const FECHAS = Data.fechasIso = { e1: ["2026-08-09", "2026-08-23"], e2: ["2026-04-12", "2026-04-25"], e3: ["2026-03-03", "2026-03-08"], e4: ["2026-08-01", "2026-08-09"], e5: ["2026-10-31", "2026-11-13"] }; /* la trayectoria del deportista ordena con estas fechas */
+  const HOY = Data.hoyIso = "2026-08-09"; /* los chequeos (chequeos.js) clasifican su fecha contra el mismo «hoy» */
   const DE_MET = { enCurso: "enCurso", programado: "proximo", finalizado: "finalizado" };
   const uiWeb = {}; /* como en Plataforma: alcance, filtros y vista se conservan al volver del detalle */
   const eventosWeb = () => Data.eventos.filter((e) => {
@@ -22,7 +22,22 @@
     internacional: e.internacional, ciclo: false, responsable: Data.usuario.name, href: "#/evento/" + encodeURIComponent(e.id),
     aviso: e.estado === "finalizado" && e.editableUntil ? "Editable hasta el " + Data.fechaCorta(e.editableUntil) : null,
     buscar: [e.nombre, e.lugar],
-  }));
+  })).concat(window.Chequeos ? window.Chequeos.lista().map(window.Chequeos.comoEvento) : []); /* no oficiales: salen con etiqueta «No oficial» (ver abajo) */
+
+  /* shared/eventos no tiene campo de etiqueta propia: «No oficial» se inyecta junto al nombre de cada chequeo (idempotente) y se arregla «9 ago – 9 ago» */
+  const marcarNoOficiales = (box) => {
+    const pon = () => {
+      box.querySelectorAll('a[href^="#/chequeo/"]').forEach((a) => {
+        const tarjeta = a.closest(".eu-ev"), fila = a.closest(".eu-tabla__evento");
+        const dest = tarjeta ? tarjeta.querySelector(".eu-ev__tags") : fila;
+        if (dest && !dest.querySelector(".chq-etiqueta")) dest.insertAdjacentHTML(tarjeta ? "afterbegin" : "beforeend", '<nwt-badge class="chq-etiqueta" nwt-theme="caution" nwt-variant="quiet" nwt-size="medium" data-testid="evento-no-oficial">No oficial</nwt-badge>');
+        const f = tarjeta && tarjeta.querySelector(".eu-ev__datos li span");
+        const t = f && f.textContent.replace(/^(\d+ \S+) – \1( \d{4})$/, "$1$2");
+        if (f && t !== f.textContent) f.textContent = t; /* solo si cambia: evita que el observador se llame a sí mismo */
+      });
+    };
+    new MutationObserver(pon).observe(box, { childList: true, subtree: true }); pon();
+  };
 
   /* ---------- móvil (index.html) ---------- */
   /* Estado de la pantalla: solo en memoria; se reinicia al entrar (la app real recarga al volver) */
@@ -68,6 +83,12 @@
           eventos: eventosWeb(), usuario: Data.usuario.name, titulo: "Eventos", lead: "¡Estos son tus eventos asignados para diligenciar!",
           buscarId: "eventos-q", buscarEn: "Buscar evento o lugar", permisos: { verTodos: true, calendario: true }, ui: uiWeb,
         });
+        const caja = root.querySelector(".evs-web");
+        /* Chequeos y competencias no oficiales: el botón vive sobre el título, a la derecha */
+        const nuevo = Ui.html('<nwt-button class="chq-nuevo" icon="plus" nwt-size="large" data-testid="eventos-nuevo-chequeo">Nuevo chequeo</nwt-button>');
+        nuevo.addEventListener("click", () => Router.go("/chequeo/nuevo"));
+        const pagina = caja.querySelector(".eu-page"); if (pagina) pagina.insertAdjacentElement("afterbegin", nuevo);
+        marcarNoOficiales(caja);
         return;
       }
       const input = root.querySelector("input[type=search]"), trigger = root.querySelector(".trigger"), list = root.querySelector(".list");

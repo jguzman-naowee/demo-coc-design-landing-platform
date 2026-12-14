@@ -177,6 +177,8 @@
       return m;
     }
     const hayErrores = (m) => Object.keys(m).some((k) => m[k]);
+    /* DC-203: aria-disabled y no disabled, para que el clic siga mostrando el aviso de lo que falta */
+    const syncGuardar = () => { const b = scroll.querySelector('[data-testid="evaluacion-guardar"]'); if (b) b.setAttribute("aria-disabled", String(hayErrores(errores()))); };
 
     /* Demo: el segundo «Continuar» seguido sobre un paso inválido lo llena con datos de ejemplo,
        para que quien prueba pueda avanzar sin escribir. Va por el evento input: mismo estado que al teclear. */
@@ -206,7 +208,7 @@
       autollenar(campos.filter((k) => m[k]).concat(vacioPaises ? ["countries"] : []));
     }
 
-    pintar();
+    pintar(); syncGuardar();
     if (!esWeb()) Ui.seguirTitulo(scroll, scroll.querySelector(".ef-h1"));
 
     /* ── Eventos ── */
@@ -225,7 +227,7 @@
     };
     /* Cambia de paso, repinta y vuelve arriba; si ya se intentó avanzar, muestra los errores del paso nuevo */
     function irPaso(n) {
-      paso = Math.max(0, Math.min(PASOS.length - 1, n)); fallo = -1; pintar();
+      paso = Math.max(0, Math.min(PASOS.length - 1, n)); fallo = -1; pintar(); syncGuardar();
       if (!readOnly()) {
         if (intentos.has(paso)) marcar();
         /* El primer campo editable del paso queda activo (borde naranja), sin rojo hasta intentar avanzar */
@@ -242,6 +244,7 @@
       inicial[el.dataset.k] = el.value;
       const f = el.closest(".ef-field"), c = f && f.querySelector("[data-counter]"); if (c) c.textContent = el.value.length + "/1000";
       if (validated || intentos.has(paso)) marcar();
+      syncGuardar();
     });
 
     /* Tocar fuera de un campo quita el foco y cierra el teclado; arrastrar el scroll también (onDrag) */

@@ -40,13 +40,68 @@
   /* Títulos de sección del perfil: 20px (--fs-subtitle), un escalón bajo el h2 de 22px */
   const h2 = (t) => '<h2 class="t-subtitle" style="color:var(--negro)">' + esc(t) + "</h2>";
 
+  /* La foto de muestra reemplaza la inicial; si no hay (o es un equipo), se ven las iniciales */
+  const avatarInterior = (d, texto) => { const f = !d.esEquipo && Data.datosGenerales ? Data.datosGenerales(d).foto : null;
+    return f ? '<img class="pf-foto" src="' + f + '" alt="" title="Foto de muestra" width="88" height="88" data-testid="perfil-foto">' : "<span>" + esc((texto || "").charAt(0).toUpperCase()) + "</span>"; };
+
+  /* ── Datos generales (muestra, no pasa a prod): tarjetas separadas, solo para personas (no para el perfil del deporte) ── */
+  const DOC = { ok: ["m-check", "Entregado", "ok"], pendiente: ["reloj", "Pendiente", "pend"], vencido: ["nwt-alerta-o", "Vencido", "venc"] };
+  function datosGenerales(d) {
+    if (d.esEquipo || !Data.datosGenerales) return "";
+    const g = Data.datosGenerales(d), par = (k, v, t) => '<div class="dg-par"><dt>' + esc(k) + "</dt><dd" + (t ? ' data-testid="' + t + '"' : "") + ">" + v + "</dd></div>";
+    const txt = (xs, id) => xs.map((x, i) => par(x[0], esc(x[1]), "perfil-dg-" + id + "-" + i)).join("");
+    const docs = g.documentos.map((x, i) => { const e = DOC[x[1]]; return par(x[0], '<span class="dg-est ' + e[2] + '">' + Ui.icon(e[0], { size: 16, color: "currentColor" }) + "<span>" + e[1] + "</span></span>", "perfil-dg-doc-" + i); }).join("");
+    const card = (id, t, cuerpo) => '<nwt-card class="co-card dg-card" data-testid="perfil-dg-' + id + '"><h3 slot="header" class="co-tit">' + t + '</h3><dl class="dg-pares">' + cuerpo + "</dl></nwt-card>";
+    return '<section class="dg" data-testid="perfil-datos-generales"><div class="dg-grid">' + card("identificacion", "Identificación", txt(g.identificacion, "id")) + card("contacto", "Contacto", txt(g.contacto, "ct")) +
+      card("documentos", "Documentos", docs) + card("complementaria", "Información complementaria", txt(g.complementaria, "cp")) + '</div><p class="co-nota dg-muestra">Datos de muestra: no pasan a producción.</p></section>';
+  }
+
   function header(d) {
     const titulo = d.esEquipo ? d.deporte : d.nombre;
     const inicial = (d.esEquipo ? d.deporte : d.nombre) || "";
-    return '<div class="pf-head" data-testid="perfil-header"><div class="pf-avatar" data-testid="perfil-avatar" aria-hidden="true"><span>' + esc(inicial.charAt(0).toUpperCase()) + "</span></div>" +
+    return '<div class="pf-head" data-testid="perfil-header"><div class="pf-avatar" data-testid="perfil-avatar" aria-hidden="true">' + avatarInterior(d, inicial) + "</div>" +
       '<div class="pf-head-txt"><h2 class="t-h2" style="color:var(--negro)" data-testid="perfil-nombre">' + esc(titulo) + "</h2>" +
       (d.colegio ? '<div class="pf-colegio">' + Ui.icon("m-home_outlined", { size: 16, color: "var(--gray-700)" }) + '<span class="t-body">' + esc(d.colegio) + "</span></div>" : "") +
-      "</div></div>";
+      Ui.clasificacion(d, { size: "medium" }) + "</div></div>";
+  }
+
+  /* ── Ciclo olímpico (6.2, 6.4, 6.5): clasificación que marca el metodólogo, trayectoria y evaluaciones ── */
+  const SIN_CLASIF = "ninguna";
+  /* Los criterios del COC son por atleta: el perfil de un equipo (deporte) no se clasifica */
+  const clasificable = (d, miembro) => miembro || !d.esEquipo;
+  const defClasif = (d) => { const c = COC_PRIO.categorias.find((x) => x.id === COC_PRIO.marca(d.id));
+    return c ? c.def : "Sin clasificar. Elige una categoría si el deportista cumple alguno de los criterios del Comité."; };
+  const bloqueClasif = (d) => '<nwt-card class="co-card" data-testid="perfil-clasificacion"><h2 slot="header" class="co-tit">Clasificación del ciclo olímpico</h2>' +
+    '<nwt-select class="co-select" nwt-size="medium" data-testid="perfil-clasificacion-select"></nwt-select>' +
+    '<p class="co-def" data-testid="perfil-clasificacion-def">' + esc(defClasif(d)) + "</p></nwt-card>";
+
+  const inicioEv = (ev) => ((Data.fechasIso || {})[ev.id] || ["9999"])[0];
+  const rangoEv = (ev) => { const f = (Data.fechasIso || {})[ev.id]; return f ? Data.fechaCorta(f[0]) + " – " + Data.fechaCorta(f[1]) : ev.fecha; };
+  /* Una entrada por prueba, del evento más antiguo al más reciente. Los datos no traen resultados: no se inventan. */
+  const itemsTrayectoria = (d) => d.pruebas.map((p, i) => ({ p, i, ev: Data.evento(p.eventoId || "e1") })).filter((x) => x.ev)
+    .sort((a, b) => inicioEv(a.ev).localeCompare(inicioEv(b.ev)) || a.i - b.i)
+    .map(({ p, i, ev }) => ({ title: ev.nombre, nwtTheme: ev.estado === "enCurso" ? "informative" : undefined,
+      subtitle: [rangoEv(ev), d.deporte, d.modalidad, p.nombre, "Sin resultado registrado", calificada(d, i) ? "Evaluación registrada" : ""].filter(Boolean).join(" · ") }));
+  const irEvaluaciones = (testid, n) => '<nwt-button nwt-variant="quiet" nwt-size="small" data-act="ir-evaluaciones" data-testid="' + testid + '">' + (n === 1 ? "Ver su evaluación" : "Ver sus " + n + " evaluaciones") + "</nwt-button>";
+  function bloqueTrayectoria(d) {
+    const n = completadas(d).length;
+    return '<nwt-card class="co-card" data-testid="perfil-trayectoria"><h2 slot="header" class="co-tit">Trayectoria deportiva</h2>' +
+      (d.pruebas.length ? '<p class="co-nota">Eventos del ciclo en orden cronológico, con deporte, modalidad, prueba y resultado.</p><nwt-timeline class="co-linea" data-testid="perfil-trayectoria-linea"></nwt-timeline>' +
+        (n ? '<div class="co-pie">' + irEvaluaciones("perfil-trayectoria-ir-evaluaciones", n) + "</div>" : "")
+        : '<p class="co-nota">Aún no participa en eventos del ciclo.</p>') + "</nwt-card>";
+  }
+  /* Evaluaciones cualitativas ya hechas, de la más reciente a la más antigua; cada una abre en solo lectura */
+  function bloqueEvaluaciones(d) {
+    const idx = completadas(d).sort((a, b) => inicioEv(Data.evento(d.pruebas[b].eventoId || "e1") || { id: "" }).localeCompare(inicioEv(Data.evento(d.pruebas[a].eventoId || "e1") || { id: "" })));
+    const fila = (i) => {
+      const p = conMeta(d, i), ev = Data.evento(p.eventoId || "e1"), op = Evaluaciones.get(d.id, i) || {};
+      return '<li class="co-ev" data-testid="perfil-evals-item-' + i + '"><p class="co-ev-tit"><b>' + esc(p.nombre) + "</b><span>" + esc(ev ? ev.nombre : "") + "</span></p>" +
+        '<p class="co-ev-meta">' + esc([p.fecha, p.evaluador].filter(Boolean).join(" · ")) + "</p>" +
+        (op.conclusions ? '<p class="co-ev-txt"><b>Conclusiones:</b> ' + esc(op.conclusions) + "</p>" : "") +
+        '<nwt-text-link href="' + esc(url(d, i, "ver")) + '" nwt-size="small" data-testid="perfil-evals-ver-' + i + '">Ver evaluación</nwt-text-link></li>';
+    };
+    return '<nwt-card class="co-card" data-testid="perfil-evals"><h2 slot="header" class="co-tit" tabindex="-1">Evaluaciones</h2>' +
+      (idx.length ? '<ul class="co-evs">' + idx.map(fila).join("") + "</ul>" : '<p class="co-nota">Aún no tiene evaluaciones registradas.</p>') + "</nwt-card>";
   }
 
   /* Celdas de Info. Deportiva: [etiqueta, html del valor, ¿es chip?, testid]. Las comparten la card móvil y la pestaña «Datos» web. */
@@ -117,6 +172,12 @@
 
   /* Pestañas del perfil individual: «Calificar» (pendientes y evaluaciones aún editables) e «Historial» (todas las completadas). */
   const TABS = [["calificar", "Calificar"], ["historial", "Historial"]];
+  /* «Progresión» solo en deportistas individuales (los equipos y sus integrantes no tienen marca propia) */
+  const tabsDe = (d, miembro) => (!miembro && !d.esEquipo ? TABS.concat([["progresion", "Progresión"]]) : TABS);
+  const claveTab = (d, miembro) => { const k = ultimaTab[d.id]; return k === "progresion" && tabsDe(d, miembro).length > 2 ? k : k === "historial" ? k : "calificar"; };
+  /* «Registrar resultado»: acción del perfil individual con pruebas medibles; abre la hoja (app) o el modal (web) */
+  const registrar = (d, miembro) => (!miembro && !d.esEquipo && window.Marcas && Marcas.aplica(d)
+    ? '<div class="pf-regrow"><nwt-button nwt-variant="quiet" nwt-size="small" icon="add" data-act="registrar-resultado" data-testid="perfil-registrar-resultado">Registrar resultado</nwt-button></div>' : "");
   /* Pestaña abierta por sujeto (web): al volver de calificar a un integrante se regresa a «Pruebas», no a «Datos» */
   const ultimaTab = {};
   const tabsHtml = (tabs = TABS, activa = tabs[0][0]) => '<div class="tabs" role="tablist" data-testid="perfil-tabs">' + tabs.map((t, i) => { const on = t[0] === activa; return '<button type="button" role="tab" class="tab' + (on ? " on" : "") + '" aria-selected="' + on + '" data-tab="' + i + '" data-key="' + t[0] + '" data-testid="perfil-tab-' + t[0] + '"><span class="tab-in"><span class="tab-txt">' + t[1] + '</span><span class="tab-bar"></span></span></button>'; }).join("") + '<span class="pf-tabind" aria-hidden="true"></span></div>';
@@ -208,8 +269,8 @@
         : '<div class="pf-empty" data-testid="perfil-historial-vacio">' + ico("m-info_outline", 40, "var(--gray-400)") + "<p>Aún no hay evaluaciones completadas.</p></div>");
   }
 
-  const conTabs = (d, miembro, evId) => { const k = ultimaTab[d.id] === "historial" ? "historial" : "calificar";
-    return tabsHtml(TABS, k) + gap("m") + '<div data-panel>' + (k === "historial" ? panelHistorialSujeto(d, miembro) : panelCalificarSujeto(d, miembro, evId)) + "</div>"; };
+  const conTabs = (d, miembro, evId) => { const k = claveTab(d, miembro);
+    return registrar(d, miembro) + tabsHtml(tabsDe(d, miembro), k) + gap("m") + '<div data-panel>' + panelWeb(d, miembro, k, evId) + "</div>"; };
 
   function calificarEnConjunto(d) {
     if (!d.pruebas.length) return "";
@@ -277,13 +338,16 @@
 
   /* Panel «Calificar» según el sujeto: individual, equipo (su evaluación + la de cada integrante) o integrante (sus pruebas + aviso) */
   const panelCalificarSujeto = (d, miembro, evId) => miembro ? miembroAviso() + gap("m") + panelCalificar(d, evId) : d.esEquipo ? panelEquipo(d) : panelCalificar(d, evId);
-  const panelHistorialSujeto = (d, miembro) => miembro ? historialMiembro(d) : d.esEquipo ? historialEquipo(d) : panelHistorial(d);
+  const panelHistorialSujeto = (d, miembro) => (miembro ? historialMiembro(d) : d.esEquipo ? historialEquipo(d) : panelHistorial(d)) +
+    (completadas(d).length ? '<div class="co-pie">' + irEvaluaciones("perfil-historial-ir-evaluaciones", completadas(d).length) + "</div>" : "");
+  /* Bloques del ciclo olímpico bajo las pestañas (móvil y web) */
+  const cicloOlimpico = (d) => gap("l") + bloqueTrayectoria(d) + gap("m") + bloqueEvaluaciones(d);
 
   /* ── Perfil web (≥900 px): cabecera en card, navegación lateral y pestañas Datos / Pruebas / Historial ── */
   Ui.registerIcon("m-arrow_back", '<svg viewBox="0 0 24 24"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z" fill="currentColor"/></svg>');
   Ui.registerIcon("m-person_outline", '<svg viewBox="0 0 24 24"><path d="M12 6c1.1 0 2 .9 2 2s-.9 2-2 2-2-.9-2-2 .9-2 2-2m0 9c2.7 0 5.8 1.29 6 2v1H6v-.99c.2-.72 3.3-2.01 6-2.01m0-11C9.79 4 8 5.79 8 8s1.79 4 4 4 4-1.79 4-4-1.79-4-4-4zm0 9c-2.67 0-8 1.34-8 4v3h16v-3c0-2.66-5.33-4-8-4z" fill="currentColor"/></svg>');
   const esWeb = () => document.documentElement.classList.contains("web") && window.matchMedia("(min-width:900px)").matches;
-  const tabsWeb = () => TABS;
+  const tabsWeb = (d, miembro) => tabsDe(d, miembro);
 
   /* Card de datos a la derecha de la card del deportista (antes era la pestaña «Datos») */
   function cardDatos(d, miembro) {
@@ -295,21 +359,22 @@
       '<div class="pfw-grid">' + campos.map((c) => '<div class="pfw-campo"><span class="pfw-label">' + esc(c[0]) + '</span><div class="pfw-valor" data-testid="' + c[2] + '">' + c[1] + "</div></div>").join("") + "</div></section>";
   }
 
-  const panelWeb = (d, miembro, key, evId) => key === "historial" ? panelHistorialSujeto(d, miembro) : panelCalificarSujeto(d, miembro, evId);
+  const panelWeb = (d, miembro, key, evId) => key === "historial" ? panelHistorialSujeto(d, miembro) : key === "progresion" ? Progresion.panel(d) : panelCalificarSujeto(d, miembro, evId);
 
   function perfilWeb(d, miembro, evId) {
-    const ev = Data.evento(evId), esDeporte = !miembro && d.esEquipo, titulo = esDeporte ? d.deporte : d.nombre, tab = ultimaTab[d.id] === "historial" ? "historial" : "calificar";
+    const ev = Data.evento(evId), esDeporte = !miembro && d.esEquipo, titulo = esDeporte ? d.deporte : d.nombre, tab = claveTab(d, miembro);
     return '<div class="pfw" data-testid="perfil-web">' +
       '<a class="web-volver" href="#/eventos" data-act="volver" data-testid="perfil-volver">' + ico("m-arrow_back", 24, "currentColor") + "<span>" + (miembro ? "Volver al deporte" : ev ? "Volver al evento" : "Volver a eventos") + "</span></a>" +
       '<div class="pfw-top"><section class="pfw-head' + (esDeporte ? " deporte" : "") + '" data-testid="perfil-header">' +
         (esDeporte ? '<div class="pf-avatar pfw-av-deporte" data-testid="perfil-avatar" aria-hidden="true">' + ico(Data.deporteIcono(d.deporte), 44, "var(--orange-700)") + "</div>"
-          : '<div class="pf-avatar" data-testid="perfil-avatar" aria-hidden="true"><span>' + esc((titulo || "").charAt(0).toUpperCase()) + "</span></div>") +
+          : '<div class="pf-avatar" data-testid="perfil-avatar" aria-hidden="true">' + avatarInterior(d, titulo || "") + "</div>") +
         '<div class="pfw-id"><p class="pfw-eyebrow" data-testid="perfil-tipo">' + (miembro ? "Perfil del deportista" : esDeporte ? "Perfil del deporte" : "Perfil del deportista") + "</p>" +
-        '<div class="pfw-name"><h1 class="t-h2" data-testid="perfil-nombre">' + esc(titulo) + "</h1>" + Ui.chip(estadoEfectivo(d)) +
+        '<div class="pfw-name"><h1 class="t-h2" data-testid="perfil-nombre">' + esc(titulo) + "</h1>" + Ui.chip(estadoEfectivo(d)) + Ui.clasificacion(d, { size: "medium" }) +
         (esDeporte ? '<span class="pfw-meta">' + d.miembros.length + (d.miembros.length === 1 ? " integrante" : " integrantes") + "</span>" : miembro ? '<span class="pfw-meta">Integrante del equipo</span>' : "") +
         "</div>" +
         (d.colegio ? '<p class="pfw-sub">' + esc(d.colegio) + "</p>" : "") + "</div></section>" + cardDatos(d, miembro) + "</div>" +
-        '<section class="pfw-main' + (tab === "historial" ? " sin-card" : "") + '">' + tabsHtml(tabsWeb(d, miembro), tab) + gap("m") + '<div data-panel>' + panelWeb(d, miembro, tab, evId) + "</div></section></div>";
+        (d.esEquipo ? "" : gap("m") + datosGenerales(d)) + (clasificable(d, miembro) ? gap("m") + bloqueClasif(d) : "") +
+        '<section class="pfw-main' + (tab === "historial" ? " sin-card" : "") + '">' + registrar(d, miembro) + tabsHtml(tabsWeb(d, miembro), tab) + gap("m") + '<div data-panel>' + panelWeb(d, miembro, tab, evId) + "</div></section>" + cicloOlimpico(d) + "</div>";
   }
 
   /* Evento por el que se llegó (?evento=); sin él, el primero que contiene al deportista. */
@@ -323,8 +388,9 @@
       const titulo = !miembro && d.esEquipo ? "Perfil del deporte" : "Perfil del deportista";
       if (esWeb()) return Ui.page({ nav: "eventos", testid: "pantalla-deportista", scroll: true, body: '<div class="pf" data-testid="perfil-contenido" data-es-equipo="' + (d.esEquipo && !miembro) + '">' + perfilWeb(d, miembro, eventoActual(d, ctx)) + "</div>" });
       const cuerpo = '<div class="pf-titlerow fija a-sangre" data-testid="perfil-barra"><a class="backlink" href="#/eventos" data-act="volver" data-testid="perfil-volver" aria-label="Volver">' + ico("m-chevron_left", 32, "var(--orange-700)") + "</a>" +
-        '<h1 class="t-h1" style="color:var(--negro)" data-testid="perfil-titulo">' + titulo + "</h1></div>" + gap("m") + header(d) + gap("m") + infoDeportiva(d, miembro) + gap("l") +
-        conTabs(d, miembro, eventoActual(d, ctx));
+        '<h1 class="t-h1" style="color:var(--negro)" data-testid="perfil-titulo">' + titulo + "</h1></div>" + gap("m") + header(d) + gap("m") + infoDeportiva(d, miembro) + (d.esEquipo ? "" : gap("m") + datosGenerales(d)) +
+        (clasificable(d, miembro) ? gap("m") + bloqueClasif(d) : "") + gap("l") +
+        conTabs(d, miembro, eventoActual(d, ctx)) + cicloOlimpico(d);
       return Ui.page({ nav: "eventos", testid: "pantalla-deportista", scroll: true, body: '<div class="pf" data-testid="perfil-contenido" data-es-equipo="' + (d.esEquipo && !miembro) + '">' + cuerpo + "</div>" });
     },
     mount(root, params, ctx) {
@@ -347,24 +413,55 @@
         ind.style.transform = "translateX(" + (r.left - caja.left) + "px)";
       };
       const activa = () => root.querySelector(".tab.on");
+      /* Progresión pinta su gráfica al montarse y escucha los registros nuevos: se suelta al salir de la pestaña */
+      let limpiarProg = null;
+      const montarProgresion = () => { if (limpiarProg) { limpiarProg(); limpiarProg = null; } const panel = root.querySelector("[data-panel]"), t = activa();
+        if (d && panel && t && t.dataset.key === "progresion") limpiarProg = Progresion.montar(panel, d); };
+      montarProgresion();
       requestAnimationFrame(() => moverInd(activa(), false));
       if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => moverInd(activa(), false));
       window.addEventListener("resize", () => moverInd(activa(), false));
       const sinMovimiento = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
       Ui.on(root, "click", ".tab", (e, t) => {
         const panel = root.querySelector("[data-panel]"); if (!d || !panel) return;
-        const i = +t.dataset.tab;
         if (t.classList.contains("on")) return;
         ultimaTab[d.id] = t.dataset.key;
         root.querySelectorAll(".tab").forEach((x) => { const on = x === t; x.classList.toggle("on", on); x.setAttribute("aria-selected", String(on)); });
         moverInd(t, true);
         const main = root.querySelector(".pfw-main"); if (main) main.classList.toggle("sin-card", t.dataset.key === "historial");
-        panel.innerHTML = root.querySelector(".pfw") ? panelWeb(d, esMiembro(d), t.dataset.key, eventoActual(d, ctx)) : i ? panelHistorialSujeto(d, esMiembro(d)) : panelCalificarSujeto(d, esMiembro(d), eventoActual(d, ctx));
+        panel.innerHTML = panelWeb(d, esMiembro(d), t.dataset.key, eventoActual(d, ctx));
+        montarProgresion();
         /* Entrada suave del contenido nuevo */
         if (!sinMovimiento && panel.animate) panel.animate([{ opacity: 0, transform: "translateY(6px)" }, { opacity: 1, transform: "none" }], { duration: 220, easing: "ease-out" });
       });
+      Ui.on(root, "click", "[data-act=registrar-resultado]", () => { if (d) Registrar.abrir(d, { alGuardar: () => { const t = root.querySelector(".tab[data-key=progresion]"); if (t) t.click(); } }); });
       Ui.on(root, "click", "[data-act=descargar-historial]", () => { if (!d) return; descargarHistorial(d); });
       Ui.on(root, "click", "[data-act=volver]", (e) => { e.preventDefault(); const eq = esMiembro(d) ? Data.equipoDeMiembro(d.id) : null; Router.back(eq ? "/deportista/" + encodeURIComponent(eq.id) + (ev ? "?evento=" + encodeURIComponent(ev.id) : "") : ev ? "/evento/" + ev.id : "/eventos"); });
+      if (!d) return;
+      /* Ciclo olímpico: el select guarda la marca (COC_PRIO) y el aviso confirma; las etiquetas se repintan al cambiar */
+      const sel = root.querySelector(".co-select"), linea = root.querySelector(".co-linea");
+      if (sel) {
+        Ui.cuando("nwt-select", () => {
+          sel.label = "Clasificación";
+          sel.options = [{ key: SIN_CLASIF, label: "Sin clasificar", value: SIN_CLASIF }].concat(COC_PRIO.categorias.map((c) => ({ key: c.id, label: c.nombre, value: c.id })));
+          sel.value = COC_PRIO.marca(d.id) || SIN_CLASIF;
+        });
+        sel.addEventListener("nwtChange", (e) => {
+          const cat = e.detail && e.detail !== SIN_CLASIF ? e.detail : null;
+          if (cat === COC_PRIO.marca(d.id)) return;
+          COC_PRIO.marcar(d.id, cat);
+          Ui.toast(d.nombre + (cat ? " quedó como «" + COC_PRIO.nombreCategoria(cat) + "»." : " quedó sin clasificar."), "success", 4000, "Clasificación guardada");
+        });
+      }
+      if (linea) Ui.cuando("nwt-timeline", () => { linea.items = itemsTrayectoria(d); });
+      const alCambiar = () => { Ui.repintarClasificacion(root); const def = root.querySelector("[data-testid=perfil-clasificacion-def]"); if (def) def.textContent = defClasif(d); };
+      document.addEventListener("coc-prio-cambio", alCambiar);
+      Ui.on(root, "click", "[data-act=ir-evaluaciones]", () => {
+        const b = root.querySelector("[data-testid=perfil-evals]"); if (!b) return;
+        b.scrollIntoView({ behavior: sinMovimiento ? "auto" : "smooth", block: "start" });
+        const h = b.querySelector(".co-tit"); if (h) h.focus({ preventScroll: true });
+      });
+      return () => { document.removeEventListener("coc-prio-cambio", alCambiar); if (limpiarProg) limpiarProg(); };
     },
   });
 })();

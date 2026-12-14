@@ -38,6 +38,8 @@
    Ui.checkRow({label, checked, testid})  fila con casilla (filtros)
    Ui.topbar(titulo, testid) + Ui.seguirTitulo(scroller, h1)  barra compacta fija que aparece al pasar el título (DC-013)
    Ui.fijar(scroller, barra) → refrescar()  sombra .pegada de una barra sticky (clase .fija) cuando el contenido pasa por debajo
+   Ui.cuando(tag, fn)                     corre fn cuando el componente Stencil <tag> ya está definido
+   Ui.clasificacion(deportista, {size})   etiquetas nwt-badge del ciclo olímpico (marca + «Olímpico»); Ui.repintarClasificacion(root)
    ═════════════════════════════════════════════════════════════════════════════════════════ */
 (() => {
   "use strict";
@@ -233,6 +235,24 @@
   const alertaMute = (tema, textoHtml, testid) => '<div class="nwt-alert nwt-alert--visible" nwt-theme="' + tema + '" nwt-variant="mute"' + (testid ? ' data-testid="' + esc(testid) + '"' : "") + '><div class="nwt-alert__content"><div class="nwt-alert__icon">' +
     icon(tema === "negative" ? "nwt-alerta-o" : "nwt-info-o", { size: 16, color: "currentColor" }) + '</div><span class="nwt-alert__label">' + textoHtml + "</span></div></div>";
 
+  /* Componentes Stencil (<nwt-*>): las props que son solo propiedad (items, options) se asignan cuando el elemento ya existe */
+  const cuando = (tag, fn) => { if (window.customElements) customElements.whenDefined(tag).then(fn); };
+
+  /* Etiquetas del ciclo olímpico (nwt-badge): la marca del metodólogo y «Olímpico». Único mapa categoría → tema. */
+  const TEMA_CLASIF = { prio: "secondary", mundial: "informative", mayores: "informative", juvenil: "informative" };
+  const insignias = (d, size) => {
+    const P = window.COC_PRIO; if (!P || !d) return "";
+    const b = (txt, tema) => '<nwt-badge nwt-theme="' + tema + '" nwt-variant="quiet" nwt-size="' + size + '">' + esc(txt) + "</nwt-badge>";
+    const cat = P.marca(d.id);
+    return (cat ? b(P.nombreCategoria(cat), TEMA_CLASIF[cat] || "neutral") : "") + (P.esOlimpico(d.deporte) ? b("Olímpico", "neutral") : "");
+  };
+  const clasificacion = (d, o) => { const size = (o && o.size) || "small";
+    return '<span class="clasif" data-clasif-de="' + esc(d.id) + '" data-clasif-size="' + size + '">' + insignias(d, size) + "</span>"; };
+  /* Tras COC_PRIO.marcar: repinta las etiquetas ya puestas en `root` */
+  const repintarClasificacion = (root) => (root || document).querySelectorAll("[data-clasif-de]").forEach((n) => {
+    const d = window.Data && Data.deportistaById(n.dataset.clasifDe); if (d) n.innerHTML = insignias(d, n.dataset.clasifSize || "small");
+  });
+
   /* Subrayado que se desliza bajo la pestaña activa. Devuelve mover(animar): llamarlo tras cambiar la pestaña .on. */
   function tabIndicator(tabsEl) {
     const ind = document.createElement("span"); ind.className = "tab-ind"; ind.setAttribute("aria-hidden", "true"); tabsEl.appendChild(ind);
@@ -287,5 +307,5 @@
   document.addEventListener("click", (e) => { const m = e.target.closest("[data-act=conoce-mas]"); if (m) conoceMas(); });
   document.addEventListener("click", (e) => { if (e.target.closest("[data-act=notificaciones]") && location.hash.split("?")[0] !== "#/notificaciones") location.hash = "#/notificaciones"; });
 
-  window.Ui = { tagInternacional, fijar, topbar, seguirTitulo, logoAnimado, actualizarCampana, tabIndicator, alertaMute, esc, html, icon, rawIcon, registerIcon, chip, button, appBar, bottomNav, page, empty, search, checkRow, openSheet, openSidePanel, toast, on, closeLayer, conoceMas, offAll };
+  window.Ui = { cuando, clasificacion, repintarClasificacion, tagInternacional, fijar, topbar, seguirTitulo, logoAnimado, actualizarCampana, tabIndicator, alertaMute, esc, html, icon, rawIcon, registerIcon, chip, button, appBar, bottomNav, page, empty, search, checkRow, openSheet, openSidePanel, toast, on, closeLayer, conoceMas, offAll };
 })();

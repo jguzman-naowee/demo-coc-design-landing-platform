@@ -44,8 +44,8 @@
     const titulo = conj ? [d.deporte, disciplina].filter(Boolean).join(" · ") : d.nombre;
     const sub = conj ? d.colegio : (d.categoria ? d.deporte + " - " + d.categoria : d.deporte);
     const extra = conj && d.sexo ? '<span class="dt-extra">' + esc(d.categoria ? d.categoria + " · " + d.sexo : d.sexo) + "</span>" : "";
-    return '<a class="dtile" href="#/deportista/' + esc(d.id) + (evId ? "?evento=" + esc(evId) : "") + '" data-testid="deportista-tile-' + esc(d.id) + '" aria-label="' + esc(titulo + ", " + Data.STATUS_LABEL[d.estado]) + '">' +
-      '<span class="dt-main">' + Ui.chip(d.estado, Data.STATUS_LABEL[d.estado]) + '<span class="dt-title">' + esc(titulo) + '</span><span class="dt-sub">' + esc(sub) + "</span>" + extra + "</span>" +
+    return '<a class="dtile" href="#/deportista/' + esc(d.id) + (evId ? "?evento=" + esc(evId) : "") + '" data-testid="deportista-tile-' + esc(d.id) + '" aria-label="' + esc([titulo, Data.STATUS_LABEL[d.estado], clasifDe(d) !== SIN_CLASIF ? COC_PRIO.nombreCategoria(clasifDe(d)) : ""].filter(Boolean).join(", ")) + '">' +
+      '<span class="dt-main">' + Ui.chip(d.estado, Data.STATUS_LABEL[d.estado]) + '<span class="dt-title">' + esc(titulo) + '</span><span class="dt-sub">' + esc(sub) + "</span>" + extra + Ui.clasificacion(d) + "</span>" +
       Ui.icon("m-chevron_right", { size: 24, color: "var(--orange-700)" }) + "</a>";
   };
 
@@ -67,18 +67,27 @@
     }
   }
 
+  /* Clasificación del ciclo olímpico (COC_PRIO): las cuatro categorías y «Sin clasificar» */
+  const SIN_CLASIF = "ninguna";
+  const opcionesClasif = () => (window.COC_PRIO ? COC_PRIO.categorias.map((c) => ({ label: c.nombre, value: c.id })) : []).concat({ label: "Sin clasificar", value: SIN_CLASIF });
+  const clasifDe = (d) => (window.COC_PRIO && COC_PRIO.marca(d.id)) || SIN_CLASIF;
+  /* «Mis deportes» sin coincidencias: se explica y se ofrece ver a todos (no es un listado vacío del evento) */
+  const vacioMisDeportes = () => '<nwt-empty-state data-act="ver-todos" data-testid="evento-mis-vacio" heading="Ninguno de tus deportes asignados tiene deportistas aquí" description="Tus deportes: ' + esc(Data.misDeportes().join(", ") || "sin asignar") + '." action-label="Ver todos los deportistas"></nwt-empty-state>';
+
   /* OcDeportistaFilterSheet */
   function abrirFiltro(ev, filtro, onApply) {
-    const f = { deporte: filtro.deporte, estados: new Set(filtro.estados), generos: new Set(filtro.generos) };
+    const f = { deporte: filtro.deporte, estados: new Set(filtro.estados), generos: new Set(filtro.generos), clasif: new Set(filtro.clasif) };
     let abierto = false;
     const deportes = Data.deportesOrdenados(ev);
     const chips = (items, sel, pref) => items.map((o) => '<button type="button" class="fchip' + (sel(o.value) ? " sel" : "") + '" aria-pressed="' + sel(o.value) + '" data-v="' + esc(o.value) + '" data-testid="' + pref + slug(o.value) + '">' + esc(o.label) + "</button>").join("");
     const estadosH = () => chips(Data.filtros.estados, (v) => f.estados.has(v), "filtro-estado-");
     const generosH = () => chips(Data.filtros.generos.map((g) => ({ label: g, value: g })), (v) => f.generos.has(v), "filtro-genero-");
+    const clasifH = () => chips(opcionesClasif(), (v) => f.clasif.has(v), "filtro-clasificacion-");
     const body =
       '<div class="fs-scroll"><div class="fs-sec"><p class="fs-label">DEPORTE</p><div class="fs-gap8"></div><div data-slot="deporte"></div></div><div class="fs-div"></div>' +
       '<div class="fs-sec chips"><p class="fs-label">ESTADO DE CALIFICACIÓN</p><div class="fs-wrap" data-slot="estados" data-testid="filtro-estados"></div></div><div class="fs-div"></div>' +
-      '<div class="fs-sec chips"><p class="fs-label">GÉNERO</p><div class="fs-wrap" data-slot="generos" data-testid="filtro-generos"></div></div></div>' +
+      '<div class="fs-sec chips"><p class="fs-label">GÉNERO</p><div class="fs-wrap" data-slot="generos" data-testid="filtro-generos"></div></div><div class="fs-div"></div>' +
+      '<div class="fs-sec chips"><p class="fs-label">CLASIFICACIÓN</p><div class="fs-wrap" data-slot="clasif" data-testid="filtro-clasificacion"></div></div></div>' +
       '<div class="fs-div"></div><div class="fs-foot">' + Ui.button({ title: "Limpiar", variant: "tertiary", testid: "filtro-limpiar", act: "limpiar" }) + Ui.button({ title: "Aplicar", variant: "primary", testid: "filtro-aplicar", act: "aplicar" }) + "</div>";
     Ui.openSheet({
       title: "Filtrar deportistas", body,
@@ -101,15 +110,16 @@
           campo.classList.toggle("open", abierto); campo.setAttribute("aria-expanded", String(abierto)); wrap.classList.toggle("open", abierto);
           slot("deporte").querySelectorAll(".dopt").forEach((b) => { const sel = (f.deporte || null) === (b.dataset.d || null); b.classList.toggle("sel", sel); b.setAttribute("aria-selected", String(sel)); });
         };
-        const paint = () => { paintDeporte(); slot("estados").innerHTML = estadosH(); slot("generos").innerHTML = generosH(); };
+        const paint = () => { paintDeporte(); slot("estados").innerHTML = estadosH(); slot("generos").innerHTML = generosH(); slot("clasif").innerHTML = clasifH(); };
         paint();
         Ui.on(el, "click", "[data-act=deporte-campo]", () => { abierto = !abierto; refrescarDeporte(); });
         Ui.on(el, "click", ".dopt", (e, b) => { f.deporte = b.dataset.d || null; abierto = false; refrescarDeporte(); });
         const toggle = (set) => (e, b) => { const v = b.dataset.v; if (!set.delete(v)) set.add(v); b.classList.toggle("sel"); b.setAttribute("aria-pressed", String(set.has(v))); };
         Ui.on(slot("estados"), "click", ".fchip", toggle(f.estados));
         Ui.on(slot("generos"), "click", ".fchip", toggle(f.generos));
-        el.querySelector("[data-act=limpiar]").addEventListener("click", () => { f.deporte = null; f.estados.clear(); f.generos.clear(); abierto = false; refrescarDeporte(); slot("estados").innerHTML = estadosH(); slot("generos").innerHTML = generosH(); });
-        el.querySelector("[data-act=aplicar]").addEventListener("click", () => { onApply({ deporte: f.deporte, estados: new Set(f.estados), generos: new Set(f.generos) }); close(); });
+        Ui.on(slot("clasif"), "click", ".fchip", toggle(f.clasif));
+        el.querySelector("[data-act=limpiar]").addEventListener("click", () => { f.deporte = null; f.estados.clear(); f.generos.clear(); f.clasif.clear(); abierto = false; refrescarDeporte(); slot("estados").innerHTML = estadosH(); slot("generos").innerHTML = generosH(); slot("clasif").innerHTML = clasifH(); });
+        el.querySelector("[data-act=aplicar]").addEventListener("click", () => { onApply({ deporte: f.deporte, estados: new Set(f.estados), generos: new Set(f.generos), clasif: new Set(f.clasif) }); close(); });
       },
     });
   }
@@ -129,7 +139,7 @@
   const filaWeb = (d, evId) => {
     const href = "#/deportista/" + esc(d.id) + (evId ? "?evento=" + esc(evId) : "");
     return '<tr class="nwt-datatable__record evw-row" data-href="' + href + '" data-testid="deportista-fila-' + esc(d.id) + '">' + COLS.map((c, i) => {
-      let h = c.estado ? Ui.chip(d.estado, Data.STATUS_LABEL[d.estado]) : c.nombre ? '<a href="' + href + '" class="evw-nombre" aria-label="' + esc(celdaNombre(d) + ", " + Data.STATUS_LABEL[d.estado]) + '">' + esc(celdaNombre(d)) + "</a>" : c.v ? "<span>" + esc(c.v(d)) + "</span>" : Ui.icon("m-chevron_right", { size: 22, color: "var(--orange-700)" });
+      let h = c.estado ? Ui.chip(d.estado, Data.STATUS_LABEL[d.estado]) : c.nombre ? '<a href="' + href + '" class="evw-nombre" aria-label="' + esc(celdaNombre(d) + ", " + Data.STATUS_LABEL[d.estado]) + '">' + esc(celdaNombre(d)) + "</a>" + Ui.clasificacion(d) : c.v ? "<span>" + esc(c.v(d)) + "</span>" : Ui.icon("m-chevron_right", { size: 22, color: "var(--orange-700)" });
       return '<td class="nwt-datatable__cell" style="flex:' + c.f + '">' + h + "</td>";
     }).join("") + "</tr>";
   };
@@ -139,6 +149,7 @@
       '<div class="nwt-searchbox" nwt-size="large"><div class="nwt-input-box"><div class="nwt-input-box__content"><div class="nwt-input-box__control"><div class="nwt-searchbox__container">' + Ui.icon("lupa", { size: 24, color: "var(--naotech-app-color-700)" }) +
         '<input type="text" class="nwt-searchbox__input evw-q" placeholder="Buscar por nombre, deporte, colegio…" aria-label="Buscar deportista" data-testid="evento-tabla-buscar"></div></div></div></div></div>' +
       desplegable("estado", "evento-tabla-estado") + desplegable("deporte", "evento-tabla-deporte") +
+      '<nwt-select class="evw-clasif" nwt-size="small" data-testid="evento-tabla-clasificacion"></nwt-select>' +
     '</div></div>' +
     '<div class="nwt-datatable"><div class="nwt-datatable__table"><table><thead class="nwt-datatable__head"><tr class="nwt-datatable__header evw-head"></tr></thead><tbody class="nwt-datatable__body evw-body" data-testid="evento-tabla-cuerpo"></tbody></table></div></div><div class="evw-pie"><div class="evw-foot" data-testid="evento-tabla-pie"></div><div class="evw-pag"></div></div></section>';
   const paginacion = (pag, total) =>
@@ -167,8 +178,10 @@
           '<span class="fbtn-wrap"><button type="button" class="fbtn" data-act="filtro" data-testid="evento-filtro" aria-haspopup="dialog" aria-label="Filtrar deportistas">' + Ui.icon("m-filter_list_rounded", { size: 20, color: "currentColor" }) + '</button><span class="fbadge" data-testid="evento-filtro-badge" hidden></span></span></div>' +
         '<div class="evd-card"><div class="evd-gap16"></div><div class="tabs evd-tabs fija a-sangre" role="tablist" data-testid="evento-tabs">' +
           ["Deportes individuales", "Deportes de conjunto"].map((t, i) => '<button type="button" role="tab" class="tab" data-tab="' + i + '" data-testid="evento-tab-' + (i ? "conjunto" : "individuales") + '"><span class="tab-in"><span class="tab-txt">' + t.replace("Deportes ", 'Deportes <br class="tab-br">') + '</span><span class="tab-bar"></span></span></button>').join("") + "</div>" +
-        '<div class="evd-gap16"></div><div class="evd-listhead"><h2 class="t-h2 evd-h2" data-testid="evento-lista-titulo"></h2><span data-testid="evento-contador" class="evd-count"></span></div><div class="evd-gap2"></div>' +
-        '<div class="evd-list" data-testid="evento-lista" aria-live="polite"></div>' + barraWeb() + "</div></div>";
+        '<div class="evd-gap16"></div><div class="evd-listhead"><h2 class="t-h2 evd-h2" data-testid="evento-lista-titulo"></h2><span data-testid="evento-contador" class="evd-count"></span></div>' +
+        '<div class="evd-alcance"><nwt-tag-group class="evd-mis" nwt-size="medium" aria-label="Deportistas a mostrar" data-testid="evento-alcance"></nwt-tag-group>' +
+          '<nwt-text-link href="#/asignaciones" nwt-size="small" data-testid="evento-ver-asignaciones">Mis deportes asignados</nwt-text-link></div><div class="evd-gap2"></div>' +
+        '<div class="evd-list" data-testid="evento-lista" aria-live="polite"></div>' + barraWeb() + '<section class="enf" data-slot="enf" data-testid="evento-enfrentamientos" aria-label="Enfrentamientos" hidden></section></div></div>';
       return Ui.page({ nav: "eventos", testid: "pantalla-evento", body });
     },
     mount(root, params) {
@@ -176,7 +189,7 @@
       const volver = root.querySelector("[data-act=volver]");
       volver.addEventListener("click", () => Router.back("/eventos"));
       if (!ev) return null;
-      const st = saved && saved.id === ev.id ? saved : { id: ev.id, tab: 0, query: "", filtro: { deporte: null, estados: new Set(), generos: new Set() } };
+      const st = saved && saved.id === ev.id ? saved : { id: ev.id, tab: 0, query: "", filtro: { deporte: null, estados: new Set(), generos: new Set(), clasif: new Set() } };
       saved = null;
       const input = root.querySelector("input[type=search]"), list = root.querySelector(".evd-list"), badge = root.querySelector(".fbadge"), fbtn = root.querySelector(".fbtn");
       input.value = st.query;
@@ -184,16 +197,20 @@
       /* Las filas entran una tras otra solo al abrir la pantalla; al buscar o filtrar no se animan */
       list.setAttribute("data-enter", ""); setTimeout(() => list.removeAttribute("data-enter"), 900);
 
-      const count = () => st.filtro.estados.size + st.filtro.generos.size + (st.filtro.deporte ? 1 : 0);
-      const filtrar = () => {
+      const count = () => st.filtro.estados.size + st.filtro.generos.size + st.filtro.clasif.size + (st.filtro.deporte ? 1 : 0);
+      const filtrar = (conTodos) => {
         const q = Data.norm(st.query.trim()), f = st.filtro;
         /* gender solo con EXACTAMENTE un género; deporte y búsqueda como el backend; estado en cliente */
         return ev.deportistas.filter((d) => (st.tab === 1) === (d.tipo === "Conjunto"))
+          .filter((d) => conTodos || !Data.alcance.mis || Data.esMiDeporte(d.deporte))
           .filter((d) => !q || [d.nombre, d.deporte, d.colegio].some((s) => Data.norm(s).includes(q)))
           .filter((d) => !f.deporte || d.deporte === f.deporte)
           .filter((d) => f.generos.size !== 1 || d.sexo === [...f.generos][0])
-          .filter((d) => !f.estados.size || f.estados.has(d.estado));
+          .filter((d) => !f.estados.size || f.estados.has(d.estado))
+          .filter((d) => !f.clasif.size || f.clasif.has(clasifDe(d)));
       };
+      /* Vacío solo por «Mis deportes»: con «Todos» sí habría deportistas */
+      const soloPorAlcance = (items) => !items.length && Data.alcance.mis && filtrar(true).length > 0;
       const paint = () => {
         const items = filtrar(), n = count(), hay = st.query.trim() !== "" || n > 0;
         root.querySelectorAll(".tab").forEach((t) => { const on = +t.dataset.tab === st.tab; t.classList.toggle("on", on); t.setAttribute("aria-selected", String(on)); });
@@ -202,8 +219,20 @@
         fbtn.classList.toggle("on", n > 0); badge.hidden = n === 0; badge.textContent = n;
         moverTab(true);
         pintarWeb(items, hay);
-        list.innerHTML = items.length ? items.map((d) => tile(d, ev.id)).join("") : Ui.empty(hay ? "No encontramos deportistas con esos filtros" : "Aún no hay resultados para calificar en esta categoría", { icon: "m-groups_outlined" });
+        /* Enfrentamientos (enfrentamientos.js): solo en la pestaña «Deportes de conjunto» */
+        const enf = root.querySelector("[data-slot=enf]"); enf.hidden = st.tab !== 1;
+        if (st.tab === 1 && window.Enfrentamientos) window.Enfrentamientos.pintar(enf, ev);
+        list.innerHTML = items.length ? items.map((d) => tile(d, ev.id)).join("") : soloPorAlcance(items) ? vacioMisDeportes() : Ui.empty(hay ? "No encontramos deportistas con esos filtros" : "Aún no hay resultados para calificar en esta categoría", { icon: "m-groups_outlined" });
       };
+      /* «Mis deportes | Todos»: el alcance vive en Data.alcance y se comparte entre eventos mientras dure la sesión */
+      const alcance = root.querySelector(".evd-mis");
+      const ponerAlcance = (mis) => { Data.alcance.mis = mis; Ui.cuando("nwt-tag-group", () => { alcance.value = mis ? "mis" : "todos"; }); st.page = 1; paint(); };
+      Ui.cuando("nwt-tag-group", () => { alcance.items = [{ id: "mis", label: "Mis deportes", value: "mis" }, { id: "todos", label: "Todos", value: "todos" }]; alcance.value = Data.alcance.mis ? "mis" : "todos"; });
+      alcance.addEventListener("nwtChange", (e) => { if (e.detail && (e.detail === "mis") !== Data.alcance.mis) ponerAlcance(e.detail === "mis"); });
+      /* Clic nativo del botón interno: burbujea siempre (el evento Stencil nwtAction no consta que lo haga) */
+      Ui.on(root, "click", "[data-act=ver-todos] .nwt-empty-state__action", () => ponerAlcance(false));
+      /* testid por opción para los casos: Stencil recrea los botones al pintar */
+      new MutationObserver(() => alcance.querySelectorAll(".nwt-tag-group__tag").forEach((b, i) => b.setAttribute("data-testid", "evento-alcance-" + ["mis", "todos"][i]))).observe(alcance, { childList: true, subtree: true });
 
 
       /* Versión web: tabla con el mismo estado */
@@ -217,7 +246,7 @@
         st.page = Math.min(Math.max(1, st.page), total);
         const ini = (st.page - 1) * POR_PAGINA, pag = items.slice(ini, ini + POR_PAGINA);
         whead.innerHTML = COLS.map((c) => '<th class="nwt-datatable__title" style="flex:' + c.f + '">' + c.t[tab] + "</th>").join("");
-        wbody.innerHTML = pag.length ? pag.map((d) => filaWeb(d, ev.id)).join("") : '<tr><td class="evw-vacio">' + Ui.empty(hay ? "No encontramos deportistas con esos filtros" : "Aún no hay resultados para calificar en esta categoría", { icon: "m-groups_outlined" }) + "</td></tr>";
+        wbody.innerHTML = pag.length ? pag.map((d) => filaWeb(d, ev.id)).join("") : '<tr><td class="evw-vacio">' + (soloPorAlcance(items) ? vacioMisDeportes() : Ui.empty(hay ? "No encontramos deportistas con esos filtros" : "Aún no hay resultados para calificar en esta categoría", { icon: "m-groups_outlined" })) + "</td></tr>";
         wpag.innerHTML = items.length > POR_PAGINA ? paginacion(st.page, total) : "";
         const nom = tab === 0 ? (items.length === 1 ? "deportista" : "deportistas") : (items.length === 1 ? "deporte" : "deportes");
         wfoot.textContent = items.length ? "Mostrando " + (ini + 1) + "–" + (ini + pag.length) + " de " + items.length + " " + nom : "";
@@ -227,7 +256,16 @@
         dE.querySelector(".evw-menu").innerHTML = opcion("", "Todos", !e) + Data.filtros.estados.map((o) => opcion(o.value, o.label, e === o.value)).join("");
         dD.querySelector(".evw-dd span").textContent = "Deporte: " + (de || "Todos");
         dD.querySelector(".evw-menu").innerHTML = opcion("", "Todos los deportes", !de) + Data.deportesOrdenados(ev).map((o) => opcion(o, o, de === o)).join("");
+        Ui.cuando("nwt-select", () => { wclasif.value = st.filtro.clasif.size === 1 ? [...st.filtro.clasif][0] : TODAS; });
       };
+      /* Clasificación en web: un solo valor (el móvil admite varios en la hoja de filtros) */
+      const TODAS = "todas", wclasif = root.querySelector(".evw-clasif");
+      Ui.cuando("nwt-select", () => {
+        wclasif.label = "Clasificación";
+        wclasif.options = [{ label: "Todas", value: TODAS }].concat(opcionesClasif()).map((o) => ({ key: o.value, label: o.label, value: o.value }));
+        wclasif.value = st.filtro.clasif.size === 1 ? [...st.filtro.clasif][0] : TODAS;
+      });
+      wclasif.addEventListener("nwtChange", (e) => { st.filtro.clasif = e.detail && e.detail !== TODAS ? new Set([e.detail]) : new Set(); st.page = 1; paint(); });
       wq.addEventListener("input", () => { st.query = wq.value; input.value = wq.value; st.page = 1; paint(); });
       Ui.on(root, "click", "[data-act=evw-dd]", (e, b) => { const m = b.parentElement.querySelector(".evw-menu"), abre = m.hidden; cierraMenus(); m.hidden = !abre; b.setAttribute("aria-expanded", String(abre)); e.stopPropagation(); });
       Ui.on(root, "click", ".evw-op", (e, o) => {

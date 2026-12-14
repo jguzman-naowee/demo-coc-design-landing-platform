@@ -1,0 +1,65 @@
+/* Chequeos y competencias no oficiales (web) y enfrentamientos de deportes de conjunto (detalle de evento).
+   Solo tokens del SDK; el layout va aquí porque foundations no trae utilidades de espaciado (sdk-mejoras). */
+
+/* Botón «Nuevo chequeo» sobre el listado de Eventos */
+.chq-nuevo{display:block;margin:0 0 var(--naotech-sizing-12)}
+@media (min-width:900px){
+  html.web .evs-web .eu-page{position:relative}
+  html.web .chq-nuevo{position:absolute;top:var(--naotech-sizing-32);right:var(--naotech-sizing-32);margin:0}
+}
+.chq-etiqueta{align-self:flex-start}
+.eu-tabla__evento .chq-etiqueta{margin-left:var(--naotech-sizing-8)}
+
+/* Páginas del chequeo (nuevo y detalle) */
+.chq{display:flex;flex-direction:column;gap:var(--naotech-sizing-16);padding:var(--naotech-sizing-16);max-width:56rem}
+@media (min-width:900px){html.web .chq{padding:var(--naotech-sizing-32)}}
+.chq-cab{display:flex;align-items:center;gap:var(--naotech-sizing-4)}
+.chq-cab h1,.chq-lead{margin:0}
+.chq-cab h1:focus{outline:none}
+.chq-cab .backlink{align-self:center;margin:0}
+.chq-lead{font-size:var(--naotech-body-font-size);line-height:var(--naotech-body-line-height);color:var(--naotech-app-color-700)}
+.chq-tags{display:flex;flex-wrap:wrap;gap:var(--naotech-sizing-8)}
+.chq-aviso{display:block}
+.chq-form{display:flex;flex-direction:column;gap:var(--naotech-sizing-16)}
+.chq-f{display:block}
+.chq-par{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--naotech-sizing-16)}
+@media (min-width:600px){.chq-par{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.chq-alcance{display:flex}
+.chq-deps-cab{display:flex;align-items:center;justify-content:space-between;gap:var(--naotech-sizing-8)}
+.chq-lista,.chq-lista-res{list-style:none;margin:var(--naotech-sizing-8) 0 0;padding:0}
+.chq-dep{display:flex;flex-wrap:wrap;align-items:center;gap:var(--naotech-sizing-8) var(--naotech-sizing-12);padding:var(--naotech-sizing-8) 0;border-top:1px solid var(--naotech-app-color-300)}
+.chq-dep:first-child{border-top:0}
+.chq-dep nwt-checkbox{flex:1 1 12rem;min-width:0}
+.chq-dep-t{display:flex;flex-direction:column;min-width:0;flex:1 1 12rem;color:var(--naotech-app-color-900);text-decoration:none}
+.chq-dep-t small,.chq-res-t small,.chq-res-m small{font-size:var(--naotech-caption-font-size);line-height:var(--naotech-caption-line-height);color:var(--naotech-app-color-700)}
+.chq-acciones{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:var(--naotech-sizing-8)}
+.chq-res{display:flex;flex-wrap:wrap;justify-content:space-between;gap:var(--naotech-sizing-4) var(--naotech-sizing-12);padding:var(--naotech-sizing-12) 0;border-top:1px solid var(--naotech-app-color-300)}
+.chq-res:first-child{border-top:0}
+.chq-res-t{display:flex;flex-direction:column}
+.chq-res-m{font-weight:var(--naotech-font-weight-bold);color:var(--naotech-app-color-900)}
+.chq-res .co-ev-txt{flex:0 0 100%;margin:0}
+
+/* Enfrentamientos (pestaña «Deportes de conjunto» del detalle) */
+.enf{display:flex;flex-direction:column;gap:var(--naotech-sizing-8);margin-top:var(--naotech-sizing-24)}
+.enf[hidden]{display:none}
+.enf-cab-sec{display:flex;align-items:center;gap:var(--naotech-sizing-8)}
+.enf-h2{margin:0}
+.enf-nota{margin:0;font-size:var(--naotech-smalltext-font-size);line-height:var(--naotech-smalltext-line-height);color:var(--naotech-app-color-700)}
+.enf-lista{list-style:none;margin:var(--naotech-sizing-8) 0 0;padding:0;display:grid;gap:var(--naotech-sizing-12)}
+@media (min-width:900px){html.web .enf-lista{grid-template-columns:repeat(auto-fill,minmax(22rem,1fr))}}
+.enf-item{display:flex;flex-direction:column;gap:var(--naotech-sizing-8);padding:var(--naotech-sizing-16);border:1px solid var(--naotech-app-color-300);border-radius:var(--naotech-sizing-12)}
+.enf-item.reg{border-color:var(--naotech-positive-color-300, var(--naotech-app-color-300))}
+.enf-equipos{display:flex;flex-wrap:wrap;align-items:baseline;gap:var(--naotech-sizing-4) var(--naotech-sizing-8);color:var(--naotech-app-color-900)}
+.enf-vs{font-size:var(--naotech-caption-font-size);text-transform:uppercase;color:var(--naotech-app-color-700)}
+.enf-cab{display:flex;flex-direction:column;gap:var(--naotech-sizing-2)}
+.enf-sub,.enf-res small{font-size:var(--naotech-caption-font-size);line-height:var(--naotech-caption-line-height);color:var(--naotech-app-color-700)}
+.enf-res{display:flex;flex-wrap:wrap;align-items:center;gap:var(--naotech-sizing-8)}
+.enf-marcador{font-weight:var(--naotech-font-weight-bold);font-size:var(--naotech-subtitle-font-size);color:var(--naotech-app-color-900)}
+.enf-ok{margin:0;font-size:var(--naotech-caption-font-size);color:var(--naotech-positive-color-700, var(--naotech-app-color-700))}
+.enf-btn{align-self:flex-start}
+
+/* Formulario de marcador (hoja / modal) */
+.enf-form{display:flex;flex-direction:column;gap:var(--naotech-sizing-16)}
+.enf-form-t{margin:0;color:var(--naotech-app-color-900)}
+.enf-par{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--naotech-sizing-12)}
+.enf-acciones{display:flex;justify-content:flex-end;gap:var(--naotech-sizing-8)}
