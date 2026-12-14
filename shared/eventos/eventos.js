@@ -39,6 +39,7 @@
       id: o.id, nombre: o.nombre, estado: o.estado, inicio: o.inicio, fin: o.fin, hoy: o.hoy,
       fecha: rango(o.inicio, o.fin), tiempo: tiempo(o.estado, o.inicio, o.fin, o.hoy), lugar: o.lugar,
       alcance: o.internacional ? 'Internacional' : 'Nacional', ciclo: !!o.ciclo, responsable: o.responsable || null,
+      olimpico: o.olimpico == null ? null : !!o.olimpico,
       imagen: HERO + (PORTADA[o.id] || 'hero-default') + '.webp', href: o.href, aviso: o.aviso || null, extra: o.extra || null,
       buscar: o.buscar || [o.nombre, o.lugar]
     };
@@ -89,7 +90,9 @@
     var EVENTOS = ordenar(cfg.eventos.slice()), PAGE_SIZE = 12, permisos = cfg.permisos || {};
     var ui = cfg.ui || {};
     if (!ui.alcance) ui.alcance = permisos.verTodos ? 'mine' : 'all';
-    ['estado', 'q', 'pagina', 'vista'].forEach(function (k, i) { if (ui[k] == null) ui[k] = ['todos', '', 1, 'tarjetas'][i]; });
+    ['estado', 'q', 'pagina', 'vista', 'olim'].forEach(function (k, i) { if (ui[k] == null) ui[k] = ['todos', '', 1, 'tarjetas', ''][i]; });
+    // Opt-in (permisos.olimpico = {regla}): solo la plataforma lo pide; Metodólogos no lo ve.
+    var conOlim = !!permisos.olimpico;
 
     box.innerHTML = '<div class="eu-page">' +
       '<h1 class="eu-page__title"' + (cfg.h1Id ? ' id="' + esc(cfg.h1Id) + '"' : '') + ' tabindex="-1">' + esc(cfg.titulo || 'Eventos') + '</h1>' +
@@ -98,20 +101,23 @@
       '<div class="eu-filtros">' +
         '<nwt-searchbox class="eu-buscar"' + (cfg.buscarId ? ' id="' + esc(cfg.buscarId) + '"' : '') + ' nwt-size="large" data-testid="eventos-buscar"></nwt-searchbox>' +
         '<div class="eu-filtros__der">' +
+          (conOlim ? '<nwt-tag-group class="eu-olim" nwt-size="medium" aria-label="Filtrar por evento olímpico" data-testid="eventos-filtro-olimpico"></nwt-tag-group>' : '') +
           '<nwt-tag-group class="eu-estado" nwt-size="medium" aria-label="Filtrar por estado" data-testid="eventos-filtro-estado"></nwt-tag-group>' +
           '<nwt-icon-button-group class="eu-vista" nwt-size="medium" aria-label="Vista"></nwt-icon-button-group>' +
         '</div></div>' +
+      (conOlim && permisos.olimpico.regla ? '<p class="eu-page__regla">' + esc(permisos.olimpico.regla) + '</p>' : '') +
       '<p class="eu-page__count" role="status" aria-live="polite"></p>' +
       '<div class="eu-resultados" data-testid="eventos-lista"></div>' +
       '<div class="eu-paginas"><nwt-pagination nwt-size="small" hidden></nwt-pagination></div></div>';
     var q$ = function (s) { return box.querySelector(s); };
-    var $tabs = q$('.eu-alcance'), $buscar = q$('.eu-buscar'), $estado = q$('.eu-estado'), $vista = q$('.eu-vista');
+    var $olim = q$('.eu-olim'), $tabs = q$('.eu-alcance'), $buscar = q$('.eu-buscar'), $estado = q$('.eu-estado'), $vista = q$('.eu-vista');
     var $cuenta = q$('.eu-page__count'), $res = q$('.eu-resultados'), $pag = q$('nwt-pagination');
 
     function filtrados(sinEstado) {
       var q = norm(ui.q.trim());
       return EVENTOS.filter(function (e) {
         if (ui.alcance === 'mine' && e.responsable !== cfg.usuario) return false;
+        if (conOlim && ui.olim && e.olimpico !== (ui.olim === 'si')) return false;
         if (!sinEstado && ui.estado !== 'todos' && e.estado !== ui.estado) return false;
         return !q || e.buscar.some(function (s) { return norm(s).indexOf(q) >= 0; });
       });
@@ -149,6 +155,11 @@
       $buscar.componentOnReady().then(function () { var i = $buscar.querySelector('input'); if (i) i.setAttribute('aria-label', cfg.buscarEn); });
       $buscar.addEventListener('nwtChange', function (e) { ui.q = typeof e.detail === 'string' ? e.detail : ''; ui.pagina = 1; syncEstado(); pintar(); });
     });
+    if (conOlim) whenDefined('nwt-tag-group', function () {
+      $olim.items = [{ id: 'todos', label: 'Todos', value: 'todos' }, { id: 'si', label: 'Olímpico', value: 'si' }, { id: 'no', label: 'No olímpico', value: 'no' }];
+      $olim.value = ui.olim || 'todos';
+      $olim.addEventListener('nwtChange', function (e) { var v = e.detail === 'todos' ? '' : e.detail; if (v !== ui.olim) { ui.olim = v; ui.pagina = 1; syncEstado(); pintar(); } });
+    });
     whenDefined('nwt-tag-group', function () {
       $estado.addEventListener('nwtChange', function (e) { ui.estado = e.detail; ui.pagina = 1; pintar(); });
     });
@@ -168,8 +179,8 @@
       $cuenta.textContent = evs.length + (evs.length === 1 ? ' evento' : ' eventos');
       if (!evs.length) {
         $pag.hidden = true;
-        var hayFiltro = ui.q || ui.estado !== 'todos';
-        $res.innerHTML = '<nwt-empty-state class="eu-vacio" heading="' + (hayFiltro ? 'No hay eventos con estos criterios' : 'Aún no tienes eventos asignados.') + '"' + (hayFiltro ? ' description="Prueba con otro estado o borra la búsqueda."' : '') + '></nwt-empty-state>';
+        var hayFiltro = ui.q || ui.estado !== 'todos' || ui.olim;
+        $res.innerHTML = '<nwt-empty-state class="eu-vacio" heading="' + (hayFiltro ? 'No hay eventos con estos criterios' : 'Aún no tienes eventos asignados.') + '"' + (hayFiltro ? ' description="Prueba con otro estado o filtro, o borra la búsqueda."' : '') + '></nwt-empty-state>';
         whenDefined('nwt-empty-state', function () { var v = $res.querySelector('nwt-empty-state'); if (v) v.showAction = false; });
         return;
       }

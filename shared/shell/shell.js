@@ -46,6 +46,16 @@
     var $menu = head.querySelector('.su-top__menu'), $bar = head.querySelector('.su-top__bar'), $volver = head.querySelector('.su-top__volver');
     $volver.addEventListener('click', function () { if ($volver.dataset.href) location.hash = $volver.dataset.href; });
     var menuBtn = function () { return $menu.querySelector('button'); };
+    // DC-202: el SDK no trae estado «con scroll» en la barra. Vale solo el scroll vertical del contenido bajo ella.
+    var scroller = null;
+    var sombra = function () { head.classList.toggle('su-top--sombra', !!scroller && scroller.isConnected && scroller.scrollTop > 0); };
+    document.addEventListener('scroll', function (e) {
+      var t = e.target === document ? document.scrollingElement : e.target;
+      if (!t || !t.getBoundingClientRect || side.contains(t) || head.contains(t) || t.scrollHeight <= t.clientHeight + 1) return;
+      if (t !== document.scrollingElement && Math.abs(t.getBoundingClientRect().top - head.getBoundingClientRect().bottom) > 2) return;
+      scroller = t; sombra();
+    }, true);
+    window.addEventListener('hashchange', function () { requestAnimationFrame(sombra); });
 
     var esDrawer = function () { return side.classList.contains('nwt-sidebar--mode-drawer'); };
     var abierto = function () { return side.classList.contains('nwt-sidebar--open'); };
