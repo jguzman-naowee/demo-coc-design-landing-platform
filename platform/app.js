@@ -12,12 +12,16 @@
     { id: 'medalleria', label: 'Medallería' },
     { id: 'boletines', label: 'Boletines técnicos' }
   ];
-  var PARAMS = ['sexo', 'colombia', 'dia', 'deporte', 'q', 'tab', 'prueba', 'modal'];
+  var PARAMS = ['sexo', 'colombia', 'dia', 'deporte', 'q', 'tab', 'prueba', 'modal', 'deportista'];
   /* Menú del MF real (src/config/menu.ts); las rutas son hash del prototipo. */
   var MENU = [
     { id: 'olympic-cycle-dashboard', label: 'Dashboard Ciclo Olímpico', route: '#/dashboards', icon: 'view-columns', section: 'ANALÍTICA' },
     // Sin enlaces vacíos: solo se listan secciones con contenido (DC-151)
     { id: 'events', label: 'Eventos', route: '#/eventos', icon: 'calendar', section: 'EVENTOS' },
+    // Comité asigna; Admin solo consulta (ADMIN_EDITA lo abre si lo piden). Rol: MED_ROLES, del marco con ?rol=.
+    { id: 'assignments', label: 'Asignaciones', route: '#/asignaciones', icon: 'avatar', section: 'METODÓLOGOS', roles: ['comite', 'admin'] },
+    // Seguimiento de las evaluaciones de los metodólogos: consulta para Comité y Admin.
+    { id: 'tracking', label: 'Seguimiento', route: '#/seguimiento', icon: 'view-list', section: 'METODÓLOGOS', roles: ['comite', 'admin'] },
     // DC-194: sin contenido en la demo, se ven pero no se pueden abrir.
     { id: 'citizens', label: 'Ciudadanía', route: '#/users/citizens', icon: 'user', section: 'GESTIÓN', perfiles: ['gestor'], disabled: true },
     { id: 'bodies', label: 'Organismos', route: '#/users/bodies', icon: 'categories', perfiles: ['gestor'], disabled: true }
@@ -32,6 +36,8 @@
   window.COC_PERFIL = PERFIL;
   var EMPTY = { '/users/citizens': 'Ciudadanía', '/users/bodies': 'Organismos', '/analytics/dashboards': 'Dashboards', '/analytics/reports': 'Reportes', '/management': 'Gestión deportiva', '/users': 'Gestión de usuarios' };
   var YO = PERFILES[PERFIL].nombre; // usuario de la demo: «Mis eventos» = eventos que gestiona
+  var ROL = (window.MED_ROLES || {}).rol || 'comite';
+  var ADMIN_EDITA = false;
 
   /* ---------- utilidades ---------- */
   function esc(s) {
@@ -76,6 +82,11 @@
     var m = path.match(/^\/eventos\/([^/]+)\/?$/);
     var s = path.replace(/\/$/, '');
     if (s === '/dashboards') return { view: 'dashboard', code: s, params: params };
+    if (s === '/asignaciones') return { view: 'asignaciones', code: s, params: params };
+    if (s === '/seguimiento') return { view: 'seguimiento', code: s, params: params };
+    // Perfiles (platform/perfiles.js): #/deportes/<deporte> y #/delegaciones/<ISO-2>; sin el módulo (roles.html) caen al listado.
+    var pf = window.Perfiles && s.match(/^\/(deportes|delegaciones)\/([^/]+)$/);
+    if (pf) return { view: pf[1] === 'deportes' ? 'deporte' : 'delegacion', code: s, clave: decodeURIComponent(pf[2]), params: params };
     if (EMPTY[s] && !(PERFIL === 'comite' && /^\/users\/(citizens|bodies)$/.test(s))) return { view: 'vacia', code: s, params: params };
     return { view: m ? 'detalle' : 'listado', code: m ? decodeURIComponent(m[1]) : null, params: params };
   }
@@ -137,11 +148,15 @@
     shell.setBreadcrumbs(partes.map(function (p) { return p.href ? { label: p.t, route: p.href } : { label: p.t, active: true }; }));
   }
   function menuActivo(route) {
+    if (route.view === 'asignaciones') return 'assignments';
+    if (route.view === 'seguimiento') return 'tracking';
+    if (route.view === 'deporte' || route.view === 'delegacion') return 'events';
     return route.view === 'dashboard' ? 'olympic-cycle-dashboard' : route.view === 'vacia' ? (MENU.filter(function (m) { return m.route === '#' + route.code; })[0] || {}).id : 'events';
   }
   function syncMenu(route) {
     var act = menuActivo(route);
-    shell.setMenus(MENU.filter(function (m) { return !m.perfiles || m.perfiles.indexOf(PERFIL) >= 0; }).map(function (m) { return Object.assign({}, m, { active: m.id === act }); }));
+    // roles.html comparte este app.js sin cargar asignaciones.js: sin el módulo no se ofrece la entrada.
+    shell.setMenus(MENU.filter(function (m) { return (!m.perfiles || m.perfiles.indexOf(PERFIL) >= 0) && (!m.roles || m.roles.indexOf(ROL) >= 0) && (m.id !== 'assignments' || window.Asignaciones) && (m.id !== 'tracking' || window.Seguimiento); }).map(function (m) { return Object.assign({}, m, { active: m.id === act }); }));
   }
 
   /* ---------- vistas del menú sin pantalla propia ---------- */
@@ -162,12 +177,42 @@
     document.title = titulo + ' · Naowee Suite';
   }
 
+  /* ---------- asignaciones de deportes a metodólogos (platform/asignaciones.js) ---------- */
+  function renderAsignaciones() {
+    setTop([{ t: 'Asignaciones' }]);
+    document.title = 'Asignaciones · Naowee Suite';
+    if ((ROL === 'comite' || ROL === 'admin') && window.Asignaciones) { window.Asignaciones.montar($main, { usuario: YO, h1Id: 'nws-h1', soloLectura: ROL === 'admin' && !ADMIN_EDITA }); return; }
+    $main.innerHTML = '<div class="nws-page"><h1 id="nws-h1" class="nwt-h5-font-bold" tabindex="-1">Asignaciones</h1>' +
+      (window.Asignaciones ? '<nwt-empty-state heading="Esta sección es del Comité Olímpico" description="Tu rol no asigna deportes a metodólogos."></nwt-empty-state>'
+        : '<nwt-empty-state heading="Asignaciones no está disponible en esta vista" description="Ábrela desde la plataforma."></nwt-empty-state>') + '</div>';
+    whenDefined('nwt-empty-state', function () { var v = $main.querySelector('nwt-empty-state'); if (v) v.showAction = false; });
+  }
+
+  /* ---------- seguimiento de evaluaciones de los metodólogos (platform/seguimiento.js), solo lectura ---------- */
+  function renderSeguimiento() {
+    setTop([{ t: 'Seguimiento' }]);
+    document.title = 'Seguimiento · Naowee Suite';
+    if (window.Seguimiento) { window.Seguimiento.montar($main, { h1Id: 'nws-h1' }); return; }
+    $main.innerHTML = '<div class="nws-page"><h1 id="nws-h1" class="nwt-h5-font-bold" tabindex="-1">Seguimiento</h1><nwt-empty-state heading="Seguimiento no está disponible en esta vista" description="Ábrelo desde la plataforma."></nwt-empty-state></div>';
+    whenDefined('nwt-empty-state', function () { var v = $main.querySelector('nwt-empty-state'); if (v) v.showAction = false; });
+  }
+
+  /* ---------- perfiles de deporte y de delegación (platform/perfiles.js) ---------- */
+  function renderPerfil(route) {
+    // Vuelve al evento desde el que se llegó; si se entró directo, al listado.
+    var desde = state.desde, base = [{ t: 'Eventos', href: '#/eventos' }].concat(desde ? [{ t: desde.t, href: desde.href }] : []);
+    window.Perfiles.montar($main, {
+      tipo: route.view, clave: route.clave, h1Id: 'nws-h1', desde: desde,
+      titulo: function (nombre) { setTop(base.concat([{ t: nombre }])); document.title = nombre + ' · Naowee Suite'; }
+    });
+  }
+
   /* ---------- listado: el mismo de Metodólogos (shared/eventos); aquí solo datos, textos y permisos ---------- */
   function eventosUnificados() {
     return OLC.eventos().map(function (e) {
       var est = DE_OLC[e.estado], href = '#/eventos/' + encodeURIComponent(e.code);
       return EU.evento({
-        id: e.code, nombre: e.nombre, estado: est, inicio: e.inicio, fin: e.fin, hoy: OLC.HOY, lugar: ciudad(e.lugar),
+        id: e.code, nombre: e.nombre, estado: est, olimpico: window.PlatClasif ? window.PlatClasif.eventoOlimpico(e.code).si : null, inicio: e.inicio, fin: e.fin, hoy: OLC.HOY, lugar: ciudad(e.lugar),
         internacional: e.alcance === 'INTERNACIONAL', ciclo: e.ciclo, responsable: e.gestor.nombre, href: href,
         extra: est === 'finalizado' ? { label: 'Ver medallería', href: href + '?tab=medalleria' } : null,
         buscar: [e.nombre, e.lugar, e.organismo, alcanceTxt(e)].concat(e.sedes || [])
@@ -176,12 +221,13 @@
   }
 
   function renderListado() {
+    state.desde = null;
     setTop([{ t: 'Eventos' }]);
     // nws-q: el caso del marco de Plataforma resalta el buscador por ese id.
     EU.montar($main, {
       eventos: eventosUnificados(), usuario: YO, titulo: 'Eventos', lead: 'Consulta los eventos a los que tienes acceso.',
       h1Id: 'nws-h1', buscarId: 'nws-q', buscarEn: 'Buscar evento, lugar u organismo',
-      permisos: { verTodos: true, calendario: true }, ui: listUi
+      permisos: { verTodos: true, calendario: true, olimpico: window.PlatClasif ? { regla: window.PlatClasif.reglaOlimpico } : null }, ui: listUi
     });
   }
 
@@ -262,7 +308,7 @@
       state.tabsEl.value = currentTab(route);
       state.tabsEl.addEventListener('nwtChange', function (e) {
         var r = parseHash();
-        if (e.detail !== currentTab(r)) location.hash = buildHash(r.code, merge(r.params, { tab: e.detail, modal: '' }));
+        if (e.detail !== currentTab(r)) location.hash = buildHash(r.code, merge(r.params, { tab: e.detail, modal: '', deportista: '' })); // deportista= es un salto puntual, no un filtro que viaje entre pestañas
       });
     });
     state.data = data;
@@ -339,6 +385,7 @@
     var beforeTab = state.lastTab;
     state.lastTab = tab;
     var ui = (tabUi[route.code] = tabUi[route.code] || {});
+    state.desde = { t: data.evento.nombre, href: location.hash }; // los perfiles vuelven a la pestaña donde estabas
     var ctx = {
       audience: 'platform', data: tab === 'deportes' || tab === 'calendario-resultados' ? OLC.soloColombia(data) : data, event: data.evento, params: route.params, ui: ui,
       go: function (patch) {
@@ -390,14 +437,14 @@
     }
     var cambioVista = !(state.view === route.view && state.code === route.code);
     state.view = route.view; state.code = route.code; state.lastTab = null;
-    if (route.view === 'detalle') renderDetalle(route); else if (route.view === 'listado') renderListado(); else renderSimple(route);
+    if (route.view === 'detalle') renderDetalle(route); else if (route.view === 'listado') renderListado(); else if (route.view === 'asignaciones') renderAsignaciones(); else if (route.view === 'seguimiento') renderSeguimiento(); else if (route.view === 'deporte' || route.view === 'delegacion') renderPerfil(route); else renderSimple(route);
     if (cambioVista) {
       window.scrollTo(0, 0);
       var h1 = document.getElementById('nws-h1');
       if (h1 && state.focusReady) h1.focus({ preventScroll: true });
     }
     state.focusReady = true;
-    if (route.view === 'dashboard' || route.view === 'vacia') return;
+    if (route.view === 'dashboard' || route.view === 'vacia' || route.view === 'asignaciones' || route.view === 'seguimiento' || route.view === 'deporte' || route.view === 'delegacion') return;
     document.title = (route.view === 'detalle' && state.data && state.data.evento ? state.data.evento.nombre : 'Eventos') + ' · Naowee Suite';
   }
 

@@ -1,0 +1,11 @@
+/* Clasificación y selector Olímpico de la plataforma (platform/clasificacion.js). Solo disposición, con tokens de foundations. */
+.plc { display: inline-flex; vertical-align: middle; }
+.plc__nota { margin: 0; color: var(--naotech-app-color-700); font-size: var(--naotech-sizing-14); }
+.plc-olim { display: inline-block; max-width: 100%; }
+.plc-clasif { display: block; flex: 1 1 14rem; min-width: 12rem; max-width: 20rem; }
+.plc-bar { display: flex; flex-wrap: wrap; align-items: end; gap: var(--naotech-sizing-12); margin-block: var(--naotech-sizing-8); }
+.nwtab-md-q .plc-olim { margin-top: var(--naotech-sizing-8); }
+.nwtab-cq__filtros .plc-olim { align-self: end; }
+/* Regla visible del selector «Olímpico» del listado de eventos y etiqueta del deporte. */
+.eu-page__regla { margin: var(--naotech-sizing-8) 0 0; color: var(--naotech-app-color-700); font-size: var(--naotech-sizing-14); }
+.plc-dep { vertical-align: middle; margin-inline-start: var(--naotech-sizing-6); }

@@ -549,6 +549,8 @@ dialog.nwtab-dpm::backdrop { background: rgb(10 10 10 / .6); }
 .nwtab-calres { position: relative; }
 .nwtab-cal-sent { position: absolute; top: 0; left: 0; width: 1px; height: 1px; pointer-events: none; }
 .nwtab-calres .nwtab-cr { align-items: start; }
+/* «Registrado desde la app» ocupa todo el ancho: sin esto cae en la columna de filtros. */
+.nwtab-cr > .nwtab-app { grid-column: 1 / -1; }
 @container nws (min-width: 761px) {
   .nwtab-calres { --nwtab-sk: calc(var(--nws-hh, 45px) + 49px); }
   .nwtab-calres > .nwtab-cr__cal { position: sticky; top: var(--nwtab-sk); z-index: 5; }

@@ -133,6 +133,10 @@
   var UMBRAL_BUSCADOR = 8; /* DC-027: el buscador de pruebas solo aplica con MÁS de 8 pruebas en el deporte */
   var ICO_CAL = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4m8-4v4"/></svg>';
 
+  /* Etiqueta provisional del deporte (clasificacion.js) y enlace a su perfil (perfiles.js); sin esos módulos no se pinta. */
+  function etq(nombre) { return window.PlatClasif ? PlatClasif.etiquetaDeporte(nombre) : ''; }
+  function lkPerfil(nombre) { return window.Perfiles ? '<a class="perf-lk nwtab-dp__perfil" href="' + esc(Perfiles.hrefDeporte(nombre)) + '">Ver perfil del deporte</a>' : ''; }
+
   function inscritos(g) { return 6 + (N.hash(g.clave) % 43); }
   function resaltar(txt, q) {
     if (!q) return esc(txt);
@@ -180,12 +184,22 @@
     var ix = ui.idx[data.evento.code] || (ui.idx[data.evento.code] = indexar(data));
     var bq = N.norm(ui.q.trim());
     var sexOk = function (g) { return N.sexOk(g, pr); };
-    var lista = data.deportes.filter(function (d) { return !bq || N.norm(d.nombre).indexOf(bq) >= 0; });
-    var sel = data.deportes.filter(function (d) { return d.codigo === pr.deporte; })[0] || data.deportes[0];
+    /* Selector Olímpico (clasificacion.js): si el filtro oculta el deporte elegido, se cae al primero visible. */
+    var PC = window.PlatClasif, olim = ui.olim || '';
+    var visibles = PC ? data.deportes.filter(function (d) { return PC.pasaOlimpico(olim, d.nombre); }) : data.deportes;
+    var lista = visibles.filter(function (d) { return !bq || N.norm(d.nombre).indexOf(bq) >= 0; });
+    var sel = visibles.filter(function (d) { return d.codigo === pr.deporte; })[0] || visibles[0];
+    var alCambiarOlim = function (v) { ui.olim = v; ui.olimFoco = true; render(el, ctx); };
+    if (!sel && PC) {
+      el.innerHTML = '<section class="nwtab-tab nwtab-dps" aria-label="Deportes"><div class="plc-bar">' + PC.olimpicoHtml() + '</div>' +
+        '<div class="nwtab-emptyb"><b>Ningún deporte de este evento es ' + (olim === 'si' ? 'olímpico' : 'no olímpico') + '.</b><span>Elige «Todos» para ver la lista completa.</span></div></section>';
+      PC.iniciarOlimpico(el.querySelector('.plc-olim'), olim, alCambiarOlim, ui.olimFoco); ui.olimFoco = false;
+      return;
+    }
     /* DC-059: en compacto la lista nunca marca deporte (sin aria-current); el modal lleva el contexto. */
     /* Contenedor ≤720px: lista de deportes + modal con las pruebas; el estado vive en la URL (modal=1). */
     var compact = esCompacto(el), abierto = compact && pr.modal === '1', fresh = ui.fresh; ui.fresh = false;
-    var anillo = lista.some(function (d) { return d.codigo === sel.codigo; }) ? lista : data.deportes;
+    var anillo = lista.some(function (d) { return d.codigo === sel.codigo; }) ? lista : visibles;
     var ai = anillo.map(function (d) { return d.codigo; }).indexOf(sel.codigo);
     var vecino = function (k) { return anillo[(ai + k + anillo.length) % anillo.length]; };
 
@@ -202,17 +216,17 @@
     var conIns = vis.length > 0;
 
     var h = '<section class="nwtab-tab nwtab-dps" aria-label="Deportes"><div class="nwtab-dp' + (compact ? ' nwtab-dp--c' : '') + '">';
-    h += '<aside class="nwtab-dp__l" aria-label="Lista de deportes"><label class="nwtab-search"><span class="nwtab-sr">Buscar deporte</span>' + N.ico('search') + '<input type="search" class="nwtab-in" data-k="q-dep" data-in="dep" placeholder="Buscar deporte" value="' + esc(ui.q) + '" autocomplete="off"></label><ul class="nwtab-dp__list">';
+    h += '<aside class="nwtab-dp__l" aria-label="Lista de deportes">' + (PC ? PC.olimpicoHtml() : '') + '<label class="nwtab-search"><span class="nwtab-sr">Buscar deporte</span>' + N.ico('search') + '<input type="search" class="nwtab-in" data-k="q-dep" data-in="dep" placeholder="Buscar deporte" value="' + esc(ui.q) + '" autocomplete="off"></label><ul class="nwtab-dp__list">';
     if (!lista.length) h += '<li class="nwtab-dp__none">Ningún deporte coincide.</li>';
     lista.forEach(function (d) {
       var act = d.codigo === sel.codigo, patch = { tab: 'deportes', deporte: d.codigo };
       var n = (ix.porDep[d.codigo] || []).filter(sexOk).length;
-      if (compact) { h += '<li><button type="button" class="nwtab-dp__it nwtab-dp__card" data-dep="' + esc(d.codigo) + '" aria-haspopup="dialog"><span class="nwtab-dp__ic">' + N.depIco(d.codigo) + '</span><span class="nwtab-dp__ct"><span class="nwtab-dp__nm">' + esc(d.nombre) + '</span><span class="nwtab-dp__n">' + nPruebas(n) + '</span></span><span class="nwtab-dp__chev" aria-hidden="true">' + N.ico('right') + '</span></button></li>'; return; }
-      h += '<li><a class="nwtab-dp__it" data-k="dp-' + d.codigo + '" href="' + esc(ctx.href(patch)) + '" data-patch=\'' + esc(JSON.stringify(patch)) + '\'' + (act ? ' aria-current="true"' : '') + '><span class="nwtab-dp__ic">' + N.depIco(d.codigo) + '</span><span class="nwtab-dp__nm">' + esc(d.nombre) + '</span><span class="nwtab-dp__n">' + n + '<span class="nwtab-sr"> pruebas</span></span></a></li>';
+      if (compact) { h += '<li><button type="button" class="nwtab-dp__it nwtab-dp__card" data-dep="' + esc(d.codigo) + '" aria-haspopup="dialog"><span class="nwtab-dp__ic">' + N.depIco(d.codigo) + '</span><span class="nwtab-dp__ct"><span class="nwtab-dp__nm">' + esc(d.nombre) + etq(d.nombre) + '</span><span class="nwtab-dp__n">' + nPruebas(n) + '</span></span><span class="nwtab-dp__chev" aria-hidden="true">' + N.ico('right') + '</span></button></li>'; return; }
+      h += '<li><a class="nwtab-dp__it" data-k="dp-' + d.codigo + '" href="' + esc(ctx.href(patch)) + '" data-patch=\'' + esc(JSON.stringify(patch)) + '\'' + (act ? ' aria-current="true"' : '') + '><span class="nwtab-dp__ic">' + N.depIco(d.codigo) + '</span><span class="nwtab-dp__nm">' + esc(d.nombre) + etq(d.nombre) + '</span><span class="nwtab-dp__n">' + n + '<span class="nwtab-sr"> pruebas</span></span></a></li>';
     });
     var fSel = ix.fases[sel.codigo] || 0;
     h += '</ul></aside>';
-    var hp = '<div class="nwtab-dp__p"><header class="nwtab-dp__ph"><span class="nwtab-dp__ic nwtab-dp__ic--lg">' + N.depIco(sel.codigo) + '</span><div class="nwtab-dp__t"><h2 class="nwtab-h nwtab-h--lg" id="nwtab-dpm-h">' + esc(sel.nombre) + '</h2><span class="nwtab-tag nwtab-tag--n">' + nPruebas(propias.length) + (fSel > propias.length ? ' · ' + nFases(fSel) : '') + '</span></div>' +
+    var hp = '<div class="nwtab-dp__p"><header class="nwtab-dp__ph"><span class="nwtab-dp__ic nwtab-dp__ic--lg">' + N.depIco(sel.codigo) + '</span><div class="nwtab-dp__t"><h2 class="nwtab-h nwtab-h--lg" id="nwtab-dpm-h">' + esc(sel.nombre) + '</h2>' + etq(sel.nombre) + '<span class="nwtab-tag nwtab-tag--n">' + nPruebas(propias.length) + (fSel > propias.length ? ' · ' + nFases(fSel) : '') + '</span>' + lkPerfil(sel.nombre) + '</div>' +
       '<a class="nwtab-btn nwtab-btn--cal" data-k="lk-cal" aria-label="Ver en Calendario y resultados" title="Ver en Calendario y resultados" href="' + esc(ctx.href({ tab: 'calendario-resultados', deporte: sel.codigo, sexo: pr.sexo || '', modal: '' })) + '" data-patch=\'' + esc(JSON.stringify({ tab: 'calendario-resultados', deporte: sel.codigo, sexo: pr.sexo || '', modal: '' })) + '\'><span>Calendario y resultados</span>' + ICO_CAL + '</a>' + (abierto ? '<button type="button" class="nwtab-dpm__x" data-mclose data-k="dpm-x" autofocus aria-label="Cerrar">' + ICO_X + '</button>' : '') + '</header>' + (abierto ? '<div class="nwtab-dpm__body">' : '');
     /* DC-095: la palabra del filtro es «Género». */
     hp += '<div class="nwtab-dp__sb">' + (conBuscador ? '<label class="nwtab-search nwtab-search--w"><span class="nwtab-sr">Buscar prueba</span>' + N.ico('search') + '<input type="search" class="nwtab-in" data-k="q-pru" data-in="pru" placeholder="Buscar prueba" value="' + esc(q) + '" autocomplete="off"></label>' : '') + N.sexBar(pr) + '</div>';
@@ -243,6 +257,7 @@
     el.innerHTML = h;
     window.NwDatatable.mount(el);
     N.bindBar(el, ctx); N.bindLinks(el, ctx);
+    if (PC) { PC.iniciarOlimpico(el.querySelector('.plc-olim'), olim, alCambiarOlim, ui.olimFoco); ui.olimFoco = false; }
 
     var inD = el.querySelector('[data-in="dep"]'), inP = el.querySelector('[data-in="pru"]');
     inD.addEventListener('input', function () { var c = inD.selectionStart; ui.q = inD.value; render(el, ctx); N.refocus('q-dep', c); });

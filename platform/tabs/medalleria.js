@@ -126,8 +126,12 @@
     return '<ul class="nwtab-md-leg">' + items.map(function (it) { return '<li>' + (it[2] ? '<span class="nwtab-md-lgm" aria-hidden="true">' + dotMed(it[2]) + '</span>' : '<i class="nwtab-md-dot" style="background:' + it[1] + '" aria-hidden="true"></i>') + it[0] + '</li>'; }).join('') + '</ul>';
   }
 
-  function nombrePais(iso, nombre, own) {
-    return '<span class="nwtab-dg">' + N.cc(iso, nombre) + '<span class="nwtab-dn">' + esc(nombre) + '</span>' + (own ? '<span class="nwtab-cot">Tu país</span>' : '') + '</span>';
+  /* Etiqueta provisional del deporte y enlaces a los perfiles (clasificacion.js, perfiles.js); sin los módulos no se pintan. */
+  function etq(nombre) { return window.PlatClasif ? PlatClasif.etiquetaDeporte(nombre) : ''; }
+  function lkDep(nombre) { return window.Perfiles ? '<a class="perf-lk" href="' + esc(Perfiles.hrefDeporte(nombre)) + '">' + esc(nombre) + '</a>' : esc(nombre); }
+  function nombrePais(iso, nombre, own, enlace) {
+    var nm = enlace && window.Perfiles ? '<a class="perf-lk" href="' + esc(Perfiles.hrefDelegacion(iso)) + '">' + esc(nombre) + '</a>' : esc(nombre);
+    return '<span class="nwtab-dg">' + N.cc(iso, nombre) + '<span class="nwtab-dn">' + nm + '</span>' + (own ? '<span class="nwtab-cot">Tu país</span>' : '') + '</span>';
   }
 
   /* 1. Medallero por país: barras apiladas oro/plata/bronce, con texto equivalente para lectores de pantalla. */
@@ -196,7 +200,7 @@
     var rows = M.deps.filter(function (d) { return d.co; }).sort(function (a, b) {
       return b.co.oro - a.co.oro || b.co.plata - a.co.plata || b.co.bronce - a.co.bronce || a.nombre.localeCompare(b.nombre);
     });
-    var h = '<div class="nwtab-md-sec">' + head('Colombia en cada deporte', RL ? 'Medallas de Colombia en cada deporte' : 'Medallas de Colombia, su peso en los oros del deporte y su puesto en el medallero de ese deporte', '', 'md-dep') + (RL ? '<div class="nwtab-md-q"><nwt-searchbox id="md-dep-q" nwt-size="medium"></nwt-searchbox><p class="nwtab-sr" id="md-dep-st" role="status" aria-live="polite"></p></div>' : '') + '<section class="nwtab-md-card" aria-labelledby="md-dep">';
+    var h = '<div class="nwtab-md-sec">' + head('Colombia en cada deporte', RL ? 'Medallas de Colombia en cada deporte' : 'Medallas de Colombia, su peso en los oros del deporte y su puesto en el medallero de ese deporte', '', 'md-dep') + (RL ? '<div class="nwtab-md-q"><nwt-searchbox id="md-dep-q" nwt-size="medium"></nwt-searchbox>' + (window.PlatClasif ? PlatClasif.olimpicoHtml().replace('<nwt-tag-group ', '<nwt-tag-group id="md-dep-olim" ') : '') + '<p class="nwtab-sr" id="md-dep-st" role="status" aria-live="polite"></p></div>' : '') + '<section class="nwtab-md-card" aria-labelledby="md-dep">';
     if (!rows.length) return h + '<div class="nwtab-md-na"><b>Colombia aún no tiene medallas</b><span>Cuando gane la primera, verá aquí en qué deportes.</span></div></section></div>';
     var shown = rows;
     h += '<div class="nwtab-tw"><table class="nwtab-tb nwtab-md-tb nwtab-md-tb--dep"><caption class="nwtab-sr">Medallas de Colombia por deporte</caption><thead><tr><th scope="col" class="nwtab-md-c1">#</th><th scope="col">Deporte</th>' +
@@ -205,7 +209,7 @@
     shown.forEach(function (d, i) {
       var c = d.co, lead = c.pos === 1, w = d.oros ? c.oro / d.oros * 100 : 0, l = d.m[0];
       var det = RL ? (M.detDep[d.code] || []) : [], gid = 'md-dd-' + d.code;
-      h += '<tr' + (RL ? ' class="nwtab-md-row" data-q="' + esc(N.norm(d.nombre)) + '"' : '') + '><td class="nwtab-md-c1">' + rk(i + 1) + '</td><td>' + (RL ? '<span class="nwtab-md-ico">' + ico(d.code) + '</span>' : '') + '<span class="nwtab-dn">' + esc(d.nombre) + '</span></td>' +
+      h += '<tr' + (RL ? ' class="nwtab-md-row" data-q="' + esc(N.norm(d.nombre)) + '"' + (window.PlatClasif ? ' data-o="' + (PlatClasif.esOlimpico(d.nombre) ? 'si' : 'no') + '"' : '') : '') + '><td class="nwtab-md-c1">' + rk(i + 1) + '</td><td>' + (RL ? '<span class="nwtab-md-ico">' + ico(d.code) + '</span>' : '') + '<span class="nwtab-dn">' + lkDep(d.nombre) + '</span>' + etq(d.nombre) + '</td>' +
         '<td class="nwtab-r"><span class="nwtab-n' + (c.oro ? '' : ' is-0') + '">' + c.oro + '</span></td><td class="nwtab-r"><span class="nwtab-n' + (c.plata ? '' : ' is-0') + '">' + c.plata + '</span></td><td class="nwtab-r"><span class="nwtab-n' + (c.bronce ? '' : ' is-0') + '">' + c.bronce + '</span></td>' +
         '<td class="nwtab-r"><b class="nwtab-n nwtab-n--t">' + c.total + '</b></td>' +
         (RL ? '<td class="nwtab-md-cx"><button type="button" class="nwtab-md-exp" data-md-exp="' + gid + '" data-k="' + gid + '"' + (det.length ? ' aria-controls="' + det.map(function (x, j) { return gid + '-' + j; }).join(' ') + '"' : '') + ' aria-expanded="' + !!(ui.dOpen && ui.dOpen[gid]) + '" aria-label="Quién ganó cada medalla en ' + esc(d.nombre) + '"><svg width="22" height="22" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M5 7.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></td>' : '<td class="nwtab-md-hide-s">' + (d.oros ? '<span class="nwtab-md-w"><span class="nwtab-md-w__tr" aria-hidden="true"><span style="width:' + w + '%"></span></span><span class="nwtab-md-w__t">' + c.oro + ' de ' + d.oros + '</span></span>' : '<span class="nwtab-md-mut">Sin oros en el deporte</span>') + '</td>' +
@@ -355,13 +359,192 @@
     M.todos.forEach(function (r, i) {
       var own = r.pais === 'CO', id = 'md-det-' + r.pais, ds = data.medallasDePais(r.pais), ids = [];
       for (var j = 0; j < Math.max(ds.length, 1); j++) ids.push(id + '-' + j);
-      h += '<tr class="nwtab-md-row' + (own ? ' nwtab-co' : '') + '"><td class="nwtab-md-c1">' + rk(r.pos) + '</td><td>' + nombrePais(r.pais, r.paisNombre, own) + '</td>' +
+      h += '<tr class="nwtab-md-row' + (own ? ' nwtab-co' : '') + '"><td class="nwtab-md-c1">' + rk(r.pos) + '</td><td>' + nombrePais(r.pais, r.paisNombre, own, true) + '</td>' +
         ['oro', 'plata', 'bronce'].map(function (k) { return '<td class="nwtab-r"><span class="nwtab-n' + (r[k] ? '' : ' is-0') + '">' + r[k] + '</span></td>'; }).join('') +
         '<td class="nwtab-r"><b class="nwtab-n nwtab-n--t">' + r.total + '</b></td>' +
         '<td class="nwtab-md-cx"><button type="button" class="nwtab-md-exp" data-md-exp="' + id + '" aria-expanded="false" aria-controls="' + ids.join(' ') + '" aria-label="Medallas de ' + esc(r.paisNombre) + ' por deporte"><svg width="22" height="22" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M5 7.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></td></tr>' + detalle(r, id, ds);
     });
     h += '</tbody></table></div></section></div>';
     return h;
+  }
+
+  /* 7. Consulta de medallas de Colombia (7.5): por deportista, deporte, modalidad y prueba, con el evento de cada una. */
+  var CQ_POR_PAG = 10, METAL_TXT = { oro: 'Oro', plata: 'Plata', bronce: 'Bronce' }, METAL_ORD = { oro: 0, plata: 1, bronce: 2 };
+  /* Hueco preparado: ningún evento trae aún el tipo de competencia. Se lee evento.tipoCompetencia ('oficial'|'chequeo')
+     y sin él se asume Oficial; el filtro de tipo solo aparece cuando hay más de un tipo. */
+  var TIPO_COMP = { oficial: { label: 'Oficial', tema: 'neutral' }, chequeo: { label: 'Chequeo (no oficial)', tema: 'caution' } };
+  function tipoDe(ev) { return TIPO_COMP[ev && ev.tipoCompetencia] ? ev.tipoCompetencia : 'oficial'; }
+  function nbadge(txt, tema) { return '<nwt-badge nwt-theme="' + tema + '" nwt-variant="quiet" nwt-size="small">' + esc(txt) + '</nwt-badge>'; }
+  /* El dato real trae la modalidad pegada al deporte y en mayúscula («Ciclismo Ruta»); se separa con la lista del COC.
+     En minúscula es parte del nombre («Fútbol sala» no es Fútbol): no se parte. */
+  var BASES = window.COC_PRIO ? Object.keys(COC_PRIO.deportes).sort(function (a, b) { return b.length - a.length; }) : [];
+  function partirDeporte(nombre) {
+    if (window.PlatClasif) return window.PlatClasif.partir(nombre); /* mismo criterio, un solo sitio */
+    var n = N.norm(nombre);
+    for (var i = 0; i < BASES.length; i++) {
+      var b = N.norm(BASES[i]);
+      var sig = String(nombre).charAt(b.length + 1);
+      if (n === b || (n.indexOf(b + ' ') === 0 && sig !== sig.toLowerCase())) return { deporte: BASES[i], modalidad: String(nombre).slice(b.length).trim(), olimpico: COC_PRIO.esOlimpico(BASES[i]) };
+    }
+    return { deporte: nombre, modalidad: '', olimpico: false };
+  }
+  /* Misma regla que el medallero: filas CO con medalla + colombianos sin fila + lo registrado a mano. */
+  function medallasCO(data) {
+    var ev = data.evento, out = [], tipo = tipoDe(ev);
+    function add(p, d, metal, puesto, marca, origen) {
+      var dp = partirDeporte(p.deporteNombre);
+      out.push({ id: ev.code + '|' + p.id + '|' + d + '|' + metal, metal: metal, deportista: d, deporte: dp.deporte, modalidad: dp.modalidad, olimpico: dp.olimpico,
+        prueba: p.nombre, rama: p.sexoNombre || OLC.SEXO[p.sexo] || '', fase: p.fase || p.ronda || '', fecha: p.fecha || '', puesto: puesto, marca: marca, origen: origen, evento: ev, tipo: tipo });
+    }
+    data.pruebas.forEach(function (p) {
+      if (p.estado !== 'Finalizado') return;
+      var vistos = {};
+      p.filas.forEach(function (f) { if (f.medalla && f.pais === 'CO') { vistos[f.deportista] = 1; add(p, f.deportista, String(f.medalla).toLowerCase(), f.puesto, f.marca, 'Resultado oficial'); } });
+      (p.colombianos || []).forEach(function (c) { if (c.medalla && !vistos[c.deportista]) add(p, c.deportista, String(c.medalla).toLowerCase(), c.puesto, c.marca, 'Resultado oficial'); });
+    });
+    OLC.capturadas(ev.code).forEach(function (x) {
+      if (x.pais === 'CO') add({ id: x.id, deporteNombre: (data.deportes.filter(function (d) { return d.codigo === x.deporte; })[0] || {}).nombre || x.deporte, nombre: x.pruebaNombre || x.prueba, sexo: x.sexo }, x.deportista, x.metal, x.puesto, null, 'Registro manual');
+    });
+    return out;
+  }
+  function medallasTodas() {
+    var out = [];
+    OLC.eventos().forEach(function (e) { if (e.estado === 'Próximo') return; var d = OLC.datosDe(e.code); if (d) out = out.concat(medallasCO(d)); });
+    return out;
+  }
+  function ordenarMed(a, b) { return (b.fecha || '').localeCompare(a.fecha || '') || METAL_ORD[a.metal] - METAL_ORD[b.metal] || a.deportista.localeCompare(b.deportista); }
+  function distintos(arr, k) { var v = {}, o = []; arr.forEach(function (r) { var x = r[k]; if (x && !v[N.norm(x)]) { v[N.norm(x)] = 1; o.push(x); } }); return o.sort(function (a, b) { return a.localeCompare(b); }); }
+  function rangoEv(e) { return OLC.fechaCorta(e.inicio) + ' – ' + OLC.fechaCorta(e.fin); }
+
+  function secConsulta() {
+    return '<div class="nwtab-md-sec nwtab-cq">' + head('Consulta de medallas', 'Medallas de Colombia por deportista, deporte, modalidad y prueba, con el evento donde se obtuvo cada una. La modalidad sale del nombre del deporte en el resultado oficial; si no la trae, queda vacía.', '', 'md-cq') +
+      '<section class="nwtab-md-card" aria-labelledby="md-cq">' +
+      '<nwt-tag-group id="md-cq-alc" class="nwtab-cq__alc" nwt-size="medium" aria-label="Alcance de la consulta"></nwt-tag-group>' +
+      '<div class="nwtab-cq__filtros">' +
+      '<nwt-searchbox id="md-cq-q" class="nwtab-cq__f nwtab-cq__f--q" nwt-size="medium"></nwt-searchbox>' +
+      '<nwt-select id="md-cq-dep" class="nwtab-cq__f" nwt-size="medium"></nwt-select>' +
+      '<nwt-select id="md-cq-mod" class="nwtab-cq__f" nwt-size="medium"></nwt-select>' +
+      '<nwt-select id="md-cq-pru" class="nwtab-cq__f" nwt-size="medium"></nwt-select>' +
+      '<nwt-tag-group id="md-cq-tipo" class="nwtab-cq__f" nwt-size="medium" aria-label="Tipo de competencia" hidden></nwt-tag-group>' +
+      (window.PlatClasif ? PlatClasif.olimpicoHtml('nwtab-cq__f').replace('<nwt-tag-group ', '<nwt-tag-group id="md-cq-olim" ') + PlatClasif.clasifHtml('nwtab-cq__f').replace('<nwt-select ', '<nwt-select id="md-cq-clasif" ') : '') + '</div>' +
+      (window.PlatClasif ? PlatClasif.nota() : '') +
+      '<p class="nwtab-cq__cuenta" role="status" aria-live="polite"></p><div class="nwtab-cq__res"></div>' +
+      '<div class="nwtab-cq__pag"><nwt-pagination nwt-size="small" hidden></nwt-pagination></div><div class="nwtab-cq__det"></div></section></div>';
+  }
+
+  function bindConsulta(el, data, ui) {
+    var box = el.querySelector('.nwtab-cq'); if (!box) return;
+    var c = ui.cq = ui.cq || { alc: 'evento', q: '', dep: '', mod: '', pru: '', tipo: '', olim: '', clasif: '', pag: 1, sel: '' };
+    var $ = function (s) { return box.querySelector(s); }, when = function (t, fn) { if (window.customElements) customElements.whenDefined(t).then(fn); };
+    var base = [];
+    function cargar() { base = (c.alc === 'todos' ? medallasTodas() : medallasCO(data)).sort(ordenarMed); }
+    /* Olímpico y Clasificación (clasificacion.js): el deporte olímpico se decide con el mismo criterio de la etiqueta. */
+    function olimOk(r) { return !window.PlatClasif || PlatClasif.pasaOlimpico(c.olim, r.deporte); }
+    function clasifDe(r) { if (r._cl === undefined) r._cl = window.PlatClasif ? PlatClasif.clasificacionDe(r.deportista, r.deporte) : null; return r._cl; }
+    function delDep() { return base.filter(function (r) { return olimOk(r) && (!c.dep || N.norm(r.deporte) === N.norm(c.dep)); }); }
+    function filtradas() {
+      var q = N.norm(c.q.trim());
+      return delDep().filter(function (r) {
+        return (!c.mod || r.modalidad === c.mod) && (!c.pru || r.prueba === c.pru) && (!c.tipo || r.tipo === c.tipo) && (!window.PlatClasif || PlatClasif.pasaClasif(c.clasif, clasifDe(r))) && (!q || N.norm(r.deportista).indexOf(q) >= 0);
+      });
+    }
+    function opts(todos, arr) { return [{ key: '', label: todos, value: '' }].concat(arr.map(function (x) { return { key: x, label: x, value: x }; })); }
+    /* Modalidad y prueba dependen del deporte: se habilitan al elegirlo y se reinician si cambia. */
+    function syncSelects() {
+      var deps = distintos(base.filter(olimOk), 'deporte'); /* síncrono: pintar() ya filtra con el deporte válido */
+      if (c.dep && !deps.some(function (x) { return N.norm(x) === N.norm(c.dep); })) c.dep = '';
+      when('nwt-select', function () {
+        var d = $('#md-cq-dep'), m = $('#md-cq-mod'), p = $('#md-cq-pru'), dd = delDep();
+        var mods = distintos(dd, 'modalidad'), prs = distintos(dd.filter(function (r) { return !c.mod || r.modalidad === c.mod; }), 'prueba');
+        if (c.mod && mods.indexOf(c.mod) < 0) c.mod = '';
+        if (c.pru && prs.indexOf(c.pru) < 0) c.pru = '';
+        d.label = 'Deporte'; d.options = opts('Todos los deportes', deps); d.value = c.dep;
+        m.label = 'Modalidad'; m.options = opts(mods.length ? 'Todas las modalidades' : 'Sin modalidad registrada', mods); m.value = c.mod; m.disabled = !c.dep || !mods.length;
+        p.label = 'Prueba'; p.options = opts('Todas las pruebas', prs); p.value = c.pru; p.disabled = !c.dep;
+      });
+      var tipos = distintos(base, 'tipo'), t = $('#md-cq-tipo');
+      t.hidden = tipos.length < 2; if (tipos.length < 2) c.tipo = '';
+      if (tipos.length > 1) when('nwt-tag-group', function () { t.items = [{ id: 'todos', label: 'Todos', value: '' }].concat(tipos.map(function (k) { return { id: k, label: TIPO_COMP[k].label, value: k }; })); t.value = c.tipo; });
+    }
+    function celdaMed(r) { return '<span class="nwtab-cq__med"><span aria-hidden="true">' + dotMed(r.metal) + '</span>' + METAL_TXT[r.metal] + '</span>'; }
+    function tabla(rows) {
+      return window.NwDatatable.html({
+        className: 'nwtab-cq__tabla', label: 'Medallas de Colombia',
+        columns: [{ title: 'Medalla', size: '0.9fr' }, { title: 'Deportista', size: '1.8fr' }, { title: 'Deporte', size: '1.6fr' }, { title: 'Prueba', size: '1.6fr' }, { title: 'Evento', size: '2fr' }, { title: 'Tipo', size: '1fr' }, { title: 'Detalle', size: '0.9fr', compactLabel: false }],
+        rows: rows.map(function (r) {
+          return { cells: [celdaMed(r), '<span class="nwtab-cq__dep"><span class="nwtab-dn">' + esc(r.deportista) + '</span>' + (window.PlatClasif ? PlatClasif.etiqueta(clasifDe(r)) : '') + '</span>',
+            '<span class="nwtab-cq__dep"><span>' + lkDep(r.deporte) + (r.olimpico ? ' ' + nbadge('Olímpico', 'secondary') : '') + etq(r.deporte) + '</span>' + (r.modalidad ? '<small class="nwtab-md-mut">' + esc(r.modalidad) + '</small>' : '') + '</span>',
+            '<span class="nwtab-cq__dep"><span>' + esc(r.prueba) + '</span><small class="nwtab-md-mut">' + esc(r.rama || 'Sin rama') + '</small></span>',
+            '<span class="nwtab-cq__dep"><span>' + esc(r.evento.nombre) + '</span><small class="nwtab-md-mut">' + esc(r.fecha ? OLC.fechaCorta(r.fecha) : rangoEv(r.evento)) + '</small></span>',
+            nbadge(TIPO_COMP[r.tipo].label, TIPO_COMP[r.tipo].tema),
+            '<nwt-button nwt-variant="quiet" nwt-size="small" data-cq-det="' + esc(r.id) + '" aria-label="Ver detalle de la medalla de ' + esc(r.deportista) + ' en ' + esc(r.prueba) + '">Ver detalle</nwt-button>'] };
+        })
+      });
+    }
+    function dato(l, v) { return '<div class="nwtab-cq__row"><dt>' + l + '</dt><dd>' + (v == null || v === '' ? '<span class="nwtab-md-mut">Sin dato</span>' : esc(v)) + '</dd></div>'; }
+    function pintarDetalle(foco) {
+      var det = $('.nwtab-cq__det'), r = base.filter(function (x) { return x.id === c.sel; })[0];
+      if (!r) { det.innerHTML = ''; return; }
+      var e = r.evento, equipo = /^Colombia\b/.test(r.deportista);
+      var otras = equipo ? [] : medallasTodas().filter(function (x) { return x.id !== r.id && N.norm(x.deportista) === N.norm(r.deportista); }).sort(ordenarMed);
+      det.innerHTML = '<section class="nwtab-cq__dcard" aria-labelledby="md-cq-dt"><div class="nwtab-cq__dh"><span aria-hidden="true">' + OLC.medalla({ oro: 'gold', plata: 'silver', bronce: 'bronze' }[r.metal], 'none', 32) + '</span>' +
+        '<h4 class="nwtab-md-card__t" id="md-cq-dt" tabindex="-1">' + METAL_TXT[r.metal] + ' · ' + esc(r.deportista) + '</h4><nwt-button id="md-cq-cerrar" nwt-variant="quiet" nwt-size="small" icon="close">Cerrar detalle</nwt-button></div>' +
+        '<div class="nwtab-cq__dgrid"><div><h5 class="nwtab-cq__dsub">Prueba</h5><dl class="nwtab-cq__dl">' + dato('Deporte', r.deporte + (r.olimpico ? ' · Olímpico' : '')) + (window.PlatClasif && PlatClasif.ve ? dato('Clasificación', clasifDe(r) ? COC_PRIO.nombreCategoria(clasifDe(r)) + ' (muestra)' : 'Sin clasificar') : '') + dato('Modalidad', r.modalidad) + dato('Prueba', r.prueba) + dato('Rama', r.rama) +
+        dato('Fase', r.fase) + dato('Fecha', r.fecha ? OLC.fechaCorta(r.fecha) : '') + dato('Puesto', r.puesto != null ? r.puesto + '.º' : '') + dato('Marca', r.marca) + dato('Origen del dato', r.origen) + '</dl></div>' +
+        '<div><h5 class="nwtab-cq__dsub">Evento</h5><dl class="nwtab-cq__dl">' + dato('Evento', e.nombre) + dato('Fechas', rangoEv(e)) + dato('Lugar', e.lugar) + dato('Organismo', e.organismo) +
+        dato('Tipo de competencia', TIPO_COMP[r.tipo].label) + dato('Ciclo Olímpico', e.ciclo ? 'Sí' : 'No') + '</dl></div></div>' +
+        (equipo ? '<p class="nwtab-md-mut">Medalla por equipos: el resultado no trae los integrantes.</p>'
+          : '<h5 class="nwtab-cq__dsub">Otras medallas de ' + esc(r.deportista) + ' (' + otras.length + ')</h5>' + (otras.length ? '<ul class="nwtab-cq__otras">' + otras.map(function (x) {
+            return '<li><span aria-hidden="true">' + dotMed(x.metal) + '</span><span>' + METAL_TXT[x.metal] + ' · ' + esc(x.deporte) + (x.modalidad ? ' ' + esc(x.modalidad) : '') + ' · ' + esc(x.prueba) + ' · <b>' + esc(x.evento.nombre) + '</b></span></li>';
+          }).join('') + '</ul>' : '<p class="nwtab-md-mut">No tiene otras medallas en los eventos de la plataforma.</p>')) + '</section>';
+      var cb = $('#md-cq-cerrar');
+      if (cb) cb.addEventListener('click', function () {
+        var id = c.sel; c.sel = ''; pintarDetalle();
+        var b = [].filter.call(box.querySelectorAll('[data-cq-det]'), function (x) { return x.getAttribute('data-cq-det') === id; })[0];
+        b = b && b.querySelector('button'); if (b) b.focus({ preventScroll: true });
+      });
+      if (foco) { var h4 = $('#md-cq-dt'); h4.focus({ preventScroll: true }); h4.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); }
+    }
+    function pintar() {
+      var rows = filtradas(), pags = Math.max(1, Math.ceil(rows.length / CQ_POR_PAG));
+      if (c.pag > pags) c.pag = pags;
+      var n = { oro: 0, plata: 0, bronce: 0 }; rows.forEach(function (r) { n[r.metal]++; });
+      $('.nwtab-cq__cuenta').textContent = rows.length ? plural(rows.length, 'medalla', 'medallas') + ' · ' + plural(n.oro, 'oro', 'oros') + ', ' + plural(n.plata, 'plata', 'platas') + ', ' + plural(n.bronce, 'bronce', 'bronces') : '';
+      var res = $('.nwtab-cq__res'), pag = $('.nwtab-cq__pag nwt-pagination');
+      if (!rows.length) {
+        var filtro = c.q || c.dep || c.tipo || c.olim || c.clasif;
+        res.innerHTML = '<nwt-empty-state heading="' + (filtro ? 'No hay medallas con estos criterios' : 'Colombia aún no tiene medallas' + (c.alc === 'evento' ? ' en este evento' : '')) + '" description="' +
+          (filtro ? 'Cambia el deporte, la prueba o borra la búsqueda.' : c.alc === 'evento' ? 'Consulta «Todos los eventos» para ver las de otros eventos.' : 'Aparecerán cuando termine la primera final con medalla.') + '"></nwt-empty-state>';
+        when('nwt-empty-state', function () { var v = res.querySelector('nwt-empty-state'); if (v) v.showAction = false; });
+      } else { res.innerHTML = tabla(rows.slice((c.pag - 1) * CQ_POR_PAG, c.pag * CQ_POR_PAG)); window.NwDatatable.mount(res); }
+      pag.hidden = pags <= 1;
+      when('nwt-pagination', function () { pag.totalPages = pags; pag.currentPage = c.pag; pag.labelPage = 'Página'; pag.labelOf = 'de'; });
+      pintarDetalle();
+    }
+    function todo() { c.pag = 1; syncSelects(); pintar(); }
+
+    cargar(); syncSelects(); pintar();
+    when('nwt-tag-group', function () {
+      var a = $('#md-cq-alc');
+      a.items = [{ id: 'evento', label: 'Este evento', value: 'evento' }, { id: 'todos', label: 'Todos los eventos', value: 'todos' }]; a.value = c.alc;
+      a.addEventListener('nwtChange', function (e) { if (e.detail && e.detail !== c.alc) { c.alc = e.detail; c.sel = ''; cargar(); if (c.dep && !distintos(base, 'deporte').some(function (x) { return N.norm(x) === N.norm(c.dep); })) c.dep = ''; todo(); } });
+      $('#md-cq-tipo').addEventListener('nwtChange', function (e) { var v = e.detail || ''; if (v !== c.tipo) { c.tipo = v; c.pag = 1; pintar(); } });
+    });
+    when('nwt-searchbox', function () {
+      var q = $('#md-cq-q'), t; q.label = 'Deportista'; q.placeholder = 'Buscar deportista'; q.value = c.q;
+      q.addEventListener('nwtChange', function (e) { var v = e.detail == null ? '' : String(e.detail); clearTimeout(t); t = setTimeout(function () { if (v !== c.q) { c.q = v; c.pag = 1; pintar(); } }, 200); });
+    });
+    when('nwt-select', function () {
+      $('#md-cq-dep').addEventListener('nwtChange', function (e) { var v = e.detail || ''; if (v !== c.dep) { c.dep = v; c.mod = ''; c.pru = ''; todo(); } });
+      $('#md-cq-mod').addEventListener('nwtChange', function (e) { var v = e.detail || ''; if (v !== c.mod) { c.mod = v; c.pru = ''; todo(); } });
+      $('#md-cq-pru').addEventListener('nwtChange', function (e) { var v = e.detail || ''; if (v !== c.pru) { c.pru = v; c.pag = 1; pintar(); } });
+    });
+    if (window.PlatClasif) {
+      PlatClasif.iniciarOlimpico($('#md-cq-olim'), c.olim, function (v) { c.olim = v; c.sel = ''; todo(); });
+      PlatClasif.iniciarClasif($('#md-cq-clasif'), c.clasif, function (v) { c.clasif = v; c.pag = 1; pintar(); });
+    }
+    when('nwt-pagination', function () { $('.nwtab-cq__pag nwt-pagination').addEventListener('nwtChange', function (e) { var p = +e.detail || 1; if (p !== c.pag) { c.pag = p; pintar(); } }); });
+    $('.nwtab-cq__res').addEventListener('click', function (e) { var b = e.target.closest('[data-cq-det]'); if (b) { c.sel = b.getAttribute('data-cq-det'); pintarDetalle(true); } });
   }
 
   /* «Registrar medallas» (operación) solo existe en la plataforma, nunca en el landing. */
@@ -425,11 +608,11 @@
       return;
     }
     if (!M.gen.length) {
-      h += '<div class="nwtab-md-sec">' + bloqueRegistro() + '</div>';
+      h += '<div class="nwtab-md-sec">' + bloqueRegistro() + '</div>' + (RL ? secConsulta() : '');
       var ev = data.evento, prox = data.estado === 'Próximo';
       h += '<div class="nwtab-emptyb nwtab-emptyb--lg"><b>Aún no hay medallas.' + (nCol ? ' Colombia compite en ' + plural(nCol, 'prueba', 'pruebas') + '.' : '') + '</b>' +
         '<span>' + (prox && ev && ev.inicio ? 'El evento empieza el ' + esc(OLC.fechaCorta(ev.inicio)) + '. ' : '') + 'El medallero y sus gráficos se arman a medida que terminan las pruebas.</span></div></section>';
-      el.innerHTML = h; bindModo(); return;
+      el.innerHTML = h; bindModo(); bindConsulta(el, data, ui); return;
     }
     var co = M.co, coT = co ? co.total : 0, coO = co ? co.oro : 0, nPais = M.gen.length;
     var lideres = M.deps.filter(function (d) { return d.m[0].pais === 'CO'; }).length;
@@ -450,9 +633,9 @@
         kpi('b', 'ball', co ? lideres : '—', 'Deportes donde fue 1.ª', 'de ' + plural(M.deps.length, 'deporte', 'deportes') + ' con medalla');
     h += (bloqueRegistro() ? '<div class="nwtab-md-sec">' + bloqueRegistro() + '</div>' : '') + '<div class="nwtab-md-top' + (RL && !RL.verPaises ? ' nwtab-md-top--solo' : '') + '"><div class="nwtab-md-sec">' + head('Indicadores', '', '', 'md-kpi') + '<div class="nwtab-md-kpis">' + kpis + '</div></div>' + (RL && !RL.verPaises ? '' : secPais(M, !!RL)) + '</div>';
     /* Con roles, «Medallas que estuvieron cerca» va al final: es análisis secundario. */
-    if (RL) h += secDeportes(M, ui) + secGenero(M, ui) + (RL.verPaises ? secCompleto(M, data) : '') + secCerca(M, nCol) + '</section>';
+    if (RL) h += secConsulta() + secDeportes(M, ui) + secGenero(M, ui) + (RL.verPaises ? secCompleto(M, data) : '') + secCerca(M, nCol) + '</section>';
     else h += secCerca(M, nCol) + secDeportes(M, ui) + secRival(M, ui) + secGenero(M, ui) + secCompleto(M, data) + '</section>';
-    el.innerHTML = h; bindModo();
+    el.innerHTML = h; bindModo(); bindConsulta(el, data, ui);
 
     el.querySelectorAll('.nwtab-md-clipw.is-clip').forEach(function (w) {
       var tr = w.querySelectorAll('tbody tr:not([data-g])'), v = w.querySelector('.nwtab-md-clip'); /* sin las filas de detalle, que van ocultas */
@@ -484,12 +667,12 @@
     var qs = el.querySelector('#md-dep-q');
     if (qs) {
       var apply = function (v) { /* con búsqueda se ve todo el listado: se quita el recorte */
-        var w = qs.closest('.nwtab-md-sec').querySelector('.nwtab-md-clipw'), n = N.norm(v);
-        if (w && n) { w.classList.remove('is-clip'); w.querySelector('.nwtab-md-clip').style.maxHeight = 'none'; }
-        qs.closest('.nwtab-md-sec').querySelectorAll('tbody tr').forEach(function (t) { var k = t.getAttribute('data-q') || t.getAttribute('data-qd'); t.hidden = t.hasAttribute('data-g') ? true : !!(n && k.indexOf(n) < 0); });
+        var w = qs.closest('.nwtab-md-sec').querySelector('.nwtab-md-clipw'), n = N.norm(v), o = ui.depOlim || '';
+        if (w && (n || o)) { w.classList.remove('is-clip'); w.querySelector('.nwtab-md-clip').style.maxHeight = 'none'; }
+        qs.closest('.nwtab-md-sec').querySelectorAll('tbody tr').forEach(function (t) { var k = t.getAttribute('data-q') || t.getAttribute('data-qd'); t.hidden = t.hasAttribute('data-g') ? true : !!((n && k.indexOf(n) < 0) || (o && t.getAttribute('data-o') !== o)); });
         ui.depQ = v;
         var st = el.querySelector('#md-dep-st'), vis = qs.closest('.nwtab-md-sec').querySelectorAll('tr.nwtab-md-row:not([hidden])').length;
-        if (st) st.textContent = !n ? '' : vis ? plural(vis, 'deporte encontrado', 'deportes encontrados') : 'Sin deportes que coincidan';
+        if (st) st.textContent = !(n || o) ? '' : vis ? plural(vis, 'deporte encontrado', 'deportes encontrados') : 'Sin deportes que coincidan';
       };
       qs.placeholder = 'Buscar deporte'; qs.value = ui.depQ || '';
       var tq;
@@ -497,7 +680,9 @@
         var v = e.detail == null ? '' : String(e.detail); clearTimeout(tq);
         tq = setTimeout(function () { if (v) apply(v); else { ui.depQ = ''; again('md-dep-q'); } }, 200);
       });
-      if (ui.depQ) apply(ui.depQ);
+      if (ui.depQ || ui.depOlim) apply(ui.depQ || '');
+      if (window.PlatClasif) PlatClasif.iniciarOlimpico(el.querySelector('#md-dep-olim'), ui.depOlim, function (v) { ui.depOlim = v; ui.depFoco = true; if (!v && !ui.depQ) again(); else apply(ui.depQ || ''); }, ui.depFoco);
+      ui.depFoco = false;
     }
     el.querySelectorAll('[data-md-rival]').forEach(function (b) {
       b.addEventListener('click', function () { ui.rival = b.getAttribute('data-md-rival'); again(b.getAttribute('data-k')); });

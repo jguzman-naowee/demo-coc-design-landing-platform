@@ -382,3 +382,27 @@
 
 .nwtab-md-ck:not(.nwtab-md-ck--leg) { justify-content: flex-end; }
 .nwtab-md-tb--conv b.is-best { color: #1f7a2a; }
+
+/* Consulta de medallas (7.5). Sin utilidades de layout en foundations: la rejilla de filtros y el detalle van aquí. */
+.nwtab-cq__filtros { display: grid; grid-template-columns: minmax(0, 1.4fr) repeat(3, minmax(0, 1fr)); gap: var(--naotech-sizing-12); align-items: end; }
+.nwtab-cq__filtros nwt-tag-group:not([hidden]) { grid-column: 1 / -1; }
+.nwtab-cq__f { display: block; min-width: 0; }
+.nwtab-cq__cuenta { margin: 0; color: var(--naotech-app-color-700); }
+.nwtab-cq__cuenta:empty { display: none; }
+.nwtab-cq__med { display: inline-flex; align-items: center; gap: var(--naotech-sizing-6); }
+.nwtab-cq__dep { display: flex; flex-direction: column; min-width: 0; gap: var(--naotech-sizing-4); }
+.nwtab-cq__dep > span { display: inline-flex; flex-wrap: wrap; align-items: center; gap: var(--naotech-sizing-6); overflow-wrap: anywhere; }
+.nwtab-cq__pag { display: flex; justify-content: center; }
+.nwtab-cq__dcard { display: flex; flex-direction: column; gap: var(--naotech-sizing-16); padding: var(--naotech-sizing-16); border: var(--naotech-app-border-1-200); border-radius: var(--naotech-sizing-12); background: var(--naotech-app-color-100); }
+.nwtab-cq__dh { display: flex; align-items: center; gap: var(--naotech-sizing-12); }
+.nwtab-cq__dh h4 { flex: 1; margin: 0; }
+.nwtab-cq__dgrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--naotech-sizing-24); }
+.nwtab-cq__dsub { margin: 0 0 var(--naotech-sizing-8); font-weight: 700; }
+.nwtab-cq__dl { margin: 0; display: flex; flex-direction: column; gap: var(--naotech-sizing-6); }
+.nwtab-cq__row { display: grid; grid-template-columns: minmax(8rem, 40%) minmax(0, 1fr); gap: var(--naotech-sizing-8); }
+.nwtab-cq__row dt { color: var(--naotech-app-color-700); }
+.nwtab-cq__row dd { margin: 0; font-weight: 600; overflow-wrap: anywhere; }
+.nwtab-cq__otras { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: var(--naotech-sizing-6); }
+.nwtab-cq__otras li { display: flex; align-items: center; gap: var(--naotech-sizing-8); }
+@container nws (max-width: 900px) { .nwtab-cq__filtros { grid-template-columns: repeat(2, minmax(0, 1fr)); } .nwtab-cq__f--q { grid-column: 1 / -1; } }
+@container nws (max-width: 640px) { .nwtab-cq__filtros, .nwtab-cq__dgrid { grid-template-columns: minmax(0, 1fr); } .nwtab-cq__row { grid-template-columns: minmax(0, 1fr); gap: 0; } }

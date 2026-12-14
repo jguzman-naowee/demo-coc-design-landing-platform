@@ -7,23 +7,33 @@
 
   /* Misma regla de dedupe que calc(): una participación por deportista (o equipo) en cada prueba. */
   function inscritos(data) {
-    var seen = {}, out = [];
+    var seen = {}, out = [], code = data.evento && data.evento.code;
     (data.pruebas || []).forEach(function (p) {
       var sx = p.sexo === 'F' || p.sexo === 'M' || p.sexo === 'X' ? p.sexo : 'U';
       (p.colombianos || []).forEach(function (c) {
         var eq = String(c.deportista).indexOf('(') >= 0, k = (eq ? 'E|' : 'D|') + p.deporte + '|' + p.nombre + '|' + (p.sexo || '') + '|' + c.deportista;
         if (seen[k]) return;
         seen[k] = 1;
-        out.push({ id: out.length, est: p.estado, nombre: c.deportista, eq: eq, dep: p.deporteNombre || p.deporte, codigo: p.deporte, prueba: p.nombre, sx: sx, fecha: p.fecha, puesto: c.puesto, marca: c.marca, med: c.medalla ? String(c.medalla).toLowerCase() : '' });
+        out.push({ id: out.length, ev: code, est: p.estado, nombre: c.deportista, eq: eq, dep: p.deporteNombre || p.deporte, codigo: p.deporte, prueba: p.nombre, sx: sx, fecha: p.fecha, puesto: c.puesto, marca: c.marca, med: c.medalla ? String(c.medalla).toLowerCase() : '' });
       });
     });
     return out;
   }
 
+  /* Olímpico y Clasificación (platform/clasificacion.js): la clasificación es muestra y solo la ve Comité. */
+  var PC = window.PlatClasif;
+  function clasifDe(r) { if (r._cl === undefined) r._cl = PC && !r.eq ? PC.clasificacionDe(r.nombre, r.dep) : null; return r._cl; }
+
+  /* Enlaces a los perfiles y a los resultados del deportista (solo si el módulo está cargado; los equipos no tienen ficha). */
+  function lkDep(dep) { return window.Perfiles ? '<a class="perf-lk" href="' + esc(Perfiles.hrefDeporte(dep)) + '">' + esc(dep) + '</a>' : esc(dep); }
+  function lkRes(r) {
+    return window.Perfiles && !r.eq && r.ev ? '<a class="perf-lk" href="' + esc(Perfiles.hrefEvento(r.ev, { tab: 'calendario-resultados', deportista: r.nombre, dia: r.fecha })) + '" title="Ver sus resultados">' + esc(r.nombre) + '</a>' : esc(r.nombre);
+  }
+
   function filtrar(rows, t) {
     var N = U(), q = N.norm(String(t.q || '').trim());
     var base = rows.filter(function (r) {
-      return (!t.dep || r.dep === t.dep) && (!t.cat || r.sx === t.cat) && (!t.jor || r.fecha === t.jor) &&
+      return (!PC || (PC.pasaOlimpico(t.olim, r.dep) && PC.pasaClasif(t.clasif, clasifDe(r)))) && (!t.dep || r.dep === t.dep) && (!t.prueba || r.prueba === t.prueba) && (!t.cat || r.sx === t.cat) && (!t.jor || r.fecha === t.jor) &&
         (!q || N.norm(r.nombre + ' ' + r.dep + ' ' + r.prueba).indexOf(q) >= 0);
     });
     return { base: base, vis: t.chip === 'med' ? base.filter(function (r) { return r.med; }) : t.chip === 'eq' ? base.filter(function (r) { return r.eq; }) : base };
@@ -57,8 +67,8 @@
     var cols = [col('nombre', t, w[0]), col('dep', t, w[1]), col('cat', t, w[2]), col('fecha', t, w[3])].concat(fut ? [] : [col('res', t, w[4])]);
     var filas = vis.map(function (r) {
       return { cells: [
-        '<div class="nwtab-in-ti__nm"><span class="nwtab-in-ti__t" title="' + esc(r.nombre) + '">' + esc(r.nombre) + '</span>' + (r.eq ? '<span class="nwtab-in-st nwtab-in-st--eq">Equipo</span>' : '') + '</div>',
-        '<div class="nwtab-in-ti__p"><small title="' + esc(r.dep) + '">' + esc(r.dep) + '</small><b title="' + esc(r.prueba) + '">' + esc(r.prueba) + '</b></div>',
+        '<div class="nwtab-in-ti__nm"><span class="nwtab-in-ti__t" title="' + esc(r.nombre) + '">' + lkRes(r) + '</span>' + (r.eq ? '<span class="nwtab-in-st nwtab-in-st--eq">Equipo</span>' : '') + (PC ? PC.etiqueta(clasifDe(r)) : '') + '</div>',
+        '<div class="nwtab-in-ti__p"><span class="perf-dep"><small title="' + esc(r.dep) + '">' + lkDep(r.dep) + '</small>' + (PC ? PC.etiquetaDeporte(r.dep) : '') + '</span><b title="' + esc(r.prueba) + '">' + esc(r.prueba) + '</b></div>',
         esc(GEN[r.sx] || ''), esc(OLC.diaCorto(r.fecha)),
         fut ? '' : '<div>' + (r.puesto ? r.puesto + '.º' + (r.marca ? ' · ' + esc(r.marca) : '') + ' ' + medalla(r.med) : '<span class="nwtab-in-pend">' + esc(EST[r.est] || 'Programada') + '</span>') + '</div>'
       ] };
@@ -89,9 +99,20 @@
     return '<option value="">' + todos + '</option>' + vals.map(function (v) { return '<option value="' + esc(v[0]) + '"' + (cur === v[0] ? ' selected' : '') + '>' + esc(v[1]) + '</option>'; }).join('');
   }
 
-  function render(c, ui, data) {
+  /* Pruebas del deporte elegido (o de todos): cae sola si el deporte cambia y la prueba ya no existe. */
+  function pruebasDe(rows, t) {
+    var v = [];
+    rows.forEach(function (r) { if ((!t.dep || r.dep === t.dep) && v.indexOf(r.prueba) < 0) v.push(r.prueba); });
+    return v.sort(function (a, b) { return a.localeCompare(b, 'es', { numeric: true }); });
+  }
+
+  function render(c, ui, data, params) {
     /* Pedido del COC (12b): la nómina abre en orden alfabético por «Apellido(s) Nombre(s)». */
-    var rows = inscritos(data), t = ui.t = ui.t || { q: '', dep: '', cat: '', jor: '', chip: 'todas', sortK: 'nombre', sortD: 'asc', page: 1 };
+    var rows = inscritos(data), t = ui.t = ui.t || { q: '', dep: '', prueba: '', cat: '', jor: '', olim: '', clasif: '', chip: 'todas', sortK: 'nombre', sortD: 'asc', page: 1 };
+    /* deportista= (desde un resultado): se busca su nombre una sola vez, sin pisar lo que el usuario cambie después. */
+    var pd = (params && params.deportista) || '';
+    if (pd !== (ui.dpSeen || '')) { ui.dpSeen = pd; if (pd) { t.q = pd; t.dep = t.prueba = t.cat = t.jor = t.olim = t.clasif = ''; t.chip = 'todas'; t.page = 1; ui.irANominal = true; } }
+    if (t.prueba && pruebasDe(rows, t).indexOf(t.prueba) < 0) t.prueba = '';
     var deps = [], jors = [], cats = [];
     rows.forEach(function (r) { if (deps.indexOf(r.dep) < 0) deps.push(r.dep); if (jors.indexOf(r.fecha) < 0) jors.push(r.fecha); if (cats.indexOf(r.sx) < 0) cats.push(r.sx); });
     deps.sort(function (a, b) { return a.localeCompare(b, 'es'); }); jors.sort();
@@ -99,9 +120,11 @@
     var tools = '<div class="nwtab-in-tools">' +
       lab('Buscar', '<input type="search" class="nwtab-in-fi" data-in-q value="' + esc(t.q) + '" placeholder="Deportista o prueba" autocomplete="off">').replace('class="nwtab-in-fl"', 'class="nwtab-in-fl nwtab-in-fl--q"') +
       lab('Deporte', '<select class="nwtab-in-fi" data-in-f="dep">' + opts(deps.map(function (d) { return [d, d]; }), t.dep, 'Todos (' + deps.length + ')') + '</select>') +
+      lab('Prueba', '<select class="nwtab-in-fi" data-in-f="prueba">' + opts(pruebasDe(rows, t).map(function (x) { return [x, x]; }), t.prueba, 'Todas (' + pruebasDe(rows, t).length + ')') + '</select>') +
       lab('Categoría', '<select class="nwtab-in-fi" data-in-f="cat">' + opts(cats.map(function (x) { return [x, GEN[x] || x]; }), t.cat, 'Todas') + '</select>') +
       lab('Jornada', '<select class="nwtab-in-fi" data-in-f="jor">' + opts(jors.map(function (j) { return [j, OLC.diaCorto(j)]; }), t.jor, 'Todas (' + jors.length + ')') + '</select>') + '</div>';
     var paras = [plural(rows.length, 'participación', 'participaciones') + ' de ' + plural(c.deportistas, 'deportista', 'deportistas') + ' de Colombia.', 'Los equipos, relevos y dobles figuran como «Colombia».'];
+    if (PC) tools += '<div class="plc-bar">' + PC.olimpicoHtml() + PC.clasifHtml() + '</div>' + PC.nota();
     return C.card('tabla', 'Nómina de Colombia', paras, tools + '<div data-in-res>' + resultados(rows, t, c.t) + '</div>', selRapido(rows, t, c.t), 'nwtab-in-card--tabla');
   }
 
@@ -119,9 +142,24 @@
       res.querySelectorAll('[data-in-page]').forEach(function (b) { b.addEventListener('click', function () { t.page += +b.getAttribute('data-in-page'); pintar(b.getAttribute('data-tk')); }); });
     }
     sec.querySelector('[data-in-q]').addEventListener('input', function (e) { t.q = e.target.value; t.page = 1; pintar(); });
-    sec.querySelectorAll('[data-in-f]').forEach(function (s) { s.addEventListener('change', function () { t[s.getAttribute('data-in-f')] = s.value; t.page = 1; pintar(); }); });
+    sec.querySelectorAll('[data-in-f]').forEach(function (s) {
+      s.addEventListener('change', function () {
+        var k = s.getAttribute('data-in-f'); t[k] = s.value; t.page = 1;
+        if (k === 'dep') { // las pruebas dependen del deporte
+          var sp = sec.querySelector('[data-in-f="prueba"]'), pv = pruebasDe(rows, t);
+          if (pv.indexOf(t.prueba) < 0) t.prueba = '';
+          if (sp) sp.innerHTML = opts(pv.map(function (x) { return [x, x]; }), t.prueba, 'Todas (' + pv.length + ')');
+        }
+        pintar();
+      });
+    });
+    if (ui.irANominal) { ui.irANominal = false; var inq = sec.querySelector('[data-in-q]'); setTimeout(function () { sec.scrollIntoView({ block: 'start' }); if (inq) inq.focus({ preventScroll: true }); }, 0); }
     rapido.addEventListener('change', function () { t.chip = rapido.value; t.page = 1; pintar(); });
     wire();
+    if (PC) {
+      PC.iniciarOlimpico(sec.querySelector('.plc-olim'), t.olim, function (v) { t.olim = v; t.page = 1; pintar(); });
+      PC.iniciarClasif(sec.querySelector('.plc-clasif'), t.clasif, function (v) { t.clasif = v; t.page = 1; pintar(); });
+    }
   }
 
   C.tabla = { render: render, bind: bind };

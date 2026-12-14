@@ -6630,8 +6630,13 @@ button:focus-visible,a:focus-visible,select:focus-visible,[tabindex="0"]:focus-v
 
 </style>
 <link rel="stylesheet" href="../../vendor/foundations/dist/styles.css">
+<link rel="stylesheet" href="../../vendor/foundations/dist/components.css">
+<link rel="stylesheet" href="../../vendor/foundations/dist/icons.css">
+<script defer src="../../vendor/stencil/nwt.bundle.js"></script>
 <link rel="stylesheet" href="../../shared/tables.css">
 <link rel="stylesheet" href="../../shared/pager.css">
+<link rel="stylesheet" href="../../shared/datatable.css">
+<link rel="stylesheet" href="../clasificacion.css">
 <style>
 /* ═══ Ciclo Olímpico · Dashboard general — extensiones locales (tokens Naowee DS v1.4.0) ═══ */
 :root{
@@ -6858,12 +6863,12 @@ button:focus-visible,a:focus-visible,select:focus-visible,[tabindex="0"]:focus-v
 .ath-kpis{display:grid;gap:12px}
 .ath-kpi{min-width:0;box-sizing:border-box;background:#fff;border:1px solid var(--naowee-color-border-default);border-radius:12px}
 .ath-kpi__b{padding:2px 8px;border-radius:999px;background:#fff3e6;color:#942700;font-size:12px;line-height:16px;font-weight:600}
-.ath-table td:first-child,.ath-table th:first-child{padding-left:22px}.ath-table td:last-child,.ath-table th:last-child{padding-right:22px}
+.ath-dt{padding:0 22px var(--naotech-sizing-4);container:nws/inline-size}
 .ev-chips{display:flex;gap:4px;flex-wrap:wrap}
 .ev-chip{font-size:10px;font-weight:600;padding:2px 7px;border-radius:999px;background:var(--o-100);color:var(--o-900);white-space:nowrap}
 .med-cell{display:inline-flex;align-items:center;gap:5px;font-weight:700;font-variant-numeric:tabular-nums}
 
-/* Potencial: mancuernas podios vs. finalistas */
+/* Efectividad: mancuernas podios vs. finalistas */
 .dumb{padding:16px 22px 8px;display:flex;flex-direction:column;gap:12px}
 .dumb-row{display:grid;grid-template-columns:150px minmax(0,1fr) 150px;gap:14px;align-items:center;font-size:12px;cursor:default;outline-offset:2px}
 .dumb-row > strong{font-weight:600}
@@ -7118,7 +7123,7 @@ body,.shell,.main,.page{background:var(--naotech-app-color-050)}
   .heat th:not(:first-child):not(:last-child){writing-mode:vertical-rl;transform:rotate(180deg);text-align:left;vertical-align:middle;white-space:nowrap;padding:4px 2px}
   .heat th strong{display:inline;margin-top:6px}
   .heat td.const{padding-left:4px;font-size:11px}
-  .heat td.const .naowee-badge{display:none}
+  .heat td.const nwt-badge{display:none}
 }
 @media(max-width:760px){
   .hero-wrap{padding:18px 12px 8px}
@@ -7142,16 +7147,83 @@ body,.shell,.main,.page{background:var(--naotech-app-color-050)}
 .ath-pg{padding:12px 22px 16px}
 @media(max-width:760px){
   .ath-tools,.ath-pg{padding-left:16px;padding-right:16px}
-  .ath-table thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
-  .ath-table,.ath-table tbody{display:block}
-  .ath-table tr{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px 10px;padding:12px 16px;border-top:1px solid var(--naowee-color-border-default)}
-  .ath-table tbody tr:nth-child(even) td{background:transparent}
-  .ath-table td{display:block;height:auto;padding:0;border:0;min-width:0;text-align:left!important}
-  .ath-table td:nth-child(-n+3){grid-column:1/-1}
-  .ath-table td[data-label]:nth-child(n+3)::before{content:attr(data-label);display:block;font-size:10.5px;font-weight:600;color:var(--naowee-color-text-secondary);margin-bottom:2px}
-  .ath-table td:nth-child(3)::before{content:attr(data-label)}
-  .ath-table td[colspan]{grid-column:1/-1}
+  .ath-dt{padding-left:var(--naotech-sizing-16);padding-right:var(--naotech-sizing-16)}
 }
+
+/* Periodo y eventos (punto 41): dos pasos numerados */
+.naowee-card.co-filters{display:block;padding:0;overflow:visible}
+.flt-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:var(--naotech-sizing-4) var(--naotech-sizing-16);padding:var(--naotech-sizing-18) var(--naotech-sizing-24) var(--naotech-sizing-4)}
+.flt-head h2{margin:0;font-size:18px;line-height:24px;font-weight:700;color:var(--naotech-color-gray-900)}
+.flt-head p{margin:0;font-size:13px;color:var(--naotech-color-gray-700)}
+.flt-sum{margin-left:auto;font-size:13px;font-weight:600;color:var(--naotech-color-gray-900)}
+.flt-step{display:grid;grid-template-columns:var(--naotech-sizing-28) minmax(0,1fr);gap:0 var(--naotech-sizing-12);padding:var(--naotech-sizing-14) var(--naotech-sizing-24) var(--naotech-sizing-18)}
+.flt-step + .flt-step{border-top:1px solid var(--naotech-color-gray-200)}
+.flt-n{display:inline-flex;align-items:center;justify-content:center;width:var(--naotech-sizing-28);height:var(--naotech-sizing-28);border-radius:var(--naotech-radius-circle);background:var(--naotech-color-orange-050);color:var(--naotech-color-orange-700);font-size:14px;font-weight:800}
+.flt-step__h{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--naotech-sizing-8)}
+.flt-step__t{margin:0 0 var(--naotech-sizing-8);font-size:15px;line-height:28px;font-weight:700;color:var(--naotech-color-gray-900);min-height:0}
+.flt-step__h .flt-step__t{margin:0}
+.flt-row{display:flex;flex-wrap:wrap;align-items:center;gap:var(--naotech-sizing-12) var(--naotech-sizing-16)}
+.flt-or{font-size:13px;color:var(--naotech-color-gray-700)}
+.flt-sel{display:block;width:150px}
+.flt-act{display:inline-flex;gap:var(--naotech-sizing-4)}
+.ev-checks{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:var(--naotech-sizing-8) var(--naotech-sizing-16);margin-top:var(--naotech-sizing-8)}
+.ev-chk{display:flex;align-items:flex-start;padding:var(--naotech-sizing-10) var(--naotech-sizing-12);border:1px solid var(--naotech-color-gray-200);border-radius:10px}
+.ev-chk[aria-checked=true]{border-color:var(--naotech-color-orange-300);background:var(--naotech-color-orange-050)}
+.ev-chk__t{display:flex;flex-direction:column;gap:3px;min-width:0}
+.ev-chk__t strong{font-size:13px;font-weight:600;line-height:1.35;color:var(--naotech-color-gray-900)}
+.ev-chk__t small{font-size:11.5px;color:var(--naotech-color-gray-700)}
+.ev-chk__t .ev-opt__badges{margin-top:var(--naotech-sizing-2)}
+.flt-foot{margin:var(--naotech-sizing-10) 0 0;font-size:11.5px;line-height:1.5;color:var(--naotech-color-gray-700)}
+.ev-empty{grid-column:1/-1}
+/* Consulta en dos tiempos: configurar → cargar → barra compacta */
+.cfg-recent{padding:var(--naotech-sizing-12) var(--naotech-sizing-24) 0}
+.cfg-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr)}
+.cfg-grid .flt-step + .flt-step{border-top:0;border-left:1px solid var(--naotech-color-gray-200)}
+@media(max-width:900px){.cfg-grid{grid-template-columns:minmax(0,1fr)}.cfg-grid .flt-step + .flt-step{border-left:0;border-top:1px solid var(--naotech-color-gray-200)}}
+.cfg-dates{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--naotech-sizing-12)}
+@media(max-width:480px){.cfg-dates{grid-template-columns:minmax(0,1fr)}}
+.cfg-lbl{margin:var(--naotech-sizing-16) 0 var(--naotech-sizing-8);font-size:13px;color:var(--naotech-color-gray-700)}
+.yr-msg.is-err{color:var(--naotech-color-red-700)}
+.flt-n.is-off{background:var(--naotech-color-gray-100);color:var(--naotech-color-gray-700)}
+.cfg-grid .ev-checks{grid-template-columns:minmax(0,1fr)}
+.cfg-foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:var(--naotech-sizing-12);padding:var(--naotech-sizing-16) var(--naotech-sizing-24);border-top:1px solid var(--naotech-color-gray-200)}
+.cfg-sum{flex:1 1 260px;margin:0;font-size:14px;color:var(--naotech-color-gray-700)}
+.naowee-card.co-query{display:flex;flex-wrap:wrap;align-items:center;gap:var(--naotech-sizing-12) var(--naotech-sizing-16);padding:var(--naotech-sizing-12) var(--naotech-sizing-16);margin-bottom:var(--naotech-sizing-16)}
+.co-query:focus{outline:none}
+.co-query__range{display:inline-flex;align-items:center;gap:var(--naotech-sizing-8);font-size:14px;font-weight:600;color:var(--naotech-color-gray-900)}
+.co-query__range svg{width:18px;height:18px;color:var(--naotech-color-gray-700)}
+.co-query__sep{width:1px;height:24px;background:var(--naotech-color-gray-200)}
+.co-query__evs{display:flex;flex-wrap:wrap;align-items:center;gap:6px;flex:1 1 320px;min-width:0;font-size:13px;color:var(--naotech-color-gray-700)}
+@media(max-width:640px){.co-query__sep{display:none}}
+#dash.is-loading .co-panel{display:none}
+#dash.is-loading .section-nav{pointer-events:none;opacity:.55}
+.co-sk__kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:16px;margin-top:16px}
+.co-sk__two{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:16px;margin-top:16px}
+.co-sk__card{display:flex;flex-direction:column;gap:12px;padding:18px;border:1px solid var(--naotech-color-gray-200);border-radius:12px;background:#fff}
+.co-sk i{display:block;height:12px;border-radius:6px;background:var(--naotech-color-gray-100);animation:coSk 1.2s ease-in-out infinite}
+.co-sk i.co-sk__big{height:28px}.co-sk__two i{height:22px}
+@keyframes coSk{50%{opacity:.45}}
+@media(prefers-reduced-motion:reduce){.co-sk i{animation:none}}
+.co-vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* Filtros de Deportes, Efectividad y Deportistas (punto 43): una barra al inicio de cada pestaña */
+.co-fbar{display:flex;flex-wrap:wrap;align-items:flex-end;gap:var(--naotech-sizing-12) var(--naotech-sizing-24);margin-top:var(--naotech-sizing-20);padding:var(--naotech-sizing-14) var(--naotech-sizing-18);border:1px solid var(--naotech-color-gray-200);border-radius:14px;background:var(--naotech-color-white-alpha-100)}
+.co-fbar__f{display:flex;flex-direction:column;gap:var(--naotech-sizing-6)}
+.co-fbar__f .plc-clasif{flex:none;width:16rem}
+.co-fbar__l{font-size:12px;font-weight:700;color:var(--naotech-color-gray-700)}
+.co-fbar nwt-button[hidden]{display:none}
+.co-fbar__n{flex:1 1 100%;margin:0;font-size:12px;line-height:18px;color:var(--naotech-color-gray-700)}
+.co-fbar__n:empty{display:none}
+
+/* Texto descriptivo bajo cada gráfica (punto 42): visible, sin hover */
+.co-cap{margin:0;padding:var(--naotech-sizing-12) 22px var(--naotech-sizing-16);border-top:1px solid var(--naotech-color-gray-200);font-size:13px;line-height:19px;color:var(--naotech-color-gray-700);text-align:left}
+.co-cap:empty{display:none}
+.wb .co-cap{padding:var(--naotech-sizing-12) 0 0}
+.co-cap--c{border-top:0;padding:0;text-align:center;max-width:62ch}
+.co-cap b{color:var(--naotech-color-gray-900);font-weight:600}
+.co-cap__f{display:block;margin-top:var(--naotech-sizing-4);color:var(--naotech-color-orange-900)}
+.o28{display:flex;flex-direction:column;align-items:center;gap:var(--naotech-sizing-16);padding:var(--naotech-sizing-32) 22px}
+.o28 nwt-alert{width:100%;max-width:560px}
 </style>
 <style id="olc-embed">
 /* Modo incrustado (platform/#/dashboards): el shell de la plataforma ya aporta sidebar y migaja. */
@@ -7160,74 +7232,74 @@ html.is-embed .shell { height: auto; min-height: 100vh; overflow: visible; }
 html.is-embed .main, html.is-embed .page { overflow: visible; }
 
 /* DC-107: scatter y veredictos son cards hermanas, sin card contenedora */
-.scatter-layout{display:flex;flex-direction:column;align-items:stretch;gap:16px;padding:20px 24px 24px;border:1px solid #e7e9f3;border-radius:12px;background:#fff} /* DC-137: una card grande para todo */
-.scatter-card{padding:18px 22px 22px}
-.verdict{min-width:0;border:1px solid #e7e9f3;border-radius:12px;padding:16px;background:#fff}
+.scatter-layout{display:flex;flex-direction:column;align-items:stretch;gap:var(--naotech-sizing-16);padding:var(--naotech-sizing-20) var(--naotech-sizing-24) var(--naotech-sizing-24);border:1px solid var(--naotech-color-gray-200);border-radius:var(--naotech-radius-xl);background:var(--naotech-color-white-alpha-100)} /* DC-137: una card grande para todo */
+.scatter-card{padding:var(--naotech-sizing-18) 22px 22px}
+.verdict{min-width:0;border:1px solid var(--naotech-color-gray-200);border-radius:var(--naotech-radius-xl);padding:var(--naotech-sizing-16);background:var(--naotech-color-white-alpha-100)}
 /* DC-108: badge de 16px proporcionado al título del veredicto */
-.verdict h4{font-size:14px;align-items:center;margin-bottom:12px}
-.verdict h4 .naowee-badge{height:auto;min-height:26px;padding:2px 12px;font-size:14px;line-height:24px;font-weight:600}
+.verdict h4{font-size:14px;align-items:center;margin-bottom:var(--naotech-sizing-12)}
+.verdict h4 .naowee-badge{height:auto;min-height:26px;padding:var(--naotech-sizing-2) var(--naotech-sizing-12);font-size:14px;line-height:24px;font-weight:600}
 /* DC-109: barra idéntica a la del detalle de evento (nwt-tabs de platform), valores literales */
-.section-nav{position:sticky;top:0;z-index:30;display:block;overflow:visible;background:transparent;border-bottom:1px solid #e7e9f3;margin-left:-20px;margin-right:-20px;padding:0 20px}
-.section-nav__strip{position:relative;display:flex;align-items:flex-end;height:48px;overflow-x:auto;scrollbar-width:thin;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;padding:0 4px;margin:0 -4px}
-.section-nav .naowee-tab{position:relative;flex:0 0 auto;height:48px;min-width:auto;padding:0 16px;margin:0;border:0;border-bottom:1px solid #d0d4e6;border-radius:8px 8px 0 0;background:transparent;font:600 14px/18px Inter,system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:0;color:#282834;transition:background-color .15s}
-.section-nav .naowee-tab:hover,.section-nav .naowee-tab:not(.naowee-tab--selected):hover{background:#e7e9f3;color:#282834}
-.section-nav .naowee-tab--selected,.section-nav .naowee-tab--selected:hover{color:#d74009;border-bottom-color:transparent}
+.section-nav{position:sticky;top:0;z-index:30;display:block;overflow:visible;background:transparent;border-bottom:1px solid var(--naotech-color-gray-200);margin-left:-20px;margin-right:-20px;padding:0 var(--naotech-sizing-20)}
+.section-nav__strip{position:relative;display:flex;align-items:flex-end;height:var(--naotech-sizing-48);overflow-x:auto;scrollbar-width:thin;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;padding:0 var(--naotech-sizing-4);margin:0 -4px}
+.section-nav .naowee-tab{position:relative;flex:0 0 auto;height:var(--naotech-sizing-48);min-width:auto;padding:0 var(--naotech-sizing-16);margin:0;border:0;border-bottom:1px solid var(--naotech-color-gray-300);border-radius:var(--naotech-radius-lg) var(--naotech-radius-lg) 0 0;background:transparent;font:600 14px/18px Inter,system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:0;color:var(--naotech-color-gray-900);transition:background-color .15s}
+.section-nav .naowee-tab:hover,.section-nav .naowee-tab:not(.naowee-tab--selected):hover{background:var(--naotech-color-gray-200);color:var(--naotech-color-gray-900)}
+.section-nav .naowee-tab--selected,.section-nav .naowee-tab--selected:hover{color:var(--naotech-color-orange-700);border-bottom-color:transparent}
 .section-nav .naowee-tab::after{display:none}
-.section-nav .naowee-tab:focus-visible{outline:2px solid transparent;outline-offset:2px;box-shadow:inset 0 0 0 2px #d74009,inset 0 0 0 5px rgba(215,64,9,.15)}  /* inset: la tira recorta lo de afuera */
-.section-nav .naowee-tab--selected::before{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:#d74009;border-radius:4px 4px 0 0}
-.section-nav__ind{position:absolute;left:0;right:0;bottom:0;height:1px;background:#d0d4e6;pointer-events:none}
-.section-nav.is-stuck{box-shadow:none;background:#fff} /* DC-140 */
-@media(max-width:560px){.section-nav .naowee-tab{flex:0 0 auto;justify-content:center;height:48px;padding:0 16px}}
+.section-nav .naowee-tab:focus-visible{outline:2px solid transparent;outline-offset:2px;box-shadow:inset 0 0 0 2px var(--naotech-color-orange-700),inset 0 0 0 5px rgba(215,64,9,.15)}  /* inset: la tira recorta lo de afuera */
+.section-nav .naowee-tab--selected::before{content:"";position:absolute;left:0;right:0;bottom:0;height:var(--naotech-sizing-2);background:var(--naotech-color-orange-700);border-radius:var(--naotech-radius-sm) var(--naotech-radius-sm) 0 0}
+.section-nav__ind{position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--naotech-color-gray-300);pointer-events:none}
+.section-nav.is-stuck{box-shadow:none;background:var(--naotech-color-white-alpha-100)} /* DC-140 */
+@media(max-width:560px){.section-nav .naowee-tab{flex:0 0 auto;justify-content:center;height:var(--naotech-sizing-48);padding:0 var(--naotech-sizing-16)}}
 /* DC-123: «Cerca del podio» con el lenguaje de «Medallas que estuvieron cerca» (Medallería) */
-.pdm{display:flex;flex-direction:column;gap:16px}
-.pdm-ks{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
-.pdm-k{display:flex;flex-direction:column;gap:2px;padding:16px 14px;border:1px solid #e7e9f3;border-radius:12px;background:#fff}
+.pdm{display:flex;flex-direction:column;gap:var(--naotech-sizing-16)}
+.pdm-ks{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--naotech-sizing-12)}
+.pdm-k{display:flex;flex-direction:column;gap:var(--naotech-sizing-2);padding:var(--naotech-sizing-16) var(--naotech-sizing-14);border:1px solid var(--naotech-color-gray-200);border-radius:var(--naotech-radius-xl);background:var(--naotech-color-white-alpha-100)}
 .pdm-k strong{font-size:28px;line-height:32px;font-weight:800;font-variant-numeric:tabular-nums}
 .pdm-k span{font-size:13px;line-height:16px;font-weight:600}
 .pdm-k small{font-size:12px;line-height:16px;color:#5b5b73}
-.pdm-scr{padding:16px 18px 14px;overflow-x:auto}
-.pdm-leg{gap:6px 18px;margin-bottom:12px;font-size:13px;color:#5b5b73}
+.pdm-scr{padding:var(--naotech-sizing-16) var(--naotech-sizing-18) var(--naotech-sizing-14);overflow-x:auto}
+.pdm-leg{gap:var(--naotech-sizing-6) var(--naotech-sizing-18);margin-bottom:var(--naotech-sizing-12);font-size:13px;color:#5b5b73}
 .pdm-leg i{border-radius:3px}
 .pdm-t .pdm-n{width:96px;text-align:center;font-variant-numeric:tabular-nums}
 .pdm-t thead .pdm-n{width:96px}
 .pdm-d{width:24%}.pdm-d b{display:block;font-weight:700}.pdm-d small{font-size:12px;font-weight:400;color:#5b5b73}
-.pdm-bar{display:flex;gap:2px;min-width:120px;height:26px;border-radius:8px;overflow:hidden}
+.pdm-bar{display:flex;gap:var(--naotech-sizing-2);min-width:120px;height:26px;border-radius:var(--naotech-radius-lg);overflow:hidden}
 .pdm-bar span{display:grid;place-items:center;flex-basis:0;min-width:26px;font-size:12px;font-weight:800;font-variant-numeric:tabular-nums}
-.pdm-pod{background:#d74009;color:#fff}
+.pdm-pod{background:var(--naotech-color-orange-700);color:var(--naotech-color-white-alpha-100)}
 .pdm-esc{background:#f2c230;color:#3d2f00}
-.pdm-bdg{display:inline-block;padding:2px 10px;border-radius:999px;background:#ffedc7;color:#7a2400;font-size:13px;line-height:20px;font-weight:800}
-.pdm-note{margin:12px 0 0;font-size:13px;line-height:18px;color:#5b5b73}
-@media(max-width:760px){.pdm-ks{grid-template-columns:repeat(2,minmax(0,1fr))}.pdm-hm{display:none}.pdm-t .pdm-n{width:68px}.pdm-t th,.pdm-t td{padding:10px 4px}.pdm-d{width:30%}.pdm-bar{min-width:70px}.pdm-t thead th{letter-spacing:.04em;font-size:10px}.pdm-t{table-layout:fixed}.pdm-scr{padding:14px 12px 12px}}
+.pdm-bdg{display:inline-block;padding:var(--naotech-sizing-2) var(--naotech-sizing-10);border-radius:var(--naotech-radius-pill);background:var(--naotech-color-orange-100);color:#7a2400;font-size:13px;line-height:20px;font-weight:800}
+.pdm-note{margin:var(--naotech-sizing-12) 0 0;font-size:13px;line-height:18px;color:#5b5b73}
+@media(max-width:760px){.pdm-ks{grid-template-columns:repeat(2,minmax(0,1fr))}.pdm-hm{display:none}.pdm-t .pdm-n{width:68px}.pdm-t th,.pdm-t td{padding:var(--naotech-sizing-10) var(--naotech-sizing-4)}.pdm-d{width:30%}.pdm-bar{min-width:70px}.pdm-t thead th{letter-spacing:.04em;font-size:10px}.pdm-t{table-layout:fixed}.pdm-scr{padding:var(--naotech-sizing-14) var(--naotech-sizing-12) var(--naotech-sizing-12)}}
 /* DC-117: leyenda de cuadrantes y nota, por fuera de la card, bajo el scatter */
-.co-qrow{display:flex;flex-direction:column;align-items:center;gap:6px;min-width:0;margin-top:24px;padding-top:24px;border-top:1px solid var(--naowee-color-border-default);text-align:center} /* DC-126/129 */
+.co-qrow{display:flex;flex-direction:column;align-items:center;gap:var(--naotech-sizing-6);min-width:0;margin-top:var(--naotech-sizing-24);padding-top:var(--naotech-sizing-24);border-top:1px solid var(--naowee-color-border-default);text-align:center} /* DC-126/129 */
 .co-qrow .legend-row{justify-content:center}
 .co-qrow .co-qleg{margin:0}
 .co-qrow .scatter-help{margin:0}
 /* DC-131: veredictos en dos cards por vez, con segmentado encima/debajo del promedio (sin scroll) */
-.vd{display:flex;flex-direction:column;gap:16px}
+.vd{display:flex;flex-direction:column;gap:var(--naotech-sizing-16)}
 .vd .co-seg{align-self:flex-start}
-.vd .co-seg button[aria-selected=true]{background:#fff3e6;color:#d74009;font-weight:800}
-.vd .co-seg button em{font-style:normal;margin-left:6px;font-weight:700;color:#646587}
-.vd .co-seg button[aria-selected=true] em{color:#942700}
-.verdicts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;min-width:0}
-.verdicts:focus-visible{outline:2px solid #d74009;outline-offset:2px;border-radius:12px}
-@media(max-width:760px){.vd .co-seg{display:flex;align-self:stretch}.vd .co-seg button{flex:1 1 0;min-width:0;justify-content:center;text-align:center;padding:0 6px;font-size:12px;line-height:15px}.vd .co-seg button em{display:none}.verdicts{grid-template-columns:minmax(0,1fr)}}
+.vd .co-seg button[aria-selected=true]{background:var(--naotech-color-orange-050);color:var(--naotech-color-orange-700);font-weight:800}
+.vd .co-seg button em{font-style:normal;margin-left:var(--naotech-sizing-6);font-weight:700;color:var(--naotech-color-gray-700)}
+.vd .co-seg button[aria-selected=true] em{color:var(--naotech-color-orange-900)}
+.verdicts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--naotech-sizing-16);min-width:0}
+.verdicts:focus-visible{outline:2px solid var(--naotech-color-orange-700);outline-offset:2px;border-radius:var(--naotech-radius-xl)}
+@media(max-width:760px){.vd .co-seg{display:flex;align-self:stretch}.vd .co-seg button{flex:1 1 0;min-width:0;justify-content:center;text-align:center;padding:0 var(--naotech-sizing-6);font-size:12px;line-height:15px}.vd .co-seg button em{display:none}.verdicts{grid-template-columns:minmax(0,1fr)}}
 /* DC-132: scatter fuera de formato card (sin borde, fondo ni padding) */
 .scatter-card{padding:0;border:0;border-radius:0;background:none;overflow:visible}
 .scatter-plot{border:0;border-radius:0;background:none}
 /* DC-133: etiquetas de cuadrante con fondo del color del cuadrante y texto blanco */
-.scatter .quad-n{fill:#fff;stroke:none}
+.scatter .quad-n{fill:var(--naotech-color-white-alpha-100);stroke:none}
 /* DC-130: hint de «Cerca del podio» como badge a la derecha del rótulo */
-.pdm-k__h{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 8px}
-.pdm-k .pdm-k__b{display:inline-block;padding:2px 8px;border-radius:999px;background:#fff3e6;color:#942700;font-size:12px;line-height:16px;font-weight:600;white-space:nowrap}
+.pdm-k__h{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--naotech-sizing-4) var(--naotech-sizing-8)}
+.pdm-k .pdm-k__b{display:inline-block;padding:var(--naotech-sizing-2) var(--naotech-sizing-8);border-radius:var(--naotech-radius-pill);background:var(--naotech-color-orange-050);color:var(--naotech-color-orange-900);font-size:12px;line-height:16px;font-weight:600;white-space:nowrap}
 /* DC-134: KPIs de Deportistas con el patrón de Medallería */
 .ath-kpis{grid-template-columns:repeat(4,minmax(0,1fr));align-items:stretch}
-.ath-kpi{display:grid;grid-template-columns:32px minmax(0,1fr) auto;grid-template-areas:"i l v" "i h v";column-gap:12px;row-gap:2px;align-items:center;padding:16px 14px}
+.ath-kpi{display:grid;grid-template-columns:var(--naotech-sizing-32) minmax(0,1fr) auto;grid-template-areas:"i l v" "i h v";column-gap:var(--naotech-sizing-12);row-gap:var(--naotech-sizing-2);align-items:center;padding:var(--naotech-sizing-16) var(--naotech-sizing-14)}
 .ath-kpi .co-kpi__ic{grid-area:i}
 .ath-kpi__l{grid-area:l;align-self:end;font-size:13px;line-height:16px;font-weight:700;color:var(--naowee-color-text-primary)}
-.ath-kpi__l .kpi-info{position:static;display:inline-flex;vertical-align:middle;margin-left:2px;width:18px;height:18px}
+.ath-kpi__l .kpi-info{position:static;display:inline-flex;vertical-align:middle;margin-left:var(--naotech-sizing-2);width:var(--naotech-sizing-18);height:var(--naotech-sizing-18)}
 .ath-kpi__h{grid-area:h;align-self:start;font-size:12px;line-height:16px;color:#5b5b73}
-.ath-kpi__v{grid-area:v;display:flex;align-items:center;gap:6px;font-size:26px;line-height:30px;font-weight:800;font-variant-numeric:tabular-nums}
+.ath-kpi__v{grid-area:v;display:flex;align-items:center;gap:var(--naotech-sizing-6);font-size:26px;line-height:30px;font-weight:800;font-variant-numeric:tabular-nums}
 @media(max-width:900px){.ath-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:480px){.ath-kpis{grid-template-columns:minmax(0,1fr)}}
 /* DC-119: tooltip del ⓘ de cada cuadrante */
@@ -7235,21 +7307,64 @@ html.is-embed .main, html.is-embed .page { overflow: visible; }
 .scatter .quad-n--s{font-size:13px}
 .scatter .quad-i:focus{outline:none}
 .scatter .quad-i:focus-visible circle:nth-child(2){stroke-width:3}
-.quad-tip{position:absolute;z-index:3;max-width:240px;padding:8px 12px;border-radius:8px;background:rgba(40,40,52,.95);color:#fff;font-size:12px;line-height:17px;pointer-events:none}
-.quad-tip b{display:block;margin-bottom:2px}
-.vd{padding-top:24px} /* DC-142 */
-/* DC-155: tabla compacta del Potencial; celdas de 48 px en vez de las de 64 px del resto */
-.pdm-t td,.pdm-t th{height:48px;max-height:48px;padding-top:0;padding-bottom:0}
+.quad-tip{position:absolute;z-index:3;max-width:240px;padding:var(--naotech-sizing-8) var(--naotech-sizing-12);border-radius:var(--naotech-radius-lg);background:rgba(40,40,52,.95);color:var(--naotech-color-white-alpha-100);font-size:12px;line-height:17px;pointer-events:none}
+.quad-tip b{display:block;margin-bottom:var(--naotech-sizing-2)}
+.vd{padding-top:var(--naotech-sizing-24)} /* DC-142 */
+/* DC-155: tabla compacta de Efectividad; celdas de 48 px en vez de las de 64 px del resto */
+.pdm-t td,.pdm-t th{height:var(--naotech-sizing-48);max-height:var(--naotech-sizing-48);padding-top:0;padding-bottom:0}
 .vd .co-seg{align-self:center} /* DC-138: contenido centrado */
 .vd .verdict h4,.vd .verdict>p{justify-content:center;text-align:center}
 .pdm-k{min-height:92px} /* DC-139: valor grande abajo a la derecha */
 .pdm-k strong{margin-top:auto;align-self:flex-end;text-align:right}
 /* DC-148: valor a la derecha del icono (arriba) y los textos abajo */
-.co-kpi{display:grid;grid-template-columns:32px minmax(0,1fr);grid-template-areas:"ic val" "body body";align-items:center;gap:12px 12px;min-height:112px}
+.co-kpi{display:grid;grid-template-columns:var(--naotech-sizing-32) minmax(0,1fr);grid-template-areas:"ic val" "body body";align-items:center;gap:var(--naotech-sizing-12) var(--naotech-sizing-12);min-height:112px}
 .co-kpi__ic{grid-area:ic}
-.co-kpi .co-kpi__val{grid-area:val;align-self:center;margin:0;padding:0;text-align:left;display:flex;align-items:baseline;gap:6px}
+.co-kpi .co-kpi__val{grid-area:val;align-self:center;margin:0;padding:0;text-align:left;display:flex;align-items:baseline;gap:var(--naotech-sizing-6)}
 .co-kpi .co-kpi__val small{display:inline;margin:0}
 .co-kpi .co-kpi__body{grid-area:body;align-self:end;padding-right:0}
+/* Etiqueta del deporte (provisional), Comparar, Edad promedio y enlace a resultados */
+.co-sec[hidden],.co-fbar__f[hidden]{display:none}
+.sp-et{display:inline-flex;vertical-align:middle;margin-left:var(--naotech-sizing-6)}
+.co-top .sp-n{display:inline-flex;align-items:center;gap:0;font-size:14px;color:inherit}
+.pdm-l1{display:flex;align-items:center;gap:var(--naotech-sizing-6);flex-wrap:wrap}.pdm-l1 .sp-et{margin-left:0}
+.pdm-muestra{display:block;font-size:10px;font-weight:400;text-transform:none;letter-spacing:0;color:var(--naotech-color-gray-700)}
+.co-view{display:flex;flex-wrap:wrap;align-items:center;gap:var(--naotech-sizing-8) var(--naotech-sizing-16);margin-top:var(--naotech-sizing-16)}
+.cmp__ctl{display:flex;flex-direction:column;gap:var(--naotech-sizing-12);padding:var(--naotech-sizing-16) 22px 0}
+.cmp__sp{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:var(--naotech-sizing-8) var(--naotech-sizing-12)}
+.cmp__sp[hidden]{display:none}
+.cmp__sp nwt-checkbox{display:flex;align-items:center;padding:var(--naotech-sizing-8) var(--naotech-sizing-10);border:1px solid var(--naotech-color-gray-200);border-radius:10px}
+.cmp__tw{overflow-x:auto;padding:var(--naotech-sizing-16) 22px var(--naotech-sizing-4);container:nws/inline-size}
+.cmp__dt{min-width:calc(var(--cmp-n,4) * 6.5rem)}
+@container nws (max-width:720px){.cmp__dt{min-width:0}}
+.cmp__dt .cmp__rh{font-weight:600;color:var(--naotech-color-gray-900)}
+.cmp__dt .is-tot nwt-datatable-cell{font-weight:800}
+.cmp__dt nwt-datatable-title,.ath__dt nwt-datatable-cell{flex-direction:column;align-items:flex-start}
+.cmp__dt nwt-datatable-title{align-items:flex-end}
+.cmp__dt nwt-datatable-title:first-child{align-items:flex-start}
+.cmp__dt nwt-datatable-title small{display:block;font-weight:400;color:var(--naotech-color-gray-700)}
+.cmp__empty{padding:var(--naotech-sizing-12) 22px var(--naotech-sizing-20)}
+.cmp__empty nwt-empty-state{display:block}
+.age{display:flex;flex-direction:column;gap:var(--naotech-sizing-14);padding:var(--naotech-sizing-18) 22px var(--naotech-sizing-6)}
+.age__top{display:flex;flex-wrap:wrap;align-items:center;gap:var(--naotech-sizing-8) var(--naotech-sizing-16)}
+.age__top .legend-row{flex:1 1 auto}
+.age__plot{--agl:210px;--agv:92px;position:relative}
+.age__rows{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+.age__r{display:grid;grid-template-columns:var(--agl) minmax(0,1fr) var(--agv);gap:0 var(--naotech-sizing-12);align-items:center;min-height:44px;padding:var(--naotech-sizing-4) 0;border-top:1px solid var(--naotech-color-gray-100)}
+.age__r:first-child{border-top:0}
+.age__n{display:flex;flex-direction:column;align-items:flex-start;gap:var(--naotech-sizing-2);min-width:0;font-size:13px;font-weight:600;color:var(--naotech-color-gray-900);line-height:1.25}
+.age__n .sp-et{margin-left:0}
+.age__t{height:var(--naotech-sizing-18);border-radius:5px;background:var(--naotech-color-gray-100)}
+.age__b{display:block;height:100%;border-radius:5px;background:#7f83ab}
+.age__b.is-young{background:var(--c-main)}
+.age__v{font-size:13px;font-weight:700;text-align:right}
+.age__v small{display:block;font-weight:400;font-size:11px;color:var(--naotech-color-gray-700)}
+.age__ov{position:absolute;top:var(--naotech-sizing-20);bottom:0;left:calc(var(--agl) + var(--naotech-sizing-12));right:calc(var(--agv) + var(--naotech-sizing-12));pointer-events:none}
+.age__avg{position:absolute;top:0;bottom:0;width:0;border-left:2px dashed var(--naotech-color-gray-900)}
+.age__avg span{position:absolute;top:-18px;left:0;transform:translateX(-50%);white-space:nowrap;font-size:11px;font-weight:700;color:var(--naotech-color-gray-900);background:var(--naotech-color-white-alpha-100);padding:0 var(--naotech-sizing-4)}
+.age__plot{padding-top:var(--naotech-sizing-20)}
+.age__muestra{flex:0 0 auto}
+@media(max-width:760px){.age__plot{--agl:120px;--agv:var(--naotech-sizing-64)}.age{padding:var(--naotech-sizing-16) var(--naotech-sizing-14) var(--naotech-sizing-6)}}
+.ath-lnk{display:inline-block;max-width:100%}
 </style>
 <script>if (/[?&]embed=1\b/.test(location.search)) document.documentElement.classList.add('is-embed');</script>
 </head>
@@ -7313,55 +7428,85 @@ html.is-embed .main, html.is-embed .page { overflow: visible; }
         <details class="co-info co-info--page"><summary aria-label="Cómo leer este dashboard"></summary><div class="co-info__p" role="tooltip">Rendimiento de la delegación colombiana a lo largo de los eventos y los años. Como los eventos son de distinto tamaño y nivel, se compara en <strong>% de las medallas del evento</strong> y <strong>puesto en el medallero</strong>, no en medallas absolutas.</div></details>
       </div>
 
-      <div class="naowee-card naowee-card--outline naowee-card--flush filter-bar co-filters">
-        <div class="filter-field yr-field">
-          <span class="filter-label" id="yrLbl">Periodo</span>
-          <div class="yr-range" role="group" aria-labelledby="yrLbl">
-            <label class="yr-sel"><span>Año inicial</span><select id="yrFrom"></select></label>
-            <span class="yr-to" aria-hidden="true">a</span>
-            <label class="yr-sel"><span>Año final</span><select id="yrTo"></select></label>
-          </div>
-          <p class="yr-msg" id="yrMsg" role="status" aria-live="polite"></p>
+      <!-- Consulta en dos tiempos: se configura (fechas + eventos) y los datos se cargan solo al confirmar -->
+      <section class="naowee-card naowee-card--outline naowee-card--flush co-filters" id="cfgCard" aria-labelledby="fltT">
+        <div class="flt-head">
+          <h2 id="fltT" tabindex="-1">Configura tu consulta</h2>
+          <p>Elige un rango de fechas y los eventos a comparar. Los datos se cargan cuando confirmes.</p>
         </div>
-        <div class="filter-field ev-field">
-          <span class="filter-label" id="evLbl">Eventos a comparar</span>
-          <div class="ev-picker" id="evPicker">
-            <div class="naowee-dropdown__trigger ev-box" id="evBox" role="combobox" tabindex="0" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="evLbl">
-              <div class="ev-tags" id="evTags"></div>
-              <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
-            </div>
-            <div class="ev-menu" id="evMenu" hidden>
-              <label class="ev-search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="evSearch" type="search" placeholder="Buscar por nombre, sede o año" aria-label="Buscar evento" autocomplete="off"/></label>
-              <div class="ev-actions"><span id="evMatch"></span><span><button type="button" class="naowee-btn naowee-btn--link naowee-btn--small" data-ev="all">Elegir todos</button> <button type="button" class="naowee-btn naowee-btn--link naowee-btn--small" data-ev="none">Limpiar</button></span></div>
-              <div class="ev-list" id="evList" role="listbox" aria-multiselectable="true"></div>
-              <div class="ev-foot">Solo aparecen los eventos internacionales que ya finalizaron: los eventos en curso no se listan porque sus resultados están incompletos.</div>
+        <div class="cfg-recent" id="cfgRecent" hidden><nwt-alert id="cfgRecentAlert" nwt-theme="informative"><span id="cfgRecentTxt"></span></nwt-alert></div>
+        <div class="cfg-grid">
+          <div class="flt-step">
+            <span class="flt-n" aria-hidden="true">1</span>
+            <div class="flt-step__b">
+              <h3 class="flt-step__t">Rango de fechas</h3>
+              <div class="cfg-dates">
+                <nwt-date-field id="dtFrom" label="Desde" placeholder="Fecha inicial" show-icon></nwt-date-field>
+                <nwt-date-field id="dtTo" label="Hasta" placeholder="Fecha final" show-icon></nwt-date-field>
+              </div>
+              <p class="cfg-lbl" id="qkLbl">Atajos</p>
+              <div role="group" aria-labelledby="qkLbl"><nwt-tag-group id="dtQuick" nwt-size="medium"></nwt-tag-group></div>
+              <p class="yr-msg" id="dtMsg" role="status" aria-live="polite"></p>
             </div>
           </div>
+          <div class="flt-step">
+            <span class="flt-n is-off" id="evN" aria-hidden="true">2</span>
+            <div class="flt-step__b" id="evFlt">
+              <div class="flt-step__h">
+                <h3 class="flt-step__t" id="evLbl">Eventos a comparar</h3>
+                <span class="flt-act" id="evAct" hidden>
+                  <nwt-button nwt-variant="quiet" nwt-size="small" data-ev="all">Elegir todos</nwt-button>
+                  <nwt-button nwt-variant="quiet" nwt-size="small" data-ev="none">Quitar todos</nwt-button>
+                </span>
+              </div>
+              <div class="ev-checks" id="evList" role="group" aria-labelledby="evLbl"></div>
+              <p class="flt-foot">Solo aparecen los eventos internacionales que ya finalizaron: los eventos en curso no se listan porque sus resultados están incompletos.</p>
+            </div>
+          </div>
         </div>
-      </div>
+        <div class="cfg-foot">
+          <p class="cfg-sum" id="fltSum" role="status" aria-live="polite"></p>
+          <nwt-button id="cfgCancel" nwt-variant="mute" nwt-size="medium" hidden>Cancelar</nwt-button>
+          <nwt-button id="cfgApply" nwt-size="medium" disabled>Ver dashboard</nwt-button>
+          <nwt-button id="cfgReapply" nwt-size="medium" hidden>Volver a buscar</nwt-button>
+        </div>
+      </section>
 
+      <!-- Consulta aplicada en versión compacta, con la vuelta al paso de configurar -->
+      <section class="naowee-card naowee-card--outline co-query" id="qBar" aria-label="Consulta actual" tabindex="-1" hidden>
+        <span class="co-query__range"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg><span id="qRange"></span></span>
+        <span class="co-query__sep" aria-hidden="true"></span>
+        <span class="co-query__evs" id="qEvs"></span>
+        <nwt-button id="qEdit" nwt-variant="mute" nwt-size="medium">Cambiar periodo y eventos</nwt-button>
+      </section>
+
+      <div id="dash" hidden>
+      <p class="co-vh" id="dashBusy" role="status" aria-live="polite"></p>
+      <div id="dashErr"></div>
       <nav class="section-nav" aria-label="Secciones del dashboard"><div class="section-nav__strip" id="sectionNav" role="tablist" aria-label="Secciones del dashboard">
         <button type="button" class="naowee-tab naowee-tab--selected" role="tab" id="t-resumen" data-tab="resumen" aria-controls="p-resumen" aria-selected="true">Resumen</button>
         <button type="button" class="naowee-tab" role="tab" id="t-eventos" data-tab="eventos" aria-controls="p-eventos" aria-selected="false" tabindex="-1">Evolución</button>
         <button type="button" class="naowee-tab" role="tab" id="t-deportes" data-tab="deportes" aria-controls="p-deportes" aria-selected="false" tabindex="-1">Deportes</button>
-        <button type="button" class="naowee-tab" role="tab" id="t-potencial" data-tab="potencial" aria-controls="p-potencial" aria-selected="false" tabindex="-1">Potencial</button>
-        <button type="button" class="naowee-tab" role="tab" id="t-genero" data-tab="genero" aria-controls="p-genero" aria-selected="false" tabindex="-1">Género</button>
-        <button type="button" class="naowee-tab" role="tab" id="t-deportistas" data-tab="deportistas" aria-controls="p-deportistas" aria-selected="false" tabindex="-1">Deportistas</button>
+        <button type="button" class="naowee-tab" role="tab" id="t-potencial" data-tab="potencial" aria-controls="p-potencial" aria-selected="false" tabindex="-1">Efectividad</button>
+        <button type="button" class="naowee-tab" role="tab" id="t-deportistas" data-tab="deportistas" aria-controls="p-deportistas" aria-selected="false" tabindex="-1">Deportistas y género</button>
+        <button type="button" class="naowee-tab" role="tab" id="t-olimpico2028" data-tab="olimpico2028" aria-controls="p-olimpico2028" aria-selected="false" tabindex="-1">Olímpico 2028</button>
       <span class="section-nav__ind" aria-hidden="true"></span></div></nav>
+      <div class="co-sk" id="dashSk" aria-hidden="true" hidden><div class="co-sk__kpis"><div class="co-sk__card"><i style="width:60%"></i><i class="co-sk__big" style="width:45%"></i><i style="width:80%"></i></div><div class="co-sk__card"><i style="width:60%"></i><i class="co-sk__big" style="width:45%"></i><i style="width:80%"></i></div><div class="co-sk__card"><i style="width:60%"></i><i class="co-sk__big" style="width:45%"></i><i style="width:80%"></i></div><div class="co-sk__card"><i style="width:60%"></i><i class="co-sk__big" style="width:45%"></i><i style="width:80%"></i></div><div class="co-sk__card"><i style="width:60%"></i><i class="co-sk__big" style="width:45%"></i><i style="width:80%"></i></div></div><div class="co-sk__two"><div class="co-sk__card"><i style="width:40%"></i><i style="width:92%"></i><i style="width:74%"></i><i style="width:85%"></i><i style="width:56%"></i></div><div class="co-sk__card"><i style="width:40%"></i><i style="width:92%"></i><i style="width:74%"></i><i style="width:85%"></i><i style="width:56%"></i></div></div></div>
 
-<section class="co-panel" id="p-resumen" role="tabpanel" aria-labelledby="t-resumen"><div class="co-insight" id="insight" role="note" hidden></div><div class="co-sec"><div class="co-st"><h3 class="co-st__t">Indicadores</h3><details class="co-info" data-info="kpis"><summary aria-label="Qué mide esta card"></summary><div class="co-info__p"></div></details></div><div class="kpi-grid kpi-grid--five" id="kpis"></div></div><div class="co-two"><div class="co-sec"><div class="co-st"><h3 class="co-st__t">Peso en el medallero por evento</h3><div class="co-st__x"><button type="button" class="co-link" data-goto="eventos">Ver evolución</button></div><details class="co-info" data-info="sumEvents"><summary aria-label="Qué mide esta card"></summary><div class="co-info__p"></div></details></div><article class="co-card"><div id="sumEvents"></div></article></div><div class="co-sec"><div class="co-st"><h3 class="co-st__t">Deportes más constantes</h3><div class="co-st__x"><button type="button" class="co-link" data-goto="deportes">Ver todos</button></div><details class="co-info" data-info="sumSports"><summary aria-label="Qué mide esta card"></summary><div class="co-info__p"></div></details></div><article class="co-card"><div id="sumSports"></div></article></div></div></section>
+<section class="co-panel" id="p-resumen" role="tabpanel" aria-labelledby="t-resumen"><div class="co-insight" id="insight" role="note" hidden></div><div class="co-sec"><div class="co-st"><h3 class="co-st__t">Indicadores</h3><details class="co-info" data-info="kpis"><summary aria-label="Qué mide esta card"></summary><div class="co-info__p"></div></details></div><div class="kpi-grid kpi-grid--five" id="kpis"></div></div><div class="co-two"><div class="co-sec"><div class="co-st"><h3 class="co-st__t">Peso en el medallero por evento</h3><div class="co-st__x"><button type="button" class="co-link" data-goto="eventos">Ver evolución</button></div><details class="co-info" data-info="sumEvents"><summary aria-label="Qué mide esta card"></summary><div class="co-info__p"></div></details></div><article class="co-card"><div id="sumEvents"></div><p class="co-cap" id="cap-sumEvents"></p></article></div><div class="co-sec"><div class="co-st"><h3 class="co-st__t">Deportes más constantes</h3><div class="co-st__x"><button type="button" class="co-link" data-goto="deportes">Ver todos</button></div><details class="co-info" data-info="sumSports"><summary aria-label="Qué mide esta card"></summary><div class="co-info__p"></div></details></div><article class="co-card"><div id="sumSports"></div><p class="co-cap" id="cap-sumSports"></p></article></div></div></section>
 
-<section class="co-panel" id="p-eventos" role="tabpanel" aria-labelledby="t-eventos" hidden><div class="co-sec"><div class="co-st"><h3 class="co-st__t">Evolución del desempeño por evento</h3><div class="co-st__x"><div class="co-seg" role="group" aria-label="Medida"><button type="button" data-metric="share" aria-pressed="false">% de medallas</button><button type="button" data-metric="rank" aria-pressed="false">Puesto</button><button type="button" data-metric="medals" aria-pressed="false">Medallas</button><button type="button" data-metric="ath" aria-pressed="false">Deportistas</button></div></div><details class="co-info" data-info="evo"><summary aria-label="Qué mide esta card"></summary><div class="co-info__p"></div></details></div><article class="co-card"><div id="evCharts"></div><div id="editions"></div></article></div><div class="co-sec"><div class="co-st"><h3 class="co-st__t">Detalle por evento</h3><div class="co-st__x"><div class="legend-row"><span><i style="background:var(--medal-gold)"></i>Oro</span><span><i style="background:var(--medal-silver)"></i>Plata</span><span><i style="background:var(--medal-bronze)"></i>Bronce</span></div></div><details class="co-info" data-info="evDetail"><summary aria-label="Qué mide esta card"></summary><div class="co-info__p"></div></details></div><article class="co-card"><div id="evDetail"></div></article></div></section>
+<section class="co-panel" id="p-eventos" role="tabpanel" aria-labelledby="t-eventos" hidden><div class="co-sec"><div class="co-st"><h3 class="co-st__t">Evolución del desempeño por evento</h3><div class="co-st__x"><div class="co-seg" role="group" aria-label="Medida"><button type="button" data-metric="share" aria-pressed="false">% de medallas</button><button type="button" data-metric="rank" aria-pressed="false">Puesto</button><button type="button" data-metric="medals" aria-pressed="false">Medallas</button><button type="button" data-metric="ath" aria-pressed="false">Deportistas</button></div></div><details class="co-info" data-info="evo"><summary aria-label="Qué mide esta card"></summary><div class="co-info__p"></div></details></div><article class="co-card"><div id="evCharts"></div><p class="co-cap" id="cap-evCharts"></p><div id="editions"></div></article></div><div class="co-sec"><div class="co-st"><h3 class="co-st__t">Detalle por evento</h3><div class="co-st__x"><div class="legend-row"><span><i style="background:var(--medal-gold)"></i>Oro</span><span><i style="background:var(--medal-silver)"></i>Plata</span><span><i style="background:var(--medal-bronze)"></i>Bronce</span></div></div><details class="co-info" data-info="evDetail"><summary aria-label="Qué mide esta card"></summary><div class="co-info__p"></div></details></div><article class="co-card"><div id="evDetail"></div><p class="co-cap" id="cap-evDetail"></p></article></div></section>
 
-<section class="co-panel" id="p-deportes" role="tabpanel" aria-labelledby="t-deportes" hidden><div class="co-sec"><div class="co-st"><h3 class="co-st__t">Medallas por deporte en cada evento</h3><div class="co-st__x"><div class="co-seg co-seg--medal" role="group" aria-label="Medallas a mostrar"><button type="button" data-medal="T" aria-pressed="true">Total</button><button type="button" data-medal="G" aria-pressed="false"><i class="co-mdot co-mdot--G" aria-hidden="true"></i>Oro</button><button type="button" data-medal="S" aria-pressed="false"><i class="co-mdot co-mdot--S" aria-hidden="true"></i>Plata</button><button type="button" data-medal="B" aria-pressed="false"><i class="co-mdot co-mdot--B" aria-hidden="true"></i>Bronce</button></div></div><details class="co-info" data-info="heat"><summary aria-label="Qué mide esta card"></summary><div class="co-info__p"></div></details></div><article class="co-card"><div class="heat-wrap"><table class="heat" id="heat"></table></div>
+<section class="co-panel" id="p-deportes" role="tabpanel" aria-labelledby="t-deportes" hidden><div class="co-fbar" role="group" aria-label="Filtros de esta pestaña"><div class="co-fbar__f" role="group" aria-label="Tipo de deporte"><span class="co-fbar__l" aria-hidden="true">Tipo de deporte</span><nwt-tag-group data-f="olim" nwt-size="medium"></nwt-tag-group></div><div class="co-fbar__f" role="group" aria-label="Género"><span class="co-fbar__l" aria-hidden="true">Género</span><nwt-tag-group data-f="gen" nwt-size="medium"></nwt-tag-group></div><nwt-button class="co-fbar__clr" data-f-clear nwt-variant="quiet" nwt-size="small" hidden>Limpiar filtros</nwt-button><p class="co-fbar__n" data-fnote role="status" aria-live="polite"></p></div><div class="co-view"><span class="co-fbar__l" id="viewL">Vista</span><nwt-tag-group id="viewSw" nwt-size="medium" aria-labelledby="viewL"></nwt-tag-group></div><div class="co-sec" id="heatSec"><div class="co-st"><h3 class="co-st__t">Medallas por deporte en cada evento</h3><div class="co-st__x"><div class="co-seg co-seg--medal" role="group" aria-label="Medallas a mostrar"><button type="button" data-medal="T" aria-pressed="true">Total</button><button type="button" data-medal="G" aria-pressed="false"><i class="co-mdot co-mdot--G" aria-hidden="true"></i>Oro</button><button type="button" data-medal="S" aria-pressed="false"><i class="co-mdot co-mdot--S" aria-hidden="true"></i>Plata</button><button type="button" data-medal="B" aria-pressed="false"><i class="co-mdot co-mdot--B" aria-hidden="true"></i>Bronce</button></div></div><details class="co-info" data-info="heat"><summary aria-label="Qué mide esta card"></summary><div class="co-info__p"></div></details></div><article class="co-card"><div class="heat-wrap"><table class="heat" id="heat"></table></div>
           <div class="heat-legend">
             <span><i class="ramp" id="heatRamp"></i>Menos → más peso en el evento</span>
             <span><i style="background:var(--naowee-color-background-secondary)"></i><span id="heatZero">0 medallas</span></span>
             <span><i style="border:1px dashed var(--naowee-color-border-primary)"></i>– Sin deportistas de Colombia</span>
             <span><i style="background:var(--hatch)"></i>– No se disputó</span>
-          </div></article></div></section>
+          </div><p class="co-cap" id="cap-heat"></p></article></div>
+<div class="co-sec" id="cmpSec" hidden><div class="co-st"><h3 class="co-st__t">Comparar medallas</h3><details class="co-info" data-info="cmp"><summary aria-label="Qué mide esta card"></summary><div class="co-info__p"></div></details></div><article class="co-card"><div class="cmp__ctl"><nwt-tag-group id="cmpMode" nwt-size="medium" aria-label="Qué comparar"></nwt-tag-group><div class="cmp__sp" id="cmpSports" role="group" aria-label="Deportes a comparar (2 o 3)" hidden></div></div><div id="cmpBody"></div><p class="co-cap" id="cap-cmp"></p></article></div></section>
 
-<section class="co-panel" id="p-potencial" role="tabpanel" aria-labelledby="t-potencial" hidden><div class="co-sec"><div class="co-st"><div class="co-st__t"><h3>Deportistas y medallas por deporte</h3><p class="co-st__s">Cuántos deportistas enviamos a cada deporte y qué porcentaje de ellos ganó medalla.</p></div><div class="co-st__x"><div class="sc-ctl" id="scCtl" role="group" aria-label="Zoom de la gráfica" hidden>
+<section class="co-panel" id="p-potencial" role="tabpanel" aria-labelledby="t-potencial" hidden><div class="co-fbar" role="group" aria-label="Filtros de esta pestaña"><div class="co-fbar__f" role="group" aria-label="Tipo de deporte"><span class="co-fbar__l" aria-hidden="true">Tipo de deporte</span><nwt-tag-group data-f="olim" nwt-size="medium"></nwt-tag-group></div><div class="co-fbar__f" role="group" aria-label="Género"><span class="co-fbar__l" aria-hidden="true">Género</span><nwt-tag-group data-f="gen" nwt-size="medium"></nwt-tag-group></div><div class="co-fbar__f"><nwt-checkbox data-f="prio" nwt-size="medium">Solo deportes con priorizados</nwt-checkbox></div><nwt-button class="co-fbar__clr" data-f-clear nwt-variant="quiet" nwt-size="small" hidden>Limpiar filtros</nwt-button><p class="co-fbar__n" data-fnote role="status" aria-live="polite"></p></div><div class="co-sec"><div class="co-st"><div class="co-st__t"><h3>Deportistas y medallas por deporte</h3><p class="co-st__s">Cuántos deportistas enviamos a cada deporte y qué porcentaje de ellos ganó medalla.</p></div><div class="co-st__x"><div class="sc-ctl" id="scCtl" role="group" aria-label="Zoom de la gráfica" hidden>
                   <button type="button" id="scIn" aria-label="Acercar">+</button><button type="button" id="scOut" aria-label="Alejar">−</button><button type="button" id="scReset" class="sc-ctl__reset" aria-label="Restablecer zoom">Restablecer</button>
                 </div></div><details class="co-info" data-info="scatter"><summary aria-label="Qué mide esta card"></summary><div class="co-info__p"></div></details></div><div class="scatter-layout"><div class="scatter-card">
             <div class="scatter">
@@ -7370,11 +7515,15 @@ html.is-embed .main, html.is-embed .page { overflow: visible; }
                 <div class="scatter-hint" id="scHint" hidden>Ctrl + rueda para hacer zoom</div>
                               </div>
             </div>
-          <div class="co-qrow"><div class="legend-row co-qleg"><span><i style="background:var(--c-main);border-radius:50%"></i>Deporte individual</span><span><i style="border:2px solid #6B6B85;border-radius:50%;background:#fff;box-sizing:border-box"></i>Deporte de conjunto</span><span><i class="co-qleg__ln"></i>Mediana</span></div><p class="scatter-help">Las líneas punteadas marcan la mediana de los deportes individuales: a cada lado de la línea queda la mitad de los deportes. Las líneas grises claras son solo la escala. En los deportes de conjunto una medalla cuenta para todo el equipo, por eso no entran en el cálculo de la mediana.</p></div></div><div class="sc-tbl" id="scTable"></div></div></div><div class="co-sec"><div class="co-st"><div class="co-st__t"><h3>Cerca del podio</h3><p class="co-st__s">¿En qué deportes llegamos a la final y se nos escapa la medalla?</p></div><details class="co-info" data-info="podio"><summary aria-label="Qué mide esta card"></summary><div class="co-info__p"></div></details></div><div id="potential"></div></div></section>
+          <div class="co-qrow"><p class="co-cap co-cap--c" id="cap-scatter"></p><div class="legend-row co-qleg"><span><i style="background:var(--c-main);border-radius:50%"></i>Deporte individual</span><span><i style="border:2px solid #6B6B85;border-radius:50%;background:#fff;box-sizing:border-box"></i>Deporte de conjunto</span><span><i class="co-qleg__ln"></i>Mediana</span></div><p class="scatter-help">Las líneas punteadas marcan la mediana de los deportes individuales que se ven en la gráfica: a cada lado de la línea queda la mitad de los deportes. Las líneas grises claras son solo la escala. En los deportes de conjunto una medalla cuenta para todo el equipo, por eso no entran en el cálculo de la mediana.</p></div></div><div class="sc-tbl" id="scTable"></div></div></div><div class="co-sec"><div class="co-st"><div class="co-st__t"><h3>Cerca del podio</h3><p class="co-st__s">¿En qué deportes llegamos a la final y se nos escapa la medalla?</p></div><details class="co-info" data-info="podio"><summary aria-label="Qué mide esta card"></summary><div class="co-info__p"></div></details></div><div id="potential"></div></div></section>
 
-<section class="co-panel" id="p-genero" role="tabpanel" aria-labelledby="t-genero" hidden><div class="co-sec"><div class="co-st"><div class="co-st__t"><h3>Mujeres: peso en el equipo y en las medallas</h3></div><details class="co-info" data-info="gender"><summary aria-label="Qué mide esta card"></summary><div class="co-info__p"></div></details></div><article class="co-card"><div class="wb" id="gender"></div></article></div></section>
+<section class="co-panel" id="p-deportistas" role="tabpanel" aria-labelledby="t-deportistas" hidden><div class="co-fbar" role="group" aria-label="Filtros de esta pestaña"><div class="co-fbar__f" role="group" aria-label="Tipo de deporte"><span class="co-fbar__l" aria-hidden="true">Tipo de deporte</span><nwt-tag-group data-f="olim" nwt-size="medium"></nwt-tag-group></div><div class="co-fbar__f" role="group" aria-label="Género"><span class="co-fbar__l" aria-hidden="true">Género</span><nwt-tag-group data-f="gen" nwt-size="medium"></nwt-tag-group></div><div class="co-fbar__f" data-fc hidden></div><nwt-button class="co-fbar__clr" data-f-clear nwt-variant="quiet" nwt-size="small" hidden>Limpiar filtros</nwt-button><p class="co-fbar__n" data-fnote role="status" aria-live="polite"></p></div><div class="co-sec"><div class="co-st"><h3 class="co-st__t">Medallistas del periodo</h3><details class="co-info" data-info="ath"><summary aria-label="Qué mide esta card"></summary><div class="co-info__p"></div></details></div><div id="athKpis"></div></div><div class="co-sec" id="athSec"><div class="co-st"><h3 class="co-st__t">Medallistas recurrentes</h3></div><article class="co-card"><div id="athBody"></div><p class="co-cap" id="cap-ath"></p></article></div><div class="co-sec"><div class="co-st"><h3 class="co-st__t">Edad promedio por deporte</h3><details class="co-info" data-info="age"><summary aria-label="Qué mide esta card"></summary><div class="co-info__p"></div></details></div><article class="co-card"><div id="ageBody"></div><p class="co-cap" id="cap-age"></p></article></div><div class="co-sec"><div class="co-st"><div class="co-st__t"><h3>Mujeres: peso en el equipo y en las medallas</h3></div><details class="co-info" data-info="gender"><summary aria-label="Qué mide esta card"></summary><div class="co-info__p"></div></details></div><article class="co-card"><div class="wb" id="gender"></div></article></div></section>
 
-<section class="co-panel" id="p-deportistas" role="tabpanel" aria-labelledby="t-deportistas" hidden><div class="co-sec"><div class="co-st"><h3 class="co-st__t">Medallistas del periodo</h3><details class="co-info" data-info="ath"><summary aria-label="Qué mide esta card"></summary><div class="co-info__p"></div></details></div><div id="athKpis"></div></div><div class="co-sec" id="athSec"><div class="co-st"><h3 class="co-st__t">Medallistas recurrentes</h3></div><article class="co-card"><div id="athBody"></div></article></div></section>
+<section class="co-panel" id="p-olimpico2028" role="tabpanel" aria-labelledby="t-olimpico2028" hidden><div class="co-sec"><div class="co-st"><h3 class="co-st__t">Seguimiento a la clasificación a Juegos Olímpicos 2028</h3></div><article class="co-card o28">
+  <nwt-empty-state heading="Aún no hay tablero" description="Aquí irá el seguimiento a la clasificación de Colombia a los Juegos Olímpicos de 2028. No se muestran cifras hasta definir qué se mide."></nwt-empty-state>
+  <nwt-alert id="o28Alert" nwt-theme="informative">Pendiente del levantamiento de requerimientos.</nwt-alert>
+</article></div></section>
+      </div>
 
     </main>
   </div>
@@ -7382,6 +7531,9 @@ html.is-embed .main, html.is-embed .page { overflow: visible; }
 
 <div id="chart-tooltip" class="naowee-tooltip__content" role="tooltip" hidden></div>
 
+<script src="../../shared/datatable.js"></script>
+<script src="../../shared/priorizacion.js"></script>
+<script src="../clasificacion.js"></script>
 <script>
 (() => {
 'use strict';
@@ -7460,6 +7612,9 @@ const EVENTS = [
 const ABBR = {jcc2023:'Centroam.', jmun2025:'Mundiales', jpj2025:'Panam. Jr.', centro2025:'Escolares', jbol2025:'Bolivar.', jsj2026:'Juventud', jcc2026:'Centroam.', 'suramericanos-sante-fe-2026':'Suram.'};
 EVENTS.forEach((e, i) => { e.order = i; e.label = `${e.short} ${e.year}`; e.abbr = `${ABBR[e.code]} ${String(e.year).slice(2)}`; });
 const EV = Object.fromEntries(EVENTS.map(e => [e.code, e]));
+// Fechas de cada evento para filtrar por rango; Juventud 2026 aún no tiene fechas exactas: cuenta todo el año.
+const EV_DATES = {jcc2023:['2023-06-23','2023-07-08'], jmun2025:['2025-08-07','2025-08-17'], jpj2025:['2025-08-09','2025-08-23'], centro2025:['2025-10-18','2025-10-30'], jbol2025:['2025-11-22','2025-12-07'], jsj2026:['2026-01-01','2026-12-31'], jcc2026:['2026-07-24','2026-08-08'], 'suramericanos-sante-fe-2026':['2026-09-12','2026-09-26']};
+EVENTS.forEach(e => { const d = EV_DATES[e.code] || [e.year + '-01-01', e.year + '-12-31']; e.start = d[0]; e.end = d[1]; });
 
 // Nombres ficticios
 const F_NAMES = ['Valentina','Mariana','Daniela','Laura','Sofía','Camila','Isabella','Natalia','Juliana','Paula','Andrea','Luisa','Sara','Manuela','Gabriela','Antonia','Lina','María José','Ana Lucía','Salomé','Juana','Catalina','Elena','Martina','Ximena','Carolina','Melissa','Tatiana'];
@@ -7548,11 +7703,14 @@ const pct = (a, b, dec = 0) => b ? nf(a / b * 100, dec) : '0';
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const ord = n => `${n}.º`;
 const $ = id => document.getElementById(id);
+// El bundle del SDK carga diferido: las props de cada <nwt-*> se asignan cuando ya está definido
+const when = (tag, fn) => { if(window.customElements) customElements.whenDefined(tag).then(fn); };
+const setCap = (id, html) => { const el = $(id); if(el) el.innerHTML = html; };
 const median = arr => { const a = arr.slice().sort((x, y) => x - y), m = a.length >> 1; return a.length ? (a.length % 2 ? a[m] : (a[m - 1] + a[m]) / 2) : 0; };
 let TIPS = [];
 const tip = html => { TIPS.push(html); return `data-tip="${TIPS.length - 1}" tabindex="0"`; };
 const tipRows = rows => rows.map(([k, v]) => `<span class="tip-row"><span>${k}</span><b>${v}</b></span>`).join('');
-const badge = (tone, text) => `<span class="naowee-badge naowee-badge--${tone} naowee-badge--quiet naowee-badge--small">${text}</span>`;
+const badge = (tone, text) => `<nwt-badge nwt-theme="${tone}" nwt-variant="quiet" nwt-size="small">${text}</nwt-badge>`;
 const ICON = {
   info:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>',
   medal:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="15" r="6"/><path d="m8 10-4-7h5l3 6 3-6h5l-4 7"/></svg>',
@@ -7567,12 +7725,18 @@ const medalDots = (g, s, b) => `<span class="kpi-medals"><span><i class="medal-d
 
 /* ═══ Estado ═══ */
 const ROLES = {admin:{user:'Laura Méndez', label:'Administradora de eventos'}, comite:{user:'Andrés Villamil', label:'Comité Olímpico'}};
-const YEARS = [...new Set(EVENTS.map(e => e.year))].sort();
 // DC-087: el dashboard queda fijo en la vista del Comité Olímpico (solo ciclo olímpico)
-const state = {role:'comite', years:new Set([YEARS[YEARS.length - 1]]), selected:new Set(EVENTS.filter(e => e.cycle && e.year === YEARS[YEARS.length - 1]).map(e => e.code)), query:'', data:'events'};
-state.tab = 'resumen'; state.metric = 'share'; state.sort = 'const'; state.medal = 'T'; let LAST_A = null;
+const state = {role:'comite', from:'', to:'', selected:new Set(), applied:false, query:'', data:'events'};
+// Se arranca siempre en el paso de configurar: nada se calcula hasta confirmar la consulta.
+const draft = {from:'', to:'', sel:new Set()};
+state.tab = 'resumen'; state.metric = 'share'; state.sort = 'const'; state.medal = 'T'; state.prioOnly = false; let LAST_A = null;
+// Filtros de Deportes, Efectividad y Deportistas. Liga y prueba no existen en la muestra (persona, participación, medalla): no se inventan.
+state.f = {olim:'todos', gen:'todos'};
+state.fc = '';   // Clasificación del deportista (solo Deportistas; solo Comité y Admin)
+state.view = 'heat'; state.cmp = 'ev';   // Deportes: mapa de calor o Comparar
 const visibleEvents = () => EVENTS.filter(e => state.role === 'admin' || e.cycle);
-const rangeEvents = () => visibleEvents().filter(e => state.years.has(e.year));
+const overlaps = (e, from, to) => !!from && !!to && from <= to && e.end >= from && e.start <= to;
+const rangeEvents = () => visibleEvents().filter(e => overlaps(e, state.from, state.to));
 const selection = () => rangeEvents().filter(e => state.selected.has(e.code));
 
 /* ═══ Agregados (equivalen a consultas sobre sport_records) ═══ */
@@ -7593,45 +7757,92 @@ function aggregate(sel){
   return {sel, codes, P, U, FN, perEvent, medalistsByEvent};
 }
 
+/* ═══ Filtros: Olímpico / No olímpico y género ═══
+   Con género elegido solo cuentan pruebas femeninas o masculinas (las mixtas quedan en «Todos»).
+   Lista de deportes olímpicos PROVISIONAL (shared/priorizacion.js): muestra, no pasa a prod. */
+const isOlim = code => !!(window.COC_PRIO && COC_PRIO.esOlimpico(SPORT[code].name));
+const sportOk = (code, f) => f.olim === 'todos' || (f.olim === 'olim') === isOlim(code);
+const filtersOn = f => f.olim !== 'todos' || f.gen !== 'todos';
+function applyFilters(A, f){
+  if(!filtersOn(f)) return A;
+  const P = A.P.filter(p => sportOk(p.sport, f) && (f.gen === 'todos' || p.sex === f.gen));
+  const U = A.U.filter(u => sportOk(u.sport, f) && (f.gen === 'todos' || u.sexCode === f.gen));
+  const FN = A.FN.filter(x => sportOk(x.sport, f));
+  const medalistsByEvent = new Map(A.sel.map(e => [e.code, new Set()]));
+  U.forEach(u => u.members.forEach(id => medalistsByEvent.get(u.event).add(id)));
+  return {...A, P, U, FN, medalistsByEvent};
+}
+const filtAll = () => applyFilters(LAST_A, state.f), filtSport = () => applyFilters(LAST_A, {olim:state.f.olim, gen:'todos'});
+const GEN_TXT = {F:'mujeres', M:'hombres'}, OLIM_TXT = {olim:'deportes olímpicos', no:'deportes no olímpicos'};
+const filtTxt = f => [OLIM_TXT[f.olim], GEN_TXT[f.gen]].filter(Boolean).join(' · ');
+
+/* ═══ Etiqueta del deporte, rol, clasificación y enlace a resultados ═══ */
+// Etiqueta provisional (COC_PRIO), sutil para no competir con «Olímpico»; no pasa a prod.
+const etq = name => { if(!window.COC_PRIO) return ''; const t = COC_PRIO.etiquetaDeporte(name); return `<span class="sp-et" title="Etiqueta provisional del deporte"><nwt-badge nwt-theme="${t.tema}" nwt-variant="quiet" nwt-size="small">${esc(t.texto)}</nwt-badge></span>`; };
+const embedded = /[?&]embed=1\b/.test(location.search);
+// El iframe no recibe ?rol= ni ?perfil=: se leen del padre (misma origen) y se reenvían tal cual al enlace.
+const platQS = () => { let q = location.search; try { if(embedded && parent !== window) q = parent.location.search; } catch(e) {} const u = new URLSearchParams(q); u.delete('embed'); const t = u.toString(); return t ? '?' + t : ''; };
+const ROL_DEMO = new URLSearchParams(platQS()).get('rol') || 'comite';
+const VE_CLASIF = !!window.PlatClasif && (ROL_DEMO === 'comite' || ROL_DEMO === 'admin');   // consulta; otros roles no la ven
+const clasCache = new Map();
+const clasDe = id => { if(!clasCache.has(id)){ const p = PERSON.get(id); clasCache.set(id, VE_CLASIF ? PlatClasif.clasificacionDe(p.name, SPORT[p.sport].name) : null); } return clasCache.get(id); };
+const fcName = () => state.fc === 'sin' ? 'sin clasificar' : 'clasificación ' + (window.COC_PRIO ? COC_PRIO.nombreCategoria(state.fc) : state.fc).toLowerCase();
+// Filtro por clasificación (muestra): deja solo a las personas que pasan; las unidades pierden a los demás integrantes.
+function applyClasif(A, fc){
+  if(!fc || !VE_CLASIF) return A;
+  const ok = id => PlatClasif.pasaClasif(fc, clasDe(id));
+  const P = A.P.filter(p => ok(p.person)), U = A.U.map(u => ({...u, members:u.members.filter(ok)})).filter(u => u.members.length);
+  const medalistsByEvent = new Map(A.sel.map(e => [e.code, new Set()]));
+  U.forEach(u => u.members.forEach(id => medalistsByEvent.get(u.event).add(id)));
+  return {...A, P, U, medalistsByEvent};
+}
+const filtAth = () => applyClasif(filtAll(), state.fc);
+// Enlace a resultados en la plataforma. Solo dos eventos del dashboard existen allá (code del dashboard → code de la plataforma).
+// Filtro de «Calendario y resultados»: parámetro deportista=<nombre> del hash (lo lee platform/app.js).
+const PLAT_EV = {'suramericanos-sante-fe-2026':'suramericanos-sante-fe-2026', jcc2026:'centroamericanos-sd-2026'};
+const resHash = (code, name) => `#/eventos/${PLAT_EV[code]}?tab=calendario-resultados&deportista=${encodeURIComponent(name)}`;
+// Edad: el modelo no trae fecha de nacimiento. Muestra determinista por persona y deporte; no pasa a prod.
+const AGE_BASE = {ATL:25,NAT:22,CIC:27,LEV:25,PAT:23,JUD:25,TKD:23,BOX:24,LUC:25,GIM:20,ARQ:28,ESG:26,TME:24,KAR:25,SQU:25,REM:25,FUT:24,VOL:25,BEI:26};
+const ageOf = p => Math.max(15, Math.round(AGE_BASE[p.sport] + ((Math.imul(p.id, 2654435761) >>> 0) % 1000 / 1000 - .5) * 10));
+// Promedio por deporte y general, con cada persona contada una vez aunque haya competido en varios eventos.
+function ageStats(A){
+  const by = new Map(), all = new Map();
+  A.P.forEach(x => { const per = PERSON.get(x.person), a = ageOf(per); all.set(x.person, a); if(!by.has(x.sport)) by.set(x.sport, new Map()); by.get(x.sport).set(x.person, a); });
+  const rows = [...by].map(([code, m]) => { const v = [...m.values()]; return {code, name:SPORT[code].name, n:v.length, avg:sum(v) / v.length}; });
+  const vs = [...all.values()];
+  return {rows, byCode:new Map(rows.map(r => [r.code, r])), avg:vs.length ? sum(vs) / vs.length : 0, n:vs.length};
+}
+
 /* ═══ Selector de eventos ═══ */
 function norm(t){ return t.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase(); }
-let EV_SEL = [];
-function fitEvNames(sel){
-  const box = $('evTags'), names = box.querySelector('.ev-names'), more = box.querySelector('.ev-more'); EV_SEL = sel;
-  if(!names) return;
-  // Se mide el «+N» real (el más ancho posible) y se reserva; al menos un nombre queda, con elipsis si hace falta (DC-105)
-  more.hidden = false; more.textContent = '+' + Math.max(1, sel.length - 1);
-  const room = box.clientWidth - box.querySelector('.ev-count').offsetWidth - more.offsetWidth - 16;
-  names.hidden = false; let k = sel.length;
-  for(; k > 1; k--){ names.textContent = sel.slice(0, k).map(e => e.label).join(', '); if(names.scrollWidth <= room) break; }
-  names.textContent = sel.slice(0, k).map(e => e.label).join(', ');
-  names.title = sel.map(e => e.label).join(', ');
-  more.hidden = k === sel.length; more.textContent = '+' + (sel.length - k);
-  more.title = sel.slice(k).map(e => e.label).join(', ');
+const MES = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'];
+const pad2 = n => String(n).padStart(2, '0');
+const fmtD = iso => { if(!iso) return ''; const [y, m, d] = iso.split('-'); return `${+d} ${MES[+m - 1]} ${y}`; };
+const rangeTxt = (f, t) => `${fmtD(f)} – ${fmtD(t)}`;
+const toIso = v => v instanceof Date && !isNaN(v) ? `${v.getFullYear()}-${pad2(v.getMonth() + 1)}-${pad2(v.getDate())}` : typeof v === 'string' && /^\d{4}-\d{2}-\d{2}/.test(v) ? v.slice(0, 10) : '';
+const fromIso = iso => { if(!iso) return null; const [y, m, d] = iso.split('-'); return new Date(+y, +m - 1, +d); };
+const draftOk = () => !!draft.from && !!draft.to && draft.from <= draft.to;
+const draftEvents = () => draftOk() ? visibleEvents().filter(e => overlaps(e, draft.from, draft.to)).sort((a, b) => b.start.localeCompare(a.start)) : [];
+// Lista de eventos del rango del borrador, con casillas del SDK; los que quedan fuera del rango se desmarcan
+function paintEvents(){
+  const ok = draftOk(), opts = draftEvents();
+  [...draft.sel].forEach(c => { if(!opts.some(e => e.code === c)) draft.sel.delete(c); });
+  $('evN').classList.toggle('is-off', !ok);
+  $('evAct').hidden = !opts.length;
+  $('evList').innerHTML = opts.length ? opts.map(e => `<nwt-checkbox class="ev-chk" data-toggle="${e.code}" nwt-size="medium"><span class="ev-chk__t"><strong>${esc(e.name)}</strong><small>${esc(e.city)}, ${esc(e.country)} · ${esc(e.dates)}</small>` +
+    `<span class="ev-opt__badges">${e.complete ? '' : badge('neutral', 'Sin medallero completo')}${e.cycle ? '' : badge('neutral', 'Fuera del ciclo olímpico')}</span></span></nwt-checkbox>`).join('')
+    : `<nwt-empty-state class="ev-empty" heading="${ok ? 'No hay eventos en ese rango' : 'Primero elige el rango de fechas'}" description="${ok ? 'Ningún evento del ciclo olímpico finalizó entre esas fechas. Amplía el rango o usa un atajo.' : 'Aquí aparecerán los eventos finalizados dentro de las fechas que elijas.'}"></nwt-empty-state>`;
+  when('nwt-checkbox', () => $('evList').querySelectorAll('nwt-checkbox').forEach(c => { c.checked = draft.sel.has(c.dataset.toggle); }));
+  paintFoot();
 }
-if(window.ResizeObserver) new ResizeObserver(() => fitEvNames(EV_SEL)).observe($('evTags')); else window.addEventListener('resize', () => fitEvNames(EV_SEL));
-function renderPicker(){
-  const sel = selection();
-  // Cerrado: solo texto (contador + nombres); lo que no cabe en una línea se resume en «+N» (DC-091)
-  $('evTags').innerHTML = sel.length
-    ? `<span class="naowee-tag naowee-tag--small ev-count">${sel.length} ${sel.length === 1 ? 'evento seleccionado' : 'eventos seleccionados'}</span><span class="ev-names"></span><span class="naowee-tag naowee-tag--small ev-more" hidden></span>`
-    : '<span class="ev-placeholder">Elige uno o más eventos</span>';
-  fitEvNames(sel);
-  const q = norm(state.query), opts = rangeEvents().filter(e => !q || norm(`${e.name} ${e.city} ${e.country} ${e.year}`).includes(q)).sort((a, b) => b.year - a.year || (b.start || b.date || '').localeCompare(a.start || a.date || ''));  // más reciente primero (DC-125)
-  $('evMatch').textContent = `${opts.length} ${opts.length === 1 ? 'evento' : 'eventos'} ${q ? 'coinciden' : 'en el rango'}`;
-  $('evList').innerHTML = opts.length ? opts.map(e => {
-    const on = state.selected.has(e.code);
-    return `<div class="ev-opt" role="option" tabindex="0" aria-selected="${on}" data-toggle="${e.code}">
-      <span class="naowee-checkbox${on ? ' naowee-checkbox--checked' : ''}"><span class="naowee-checkbox__box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span></span>
-      <span class="ev-opt__txt"><strong>${esc(e.name)}</strong><span>${esc(e.city)}, ${esc(e.country)}</span>
-        <span class="ev-opt__badges">${e.complete ? '' : badge('neutral', 'Sin medallero completo')}${e.cycle ? '' : badge('neutral', 'Fuera del ciclo olímpico')}</span></span>
-      <span class="ev-opt__yr">${e.year}</span>
-    </div>`;
-  }).join('') : '<div class="ev-empty">Ningún evento coincide con la búsqueda.</div>';
-}
-function toggleMenu(open){
-  $('evMenu').hidden = !open; $('evPicker').classList.toggle('is-open', open); $('evBox').setAttribute('aria-expanded', open);
-  if(open) setTimeout(() => $('evSearch').focus(), 0);
+function paintFoot(){
+  const ok = draftOk(), n = draft.sel.size, bad = !!draft.from && !!draft.to && !ok;
+  $('dtMsg').textContent = bad ? 'La fecha final no puede ser anterior a la inicial.' : '';
+  $('dtMsg').classList.toggle('is-err', bad);
+  $('fltSum').textContent = !ok ? (bad ? 'Revisa el rango de fechas.' : 'Empieza por el rango de fechas.') : !n ? 'Elige al menos un evento para continuar.' : `${rangeTxt(draft.from, draft.to)} · ${n} ${n === 1 ? 'evento elegido' : 'eventos elegidos'}`;
+  // Al volver con una consulta ya cargada, la acción es «Volver a buscar» y se puede cancelar
+  $('cfgApply').hidden = state.applied; $('cfgReapply').hidden = !state.applied; $('cfgCancel').hidden = !state.applied;
+  $('cfgApply').disabled = $('cfgReapply').disabled = !ok || !n;
 }
 
 /* ═══ 1 · Panorama ═══ */
@@ -7674,7 +7885,7 @@ const naCol = text => `<div class="plot__col"><div class="plot__na">${text}</div
 function renderEvents(A){
   const pe = A.perEvent, n = pe.length, m = state.metric;
   document.querySelectorAll('[data-metric]').forEach(b => b.setAttribute('aria-pressed', b.dataset.metric === m));
-  if(!n){ $('evCharts').innerHTML = '<div class="empty-block">Elige al menos un evento en el buscador.</div>'; $('evDetail').innerHTML = $('editions').innerHTML = ''; return; }
+  if(!n){ $('evCharts').innerHTML = '<div class="empty-block">Elige al menos un evento en la lista.</div>'; $('evDetail').innerHTML = $('editions').innerHTML = ''; setCap('cap-evCharts', ''); setCap('cap-evDetail', ''); return; }
   const H = 170, maxShare = Math.max(.01, ...pe.map(x => x.share || 0)), maxTot = Math.max(1, ...pe.map(x => x.total));
   const maxAth = Math.max(1, ...pe.map(x => x.athletes)), maxRank = Math.max(2, ...pe.map(x => x.rank || 0));
   const M = {
@@ -7694,6 +7905,11 @@ function renderEvents(A){
   }).join('');
   const ranks = pe.map(x => !M.has(x) ? '<div>—</div>' : `<div><span class="hero__rank"><b>${M.p1(x)}</b><span>${M.p2(x)}</span></span></div>`).join('');
   const labels = pe.map(x => `<div title="${esc(x.e.name)}"><strong>${esc(ABBR[x.e.code])}</strong>${x.e.year}</div>`).join('');
+  const CAP = {share:'Cada barra es un evento: el % de las medallas entregadas que ganó Colombia (sus medallas ÷ las de todos los países). Debajo va su puesto en el medallero.',
+    rank:'Cada barra es un evento: el puesto de Colombia en el medallero, ordenado por oros, luego platas y bronces. Una barra más alta es un mejor puesto.',
+    medals:'Cada barra es un evento: las medallas de Colombia (oro + plata + bronce). Son cifras absolutas y dependen del tamaño del evento: léelas junto al % de medallas.',
+    ath:'Cada barra es un evento: los deportistas de Colombia que participaron. Debajo va el % de ellos que ganó medalla (medallistas ÷ deportistas).'}[m];
+  setCap('cap-evCharts', `${CAP} La flecha compara con el evento anterior de la selección.${pe.some(x => !M.has(x)) ? ' «Sin medallero completo»: la fuente no trae a los demás países, así que no hay % ni puesto.' : ''}`);
   $('evCharts').innerHTML = `<div class="hero-wrap"><div class="hero"><div class="hero__cols" ${grid}>${cols}</div><div class="hero__x" ${grid}>${labels}</div><div class="hero__ranks" ${grid}>${ranks}</div></div></div>`;
 
   const seg = (k, v) => v ? `<span style="flex:${v};background:var(--medal-${k})">${nf(v)}</span>` : '';
@@ -7701,6 +7917,7 @@ function renderEvents(A){
     pe.map(x => `<tr><th scope="row">${esc(x.e.label)}</th><td><div class="evdet__stk" style="width:${(x.total / maxTot * 100).toFixed(0)}%" role="img" aria-label="${nf(x.g)} oros, ${nf(x.s)} platas, ${nf(x.b)} bronces">${seg('gold', x.g)}${seg('silver', x.s)}${seg('bronze', x.b)}</div></td>` +
       `<td class="num"><b>${nf(x.total)}</b></td><td class="num">${nf(x.athletes)}</td><td class="num">${pct(x.medalists, x.athletes)} %</td></tr>`).join('') + '</tbody></table></div>';
 
+  setCap('cap-evDetail', 'Una fila por evento. La barra apilada muestra los oros, platas y bronces de Colombia (su largo es proporcional al evento con más medallas). «Con medalla» = deportistas con al menos una medalla ÷ deportistas del evento.');
   // Ediciones comparables: mismo evento en distintos años (familia derivada del nombre)
   const fam = new Map(); pe.forEach(x => { if(!fam.has(x.e.family)) fam.set(x.e.family, []); fam.get(x.e.family).push(x); });
   const pairs = [...fam.values()].filter(v => v.length > 1);
@@ -7715,8 +7932,8 @@ function renderEvents(A){
 }
 
 /* ═══ 3 · Deportes ═══ */
-function sportStats(A){
-  const rows = SPORTS.map(s => {
+function sportStats(A, f){
+  const rows = SPORTS.filter(s => !f || sportOk(s.code, f)).map(s => {
     const cells = A.perEvent.map(x => {
       const e = x.e, contested = e.program.includes(s.code) || e.teams.some(([c]) => c === s.code);
       const ath = A.P.filter(p => p.event === e.code && p.sport === s.code), units = A.U.filter(u => u.event === e.code && u.sport === s.code);
@@ -7738,19 +7955,21 @@ function renderSports(A){
   const mk = MT[state.medal] ? state.medal : 'T', mt = MT[mk];
   const evOf = c => A.perEvent.find(x => x.e.code === c.e.code), evTot = c => { const x = evOf(c); return mk === 'T' ? x.total : x[mt.k]; };
   const val = c => c.state === 'won' || c.state === 'zero' ? (c[mt.k] || 0) : null;
-  const rows = sportStats(A).map(r => { const pl = r.cells.filter(c => val(c) !== null); r.wonT = pl.filter(c => val(c) > 0).length; r.medT = sum(pl, val); return r; })
+  const rows = sportStats(A, state.f).map(r => { const pl = r.cells.filter(c => val(c) !== null); r.wonT = pl.filter(c => val(c) > 0).length; r.medT = sum(pl, val); return r; })
     .sort((a, b) => (b.played ? b.wonT / b.played : -1) - (a.played ? a.wonT / a.played : -1) || b.medT - a.medT);
   document.querySelectorAll('[data-medal]').forEach(b => b.setAttribute('aria-pressed', b.dataset.medal === mk));
   if($('heatRamp')) $('heatRamp').style.background = `linear-gradient(90deg,color-mix(in srgb,${mt.col} 10%,#fff),${mt.col})`;
   if($('heatZero')) $('heatZero').textContent = '0 ' + mt.lbl;
   document.querySelectorAll('[data-sort]').forEach(b => b.setAttribute('aria-pressed', b.dataset.sort === state.sort));
-  if(!A.sel.length){ $('heat').innerHTML = '<tr><td class="empty-block">Elige al menos un evento.</td></tr>'; SC = null; $('scCtl').hidden = true; $('scatterPlot').innerHTML = '<div class="empty-block">Elige al menos un evento.</div>'; $('scTable').innerHTML = ''; return; }
+  if(!A.sel.length){ setCap('cap-heat', ''); setCap('cap-scatter', ''); $('heat').innerHTML = '<tr><td class="empty-block">Elige al menos un evento.</td></tr>'; SC = null; $('scCtl').hidden = true; $('scatterPlot').innerHTML = '<div class="empty-block">Elige al menos un evento.</div>'; $('scTable').innerHTML = ''; return; }
+  const fx = filtTxt(state.f), fnote = fx ? `<span class="co-cap__f">Filtros activos: ${fx}. El peso se mide contra todas las medallas de Colombia en el evento.</span>` : '';
+  setCap('cap-heat', `Cada celda es un deporte en un evento y muestra sus <b>${mt.lbl}</b>. Más oscuro = más peso del deporte en las ${mt.lbl} de Colombia en ese evento (del deporte ÷ del evento). «Constancia» cuenta en cuántos de los eventos en que Colombia compitió hubo al menos una.${fnote}`);
   const shareT = c => { const v = val(c), tt = evTot(c); return v && tt ? v / tt : 0; };
   const maxShare = Math.max(.01, ...rows.flatMap(r => r.cells.filter(c => val(c) > 0).map(shareT)));
-  $('heat').innerHTML = `<thead><tr><th>Deporte</th>${A.perEvent.map(x => `<th><strong>${esc(x.e.short)}</strong>${x.e.year}</th>`).join('')}<th style="text-align:left;padding-left:10px">Constancia</th></tr></thead><tbody>` +
-    rows.map(r => `<tr><td class="sport">${esc(r.s.name)}</td>${r.cells.map(c => {
+  if(!rows.length) $('heat').innerHTML = '<tr><td class="empty-block">Ningún deporte coincide con los filtros elegidos.</td></tr>'; else $('heat').innerHTML = `<thead><tr><th>Deporte</th>${A.perEvent.map(x => `<th><strong>${esc(x.e.short)}</strong>${x.e.year}</th>`).join('')}<th style="text-align:left;padding-left:10px">Constancia</th></tr></thead><tbody>` +
+    rows.map(r => `<tr><td class="sport">${esc(r.s.name)}${etq(r.s.name)}</td>${r.cells.map(c => {
       if(c.state === 'na') return `<td class="na" ${tip(`<span class="tip-title">${esc(r.s.name)} · ${esc(c.e.label)}</span>No se disputó en este evento.`)}>–<span class="co-sr">No se disputó</span></td>`;
-      if(c.state === 'abs') return `<td class="abs" ${tip(`<span class="tip-title">${esc(r.s.name)} · ${esc(c.e.label)}</span>Se disputó, pero Colombia no inscribió deportistas.`)}>–<span class="co-sr">Sin deportistas</span></td>`;
+      if(c.state === 'abs') return `<td class="abs" ${tip(`<span class="tip-title">${esc(r.s.name)} · ${esc(c.e.label)}</span>Se disputó, pero Colombia no inscribió ${GEN_TXT[state.f.gen] || 'deportistas'}.`)}>–<span class="co-sr">Sin deportistas</span></td>`;
       const v = val(c), tt = evTot(c);
       const mrow = (k, label, n) => `<span class="tip-row${k === mk ? ' is-on' : ''}${k === 'T' ? ' is-tot' : ''}"><span>${k === 'T' ? '' : `<i class="co-mdot co-mdot--${k}"></i>`}${label}</span><b>${nf(n)}</b></span>`;
       const t = `<span class="tip-title">${esc(r.s.name)} · ${esc(c.e.label)}</span>` +
@@ -7765,7 +7984,11 @@ function renderSports(A){
 
   // Dispersión: x = participaciones (suma por evento), y = % de esas participaciones con medalla
   // Los conjuntos se dibujan huecos y no entran en la mediana: si ganan, todo el equipo cuenta como medallista.
-  const pts = rows.filter(r => r.athletes > 0).map(r => ({name:r.s.name, team:!!r.s.team, x:r.athletes, y:r.medalists / r.athletes * 100, medals:r.medals, medalists:r.medalists}));
+  const conPrio = r => !state.prioOnly || !!(window.COC_PRIO && COC_PRIO.deporteConPriorizados(r.s.name));
+  const pts = rows.filter(r => r.athletes > 0 && conPrio(r)).map(r => ({name:r.s.name, team:!!r.s.team, x:r.athletes, y:r.medalists / r.athletes * 100, medals:r.medals, medalists:r.medalists}));
+  if(!pts.length){ SC = null; setCap('cap-scatter', ''); $('scCtl').hidden = true; $('scatterPlot').innerHTML = `<div class="empty-block">${state.prioOnly ? 'Ningún deporte con priorizados compitió en la selección. Quita «Solo deportes con priorizados» para ver todos.' : fx ? 'Ningún deporte coincide con los filtros elegidos.' : 'Sin deportistas en la selección.'}</div>`; $('scTable').innerHTML = ''; return; }
+  setCap('cap-scatter', `Cada punto es un deporte, sumando los eventos elegidos: a la derecha, más deportistas enviados (participaciones); arriba, mayor % de ellos con medalla (deportistas con medalla ÷ enviados).${fx || state.prioOnly ? `<span class="co-cap__f">Filtros activos: ${[fx, state.prioOnly ? 'solo deportes con priorizados' : ''].filter(Boolean).join(' · ')}.</span>` : ''}`);
+  // Con el filtro, la mediana se calcula sobre los deportes visibles: así las líneas siguen partiendo en dos lo que se ve.
   const ind = pts.filter(p => !p.team);
   // Las líneas parten los deportes individuales en dos mitades: mediana, no promedio (un deporte con muchos deportistas no la arrastra).
   const mx = median(ind.map(p => p.x)), my = median(ind.map(p => p.y));
@@ -7777,7 +8000,7 @@ function renderSports(A){
   // Tabla de datos: describe cada deporte, sin clasificarlo ni recomendar nada.
   const rowsT = pts.slice().sort((a, b) => b.y - a.y || b.x - a.x || a.name.localeCompare(b.name, 'es'));
   $('scTable').innerHTML = `<table class="nw-table"><caption class="co-sr">Deportistas enviados y porcentaje con medalla por deporte</caption><thead><tr><th scope="col">Deporte</th><th scope="col" class="r">Deportistas (participaciones)</th><th scope="col" class="r">Con medalla</th><th scope="col" class="r">% con medalla</th><th scope="col" class="r">Medallas</th></tr></thead><tbody>` +
-    rowsT.map(p => `<tr><th scope="row">${esc(p.name)}${p.team ? '<span class="sc-tbl__team">conjunto</span>' : ''}</th><td class="r">${nf(p.x)}</td><td class="r">${nf(p.medalists)}</td><td class="r">${nf(p.y, 0)} %</td><td class="r">${nf(p.medals)}</td></tr>`).join('') + '</tbody></table>';
+    rowsT.map(p => `<tr><th scope="row">${esc(p.name)}${etq(p.name)}${p.team ? '<span class="sc-tbl__team">conjunto</span>' : ''}</th><td class="r">${nf(p.x)}</td><td class="r">${nf(p.medalists)}</td><td class="r">${nf(p.y, 0)} %</td><td class="r">${nf(p.medals)}</td></tr>`).join('') + '</tbody></table>';
 }
 
 
@@ -7891,15 +8114,18 @@ function renderGender(A){
   const el = $('gender');
   // Tipo por familia del evento; sin campo propio en EVENTS
   const kind = e => /Junior/.test(e.family) ? 'Junior' : /Juventud/.test(e.family) ? 'Juvenil' : 'Mayores';
-  const rows = A.perEvent.filter(x => (x.medF + x.medM) > 0 && x.athletes).map(x => {
+  // Se recalcula con los P y U ya filtrados por deporte (el género no se filtra: la gráfica compara mujeres y hombres)
+  const gEv = A.sel.map(e => { const ep = A.P.filter(p => p.event === e.code), eu = A.U.filter(u => u.event === e.code), ath = new Set(ep.map(p => p.person)).size;
+    return {e, athletes:ath, fAth:new Set(ep.filter(p => p.sex === 'F').map(p => p.person)).size, medF:eu.filter(u => u.sexCode === 'F').length, medM:eu.filter(u => u.sexCode === 'M').length}; });
+  const rows = gEv.filter(x => (x.medF + x.medM) > 0 && x.athletes).map(x => {
     const a = Math.round(x.fAth / x.athletes * 100), b = Math.round(x.medF / (x.medF + x.medM) * 100);
     return {x, a, b, d:b - a};
   });
-  if(!rows.length){ el.innerHTML = '<div class="empty-block">Elige al menos un evento.</div>'; return; }
+  if(!rows.length){ el.innerHTML = `<div class="empty-block">${A.sel.length ? 'Ningún evento tiene medallas de pruebas femeninas o masculinas con este filtro.' : 'Elige al menos un evento.'}</div>`; return; }
   const sg = d => (d > 0 ? '+' : d < 0 ? '−' : '') + Math.abs(d), pt = d => Math.abs(d) === 1 ? 'punto' : 'puntos';
   const last = rows[rows.length - 1], ld = last.d;
   const exDiff = ld === 0 ? 'ganaron <strong>lo mismo</strong> que pesan en el equipo' : `ganaron <strong class="wb__df--${ld > 0 ? 'p' : 'n'}">${Math.abs(ld)} ${pt(ld)} ${ld > 0 ? 'más' : 'menos'}</strong> de lo que pesan en el equipo`;
-  // La regla de lectura y el ejemplo viven en el (i), no a la vista (DC-143/145)
+  // Ejemplo y regla de lectura siguen en el (i); lo visible bajo la gráfica es el texto del punto 42 (COC 4-dic)
   const exTxt = `Ejemplo, ${last.x.e.label}: de cada 100 deportistas, ${last.a} eran mujeres. De cada 100 medallas, ${last.b} las ganaron mujeres. Es decir, ${ld === 0 ? 'ganaron lo mismo' : 'ganaron ' + Math.abs(ld) + ' ' + pt(ld) + (ld > 0 ? ' más' : ' menos')} de lo que pesan en el equipo.`;
   INFO.gender = 'Si son la mitad del equipo, lo esperable es que ganen la mitad de las medallas. Compara las dos barras de cada competencia: si la de medallas es más larga, ganaron más de lo esperado. ' + exTxt + ' ' + INFO.genderBase;
   const gi = document.querySelector('.co-info[data-info="gender"] .co-info__p'); if(gi) gi.textContent = INFO.gender;
@@ -7913,13 +8139,13 @@ function renderGender(A){
         <div class="wb__bars" role="img" aria-label="${esc(x.e.label)}: mujeres ${a} % del equipo y ${b} % de las medallas. ${d === 0 ? '0 puntos' : sg(d) + ' ' + pt(d)}: ${msg.toLowerCase()}." ${tip(t)}>${bar('e', 'Equipo', a)}${bar('m', 'Medallas', b)}</div>
         <div class="wb__d"><span class="wb__p${k ? ' wb__p--' + k : ''}">${sg(d)} ${pt(d)}</span><span>${msg}</span></div></div>`;
     }).join('')}</div>
-    <p class="wb__fn">Medallas de pruebas femeninas sobre el total de medallas, sin contar pruebas mixtas.</p>`;
+    <p class="co-cap wb__fn">Cada fila es un evento: «Equipo» es el % de mujeres en la delegación y «Medallas», el % de las medallas de pruebas femeninas sobre el total, sin contar pruebas mixtas. La diferencia se mide en puntos.${state.f.olim !== 'todos' ? `<span class="co-cap__f">Filtro activo: ${OLIM_TXT[state.f.olim]}.</span>` : ''}${state.f.gen !== 'todos' ? '<span class="co-cap__f">El filtro de género no cambia esta gráfica: compara mujeres y hombres.</span>' : ''}</p>`;
 }
 
 /* ═══ 5 · Deportistas ═══ */
 const ATH = {list:[], sel:[], q:'', page:1}, ATH_PS = 10;
 function renderAthletes(A){
-  if(!A.sel.length){ $('athKpis').innerHTML = ''; $('athBody').innerHTML = '<div class="empty-block">Elige al menos un evento.</div>'; return; }
+  if(!A.sel.length){ $('athKpis').innerHTML = ''; setCap('cap-ath', ''); $('athBody').innerHTML = '<div class="empty-block">Elige al menos un evento.</div>'; return; }
   const byPerson = new Map();
   A.U.forEach(u => u.members.forEach(id => {
     if(!byPerson.has(id)) byPerson.set(id, {p:PERSON.get(id), events:new Set(), g:0, s:0, b:0, indiv:0});
@@ -7943,55 +8169,168 @@ function renderAthletes(A){
     </div>`;
   // El buscador se pinta una sola vez por selección; al escribir solo se repinta el cuerpo (conserva el foco)
   $('athBody').innerHTML = `<div class="ath-tools"><label class="ath-q"><span>Buscar</span><input type="search" id="athSearch" placeholder="Deportista o deporte" autocomplete="off" value="${esc(ATH.q)}"></label></div>
-    <div class="naowee-table-wrap"><table class="nw-table ath-table"><caption class="co-sr">Medallistas recurrentes</caption><thead><tr><th>Deportista</th><th>Deporte</th><th>Eventos con medalla</th><th class="num">Oro</th><th class="num">Plata</th><th class="num">Bronce</th><th class="num">Total</th></tr></thead><tbody id="athRows"></tbody></table></div>
+    <div class="ath-dt" id="athTable"></div>
     <div class="nw-pager ath-pg" id="athPager"></div>`;
   paintAth();
+  const fx = [filtTxt(state.f), state.fc ? fcName() : ''].filter(Boolean).join(' · ');
+  const lk = ' Cada nombre lleva a sus resultados en la plataforma cuando el evento existe allá.';
+  setCap('cap-ath', `Personas con medalla en <b>2 o más</b> de los eventos elegidos, ordenadas por oros, luego platas y bronces. En un conjunto, la medalla cuenta para cada integrante.${lk}${VE_CLASIF ? '<span class="co-cap__f plc__nota">Clasificación de muestra: se asigna por deporte y no pasa a producción.</span>' : ''}${fx ? `<span class="co-cap__f">Filtros activos: ${fx}. Los indicadores de arriba y esta lista usan el mismo filtro.</span>` : ''}`);
+}
+// Nombre enlazado al último evento elegido que exista en la plataforma; si ninguno existe allá, queda como texto.
+function athLink(r){
+  const e = ATH.sel.slice().reverse().find(x => r.events.has(x.code) && PLAT_EV[x.code]);
+  if(!e) return `<span ${tip(`<span class="tip-title">${esc(r.p.name)}</span>Sin enlace: sus eventos no existen en la plataforma de la demo.`)}>${esc(r.p.name)}</span>`;
+  const h = resHash(e.code, r.p.name);
+  return `<nwt-text-link class="ath-lnk" nwt-size="medium" href="${esc('../index.html' + platQS() + h)}" data-res="${esc(h)}"${embedded ? ' target="_parent"' : ''} title="Ver sus resultados en ${esc(e.short)} ${e.year}">${esc(r.p.name)}</nwt-text-link>`;
 }
 function paintAth(){
   const q = norm(ATH.q.trim()), f = ATH.list.filter(r => !q || norm(`${r.p.name} ${SPORT[r.p.sport].name}`).includes(q));
   const pages = Math.max(1, Math.ceil(f.length / ATH_PS)), page = ATH.page = Math.min(Math.max(1, ATH.page), pages), vis = f.slice((page - 1) * ATH_PS, page * ATH_PS);
-  const med = (k, n) => `<td class="num" data-label="${k}"><span class="med-cell"><i class="medal-dot medal-dot--${k[0].toLowerCase() === 'o' ? 'g' : k[0].toLowerCase() === 'p' ? 's' : 'b'}"></i>${nf(n)}</span></td>`;
-  $('athRows').innerHTML = vis.map(r => `<tr><td data-label="Deportista"><div class="naowee-table__cell-primary">${esc(r.p.name)}</div><div class="naowee-table__cell-sub">${r.p.sex === 'F' ? 'Mujer' : 'Hombre'}</div></td><td data-label="Deporte">${esc(SPORT[r.p.sport].name)}</td>
-      <td data-label="Eventos con medalla"><div class="ev-chips">${ATH.sel.filter(e => r.events.has(e.code)).map(e => `<span class="ev-chip" title="${esc(e.name)}">${esc(e.abbr)}</span>`).join('')}</div></td>
-      ${med('Oro', r.g)}${med('Plata', r.s)}${med('Bronce', r.b)}<td class="num" data-label="Total"><strong>${nf(r.g + r.s + r.b)}</strong></td></tr>`).join('') ||
-    `<tr><td colspan="7"><div class="empty-inline">${ATH.list.length ? 'Ningún deportista coincide con la búsqueda.' : 'Ningún deportista ganó medalla en dos de los eventos elegidos.'}</div></td></tr>`;
+  const med = (k, n) => `<span class="med-cell"><i class="medal-dot medal-dot--${k[0].toLowerCase() === 'o' ? 'g' : k[0].toLowerCase() === 'p' ? 's' : 'b'}"></i>${nf(n)}</span>`;
+  const col = (title, size, align) => ({ title, size, align });
+  $('athTable').innerHTML = NwDatatable.html({
+    className: 'ath__dt', label: 'Medallistas recurrentes',
+    columns: [col('Deportista', '2.2fr'), col('Deporte', '1.4fr'), col('Eventos con medalla', '2fr'), col('Oro', '.8fr', 'end'), col('Plata', '.8fr', 'end'), col('Bronce', '.8fr', 'end'), col('Total', '.8fr', 'end')],
+    rows: vis.map(r => ({ cells: [
+      `<div class="naowee-table__cell-primary">${athLink(r)}${VE_CLASIF ? PlatClasif.etiqueta(clasDe(r.p.id), 'small') : ''}</div><div class="naowee-table__cell-sub">${r.p.sex === 'F' ? 'Mujer' : 'Hombre'}</div>`,
+      esc(SPORT[r.p.sport].name),
+      `<div class="ev-chips">${ATH.sel.filter(e => r.events.has(e.code)).map(e => `<span class="ev-chip" title="${esc(e.name)}">${esc(e.abbr)}</span>`).join('')}</div>`,
+      med('Oro', r.g), med('Plata', r.s), med('Bronce', r.b), `<strong>${nf(r.g + r.s + r.b)}</strong>`] })),
+    empty: `<div class="empty-inline">${ATH.list.length ? 'Ningún deportista coincide con la búsqueda.' : 'Ningún deportista ganó medalla en dos de los eventos elegidos.'}</div>`
+  });
+  NwDatatable.mount($('athTable'));
   $('athPager').innerHTML = pages > 1 ? `<button type="button" data-ath-page="-1" aria-label="Página anterior"${page <= 1 ? ' disabled' : ''}><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M12 5l-5 5 5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><span aria-live="polite">Página <b>${page}</b> de ${pages}</span><button type="button" data-ath-page="1" aria-label="Página siguiente"${page >= pages ? ' disabled' : ''}><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M8 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>` : '';
 }
 
-/* ═══ 6 · Potencial ═══ */
+/* ═══ Deportes · Comparar (evento contra evento, deporte contra deporte, Colombia contra países) ═══ */
+const CMP = {sports:[], touched:false};
+const VIEWS = [{id:'heat', label:'Mapa de calor', value:'heat'}, {id:'cmp', label:'Comparar', value:'cmp'}];
+const CMODES = [{id:'ev', label:'Evento contra evento', value:'ev'}, {id:'sp', label:'Deporte contra deporte', value:'sp'}, {id:'co', label:'Colombia contra otros países', value:'co'}];
+const dlt = (a, b) => { const d = b - a; return d === 0 ? '<span class="delta-eq">Igual</span>' : `<span class="${d > 0 ? 'delta-up' : 'delta-down'}"><span aria-hidden="true">${d > 0 ? '▲' : '▼'}</span> ${nf(Math.abs(d))}<span class="co-sr"> ${d > 0 ? 'más' : 'menos'}</span></span>`; };
+const mdot = k => `<i class="co-mdot co-mdot--${k}" aria-hidden="true"></i>`;
+// Tabla de Comparar sobre nwt-datatable. El título del SDK es texto plano: «|» parte la línea (subtítulo) y «{G}» pone el punto de medalla.
+function cmpDt(label, cols, rows){
+  const dots = t => t.replace(/\{([GSB])\}/g, (m, k) => mdot(k));
+  let h = NwDatatable.html({ className: 'cmp__dt', label, columns: cols, rows });
+  h = h.replace(/(<nwt-datatable-title[^>]*>)([^<]*)(<\/nwt-datatable-title>)/g, (m, a, t, z) => a + dots(t).replace(/\|(.*)$/, '<small>$1</small>') + z)
+    .replace(/(<span class="nw-dt__lbl">)([^<]*)(<\/span>)/g, (m, a, t, z) => a + t.replace(/\{[GSB]\}/g, '').replace('|', ' ') + z);
+  return `<div class="cmp__tw" style="--cmp-n:${cols.length}">${h}</div>`;
+}
+function syncView(){
+  $('heatSec').hidden = state.view !== 'heat'; $('cmpSec').hidden = state.view !== 'cmp';
+  when('nwt-tag-group', () => { $('viewSw').items = VIEWS; $('viewSw').value = state.view; $('cmpMode').items = CMODES; $('cmpMode').value = state.cmp; });
+}
+function renderCmp(A){
+  const body = $('cmpBody'), spBox = $('cmpSports'); if(!body) return;
+  syncView(); spBox.hidden = state.cmp !== 'sp';
+  if(!A.sel.length){ body.innerHTML = '<div class="empty-block">Elige al menos un evento.</div>'; setCap('cap-cmp', ''); return; }
+  const fx = filtTxt(state.f), fnote = fx ? `<span class="co-cap__f">Filtros activos: ${fx}.</span>` : '';
+  const sel = A.sel, first = sel[0], last = sel[sel.length - 1], many = sel.length > 1;
+  const vCol = many ? [{ title: `Variación|${first.abbr} → ${last.abbr}`, size: '1.2fr' }] : [];
+  const evCol = e => ({ title: `${e.short}|${e.year}`, size: '1fr', align: 'end' });
+  const numCol = t => ({ title: t, size: '.8fr', align: 'end' });
+  if(state.cmp === 'ev'){
+    const m = sel.map(e => { const u = A.U.filter(x => x.event === e.code), c = k => u.filter(x => x.medal === k).length; return {g:c('G'), s:c('S'), b:c('B'), t:u.length, d:new Set(u.map(x => x.sport)).size}; });
+    const row = (lbl, k, className) => ({ className, cells: [`<span class="cmp__rh">${lbl}</span>`, ...m.map(x => nf(x[k])), ...(many ? [dlt(m[0][k], m[m.length - 1][k])] : [])] });
+    body.innerHTML = cmpDt('Medallas de Colombia por evento', [{ title: 'Medallas de Colombia', size: '2fr' }, ...sel.map(evCol), ...vCol],
+      [row(mdot('G') + ' Oro', 'g'), row(mdot('S') + ' Plata', 's'), row(mdot('B') + ' Bronce', 'b'), row('Total', 't', 'is-tot'), row('Deportes con medalla', 'd')]);
+    NwDatatable.mount(body);
+    setCap('cap-cmp', `Una columna por evento elegido arriba, de más antiguo a más reciente. «Variación» compara el último con el primero: ▲ más medallas, ▼ menos, en cantidad absoluta (los eventos son de distinto tamaño: léela junto al % de medallas de Evolución).${many ? '' : ' Elige 2 o más eventos para ver la variación.'}${fnote}`);
+  } else if(state.cmp === 'sp'){
+    const rows = sportStats(A, state.f).map(r => ({...r, tot:sum(r.cells, c => c.medals || 0)})).sort((a, b) => b.tot - a.tot || a.s.name.localeCompare(b.s.name, 'es'));
+    const codes = new Set(rows.map(r => r.s.code));
+    CMP.sports = CMP.sports.filter(c => codes.has(c));
+    if(!CMP.touched && CMP.sports.length < 2) CMP.sports = rows.slice(0, 2).map(r => r.s.code);
+    spBox.innerHTML = rows.map(r => `<nwt-checkbox data-sp="${r.s.code}" nwt-size="medium">${esc(r.s.name)}</nwt-checkbox>`).join('');
+    when('nwt-checkbox', () => spBox.querySelectorAll('nwt-checkbox').forEach(c => { const on = CMP.sports.includes(c.dataset.sp); c.checked = on; c.disabled = !on && CMP.sports.length >= 3; }));
+    const pick = rows.filter(r => CMP.sports.includes(r.s.code));
+    if(pick.length < 2){ body.innerHTML = `<div class="empty-block">${rows.length ? 'Elige 2 o 3 deportes para compararlos.' : 'Ningún deporte coincide con los filtros elegidos.'}</div>`; setCap('cap-cmp', fnote); return; }
+    const evCell = c => c.state === 'won' || c.state === 'zero' ? nf(c.medals || 0) : '–';
+    const tot = (r, k) => sum(r.cells, c => c[k] || 0), played = c => c.state === 'won' || c.state === 'zero';
+    body.innerHTML = cmpDt('Medallas por deporte y evento', [{ title: 'Deporte', size: '2fr' }, numCol('{G}Oro'), numCol('{S}Plata'), numCol('{B}Bronce'), numCol('Total'), ...sel.map(evCol), ...vCol],
+      pick.map(r => { const a = r.cells[0], z = r.cells[r.cells.length - 1];
+        return { cells: [`<span class="cmp__rh">${esc(r.s.name)}</span>${etq(r.s.name)}`, nf(tot(r, 'g')), nf(tot(r, 's')), nf(tot(r, 'b')), `<b>${nf(r.tot)}</b>`, ...r.cells.map(evCell), ...(many ? [played(a) && played(z) ? dlt(a.medals || 0, z.medals || 0) : '—'] : [])] }; }));
+    NwDatatable.mount(body);
+    setCap('cap-cmp', `Oros, platas y bronces de cada deporte sumando los eventos elegidos; las columnas por evento muestran el total de medallas en cada uno. «–»: el deporte no se disputó o Colombia no inscribió deportistas. Se pueden comparar hasta 3 deportes.${many ? ' «Variación»: último evento contra el primero.' : ''}${fnote}`);
+  } else {
+    // El modelo de muestra solo guarda las medallas de Colombia y el total entregado por evento: sin medallero por país, no se inventa.
+    const pe = LAST_A.perEvent.filter(x => x.share !== null);
+    const r = (lbl, f) => ({ cells: [`<span class="cmp__rh">${lbl}</span>`, ...pe.map(f)] });
+    body.innerHTML = `<div class="cmp__empty"><nwt-empty-state heading="Aún no hay medallero por país" description="Los datos de muestra solo traen las medallas de Colombia y el total entregado en cada evento, no las de los demás países. Para comparar con países cercanos hace falta cargar el medallero completo de cada evento."></nwt-empty-state></div>` +
+      (pe.length ? cmpDt('Colombia en el medallero de cada evento', [{ title: 'Lo que sí hay de Colombia', size: '2fr' }, ...pe.map(x => evCol(x.e))],
+        [r('% de las medallas entregadas', x => pct(x.total, x.e.awarded, 1) + ' %'), r('Puesto en el medallero', x => `${ord(x.rank)} de ${x.e.countries}`), r('Medallas de Colombia', x => nf(x.total)), r('Medallas entregadas (todos los países)', x => nf(x.e.awarded))]) : '');
+    NwDatatable.mount(body);
+    setCap('cap-cmp', 'Solo eventos con medallero completo. Esta tabla no cambia con los filtros: mide a Colombia completa contra el total del evento.');
+  }
+}
+$('viewSw').addEventListener('nwtChange', e => { if(!e.detail || e.detail === state.view) return; state.view = e.detail; syncView(); });
+$('cmpMode').addEventListener('nwtChange', e => { if(!e.detail || e.detail === state.cmp) return; state.cmp = e.detail; if(LAST_A) renderCmp(filtAll()); });
+$('cmpSports').addEventListener('nwtChange', e => {
+  const o = e.target.closest('[data-sp]'); if(!o) return;
+  const c = o.dataset.sp, i = CMP.sports.indexOf(c); CMP.touched = true;
+  if(e.detail){ if(i < 0 && CMP.sports.length < 3) CMP.sports.push(c); } else if(i >= 0) CMP.sports.splice(i, 1);
+  renderCmp(filtAll());
+  const again = $('cmpSports').querySelector(`[data-sp="${c}"]`); if(again) again.focus();
+});
+
+/* ═══ Deportistas · Edad promedio por deporte (edades de muestra) ═══ */
+function renderAge(A){
+  const el = $('ageBody');
+  if(!A.sel.length){ el.innerHTML = '<div class="empty-block">Elige al menos un evento.</div>'; setCap('cap-age', ''); return; }
+  const st = ageStats(A);
+  if(!st.rows.length){ el.innerHTML = `<div class="empty-block">${filtersOn(state.f) || state.fc ? 'Ningún deportista coincide con los filtros elegidos.' : 'Sin deportistas en la selección.'}</div>`; setCap('cap-age', ''); return; }
+  const rows = st.rows.slice().sort((a, b) => a.avg - b.avg || a.name.localeCompare(b.name, 'es'));
+  const top = Math.max(5, Math.ceil(Math.max(...rows.map(r => r.avg), st.avg) / 5) * 5), pc = v => (v / top * 100).toFixed(1);
+  const young = rows.filter(r => r.avg < st.avg).length;
+  el.innerHTML = `<div class="age"><div class="age__top"><div class="legend-row"><span><i style="background:var(--c-main)"></i>Bajo el promedio: reserva joven</span><span><i style="background:#7f83ab"></i>En el promedio o por encima</span><span><i style="border-left:2px dashed var(--naotech-color-gray-900);border-radius:0;width:0;margin-right:var(--naotech-sizing-8)"></i>Promedio general</span></div>` +
+    `<nwt-badge class="age__muestra" nwt-theme="neutral" nwt-variant="quiet" nwt-size="small">Edades de muestra</nwt-badge></div>` +
+    `<div class="age__plot"><ul class="age__rows" aria-label="Edad promedio por deporte, del más joven al más veterano">` +
+    rows.map(r => { const y = r.avg < st.avg, d = r.avg - st.avg;
+      const t = `<span class="tip-title">${esc(r.name)}</span>` + tipRows([['Edad promedio', nf(r.avg, 1) + ' años'], ['Deportistas', nf(r.n)], ['Frente al promedio general', (d > 0 ? '+' : d < 0 ? '−' : '') + nf(Math.abs(d), 1) + ' años']]) + (y ? '<span class="tip-note">Reserva joven: promedio por debajo del general.</span>' : '') + '<span class="tip-note">Edad de muestra: no pasa a producción.</span>';
+      return `<li class="age__r" ${tip(t)}><span class="age__n">${esc(r.name)}${etq(r.name)}</span><span class="age__t" aria-hidden="true"><span class="age__b${y ? ' is-young' : ''}" style="width:${pc(r.avg)}%"></span></span><span class="age__v">${nf(r.avg, 1)} años<small>${nf(r.n)} ${r.n === 1 ? 'deportista' : 'deportistas'}${y ? ' · reserva joven' : ''}</small></span></li>`; }).join('') +
+    `</ul><div class="age__ov" aria-hidden="true"><div class="age__avg" style="left:${pc(st.avg)}%"><span>Promedio ${nf(st.avg, 1)}</span></div></div></div></div>`;
+  const fx = [filtTxt(state.f), state.fc ? fcName() : ''].filter(Boolean).join(' · ');
+  setCap('cap-age', `Cada barra es un deporte: la edad promedio de sus deportistas en los eventos elegidos (suma de edades ÷ deportistas distintos), del más joven al más veterano. La línea punteada es el promedio general (${nf(st.avg, 1)} años, de ${nf(st.n)} deportistas). «Reserva joven»: deportes con promedio por debajo del general, o sea, con relevo más cerca (${young} de ${rows.length}). El modelo no trae fecha de nacimiento: las edades son de muestra y no pasan a producción.${fx ? `<span class="co-cap__f">Filtros activos: ${fx}.</span>` : ''}`);
+}
+
+/* ═══ 6 · Efectividad (podios ÷ finales; ids internos siguen como «potencial») ═══ */
 function renderPotential(A){
   const withPh = A.sel.filter(e => e.phases), codes = new Set(withPh.map(e => e.code));
   if(!withPh.length){ $('potential').innerHTML = '<article class="co-card"><div class="empty-block">Sin datos de finalistas para la selección. Elige un evento con medallero completo.</div></article>'; return; }
+  const ages = ageStats(A);
   const rows = SPORTS.filter(s => !s.team).map(s => {
-    const fin = finals.filter(f => codes.has(f.event) && f.sport === s.code), pod = units.filter(u => codes.has(u.event) && u.sport === s.code).length, esc_ = sum(fin, f => f.p4 + f.p58);
-    return {name:s.name, pod, esc:esc_, fin:pod + esc_};
+    const fin = A.FN.filter(f => codes.has(f.event) && f.sport === s.code), pod = A.U.filter(u => codes.has(u.event) && u.sport === s.code).length, esc_ = sum(fin, f => f.p4 + f.p58);
+    return {name:s.name, pod, esc:esc_, fin:pod + esc_, age:ages.byCode.get(s.code)};
   }).filter(r => r.fin > 0).map(r => ({...r, conv:r.pod / r.fin * 100}));
-  if(!rows.length){ $('potential').innerHTML = '<article class="co-card"><div class="empty-block">Sin finales disputadas en la selección.</div></article>'; return; }
+  if(!rows.length){ $('potential').innerHTML = `<article class="co-card"><div class="empty-block">${state.f.olim !== 'todos' ? 'Ningún deporte de ese tipo disputó finales en la selección.' : 'Sin finales disputadas en la selección.'}</div></article>`; return; }
   const T = {fin:sum(rows, r => r.fin), pod:sum(rows, r => r.pod), esc:sum(rows, r => r.esc)};
   const grupo = r => r.conv < 50 ? 'Convertir más' : r.conv < 80 ? 'Afinar' : 'Mantener';
-  // Orden por ratio de conversión (menor primero); a igual ratio, más finales escapadas
-  rows.sort((a, b) => a.conv - b.conv || b.esc - a.esc || a.name.localeCompare(b.name));
+  // De mayor a menor efectividad (podios ÷ finales); a igual ratio, más podios y luego nombre
+  rows.sort((a, b) => b.conv - a.conv || b.pod - a.pod || a.name.localeCompare(b.name, 'es'));
   const masEsc = rows.filter(r => r.esc > r.pod).length;
   const kpi = (l, v, f) => `<div class="pdm-k"><div class="pdm-k__h"><span>${l}</span><small class="pdm-k__b">${f}</small></div><strong>${v}</strong></div>`;
-  const body = rows.map(r => `<tr><th scope="row" class="pdm-d"><b>${esc(r.name)}</b><small>${grupo(r)}</small></th><td class="pdm-n pdm-hm">${nf(r.fin)}</td><td><div class="pdm-bar" role="img" aria-label="${esc(r.name)}: ${nf(r.pod)} podios y ${nf(r.esc)} finales sin podio, de ${nf(r.fin)}">${r.pod ? `<span class="pdm-pod" style="flex-grow:${r.pod}">${nf(r.pod)}</span>` : ''}${r.esc ? `<span class="pdm-esc" style="flex-grow:${r.esc}">${nf(r.esc)}</span>` : ''}</div></td><td class="pdm-n pdm-hm">${nf(r.esc)}</td><td class="pdm-n"><span class="pdm-bdg">${Math.round(r.conv)} %</span></td></tr>`).join('');
+  const body = rows.map(r => `<tr><th scope="row" class="pdm-d"><span class="pdm-l1"><b>${esc(r.name)}</b>${etq(r.name)}</span><small>${grupo(r)}</small></th><td class="pdm-n pdm-hm">${nf(r.fin)}</td><td><div class="pdm-bar" role="img" aria-label="${esc(r.name)}: ${nf(r.pod)} podios y ${nf(r.esc)} finales sin podio, de ${nf(r.fin)}">${r.pod ? `<span class="pdm-pod" style="flex-grow:${r.pod}">${nf(r.pod)}</span>` : ''}${r.esc ? `<span class="pdm-esc" style="flex-grow:${r.esc}">${nf(r.esc)}</span>` : ''}</div></td><td class="pdm-n pdm-hm">${nf(r.esc)}</td><td class="pdm-n"><span class="pdm-bdg">${Math.round(r.conv)} %</span></td><td class="pdm-n pdm-hm">${r.age ? nf(r.age.avg, 1) : '—'}</td></tr>`).join('');
   $('potential').innerHTML = `<div class="pdm"><div class="pdm-ks">${kpi('Finales disputadas', nf(T.fin), `en ${rows.length} ${rows.length === 1 ? 'deporte' : 'deportes'}`)}${kpi('Terminaron en podio', nf(T.pod), `${Math.round(T.pod / T.fin * 100)} % de conversión`)}${kpi('Se escaparon', nf(T.esc), 'finales en 4.º a 8.º')}${kpi('Más escapadas que podios', nf(masEsc), masEsc === 1 ? 'deporte por convertir' : 'deportes por convertir')}</div>` +
     `<article class="co-card"><div class="pdm-scr"><div class="legend-row pdm-leg"><span><i style="background:#d74009"></i>Podio (1.º a 3.º)</span><span><i style="background:#f2c230"></i>Se escapó (4.º a 8.º)</span></div>` +
-    `<table class="nw-table pdm-t"><caption class="co-sr">Finales por deporte, ordenadas por conversión</caption><thead><tr><th scope="col">Deporte</th><th scope="col" class="pdm-n pdm-hm">Finales</th><th scope="col">Resultados de finales</th><th scope="col" class="pdm-n pdm-hm">Se escaparon</th><th scope="col" class="pdm-n">Conversión</th></tr></thead><tbody>${body}</tbody></table>` +
-    `<p class="pdm-note">Conversión = podios ÷ finales disputadas. «Convertir más»: menos de 50 %; «Afinar»: de 50 a 80 %; «Mantener»: 80 % o más.</p></div></article></div>`;
+    `<table class="nw-table pdm-t"><caption class="co-sr">Finales por deporte, ordenadas de mayor a menor efectividad</caption><thead><tr><th scope="col">Deporte</th><th scope="col" class="pdm-n pdm-hm">Finales</th><th scope="col">Resultados de finales</th><th scope="col" class="pdm-n pdm-hm">Se escaparon</th><th scope="col" class="pdm-n">Conversión</th><th scope="col" class="pdm-n pdm-hm">Edad prom.<span class="pdm-muestra">muestra</span></th></tr></thead><tbody>${body}</tbody></table>` +
+    `<p class="pdm-note">Una fila por deporte, solo en eventos con fases: finales disputadas = podios (1.º a 3.º) + finales que terminaron 4.º a 8.º, y la barra las reparte entre ambas. Conversión = podios ÷ finales disputadas. «Convertir más»: menos de 50 %; «Afinar»: de 50 a 80 %; «Mantener»: 80 % o más. «Edad prom.»: edad promedio de los deportistas del deporte en los eventos elegidos; es de muestra (el modelo no trae fecha de nacimiento) y no pasa a producción.` +
+    `${state.f.olim !== 'todos' ? `<span class="co-cap__f">Filtro activo: ${OLIM_TXT[state.f.olim]}.</span>` : ''}${state.f.gen !== 'todos' ? '<span class="co-cap__f">El filtro de género no cambia esta sección: las finales de la muestra no registran el sexo.</span>' : ''}</p></div></article></div>`;
 }
 
 /* ═══ Resumen: lo esencial de las demás pestañas, con enlace a cada una ═══ */
 function renderSummary(A){
   const pe = A.perEvent.filter(x => x.share !== null);
-  if(!pe.length){ $('sumEvents').innerHTML = $('sumSports').innerHTML = '<div class="empty-block">Sin eventos con medallero completo en la selección.</div>'; return; }
+  if(!pe.length){ $('sumEvents').innerHTML = $('sumSports').innerHTML = '<div class="empty-block">Sin eventos con medallero completo en la selección.</div>'; setCap('cap-sumEvents', ''); setCap('cap-sumSports', ''); return; }
+  setCap('cap-sumEvents', 'Una barra por evento: el % de las medallas entregadas que ganó Colombia (sus medallas ÷ las de todos los países). Solo eventos con medallero completo.');
+  setCap('cap-sumSports', 'Los cinco deportes con medalla en más eventos de los que Colombia disputó. «Constante»: con medalla en más de la mitad de esos eventos (mínimo 2).');
   const max = Math.max(.01, ...pe.map(x => x.share)), grid = `style="grid-template-columns:repeat(${pe.length},minmax(0,1fr))"`;
   $('sumEvents').innerHTML = `<div class="co-spark" ${grid}>${pe.map((x, i) => `<div${i === pe.length - 1 ? ' class="is-last"' : ''}><span>${pct(x.total, x.e.awarded, 1)} %</span><i style="height:${(x.share / max * 100).toFixed(0)}px"></i></div>`).join('')}</div>` +
     `<div class="hero__x co-sparkx" ${grid}>${pe.map(x => `<div title="${esc(x.e.name)}"><strong>${esc(ABBR[x.e.code])}</strong>${x.e.year}</div>`).join('')}</div>`;
   const rows = sportStats(A).filter(r => r.played).sort((a, b) => b.won / b.played - a.won / a.played || b.medals - a.medals).slice(0, 5);
-  $('sumSports').innerHTML = `<ul class="co-top">${rows.map(r => `<li><strong>${esc(r.s.name)}</strong><span>${r.won} de ${r.played} eventos ${r.played >= 2 && r.won / r.played > .5 ? badge('positive', 'Constante') : r.played >= 2 && !r.won ? badge('negative', 'Sin medalla') : badge('neutral', 'Irregular')}</span></li>`).join('')}</ul>`;
+  $('sumSports').innerHTML = `<ul class="co-top">${rows.map(r => `<li><span class="sp-n"><strong>${esc(r.s.name)}</strong>${etq(r.s.name)}</span><span>${r.won} de ${r.played} eventos ${r.played >= 2 && r.won / r.played > .5 ? badge('positive', 'Constante') : r.played >= 2 && !r.won ? badge('negative', 'Sin medalla') : badge('neutral', 'Irregular')}</span></li>`).join('')}</ul>`;
 }
 
-/* Textos de los botones (i): el subtítulo de cada tarjeta vive aquí, no a la vista. */
+/* Textos de los botones (i): detalle de cada tarjeta; el resumen visible va bajo cada gráfica (punto 42, COC 4-dic). */
 const INFO = {
   kpis:'Resumen del periodo elegido. Cada indicador explica cómo se calcula en su propio (i).',
   sumEvents:'Medallas de Colombia ÷ medallas entregadas a todos los países en cada evento. Es la medida comparable entre eventos de distinto tamaño.',
@@ -7999,9 +8338,11 @@ const INFO = {
   evo:'Cambia la medida con el selector. % de medallas: Colombia ÷ medallas entregadas. Puesto: orden por oros, platas y bronces (más alto es mejor). Cupos usados no se muestra: aún no hay cupos registrados.',
   evDetail:'Las medallas absolutas dependen del tamaño del evento: léelas junto al % de medallas.',
   heat:'Total, Oro, Plata o Bronce cambian qué medallas se cuentan. Más oscuro = más peso del deporte en esas medallas de Colombia en el evento. «Constante»: con medalla en más de la mitad de los eventos en que Colombia compitió (mín. 2).',
-  scatter:'Cada punto es un deporte, sumando los eventos elegidos. Las líneas punteadas son la mediana de deportistas y de % con medalla de los deportes individuales: la mitad de los deportes queda a cada lado. Los de conjunto no entran en el cálculo.',
+  scatter:'Cada punto es un deporte, sumando los eventos elegidos. Las líneas punteadas son la mediana de deportistas y de % con medalla de los deportes individuales: la mitad de los deportes queda a cada lado. Los de conjunto no entran en el cálculo. Con «Solo deportes con priorizados» activo, la mediana se recalcula solo con los deportes que quedan en la gráfica (según la clasificación de priorización del COC).',
   podio:'Finales disputadas = podios (1.º a 3.º) + finalistas sin podio (4.º a 8.º). Conversión = podios ÷ finales disputadas. Grupos: menos de 50 %, de 50 % a menos de 80 %, 80 % o más.',
   gender:'',
+  age:'Edad promedio de los deportistas de cada deporte en los eventos elegidos (cada persona cuenta una vez). La línea punteada es el promedio general; los deportes por debajo son la «reserva joven». Edades de muestra: el modelo aún no trae fecha de nacimiento.',
+  cmp:'Compara las medallas de Colombia: entre eventos elegidos (primero contra último), entre 2 o 3 deportes, o contra otros países. Respeta los filtros de la barra. El medallero por país aún no existe en los datos de muestra.',
   genderBase:'Equipo: mujeres ÷ delegación. Medallas: medallas de pruebas femeninas ÷ total de medallas, sin pruebas mixtas. Diferencia: medallas % − equipo %, en puntos. La línea punteada marca el 50 %.',
   ath:'Medallistas del periodo, recurrentes (ganaron en 2 o más eventos) y concentración en los 10 principales.'
 };
@@ -8014,13 +8355,12 @@ function renderAll(){
   TIPS = []; hideTip(); renderInfos();
   const r = ROLES[state.role];
   $('userName').textContent = r.user; $('userRole').textContent = r.label; $('userInitials').textContent = r.user.split(' ').map(w => w[0]).join('');
-  renderPicker();
+  if(!state.applied) return;
   const A = aggregate(selection()); LAST_A = A;
   if(!A.sel.length){
-    const lo = Math.min(...state.years), hi = Math.max(...state.years);
-    $('kpis').innerHTML = rangeEvents().length ? '<div class="empty-block">Elige al menos un evento en el buscador.</div>' : `<div class="empty-block">Sin datos para ${lo === hi ? lo : lo + ' – ' + hi}.</div>`; $('insight').hidden = true;
+    $('kpis').innerHTML = rangeEvents().length ? '<div class="empty-block">Elige al menos un evento en el buscador.</div>' : `<div class="empty-block">Sin datos para ${rangeTxt(state.from, state.to)}.</div>`; $('insight').hidden = true;
   } else renderPanorama(A);
-  renderSummary(A); renderEvents(A); renderSports(A); renderGender(A); renderAthletes(A); renderPotential(A);
+  renderSummary(A); renderEvents(A); renderSports(filtAll()); renderCmp(filtAll()); renderGender(filtSport()); renderAthletes(filtAth()); renderAge(filtAth()); renderPotential(filtSport()); syncFilters();
   requestAnimationFrame(() => document.querySelectorAll('.naowee-segment').forEach(s => positionPill(s, false)));
 }
 
@@ -8039,68 +8379,121 @@ function onSegment(id, fn){
   });
 }
 
-// Periodo Desde – Hasta (por defecto, solo el año más reciente); al cambiar, el dashboard se recalcula sin pasos extra
-function renderYears(){
-  const lo = Math.min(...state.years), hi = Math.max(...state.years), opts = (sel) => YEARS.map(y => `<option value="${y}"${y === sel ? ' selected' : ''}>${y}</option>`).join('');
-  $('yrFrom').innerHTML = opts(lo);
-  $('yrTo').innerHTML = YEARS.map(y => `<option value="${y}"${y === hi ? ' selected' : ''}${y < lo ? ' disabled' : ''}>${y}</option>`).join('');
+// Consulta: rango de fechas + eventos; los datos se cargan al confirmar y la consulta queda compacta arriba
+const DT_MIN = '2023-01-01', DT_MAX = '2028-12-31';
+const hoyIso = () => toIso(new Date());
+const haceUnAno = () => { const d = new Date(); d.setFullYear(d.getFullYear() - 1); return toIso(d); };
+const QUICK = [
+  {id:'ciclo', label:'Ciclo actual (2025–2028)', value:'ciclo', range:() => ['2025-01-01', '2028-12-31']},
+  {id:'12m', label:'Últimos 12 meses', value:'12m', range:() => [haceUnAno(), hoyIso()]},
+  {id:'todo', label:'Desde 2023', value:'todo', range:() => [DT_MIN, hoyIso()]}
+];
+function syncQuick(){
+  when('nwt-tag-group', () => { const q = QUICK.find(x => { const [f, t] = x.range(); return f === draft.from && t === draft.to; }); $('dtQuick').value = q ? q.value : ''; });
 }
-// PROD-62: ?rangoError=1 simula la primera consulta fallida; la selección se conserva y se puede reintentar.
-let busy = false, falla = /[?&]rangoError=1/.test(location.search), reintentar = null;
-function setPeriodo(from, to, cambio){
-  if(busy) return;
-  let msg = '';
-  if(from > to){
-    if(cambio === 'from'){ to = from; msg = `El año final se ajustó a ${from} para que no sea menor que el inicial.`; }
-    else { from = to; msg = `El año inicial se ajustó a ${to} para que no sea mayor que el final.`; }
-  }
-  state.years = new Set(YEARS.filter(y => y >= from && y <= to));
-  state.selected = new Set(rangeEvents().map(x => x.code));
-  renderYears(); $('yrMsg').textContent = msg;
-  busy = true; ['yrFrom', 'yrTo'].forEach(i => $(i).disabled = true);
-  $('kpis').setAttribute('aria-busy', 'true'); $('kpis').innerHTML = '<div class="empty-block" role="status">Actualizando el Dashboard…</div>';
-  reintentar = () => setPeriodo(from, to, cambio);
-  setTimeout(() => {
-    busy = false; ['yrFrom', 'yrTo'].forEach(i => $(i).disabled = false); $('kpis').removeAttribute('aria-busy');
-    if(falla){ $('kpis').innerHTML = '<div class="empty-block yr-err" role="alert"><span>No pudimos actualizar el Dashboard. Tu selección se conserva.</span><button type="button" class="naowee-btn naowee-btn--quiet" id="yrRetry">Reintentar</button></div>'; return; }
-    renderAll();
-  }, 450);
+function syncDates(){
+  when('nwt-date-field', () => { $('dtFrom').value = fromIso(draft.from); $('dtTo').value = fromIso(draft.to); });
+  syncQuick();
 }
-$('kpis').addEventListener('click', e => { if(e.target.closest('#yrRetry')){ falla = false; reintentar && reintentar(); } });
-renderYears();
-$('yrFrom').addEventListener('change', () => setPeriodo(+$('yrFrom').value, +$('yrTo').value, 'from'));
-$('yrTo').addEventListener('change', () => setPeriodo(+$('yrFrom').value, +$('yrTo').value, 'to'));
-$('evBox').addEventListener('click', () => toggleMenu($('evMenu').hidden));
-$('evBox').addEventListener('keydown', e => { if(e.key === 'Enter' || e.key === ' ' || e.key === 'ArrowDown'){ e.preventDefault(); toggleMenu(true); } });
-// Siempre queda al menos un evento: si se vaciara, se conserva el más reciente (DC-090).
-function keepOne(){ if(state.selected.size) return; const r = rangeEvents(); if(r.length) state.selected.add(r.reduce((a, x) => x.year >= a.year ? x : a).code); }
-function toggleEvent(c){
-  if(!state.selected.has(c)) state.selected.add(c); else if(state.selected.size > 1) state.selected.delete(c);
-  renderAll();
-  const again = $('evList').querySelector(`[data-toggle="${c}"]`); if(again) again.focus();   // mantiene el foco al re-pintar
-}
-$('evList').addEventListener('click', e => { const o = e.target.closest('[data-toggle]'); if(o) toggleEvent(o.dataset.toggle); });
-$('evList').addEventListener('keydown', e => {
-  const o = e.target.closest('[data-toggle]'); if(!o) return;
-  if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); toggleEvent(o.dataset.toggle); }
-  if(e.key === 'ArrowDown' || e.key === 'ArrowUp'){ e.preventDefault(); const next = e.key === 'ArrowDown' ? o.nextElementSibling : o.previousElementSibling; if(next) next.focus(); }
-});
-$('evMenu').addEventListener('click', e => { const b = e.target.closest('[data-ev]'); if(!b) return;
-  if(b.dataset.ev === 'all') rangeEvents().filter(x => !state.query || norm(`${x.name} ${x.city} ${x.country} ${x.year}`).includes(norm(state.query))).forEach(x => state.selected.add(x.code)); else { state.selected.clear(); keepOne(); }
-  renderAll(); });
-$('evSearch').addEventListener('input', e => { state.query = e.target.value; renderPicker(); });
-// composedPath(): el clic en una opción re-pinta la lista y deja el target fuera del DOM
-document.addEventListener('click', e => { if(!e.composedPath().includes($('evPicker'))) toggleMenu(false); });
-document.addEventListener('keydown', e => { if(e.key === 'Escape'){ toggleMenu(false); hideTip(); } });
+when('nwt-date-field', () => ['dtFrom', 'dtTo'].forEach(i => { $(i).min = fromIso(DT_MIN); $(i).max = fromIso(DT_MAX); }));
+when('nwt-tag-group', () => { $('dtQuick').items = QUICK.map(({id, label, value}) => ({id, label, value})); });
+when('nwt-alert', () => { const a = $('cfgRecentAlert'); a.closable = false; a.visible = true; });
+$('dtFrom').addEventListener('nwtChange', e => { draft.from = toIso(e.detail); syncQuick(); paintEvents(); });
+$('dtTo').addEventListener('nwtChange', e => { draft.to = toIso(e.detail); syncQuick(); paintEvents(); });
+$('dtQuick').addEventListener('nwtChange', e => { const q = QUICK.find(x => x.value === e.detail); if(!q) return; [draft.from, draft.to] = q.range(); syncDates(); paintEvents(); });
+$('evList').addEventListener('nwtChange', e => { const o = e.target.closest('[data-toggle]'); if(!o) return;
+  if(e.detail) draft.sel.add(o.dataset.toggle); else draft.sel.delete(o.dataset.toggle);
+  paintFoot(); });
+$('evFlt').addEventListener('click', e => { const b = e.target.closest('[data-ev]'); if(!b) return;
+  if(b.dataset.ev === 'all') draftEvents().forEach(x => draft.sel.add(x.code)); else draft.sel.clear();
+  paintEvents(); });
 
+function paintQuery(){
+  const sel = selection().sort((a, b) => a.start.localeCompare(b.start)), n = sel.length;
+  $('qRange').textContent = rangeTxt(state.from, state.to);
+  $('qEvs').title = sel.map(e => e.name).join('\n');
+  $('qEvs').innerHTML = `<span>${n} ${n === 1 ? 'evento' : 'eventos'}:</span>` + sel.slice(0, 3).map(e => badge('informative', esc(e.label))).join('') + (n > 3 ? badge('neutral', `+${n - 3} más`) : '');
+}
+function showStep(cfg){
+  $('cfgCard').hidden = !cfg; $('qBar').hidden = cfg; $('dash').hidden = cfg;
+}
+// PROD-62: ?rangoError=1 simula la primera carga fallida; la consulta se conserva y se puede reintentar.
+let loadT = null, falla = /[?&]rangoError=1/.test(location.search);
+function finishLoad(){
+  clearTimeout(loadT);
+  $('dashSk').hidden = true;
+  if(falla){ $('dashBusy').textContent = ''; $('dashErr').innerHTML = '<div class="empty-block yr-err" role="alert"><span>No pudimos cargar el Dashboard. Tu consulta se conserva.</span><nwt-button id="yrRetry" nwt-variant="quiet" nwt-size="small">Reintentar</nwt-button></div>'; return; }
+  $('dash').classList.remove('is-loading'); $('dashErr').innerHTML = ''; $('dashBusy').textContent = 'Datos de la consulta cargados.';
+  renderAll(); showTab(state.tab);
+}
+function loadQuery(){
+  state.from = draft.from; state.to = draft.to; state.selected = new Set(draft.sel); state.applied = true;
+  paintQuery(); showStep(false); $('dashErr').innerHTML = '';
+  $('dash').classList.add('is-loading'); $('dashSk').hidden = false; $('dashBusy').textContent = 'Cargando los datos de la consulta…';
+  $('qBar').focus();
+  clearTimeout(loadT); loadT = setTimeout(finishLoad, 1200);
+}
+const tryLoad = () => { if(draftOk() && draft.sel.size) loadQuery(); };
+$('cfgApply').addEventListener('click', tryLoad);
+$('cfgReapply').addEventListener('click', tryLoad);
+$('dashErr').addEventListener('click', e => { if(e.target.closest('#yrRetry')){ falla = false; loadQuery(); } });
+// Volver al paso de configurar con la búsqueda reciente precargada
+$('qEdit').addEventListener('click', () => {
+  draft.from = state.from; draft.to = state.to; draft.sel = new Set(state.selected);
+  $('cfgRecentTxt').textContent = `Tienes cargada tu búsqueda más reciente: ${rangeTxt(state.from, state.to)} · ${state.selected.size} ${state.selected.size === 1 ? 'evento' : 'eventos'}. Ajústala o vuelve a buscar tal cual.`;
+  $('cfgRecent').hidden = false;
+  syncDates(); paintEvents(); showStep(true); $('fltT').focus();
+});
+$('cfgCancel').addEventListener('click', () => {
+  showStep(false); $('qBar').focus();
+  if($('dash').classList.contains('is-loading')) finishLoad();
+});
+paintEvents(); syncQuick();
+document.addEventListener('keydown', e => { if(e.key === 'Escape') hideTip(); });
+
+/* Barras de filtros (Deportes, Efectividad, Deportistas): comparten estado y se sincronizan al repintar */
+const FOPT = {
+  olim:[{id:'todos', label:'Todos', value:'todos'}, {id:'olim', label:'Olímpico', value:'olim'}, {id:'no', label:'No olímpico', value:'no'}],
+  gen:[{id:'todos', label:'Todos', value:'todos'}, {id:'F', label:'Mujeres', value:'F'}, {id:'M', label:'Hombres', value:'M'}]
+};
+function syncFilters(){
+  const on = filtersOn(state.f), txt = filtTxt(state.f);
+  document.querySelectorAll('.co-fbar').forEach(bar => {
+    bar.querySelectorAll('nwt-tag-group[data-f]').forEach(t => { const k = t.dataset.f; when('nwt-tag-group', () => { t.items = FOPT[k]; t.value = state.f[k]; }); });
+    bar.querySelectorAll('nwt-checkbox[data-f="prio"]').forEach(c => when('nwt-checkbox', () => { c.checked = !!state.prioOnly; }));
+    const fcOn = !!state.fc && !!bar.closest('#p-deportistas'), anyOn = on || fcOn;
+    bar.querySelector('[data-f-clear]').hidden = !anyOn;
+    // Liga y prueba no existen en el modelo de muestra: se avisa en vez de inventarlos
+    bar.querySelector('[data-fnote]').textContent = (anyOn ? `Mostrando ${[txt, fcOn ? fcName() : ''].filter(Boolean).join(' · ')}. ` : '') + (state.f.gen !== 'todos' ? 'Las pruebas mixtas solo cuentan en «Todos». ' : '') + 'Liga y prueba aún no están en los datos de muestra; la lista de deportes olímpicos y las etiquetas de deporte (Prioritario, Estratégico, En desarrollo) son provisionales.';
+  });
+  if(fcHost) when('nwt-select', () => { fcHost.value = state.fc || ''; });
+}
+function refilter(){ const A = LAST_A; if(!A) return; renderSports(filtAll()); renderCmp(filtAll()); renderGender(filtSport()); renderAthletes(filtAth()); renderAge(filtAth()); renderPotential(filtSport()); syncFilters(); }
+document.querySelectorAll('.co-fbar').forEach(bar => {
+  bar.addEventListener('nwtChange', e => {
+    const t = e.target.closest('[data-f]'); if(!t) return;
+    if(t.dataset.f === 'prio') state.prioOnly = !!e.detail; else state.f[t.dataset.f] = e.detail;
+    refilter();
+  });
+  bar.addEventListener('click', e => { if(e.target.closest('[data-f-clear]')){ state.f = {olim:'todos', gen:'todos'}; if(bar.closest('#p-deportistas')) state.fc = ''; refilter(); } });
+});
+
+// Filtro «Clasificación»: solo Comité y Admin; reutiliza el selector de platform/clasificacion.js (muestra, no pasa a prod).
+const fcSlot = document.querySelector('[data-fc]'); let fcHost = null;
+if(VE_CLASIF && fcSlot){
+  fcSlot.innerHTML = PlatClasif.clasifHtml(); fcSlot.hidden = false; fcHost = fcSlot.firstElementChild;
+  PlatClasif.iniciarClasif(fcHost, '', () => {});
+  fcHost.addEventListener('nwtChange', e => { state.fc = e.detail || ''; refilter(); });
+}
 // Navegación por secciones: anclas + resaltado según el scroll
 // Tabs: un panel visible a la vez; el scatter se redibuja al mostrarse (su ResizeObserver lo detecta)
-const TAB_IDS = ['resumen', 'eventos', 'deportes', 'potencial', 'genero', 'deportistas'];
+const TAB_IDS = ['resumen', 'eventos', 'deportes', 'potencial', 'deportistas', 'olimpico2028'];
 const navEl = $('sectionNav').closest('.section-nav'), navSent = document.createElement('div');
 navSent.style.cssText = 'height:1px;margin-bottom:-1px'; navEl.before(navSent);
 new IntersectionObserver(([en]) => navEl.classList.toggle('is-stuck', !en.isIntersecting)).observe(navSent);
 const tabBtns = [...document.querySelectorAll('#sectionNav [data-tab]')];
 function showTab(id, focus){
+  if(id === 'genero') id = 'deportistas';   // la pestaña Género se unió a Deportistas; sesiones viejas la traen guardada
   if(TAB_IDS.indexOf(id) < 0) id = 'resumen';
   state.tab = id; hideTip();
   TAB_IDS.forEach(t => { $('p-' + t).hidden = t !== id; });
@@ -8117,10 +8510,13 @@ $('sectionNav').addEventListener('keydown', e => {
 document.addEventListener('click', e => {
   const g = e.target.closest('[data-goto]'); if(g){ showTab(g.dataset.goto); return; }
   const m = e.target.closest('[data-metric]'); if(m){ state.metric = m.dataset.metric; renderEvents(LAST_A); return; }
-  const o = e.target.closest('[data-sort]'); if(o){ state.sort = o.dataset.sort; renderSports(LAST_A); return; }
-  const md = e.target.closest('[data-medal]'); if(md){ state.medal = md.dataset.medal; renderSports(LAST_A); return; }
+  const o = e.target.closest('[data-sort]'); if(o){ state.sort = o.dataset.sort; renderSports(filtAll()); return; }
+  const md = e.target.closest('[data-medal]'); if(md){ state.medal = md.dataset.medal; renderSports(filtAll()); return; }
+  
 });
 
+// Embebido en la plataforma: se cambia el hash del padre (sin recargarla ni perder el marco).
+$('athBody').addEventListener('click', e => { const a = e.target.closest('[data-res]'); if(!a || !embedded || parent === window) return; try { parent.location.hash = a.dataset.res; e.preventDefault(); } catch(x) {} });
 $('athBody').addEventListener('input', e => { if(e.target.id !== 'athSearch') return; ATH.q = e.target.value; ATH.page = 1; paintAth(); });
 $('athBody').addEventListener('click', e => { const b = e.target.closest('[data-ath-page]'); if(!b || b.disabled) return; ATH.page += +b.dataset.athPage; paintAth(); const n = $('athPager').querySelector(`[data-ath-page="${b.dataset.athPage}"]:not(:disabled)`) || $('athSearch'); n.focus(); });
 
@@ -8144,6 +8540,8 @@ if(document.fonts) document.fonts.ready.then(() => document.querySelectorAll('.n
 
 document.addEventListener('click', e => document.querySelectorAll('.co-info[open]').forEach(d => { if(!d.contains(e.target)) d.removeAttribute('open'); }));
 document.addEventListener('keydown', e => { if(e.key === 'Escape') document.querySelectorAll('.co-info[open]').forEach(d => { d.removeAttribute('open'); d.querySelector('summary').focus(); }); });
+// Olímpico 2028: solo estado vacío con aviso; no hay métricas hasta el levantamiento de requerimientos
+when('nwt-alert', () => { const a = $('o28Alert'); a.closable = false; a.visible = true; });
 try { showTab(sessionStorage.getItem('co-dash-tab') || 'resumen'); } catch(e) { showTab('resumen'); }
 renderAll();
 window.__CO = {EVENTS, persons, parts, units, finals,
