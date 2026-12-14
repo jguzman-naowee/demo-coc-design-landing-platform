@@ -1,0 +1,16 @@
+/* Seguimiento de evaluaciones (Comité y Admin). Foundations no trae utilidades de alineación: la disposición va aquí, con tokens. */
+.seg { display: flex; flex-direction: column; gap: var(--naotech-sizing-16); }
+.seg__cab { display: flex; flex-direction: column; gap: var(--naotech-sizing-6); }
+.seg__cab h1, .seg__lead, .seg__nota { margin: 0; }
+.seg__lead { color: var(--naotech-app-color-700); }
+.seg__nota, .seg__mut { color: var(--naotech-app-color-700); font-size: var(--naotech-sizing-14); }
+.seg__ctrl { display: flex; flex-wrap: wrap; align-items: end; gap: var(--naotech-sizing-16); }
+.seg__ev, .seg__dep { display: block; flex: 1 1 16rem; max-width: 32rem; }
+.seg__tot { display: flex; flex-wrap: wrap; align-items: center; gap: var(--naotech-sizing-8); }
+.seg__tot:empty { display: none; }
+.seg__t { margin: 0 0 var(--naotech-sizing-12); font-size: var(--naotech-sizing-18); font-weight: 700; }
+.seg__met { display: inline-flex; flex-wrap: wrap; align-items: center; gap: var(--naotech-sizing-6); }
+.seg__n { font-variant-numeric: tabular-nums; font-weight: 600; }
+.seg__cum { display: inline-flex; align-items: center; gap: var(--naotech-sizing-8); min-width: 9rem; }
+.seg__cum nwt-progress-bar { flex: 1 1 5rem; min-width: 4rem; }
+.seg__pag { display: flex; justify-content: flex-end; margin-top: var(--naotech-sizing-12); }

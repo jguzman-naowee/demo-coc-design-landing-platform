@@ -1,0 +1,29 @@
+/* Perfiles de deporte y de delegación (platform/perfiles.js). Solo disposición, con tokens de foundations. */
+.perf { display: flex; flex-direction: column; gap: var(--naotech-sizing-24); }
+.perf__cab { display: flex; flex-direction: column; gap: var(--naotech-sizing-8); }
+.perf__cab h1, .perf__t, .perf__mut { margin: 0; }
+.perf__cab h1 { display: flex; align-items: center; gap: var(--naotech-sizing-12); }
+.perf__flag { border-radius: var(--naotech-sizing-2); }
+.perf__chips { display: flex; flex-wrap: wrap; align-items: center; gap: var(--naotech-sizing-8); }
+.perf__chips:empty { display: none; }
+.perf__chips + .perf__mut { margin-top: var(--naotech-sizing-12); } /* aire entre las etiquetas y la nota de la clasificación */
+.perf__mut { color: var(--naotech-app-color-700); font-size: var(--naotech-sizing-14); }
+.perf__t { margin-bottom: var(--naotech-sizing-12); font-size: var(--naotech-sizing-18); font-weight: 700; }
+.perf__sec .perf__mut { margin-bottom: var(--naotech-sizing-12); }
+.perf__n { font-variant-numeric: tabular-nums; font-weight: 600; }
+.perf__pag { display: flex; justify-content: flex-end; margin-top: var(--naotech-sizing-12); }
+.perf__pag--der { justify-content: flex-end; } /* perfil del deporte: paginado a la derecha */
+/* Enlace de nombre dentro de listas y tablas: sutil, subrayado al enfocar. */
+.perf-lk { color: inherit; font-weight: 600; text-decoration: none; }
+.perf-lk:hover, .perf-lk:focus-visible { text-decoration: underline; }
+.perf-dep { display: inline-flex; flex-wrap: wrap; align-items: center; gap: var(--naotech-sizing-6); }
+/* Calendario y resultados: indicador del filtro por deportista y lista de lo registrado desde la app. */
+.nwtab-dpf { display: flex; flex-wrap: wrap; align-items: center; gap: var(--naotech-sizing-8); margin-bottom: var(--naotech-sizing-12); }
+.nwtab-app { margin-top: var(--naotech-sizing-24); }
+.nwtab-app .nwtab-h { margin: 0 0 var(--naotech-sizing-4); }
+.nwtab-app .nwtab-sub { margin: 0 0 var(--naotech-sizing-12); }
+.nwtab-app__ev { display: inline-flex; flex-wrap: wrap; align-items: center; gap: var(--naotech-sizing-8); }
+.nwtab-mut { color: var(--naotech-app-color-700); }
+/* Al saltar desde un resultado a Nominal, la tarjeta de la nómina queda bajo el encabezado pegado. */
+.nwtab-in-card--tabla { scroll-margin-top: calc(var(--nws-hh, 4rem) + 5rem); }
+.nwtab-dp__perfil { font-size: var(--naotech-sizing-14); }

@@ -52,6 +52,13 @@
     if (!m) return '<span class="lp-pos">' + (sr || '') + n + '</span>';
     return '<span class="lp-pos-m">' + (sr || '') + OLC.medalla(['gold', 'silver', 'bronze'][n - 1], n, 34) + '</span>';
   };
+  /* Los equipos llegan como «País (equipo)»: el sufijo se pinta como icono de varias personas, con texto para lectores de pantalla. */
+  LPT.nom = function (n) {
+    var m = /^(.*) \(equipo\)$/.exec(n == null ? '' : String(n));
+    return m ? esc(m[1]) + '<span class="lp-eq" role="img" aria-label="equipo"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="8" r="3"/><circle cx="5.5" cy="9.5" r="2.2"/><circle cx="18.5" cy="9.5" r="2.2"/><path d="M6.5 19v-1.5a5.5 5.5 0 0 1 11 0V19M1.5 18v-1a3.5 3.5 0 0 1 4.2-3.4M22.5 18v-1a3.5 3.5 0 0 0-4.2-3.4"/></svg></span>' : esc(n);
+  };
+  /* Nombre con enlace a su ficha (deportista o delegación); sin fichas cae al texto de siempre. */
+  LPT.nomL = function (n, iso, pn) { return window.LPX ? window.LPX.nom(n, iso, pn) : LPT.nom(n); };
   LPT.flag = function (iso, nombre) {
     if (!iso) return '';
     var b = OLC.bandera(iso, 20), c = esc(String(iso).toUpperCase());
@@ -132,14 +139,32 @@
   /* Fila de combate: A · marcador · B; ganador en negrita y colombiano resaltado. */
   function filaMatch(f) {
     var lado = function (x, k) {
-      return '<div class="lp-vs-' + k + (f.ganador === k ? ' lp-vs-w' : '') + '">' + LPT.flag(x.pais, x.paisNombre) + '<span class="lp-vs-n">' + esc(x.nombre) + (f.ganador === k ? '<span class="lp-sr"> (ganador)</span>' : '') + '</span></div>';
+      return '<div class="lp-vs-' + k + (f.ganador === k ? ' lp-vs-w' : '') + '">' + LPT.flag(x.pais, x.paisNombre) + '<span class="lp-vs-n">' + LPT.nomL(x.nombre, x.pais, x.paisNombre) + (f.ganador === k ? '<span class="lp-sr"> (ganador)</span>' : '') + '</span></div>';
     };
     return '<div class="lp-vs' + (f.colombiano ? ' lp-co' : '') + '">' + lado(f.a, 'a') + '<span class="lp-vs-sc">' + esc(f.marcador || 'vs') + '</span>' + lado(f.b, 'b') + '</div>';
   }
 
+  /* Podio de la prueba (COC 13c): 1.º–3.º con bandera y medalla, como en JIN; la tabla sigue desde el 4.º. */
+  function podioHtml(p, filas) {
+    var top = [1, 2, 3].map(function (k) { return filas.filter(function (f) { return f.tipo !== 'separador' && f.puesto === k && f.premia !== false; })[0]; });
+    if (!top[0] || !top[1] || !top[2]) return null;
+    return { top: top, html: '<ol class="lp-pp" aria-label="Podio de ' + esc(p.nombre) + ', ' + esc(p.sexoNombre) + '">' + top.map(function (f, i) {
+      var k = i + 1, med = ['Oro', 'Plata', 'Bronce'][i], pais = f.paisNombre || OLC.paisNombre(f.pais);
+      return '<li class="lp-pp__i lp-pp__i--' + k + (f.colombiano ? ' lp-pp__i--co' : '') + '"><span class="lp-pp__m">' + OLC.medalla(['gold', 'silver', 'bronze'][i], k, k === 1 ? 136 : 104) + '</span>' +
+        '<span class="lp-sr">' + k + '.º lugar, medalla de ' + med.toLowerCase() + ': </span><b class="lp-pp__n">' + LPT.nomL(f.deportista, f.pais, f.paisNombre) + '</b>' +
+        '<span class="lp-pp__p">' + LPT.flag(f.pais, pais) + (window.LPX ? window.LPX.del(f.pais, pais) : esc(pais)) + '</span>' + (f.marca ? '<span class="lp-pp__k">' + esc(f.marca) + '</span>' : '') + '</li>';
+    }).join('') + '</ol>' };
+  }
   function tabla(p, completa) {
     if (p.tipo === 'match') return OLC.resultadoFilas(p).map(filaMatch).join('');
     var filas = OLC.resultadoFilas(p, completa ? p.filas.length : 3);
+    var pod = p.estado === 'Finalizado' ? podioHtml(p, filas) : null, podH = '';
+    if (pod) {
+      podH = pod.html;
+      filas = filas.filter(function (f) { return pod.top.indexOf(f) < 0; });
+      if (filas[0] && filas[0].tipo === 'separador') filas.shift();
+      if (!filas.length) return podH;
+    }
     var conMarca = p.tipoMarca !== '-' && p.filas.some(function (f) { return f.marca != null; }), cols = conMarca ? 3 : 2;
     var h = '<table class="lp-tb"><caption class="lp-sr">' + (p.estado === 'En vivo' ? 'Clasificación parcial' : completa ? 'Resultado completo' : 'Mejores puestos') + ' · ' + esc(p.nombre) + ' ' + esc(p.sexoNombre) + '</caption>' +
       '<thead><tr><th scope="col" class="lp-c1">Puesto</th><th scope="col">Deportista</th>' + (conMarca ? '<th scope="col" class="lp-r">Marca</th>' : '') + '</tr></thead><tbody>';
@@ -147,11 +172,11 @@
     filas.forEach(function (f) {
       if (f.tipo === 'separador') { prev = f; h += '<tr class="lp-sep"><td colspan="' + cols + '"><span aria-hidden="true">···</span><span class="lp-sr">Puestos intermedios omitidos</span></td></tr>'; return; }
       h += '<tr' + (f.colombiano ? ' class="lp-co' + (prev ? ' lp-out' : '') + '"' : '') + '><td class="lp-c1">' + LPT.pos(f.puesto, f.premia !== false) + '</td>' +
-        '<td><div class="lp-dg">' + LPT.flag(f.pais, f.paisNombre) + '<span class="lp-dl">' + esc(f.deportista) + '</span></div></td>' +
+        '<td><div class="lp-dg">' + LPT.flag(f.pais, f.paisNombre) + '<span class="lp-dl">' + LPT.nomL(f.deportista, f.pais, f.paisNombre) + '</span></div></td>' +
         (conMarca ? '<td class="lp-r lp-mk">' + (f.marca != null ? esc(f.marca) : '—') + '</td>' : '') + '</tr>';
     });
     if (p.estado === 'En vivo') h += '<tr class="lp-part"><td colspan="' + cols + '">Resultado parcial · la clasificación puede cambiar hasta el cierre de la prueba</td></tr>';
-    return h + '</tbody></table>' + (conMarca ? '<p class="lp-mk-note">Mejor marca registrada en el evento</p>' : '');
+    return podH + h + '</tbody></table>' + (conMarca ? '<p class="lp-mk-note">Mejor marca registrada en el evento</p>' : '');
   }
 
   /* Medalla de Colombia en la fila colapsada: solo el icono, la mejor de los colombianos de la fase. */
@@ -165,22 +190,31 @@
 
   /* Cuerpo de una fase: se arma al expandir (data-lazy) para no pintar miles de tablas en la carga. */
   function cuerpoFase(p, ctx, comentar) {
-    var h = tabla(p, false) + '<button type="button" class="lp-lk lp-lk-c" data-ver="' + esc(p.id) + '" aria-haspopup="dialog">Ver resultado completo<span class="lp-sr"> de ' + esc(p.nombre) + ' ' + esc(p.sexoNombre) + '</span></button>';
+    var h = tabla(p, false) + '<button type="button" class="lp-lk lp-lk-c" data-ver="' + esc(p.id) + '" aria-haspopup="dialog">Ver resultado completo<span class="lp-sr"> de ' + esc(p.nombre) + ' ' + esc(p.sexoNombre) + '</span></button>' +
+      (window.LPX ? ' ' + window.LPX.prueba(p.deporte, p.nombre, p.sexo, 'Ficha de la prueba<span class="lp-sr"> ' + esc(p.nombre) + ' ' + esc(p.sexoNombre) + '</span>') + ' · ' + window.LPX.ronda(p.id, 'Ficha de la ronda<span class="lp-sr"> ' + esc(p.ronda) + '</span>') : '');
     if (comentar === p.id) h += '<div class="lp-cmt"><span class="lp-cmt-l">Comentario</span> ' + (p.estado === 'En vivo' ? 'Quedan intentos por disputar. La clasificación puede cambiar hasta el cierre de la prueba.' : 'Resultado homologado por el juez principal de la prueba.') + '</div>';
     return h;
   }
 
-  function subFase(p) { return esc([p.ronda, p.escenario].filter(Boolean).join(' · ')); }
+  /* El escenario sale del índice del explorador (en los eventos de muestra lo ubica en una sede del propio evento). */
+  function escNom(p) { var e = window.LPX && window.LPX.escDe(p); return e ? e.nombre : p.escenario; }
+  function subFase(p) { return esc([p.ronda, escNom(p)].filter(Boolean).join(' · ')); }
+  /* Misma línea con enlaces a la ronda y al escenario; solo donde no hay un botón alrededor. */
+  function subFaseH(p) {
+    if (!window.LPX) return subFase(p);
+    return [p.ronda ? window.LPX.ronda(p.id, esc(p.ronda)) : '', window.LPX.escHtml(p, true) || esc(p.escenario || '')].filter(Boolean).join(' · ');
+  }
 
   /* Identidad única de la prueba (DC-044): misma caja y columna en pasado, presente y futuro. */
-  function identidadPrueba(p) {
-    return '<span class="lp-rr-wt"><span class="lp-ttl"><b>' + esc(p.nombre) + '</b></span><span class="lp-rr-mt">' + LPT.sexoTag(p.sexo, p.sexoNombre) + '<span class="lp-sub" title="' + subFase(p) + '">' + subFase(p) + '</span></span></span>';
+  function identidadPrueba(p, enlaces) {
+    var nom = enlaces && window.LPX ? window.LPX.prueba(p.deporte, p.nombre, p.sexo, esc(p.nombre)) : esc(p.nombre);
+    return '<span class="lp-rr-wt"><span class="lp-ttl"><b>' + nom + '</b></span><span class="lp-rr-mt">' + LPT.sexoTag(p.sexo, p.sexoNombre) + '<span class="lp-sub" title="' + subFase(p) + '">' + (enlaces ? subFaseH(p) : subFase(p)) + '</span></span></span>';
   }
 
   function filaPrueba(p, ctx, ui, comentar) {
     if (!hayResultado(p)) {
       /* Sin resultado: solo la cabecera (DC-130: sin chip de colombianos). */
-      return '<div class="lp-rr lp-rr-pend"><div class="lp-rr-hd">' + identidadPrueba(p) +
+      return '<div class="lp-rr lp-rr-pend"><div class="lp-rr-hd">' + identidadPrueba(p, true) +
         '<div class="lp-rr-ac">' + LPT.estadoBadge(p.estado, true) + '</div></div></div>';
     }
     var abierta = p.id in ui.p ? ui.p[p.id] : false; /* Revisión COC (2): el listado carga colapsado. */
@@ -225,8 +259,8 @@
   /* Encabezado común al detalle y al modal (DC-200); idT solo en el modal. */
   /* DC-001: en el modal el estado va a la derecha del tag de género, dentro del título. */
   function encabezado(p, idT) {
-    return '<div class="lp-rr-hd"><div class="lp-rr-wt"><span class="lp-ttl"' + (idT ? ' id="' + idT + '"' : '') + '><b>' + esc(p.nombre) + '</b>' + LPT.sexoTag(p.sexo, p.sexoNombre) + (idT ? LPT.estadoBadge(p.estado) : '') + '</span>' +
-      '<span class="lp-sub">' + esc(p.deporteNombre) + ' · ' + subFase(p) + ' · ' + esc(OLC.fechaLarga(p.fecha)) + '</span></div>' + (idT ? '' : '<div class="lp-rr-ac">' + LPT.estadoBadge(p.estado) + '</div>') + '</div>';
+    return '<div class="lp-rr-hd"><div class="lp-rr-wt"><span class="lp-ttl"' + (idT ? ' id="' + idT + '"' : '') + '><b>' + (window.LPX ? window.LPX.prueba(p.deporte, p.nombre, p.sexo, esc(p.nombre)) : esc(p.nombre)) + '</b>' + LPT.sexoTag(p.sexo, p.sexoNombre) + (idT ? LPT.estadoBadge(p.estado) : '') + '</span>' +
+      '<span class="lp-sub">' + (window.LPX ? window.LPX.dep(p.deporte, p.deporteNombre) : esc(p.deporteNombre)) + ' · ' + subFaseH(p) + ' · ' + esc(OLC.fechaLarga(p.fecha)) + '</span></div>' + (idT ? '' : '<div class="lp-rr-ac">' + LPT.estadoBadge(p.estado) + '</div>') + '</div>';
   }
 
   function detalle(el, ctx, p, modal) {
@@ -257,7 +291,7 @@
       de.style.overflow = ''; document.body.style.paddingRight = pad;
       if (dlg.open) dlg.close();
       dlg.remove();
-      if (limpiaUrl && ctx.params.prueba) history.replaceState(null, '', ctx.href({ prueba: '' }));
+      if (limpiaUrl && ctx.params.prueba) history.replaceState(history.state, '', ctx.href({ prueba: '' }));
       if (foco !== false && opener && opener.isConnected) opener.focus({ preventScroll: true });
     }
     function alHash() { cerrar(false); }
@@ -294,7 +328,7 @@
     if (cnt.Finalizado) sm.push('<span class="lp-tag lp-tag-d">' + plural(cnt.Finalizado, 'finalizada', 'finalizadas') + '</span>');
     if (cnt['En vivo']) sm.push('<span class="lp-tag lp-tag-l">' + cnt['En vivo'] + ' en vivo</span>');
     return '<div class="lp-grp"><' + tag + ' class="lp-gh"><button type="button" class="lp-gb" data-g="' + esc(g.key) + '" aria-expanded="' + g.open + '" aria-controls="' + g.id + '">' + LPT.svg('chev', 'lp-chev') +
-      '<span class="lp-gi">' + LPT.sportIcon(g.d.codigo) + '</span><span class="lp-gn"><b>' + esc(g.d.nombre) + '</b><span class="lp-gc2">' + esc(g.d.escenario) + '</span></span>' +
+      '<span class="lp-gi">' + LPT.sportIcon(g.d.codigo) + '</span><span class="lp-gn"><b>' + esc(g.d.nombre) + '</b><span class="lp-gc2">' + esc(window.LPX ? window.LPX.escDeporte(g.d.codigo, g.d.escenario) : g.d.escenario) + '</span></span>' +
       '<span class="lp-gs">' + sm.join('') + '</span></button></' + tag + '>' +
       '<div class="lp-gbody" id="' + g.id + '"' + (g.open ? '' : ' hidden') + '>' + g.rows.map(function (p) { return filaPrueba(p, ctx, ui, comentar); }).join('') + '</div></div>';
   }
@@ -320,7 +354,7 @@
       var P2 = P1.filter(function (p) { return !ui.prueba || p.nombre === ui.prueba; });
       var sexosOp = ['F', 'M', 'X'].filter(function (k) { return P2.some(function (p) { return p.sexo === k; }); });
       var sexo = sexosOp.length > 1 && sexosOp.indexOf(pr.sexo) >= 0 ? pr.sexo : '';
-      if (pr.sexo && !sexo) { try { history.replaceState(null, '', ctx.href({ sexo: '' })); } catch (e) { /* sin historial: queda el param, la vista ya lo ignora */ } }
+      if (pr.sexo && !sexo) { try { history.replaceState(history.state, '', ctx.href({ sexo: '' })); } catch (e) { /* sin historial: queda el param, la vista ya lo ignora */ } }
       var P3 = P2.filter(function (p) { return !sexo || p.sexo === sexo; });
       var rondas = uniq(P3, function (p) { return p.ronda; });
       if (rondas.length < 2 || rondas.indexOf(ui.ronda) < 0) ui.ronda = '';

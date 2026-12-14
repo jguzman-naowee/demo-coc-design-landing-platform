@@ -1,6 +1,6 @@
 /* Ajustes de los casos para la versión web (web.html). Los casos del móvil (casos.js) se reutilizan tal cual; aquí solo se traduce lo que cambia en escritorio:
    · el perfil del deportista tiene pestañas Datos / Pruebas / Historial (en el móvil «Calificar» ya es la primera), así que se inserta el clic en la pestaña que haga falta;
-   · el título del perfil es `perfil-nombre`; el filtro de Estado de la lista es un desplegable (sin «Aplicar»);
+   · el título del perfil es `perfil-nombre`; el filtro de Estado de la lista es un segmentado a la vista (sin abrir ni «Aplicar»);
    · la evaluación es un asistente de tres pasos (hay que pulsar «Continuar» hasta el final);
    · «Mi perfil» ya no está en el menú lateral: se entra desde el chip del usuario, y «Cerrar sesión» vive en el pie del menú.
    Un caso puede traer además titulo, falta, steps o soloMovil:true (solo existe en el marco móvil). */
@@ -24,8 +24,9 @@
       let s = s0;
       const tid = id(s.sel);
       if (s.t === "goto") { out.push(s); tab = "datos"; continue; }
-      /* filtro de Estado: el desplegable aplica al elegir */
+      /* filtro de Estado: en web es el segmentado del listado unificado, siempre a la vista, y aplica al elegir */
       if (tid === "estado-aplicar") continue;
+      if (tid === "eventos-filtro-estado" && s.t === "click") { out.push({ t: "note", sel: s.sel, body: "El filtro «Estado» está a la vista, junto al buscador." }); continue; }
       /* sidebar: «Mi perfil» se abre desde el chip del usuario; «Cerrar sesión» está en el pie del menú */
       if (tid === "nav-perfil") { out.push({ t: "click", sel: '[data-testid="web-usuario"]', body: "Abrimos el menú del usuario." }, { t: "click", sel: '[data-testid="web-menu-perfil"]', body: "Entramos a «Perfil»." }); continue; }
       if (tid === "perfil-cerrar-sesion") { out.push({ t: "click", sel: '[data-testid="web-cerrar-sesion"]', body: "Cerramos la sesión desde el pie del menú." }); continue; }

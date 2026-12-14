@@ -1,0 +1,36 @@
+/* Tokens de @naowee-tech/sdk-frontend-foundations (vendor/foundations/dist/styles.css) que components.css usa y sdk-naowee.css no trae.
+   Generado por script, sin reglas globales (h1–h6, p, body). Lo cargan web.html y, por los <nwt-*> del ciclo olímpico, index.html. */
+:root {
+  --naotech-focus-ring-offset: 2px;
+  --naotech-focus-ring-width: 2px;
+  --naotech-radius-circle: 50%;
+  --naotech-radius-lg: 0.5rem;
+  --naotech-radius-md: 0.375rem;
+  --naotech-radius-pill: 9999px;
+  --naotech-radius-sm: 0.25rem;
+  --naotech-radius-xl: 0.75rem;
+  --naotech-radius-xs: 0.125rem;
+  --naotech-radius-xxl: 1.25rem;
+  --naotech-shadow-16-up: 0 -10px 32px rgba(0, 0, 0, 0.18);
+  --naotech-shadow-2: 0 1px 4px rgba(0, 0, 0, 0.08);
+  --naotech-shadow-6: 0 3px 12px rgba(0, 0, 0, 0.11);
+  --naotech-shadow-8: 0 4px 16px rgba(0, 0, 0, 0.12);
+  --naotech-target-size-min: var(--naotech-sizing-24);
+  --naotech-z-dialog: 240;
+  --naotech-z-drawer: 160;
+  --naotech-z-menu: 80;
+  --naotech-z-snackbar: 320;
+  --naotech-z-toolbar: 40;
+}
+body {
+  --naotech-duration-base: 240ms;
+  --naotech-duration-fast: 160ms;
+  --naotech-duration-pulse: 1400ms;
+  --naotech-duration-slow: 320ms;
+  --naotech-duration-spin: 800ms;
+  --naotech-negative-focus-ring: var(--naotech-color-red-700);
+  --naotech-negative-focus-shadow: 0 0 0 2px var(--naotech-negative-focus-ring), 0 0 0 5px color-mix(in srgb, var(--naotech-color-red-700) 15%, transparent);
+  --naotech-primary-focus-ring: var(--naotech-color-default-700);
+  --naotech-primary-focus-shadow: 0 0 0 2px var(--naotech-primary-focus-ring), 0 0 0 5px color-mix(in srgb, var(--naotech-color-default-700) 15%, transparent);
+  --naotech-theme-focus-shadow: var(--naotech-primary-focus-shadow);
+}

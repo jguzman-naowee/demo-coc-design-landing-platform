@@ -29,6 +29,11 @@
     return '<span class="nwtab-cc" title="' + t + '">' + (b ? '<img class="nwtab-cc__f" src="' + b.src + '" srcset="' + b.srcset + '" width="20" height="15" alt="" loading="lazy" decoding="async" onerror="this.remove()">' : '') + '<span>' + N.esc(String(iso).toUpperCase()) + '</span></span>';
   };
   /* Bandera sola para filas de resultado; sin imagen (país null o error de carga) queda el ISO en texto pequeño. */
+  /* Los equipos llegan como «País (equipo)»: el sufijo se pinta como icono de varias personas, con texto para lectores de pantalla. */
+  N.nom = function (n) {
+    var m = /^(.*) \(equipo\)$/.exec(n == null ? '' : String(n));
+    return m ? N.esc(m[1]) + '<span class="nwtab-eq" role="img" aria-label="equipo"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="8" r="3"/><circle cx="5.5" cy="9.5" r="2.2"/><circle cx="18.5" cy="9.5" r="2.2"/><path d="M6.5 19v-1.5a5.5 5.5 0 0 1 11 0V19M1.5 18v-1a3.5 3.5 0 0 1 4.2-3.4M22.5 18v-1a3.5 3.5 0 0 0-4.2-3.4"/></svg></span>' : N.esc(n);
+  };
   N.flag = function (iso, nombre) {
     if (!iso) return '';
     var b = OLC.bandera(iso, 20), c = N.esc(String(iso).toUpperCase());
@@ -144,9 +149,23 @@
 
   function st(ctx) { var u = ctx.ui; u.cr = u.cr || { g: {}, p: {}, d: {}, prueba: '', ronda: '' }; return u.cr; }
 
+  /* deportista=<nombre> (desde Nominal o el dashboard): se compara sin tildes ni orden de las palabras. */
+  var evCod = '';
+  function claveNom(s) { return N.norm(s).replace(/[^a-z0-9 ]/g, ' ').split(/\s+/).filter(Boolean).sort().join(' '); }
+  function esDeportista(p, nombre, k) {
+    return (p.colombianos || []).some(function (c) { return claveNom(c.deportista) === k; }) || (p.filas || []).some(function (f) { return f.deportista && claveNom(f.deportista) === k; });
+  }
+  /* Enlace de un colombiano a su fila en Nominal; los equipos no tienen fila propia. */
+  function lkNominal(nombre, html, esCO) {
+    var n = N.norm(nombre);
+    if (!window.Perfiles || !esCO || !nombre || String(nombre).indexOf('(') >= 0 || n === 'colombia') return html;
+    return '<a class="perf-lk" href="' + esc(Perfiles.hrefEvento(evCod, { tab: 'inscripciones', deportista: nombre })) + '" title="Ver en Nominal">' + html + '</a>';
+  }
+
   function pasa(p, ctx, ui, skip) {
     var pr = ctx.params;
     if (!N.sexOk(p, pr) || (N.colOn(pr, ctx.data) && !p.participa)) return false;
+    if (pr.deportista && !esDeportista(p, pr.deportista, claveNom(pr.deportista))) return false;
     if (skip !== 'deporte' && pr.deporte && p.deporte !== pr.deporte) return false;
     if (skip !== 'prueba' && ui.prueba && p.nombre !== ui.prueba) return false;
     if (ui.ronda && p.ronda !== ui.ronda) return false;
@@ -194,23 +213,45 @@
     return '<span class="nwtab-pos">' + (m ? '<span class="nwtab-pm-m" title="' + esc(med) + '">' + OLC.medalla(MET[m], f.puesto, 34) + '</span><span class="nwtab-sr">' + esc(med) + '</span>' : '<span class="nwtab-pm nwtab-pm--n">' + f.puesto + '</span>') + '</span>';
   }
   function lado(l, gana, rev) {
-    var co = l.pais === 'CO', cc = N.flag(l.pais, l.paisNombre), nm = '<span class="nwtab-dn">' + esc(l.nombre) + '</span>';
+    var co = l.pais === 'CO', cc = N.flag(l.pais, l.paisNombre), nm = '<span class="nwtab-dn">' + lkNominal(l.nombre, N.nom(l.nombre), co) + '</span>';
     return '<span class="nwtab-mt__s' + (rev ? ' nwtab-mt__s--b' : '') + (gana ? ' is-win' : '') + (co ? ' is-co' : '') + '">' + (cc + nm) + (gana ? '<span class="nwtab-sr"> (ganador)</span>' : '') + '</span>';
   }
   function filaMatch(f) {
     return '<div class="nwtab-mt' + (f.colombiano ? ' nwtab-mt--co' : '') + '" role="group" aria-label="Combate">' + lado(f.a, f.ganador === 'a', false) + '<b class="nwtab-mt__m">' + esc(f.marcador || 'vs') + '</b>' + lado(f.b, f.ganador === 'b', true) + '</div>';
   }
+  /* Clasificación del ciclo (solo Comité, solo colombianos); muestra, ver platform/clasificacion.js. */
+  function clasifCO(f, p) { return window.PlatClasif && (f.pais === 'CO' || f.colombiano) ? PlatClasif.etiquetaDe(f.deportista, p.deporteNombre) : ''; }
+  /* Podio de la prueba (COC 13c): 1.º–3.º con bandera y medalla, como en JIN; la tabla sigue desde el 4.º. */
+  function podioPrueba(rows) {
+    var top = [1, 2, 3].map(function (k) { return rows.filter(function (f) { return f.tipo !== 'separador' && f.puesto === k && f.premia !== false; })[0]; });
+    return top[0] && top[1] && top[2] ? top : null;
+  }
+  function podioHtml(top, p) {
+    return '<ol class="nwtab-pp" aria-label="Podio de ' + esc(p.nombre) + ', ' + esc(p.sexoNombre) + '">' + top.map(function (f, i) {
+      var k = i + 1, med = ['Oro', 'Plata', 'Bronce'][i], pais = f.paisNombre || OLC.paisNombre(f.pais);
+      return '<li class="nwtab-pp__i nwtab-pp__i--' + k + (f.colombiano ? ' nwtab-pp__i--co' : '') + '"><span class="nwtab-pp__m">' + OLC.medalla(MET[med.toLowerCase()], k, k === 1 ? 136 : 104) + '</span>' +
+        '<span class="nwtab-sr">' + k + '.º lugar, medalla de ' + med.toLowerCase() + ': </span><b class="nwtab-pp__n">' + lkNominal(f.deportista, N.nom(f.deportista), f.pais === 'CO' || f.colombiano) + '</b>' + clasifCO(f, p) +
+        '<span class="nwtab-pp__p">' + N.flag(f.pais, pais) + esc(pais) + '</span>' + (f.marca ? '<span class="nwtab-pp__k">' + esc(f.marca) + '</span>' : '') + '</li>';
+    }).join('') + '</ol>';
+  }
   function tablaPodio(p, completo) {
     var rows = OLC.resultadoFilas(p, completo ? p.filas.length : 5);
     if (rows[0] && rows[0].tipo === 'match') return '<div class="nwtab-mw">' + filaMatch(rows[0]) + '</div>';
+    var top = N.estadoPrueba(p) === 'Finalizado' ? podioPrueba(rows) : null, pod = '';
+    if (top) {
+      pod = podioHtml(top, p);
+      rows = rows.filter(function (f) { return top.indexOf(f) < 0; });
+      if (rows[0] && rows[0].tipo === 'separador') rows.shift();
+      if (!rows.length) return pod;
+    }
     var h = '<div class="nwtab-tw"><table class="nwtab-tb nwtab-tb--res"><caption class="nwtab-sr">Resultado de ' + esc(p.nombre) + ', ' + esc(p.sexoNombre) + '</caption><thead><tr><th scope="col" class="nwtab-c1">Puesto</th><th scope="col">Deportista</th><th scope="col" class="nwtab-r">Marca</th></tr></thead><tbody>';
     rows.forEach(function (f) {
       if (f.tipo === 'separador') { h += '<tr class="nwtab-out"><td colspan="3"><span class="nwtab-sr">Colombianos fuera del top</span></td></tr>'; return; }
       var col = f.colombiano;
-      h += '<tr' + (col ? ' class="nwtab-co"' : '') + '><td class="nwtab-c1">' + puesto(f) + '</td><td><span class="nwtab-dg">' + N.flag(f.pais, f.paisNombre) + '<span class="nwtab-dn">' + esc(f.deportista) + '</span>' +
+      h += '<tr' + (col ? ' class="nwtab-co"' : '') + '><td class="nwtab-c1">' + puesto(f) + '</td><td><span class="nwtab-dg">' + N.flag(f.pais, f.paisNombre) + '<span class="nwtab-dn">' + lkNominal(f.deportista, N.nom(f.deportista), f.pais === 'CO' || f.colombiano) + '</span>' + clasifCO(f, p) +
         '</span></td><td class="nwtab-r"><span class="nwtab-mk">' + (esc(f.marca) || '—') + '</span></td></tr>';
     });
-    return h + '</tbody></table></div>';
+    return pod + h + '</tbody></table></div>';
   }
   /* DC-200: botón que abre el resultado completo en un modal, sin cambiar la vista. */
   function verCompleto(p) {
@@ -261,11 +302,45 @@
       var gp = by[d.codigo]; if (!gp) return;
       var key = pref + d.codigo, ab = grupoAbierto(key, ui), gid = 'nwtab-g-' + (pref ? pref.replace('|', '-') : '') + d.codigo;
       h += '<section class="nwtab-gr"><h3 class="nwtab-gh"><button type="button" class="nwtab-gb" data-gr="' + key + '" data-k="gr-' + key + '" aria-expanded="' + ab + '" aria-controls="' + gid + '">' + N.ico('chev').replace('nwtab-i', 'nwtab-i nwtab-chev') +
-        '<span class="nwtab-gb__i">' + N.depIco(d.codigo) + '</span><span class="nwtab-gb__t"><span class="nwtab-gb__n">' + esc(d.nombre) + '</span><span class="nwtab-gb__e">' + esc(d.escenario) + '</span></span><span class="nwtab-gs">' + resumenGrupo(gp) + '</span></button></h3>' +
+        '<span class="nwtab-gb__i">' + N.depIco(d.codigo) + '</span><span class="nwtab-gb__t"><span class="nwtab-gb__nr"><span class="nwtab-gb__n">' + esc(d.nombre) + '</span>' + (window.PlatClasif ? PlatClasif.etiquetaDeporte(d.nombre) : '') + '</span><span class="nwtab-gb__e">' + esc(d.escenario) + '</span></span><span class="nwtab-gs">' + resumenGrupo(gp) + '</span></button></h3>' +
         '<div class="nwtab-gr__bd" id="' + gid + '"' + (ab ? '>' + gp.map(function (p) { return prueba(p, ctx, ui); }).join('') : ' hidden>') + '</div></section>';
     });
     return h;
   }
+
+  /* Lo registrado desde la app de metodólogos (COC_REG, origen 'app'): MUESTRA en localStorage, no pasa a producción.
+     Va por evento y no por día: las marcas de la app traen la fecha real del registro, no la del calendario de la demo. */
+  var ultimo = null;
+  function hora(iso) { var d = new Date(iso); return isNaN(d) ? '' : d.toLocaleTimeString('es-CO', { hour: '2-digit', minute: '2-digit' }); }
+  function cuando(iso) { var d = new Date(iso); return isNaN(d) ? '' : d.toLocaleDateString('es-CO', { day: 'numeric', month: 'short' }) + ' · ' + hora(iso); }
+  function registrosApp(ctx) {
+    var R = window.COC_REG; if (!R || ctx.audience !== 'platform') return '';
+    var code = ctx.data.evento.code, kDep = ctx.params.deportista ? claveNom(ctx.params.deportista) : '', filas = [];
+    R.marcas().forEach(function (m) {
+      var nom = m.deportista || m.nombre || m.dep;
+      if ((m.origen !== 'app' && m.origen !== 'web') || (m.eventoCodigo || m.evento) !== code || (kDep && claveNom(nom) !== kDep)) return;
+      filas.push({ t: m.creado, c: [esc(nom), esc([m.deporte, m.prueba].filter(Boolean).join(' · ') || '—'), esc([m.marca, m.unidad].filter(Boolean).join(' ')) + (m.tipo === 'no-oficial' ? ' <small class="nwtab-mut">no oficial</small>' : ''), m.creado] });
+    });
+    R.enfrentamientos(code).forEach(function (e) {
+      if ((e.origen !== 'app' && e.origen !== 'web') || (kDep && claveNom(e.a) !== kDep && claveNom(e.b) !== kDep)) return;
+      filas.push({ t: e.creado, c: [esc(e.a + ' vs ' + e.b), esc(e.deporte || '—'), esc([e.marcadorA, e.marcadorB].filter(function (x) { return x != null && x !== ''; }).join(' – ')) + (e.ganador ? ' <small class="nwtab-mut">gana ' + esc(e.ganador) + '</small>' : ''), e.creado] });
+    });
+    if (!filas.length) return '';
+    filas.sort(function (a, b) { return a.t < b.t ? 1 : -1; });
+    var tabla = window.NwDatatable.html({
+      className: 'nwtab-app__dt', label: 'Registrado desde la app de metodólogos',
+      columns: [{ title: 'Deportista o enfrentamiento', size: '2fr' }, { title: 'Deporte · Prueba', size: '2fr' }, { title: 'Resultado', size: '1.6fr' }, { title: 'Registro', size: '2.2fr' }],
+      rows: filas.map(function (f) { return { cells: [f.c[0], f.c[1], f.c[2], '<span class="nwtab-app__ev"><nwt-badge nwt-theme="neutral" nwt-variant="quiet" nwt-size="small">Registrado desde la app · ' + esc(hora(f.c[3]) || '—') + '</nwt-badge><small class="nwtab-mut">' + esc(cuando(f.c[3])) + '</small></span>'] }; })
+    });
+    return '<section class="nwtab-app" aria-labelledby="nwtab-app-t"><h3 class="nwtab-h" id="nwtab-app-t">Registrado desde la app</h3><p class="nwtab-sub">Muestra: se guarda en este navegador y no pasa a producción.</p><div class="nwtab-app__tabla">' + tabla + '</div></section>';
+  }
+  /* El registro se hace en otra página: al volver a la plataforma (o desde otra pestaña) la lista se actualiza sola. */
+  function alCambiarRegistros(e) {
+    if (e && e.key && e.key.indexOf('coc:reg:') !== 0) return;
+    if (ultimo && ultimo.el.isConnected && ultimo.el.querySelector('.nwtab-calres')) window.Tabs['calendario-resultados'].render(ultimo.el, ultimo.ctx);
+  }
+  window.addEventListener('storage', alCambiarRegistros);
+  document.addEventListener('coc-reg-cambio', function () { alCambiarRegistros(); });
 
   /* Jornada seleccionada por defecto: hoy si cae dentro del evento; si no, la más cercana a hoy. */
   function diaSel(data, dia) {
@@ -329,10 +404,11 @@
   function render(el, ctx) {
     cerrarModal(false);
     var ui = st(ctx), data = ctx.data, pr = ctx.params;
-    var dia = diaSel(data, pr.dia);
+    evCod = data.evento.code;
     /* Filtros en cascada (Deporte → Prueba → Género → Ronda): cada lista sale de lo elegido antes y lo que deja de existir se limpia solo. */
     var uniq = function (arr, f) { return arr.reduce(function (o, p) { var v = f(p); if (v && o.indexOf(v) < 0) o.push(v); return o; }, []); };
-    var P0 = data.pruebas.filter(function (p) { return !(N.colOn(pr, data) && !p.participa); });
+    var kDep = pr.deportista ? claveNom(pr.deportista) : '';
+    var P0 = data.pruebas.filter(function (p) { return !(N.colOn(pr, data) && !p.participa) && (!kDep || esDeportista(p, pr.deportista, kDep)); });
     var deps = data.deportes.filter(function (d) { return P0.some(function (p) { return p.deporte === d.codigo; }); });
     var P1 = P0.filter(function (p) { return !pr.deporte || p.deporte === pr.deporte; });
     var nombres = uniq(P1, function (p) { return p.nombre; }).sort(function (a, b) { return a.localeCompare(b, 'es', { numeric: true }); });
@@ -348,25 +424,30 @@
     if (rondas.length < 2 || rondas.indexOf(ui.ronda) < 0) ui.ronda = '';
     var base = data.pruebas.filter(function (p) { return pasa(p, ctx, ui); });
     var conPruebas = {}; base.forEach(function (p) { conPruebas[p.fecha] = 1; });
+    /* Con deportista=, la jornada por defecto es una donde sí compite (la más cercana a hoy). */
+    var dia = kDep && !pr.dia && base.length ? diaSel({ dias: Object.keys(conPruebas).sort() }, '') : diaSel(data, pr.dia);
+    /* Al llegar con deportista=, se abren una vez sus grupos y pruebas del día; después el usuario manda. */
+    if (kDep && ui.dpAbierto !== kDep) { ui.dpAbierto = kDep; base.forEach(function (p) { if (p.fecha === dia) { ui.g[p.deporte] = true; ui.p[p.id] = true; } }); }
+    if (!kDep) ui.dpAbierto = '';
 
     var ctrl = colSwitch(pr, data) + (deps.length > 1 ? selectHtml('f-dep', 'Deporte', pr.deporte || '', [['', 'Todos los deportes']].concat(deps.map(function (d) { return [d.codigo, d.nombre]; }))) : '') +
       (nombres.length > 1 ? selectHtml('f-pru', 'Prueba', ui.prueba, [['', 'Todas las pruebas']].concat(nombres.map(function (n) { return [n, n]; }))) : '') +
       (sexos.length > 1 ? selectHtml('f-sex', 'Género', pr.sexo || '', [['', 'Todos']].concat(sexos.map(function (s) { return [s, SEXOS[s]]; }))) : '') +
       (rondas.length > 1 ? selectHtml('f-ron', 'Ronda', ui.ronda, [['', 'Todas las rondas']].concat(rondas.map(function (r) { return [r, r]; }))) : '');
-    var hayFiltro = !!(pr.sexo || pr.deporte || ui.prueba || ui.ronda), colOn = N.colOn(pr, data);
+    var hayFiltro = !!(pr.sexo || pr.deporte || pr.deportista || ui.prueba || ui.ronda), colOn = N.colOn(pr, data);
     /* DC-101: siempre pintado (deshabilitado sin filtros) para que el panel no cambie de alto. */
     var hayAlgo = hayFiltro || !!pr.q;
     if (ctrl) ctrl += '<div class="nwtab-clr"><button type="button" class="nwtab-btn nwtab-btn--clr" data-k="clr-all" data-clr-all="1"' + (hayAlgo ? '' : ' disabled aria-disabled="true"') + '><i class="naotech-icon-refresh" aria-hidden="true"></i>Limpiar filtros</button></div>';
 
-    var main = '';
+    var main = pr.deportista ? '<div class="nwtab-dpf" role="status"><nwt-badge nwt-theme="informative" nwt-variant="quiet" nwt-size="medium">Resultados de ' + esc(pr.deportista) + '</nwt-badge><nwt-button class="nwtab-dpf__x" data-clr-dp="1" nwt-variant="quiet" nwt-size="small" icon-end="close">Quitar filtro</nwt-button></div>' : '';
     if (!base.length) {
-      main = '<div class="nwtab-emptyb"><b>Ninguna competencia coincide con los filtros.</b><span>' + (hayFiltro ? 'Pruebe con otros criterios o restablézcalos.' : 'Este evento aún no tiene competencias con Colombia.') + '</span>' + (hayFiltro ? '<button type="button" class="nwtab-btn" data-k="clr" data-clr="1">Limpiar filtros</button>' : '') + '</div>';
+      main += '<div class="nwtab-emptyb"><b>Ninguna competencia coincide con los filtros.</b><span>' + (hayFiltro ? 'Pruebe con otros criterios o restablézcalos.' : 'Este evento aún no tiene competencias con Colombia.') + '</span>' + (hayFiltro ? '<button type="button" class="nwtab-btn" data-k="clr" data-clr="1">Limpiar filtros</button>' : '') + '</div>';
     } else {
       var acciones = '<div class="nwtab-all" role="group" aria-label="Pruebas de la jornada">' + [['exp', 'Expandir todo', 1], ['con', 'Contraer todo', 0]].map(function (x) {
         return '<button type="button" class="nwtab-btn" data-k="all-' + x[0] + '" data-all="' + x[2] + '" aria-label="' + x[1] + '">' + ICO_ALL[x[0]] + '<span class="nwtab-all__t">' + x[1] + '</span></button>';
       }).join('') + '</div>';
       var delDia = base.filter(function (p) { return p.fecha === dia; }), t = N.tiempoDia(dia);
-      main = '<div class="nwtab-dayh"><div><h2 class="nwtab-h nwtab-h--lg">' + esc(OLC.fechaLarga(dia)) + ' ' + N.tiempoBadge(t) + '</h2>' + (t === 'Próxima' ? '<p class="nwtab-sub">' + N.faltan(dia) + '</p>' : '') + '</div>' + (delDia.length ? acciones : '') + '</div>';
+      main += '<div class="nwtab-dayh"><div><h2 class="nwtab-h nwtab-h--lg">' + esc(OLC.fechaLarga(dia)) + ' ' + N.tiempoBadge(t) + '</h2>' + (t === 'Próxima' ? '<p class="nwtab-sub">' + N.faltan(dia) + '</p>' : '') + '</div>' + (delDia.length ? acciones : '') + '</div>';
       if (delDia.length) main += grupos(delDia, ctx, ui, '');
       else {
         /* DC-112: el vacío del día queda solo con su texto, sin botones. */
@@ -376,8 +457,10 @@
 
     var h = '<section class="nwtab-tab nwtab-calres" aria-label="Calendario y resultados">' +
       '<aside class="nwtab-cr__cal" aria-label="Jornadas del evento">' + calendario(ctx, dia, conPruebas) + '</aside>' +
-      '<div class="nwtab-cr">' + (ctrl ? '<div class="nwtab-cr__side"><div class="nwtab-bar nwtab-bar--one"><div class="nwtab-bar__r1">' + ctrl + '</div></div></div>' : '') + '<div class="nwtab-cr__main">' + main + '</div></div></section>';
+      '<div class="nwtab-cr">' + (ctrl ? '<div class="nwtab-cr__side"><div class="nwtab-bar nwtab-bar--one"><div class="nwtab-bar__r1">' + ctrl + '</div></div></div>' : '') + '<div class="nwtab-cr__main">' + main + '</div>' + registrosApp(ctx) + '</div></section>';
     el.innerHTML = h;
+    var host = el.querySelector('.nwtab-app__tabla'); if (host) window.NwDatatable.mount(host);
+    ultimo = { el: el, ctx: ctx };
     bind(el, ctx, ui, base.filter(function (p) { return p.fecha === dia; }));
     centrarTira(el);
     compactarTira(el);
@@ -462,7 +545,7 @@
     /* DC-101: restablece filtros (no dia ni tab); si queda deshabilitado, el foco pasa al primer control. */
     on('[data-clr-all]', 'click', function () {
       var sc = window.scrollY; ui.prueba = ''; ui.ronda = '';
-      ctx.go({ deporte: '', prueba: '', sexo: '', q: '', colombia: '' });
+      ctx.go({ deporte: '', prueba: '', sexo: '', q: '', colombia: '', deportista: '' });
       var n = 0, f = function () {
         var r = document.querySelector('.nwtab-calres [data-k="clr-all"]');
         if (!r) { if (n++ < 20) setTimeout(f, 30); return; }
@@ -472,7 +555,8 @@
       };
       setTimeout(f, 30);
     });
-    on('[data-clr]', 'click', function () { ui.prueba = ''; ui.ronda = ''; N.go(ctx, { sexo: '', colombia: '', deporte: '' }, 'clr'); });
+    on('[data-clr]', 'click', function () { ui.prueba = ''; ui.ronda = ''; N.go(ctx, { sexo: '', colombia: '', deporte: '', deportista: '' }, 'clr'); });
+    on('[data-clr-dp]', 'click', function () { N.go(ctx, { deportista: '' }, 'clr-all'); });
   }
 
   window.Tabs['calendario-resultados'] = { render: render };

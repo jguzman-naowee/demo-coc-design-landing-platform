@@ -2,6 +2,18 @@
 
 Generado desde `proyecto.json → cambios` con `npm run cambio`; no se edita a mano.
 
+## Sin publicar
+
+### Demo
+
+- `CH-011` **Nuevo**: Perfil del deportista: «Registrar resultado» en hoja inferior; la marca aparece en Progresión · 2026-12-09
+- `CH-010` **Nuevo**: Perfil del deportista: pestaña «Progresión» con gráfica, tabla, referencias y comparación · 2026-12-09
+- `CH-009` **Nuevo**: Perfil del deportista: datos generales y foto de muestra · 2026-12-09
+- `CH-008` **Nuevo**: Detalle de evento: sección «Enfrentamientos» en «Deportes de conjunto», con marcador y ganador guardados en un registro compartido con la plataforma · 2026-12-09
+- `CH-007` **Nuevo**: Mis asignaciones (desde Mi perfil) y filtro «Mis deportes» en el detalle del evento · 2026-12-07
+- `CH-006` **Nuevo**: Perfil del deportista con trayectoria en línea de tiempo y bloque de evaluaciones · 2026-12-07
+- `CH-005` **Nuevo**: Clasificación del ciclo olímpico y etiqueta Olímpico en el perfil, las tarjetas y el filtro de deportistas · 2026-12-07
+
 ## v0.1.0 · 2026-12-04
 
 ### Demo

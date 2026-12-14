@@ -149,6 +149,8 @@ button.nwtab-cal__d:hover { background: var(--nwtab-soft); }
 .nwtab-gb__i { display: inline-flex; color: var(--naotech-primary-color-600); }
 .nwtab-gb__i svg, .nwtab-gb__i .nwtab-i { width: 32px; height: 32px; } /* DC-026 */
 .nwtab-gb__t { display: flex; flex: 1 1 0; flex-direction: column; gap: 2px; min-width: 0; } /* DC-025: lugar debajo del nombre */
+.nwtab-gb__nr { display: flex; align-items: center; gap: var(--naotech-sizing-6); min-width: 0; }
+.nwtab-gb__nr .plc-dep { margin-inline-start: 0; flex: none; }
 .nwtab-gb__n { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 600; font-size: 16px; } /* DC-023, DC-044, DC-139 */
 .nwtab-gb__e { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--nwtab-mut); font-size: 13px; font-weight: 500; } /* DC-209 */
 .nwtab-all .nwtab-btn { min-height: 32px; padding: 0 12px; font-size: 13px; } /* DC-028 */
@@ -252,10 +254,13 @@ button.nwtab-cal__d:hover { background: var(--nwtab-soft); }
 .nwtab-dp__ic--lg { width: 44px; height: 44px; border-radius: 12px; background: var(--nwtab-pri-s); color: var(--nwtab-pri); }
 .nwtab-dp__none { padding: 12px; color: var(--nwtab-mut); font-size: 13px; }
 .nwtab-dp__p { border: var(--naotech-app-border-1-200); border-radius: 12px; background: var(--naotech-app-background); overflow: hidden; min-width: 0; }
-.nwtab-dp__ph { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; padding: 10px 14px; border-bottom: var(--naotech-app-border-1-200); }
-.nwtab-dp__t { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; flex: 1; min-width: 8rem; } /* DC-088: badge debajo del h2; gap ≤4px para cercanía (DC-098). */
+.nwtab-dp__ph { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; padding: 18px 14px; border-bottom: var(--naotech-app-border-1-200); }
+.nwtab-dp__t { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; flex: 1; min-width: 8rem; } /* nombre + etiqueta en una fila; debajo, pruebas + enlace al perfil */
+.nwtab-dp__tr, .nwtab-dp__mr { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; min-width: 0; }
+.nwtab-dp__ph > .nwtab-dp__perfil { flex: 0 0 auto; white-space: nowrap; color: var(--naotech-color-gray-700); margin-right: 14px; text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1.5px; } /* vínculo subrayado, junto al botón de calendario */
+@media (max-width: 640px) { dialog.nwtab-dpm .nwtab-dp__ph { flex-wrap: wrap; } .nwtab-dp__ph > .nwtab-dp__perfil { order: 9; flex: 0 0 auto; margin: 0 100% 0 54px; } } /* en pantallas angostas el vínculo baja a su propia fila, bajo el nombre */
 .nwtab-tag--n { font-weight: 600; }
-.nwtab-dp__sb { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 14px; border-bottom: var(--naotech-app-border-1-200); }
+.nwtab-dp__sb { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 14px; } /* sin línea recta: la tabla de abajo ya trae su propio borde redondeado */
 .nwtab-pt { width: 100%; border-collapse: collapse; table-layout: auto; }
 .nwtab-pt:not(.nwtab-pt--dt) { border-collapse: separate; border-spacing: 0; } /* DC-046 */ /* DC-089: Prueba nunca envuelve, las demás se aprietan */
 .nwtab-pt th:nth-child(1) { width: 100%; } .nwtab-pt th:nth-child(2) { width: 1%; } .nwtab-pt th:nth-child(3) { width: 1%; }
@@ -271,18 +276,19 @@ button.nwtab-cal__d:hover { background: var(--nwtab-soft); }
 .nwtab-pt:not(.nwtab-pt--dt) th { padding-top: 0; padding-bottom: 0; height: 34px; font-size: 11px; font-weight: 800; letter-spacing: .12em; }
 .nwtab-pt:not(.nwtab-pt--dt) tbody tr + tr td { border-top: 8px solid var(--naotech-app-color-100); }
 .nwtab-pt:not(.nwtab-pt--dt) tbody tr td { background: var(--naotech-app-background); }
-.nwtab-pt .nwtab-st--prog { display: inline-flex; align-items: center; gap: 6px; } .nwtab-pt .nwtab-st__ic { flex: none; color: var(--nwtab-mut); }
+.nwtab-pt .nwtab-st--prog, .nwtab-dp__tabla .nwtab-st--prog { display: inline-flex; align-items: center; gap: 6px; } .nwtab-pt .nwtab-st__ic, .nwtab-dp__tabla .nwtab-st__ic { flex: none; color: var(--nwtab-mut); }
 .nwtab-pt tbody tr:hover td { background: var(--naotech-app-color-100); }
 .nwtab-dps .nwtab-dp__sb .nwtab-lbl { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .nwtab-dp__sb { flex-wrap: nowrap; }
 .nwtab-dp__sb .nwtab-search--w { flex: 1 1 auto; max-width: none; min-width: 0; }
 .nwtab-dp__nx { display: flex; flex-wrap: wrap; align-items: center; gap: 0 8px; }
 .nwtab-btn--cal { text-decoration: none; gap: 8px; min-height: 40px; padding: 0 12px; margin-left: auto; flex: 0 0 auto; }
-.nwtab-pt .nwtab-c-pr b, .nwtab-pn b { font-weight: 700; } /* DC-204 */
+.nwtab-pt .nwtab-c-pr b, .nwtab-dp__tabla .nwtab-pi__n, .nwtab-pn b { font-weight: 700; } /* DC-204 */
 /* DC-026: caja del nombre (fondo de la cabecera del deporte, --nwtab-soft) + columna género / recuento con elipsis */
 .nwtab-pt td.nwtab-c-pr { max-width: 0; }
 .nwtab-pi { display: flex; flex-wrap: nowrap; align-items: stretch; gap: 6px 10px; min-width: 0; }
-.nwtab-pi__n { display: flex; align-items: center; flex: 0 1 auto; max-width: 55%; min-width: 0; padding: 6px 12px; border-radius: 6px; background: #fff; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; box-shadow: inset 0 0 0 1px var(--naotech-app-color-400); } /* DC-042: blanca en todas las filas */
+.nwtab-pi__t { display: block; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } /* «…» si el nombre de la prueba es largo; el completo va en el title */
+.nwtab-pi__n { display: flex; align-items: center; flex: 0 1 auto; max-width: 68%; min-width: 0; padding: 6px 12px; border-radius: 6px; background: #fff; overflow: hidden; box-shadow: inset 0 0 0 1px var(--naotech-app-color-400); } /* DC-042: blanca en todas las filas */
 .nwtab-pi__m { display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 4px; flex: 1 1 0; min-width: 0; }
 .nwtab-pi__s { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--nwtab-mut); font-size: 12px; }
 /* DC-055: caja a la izquierda y columna a la derecha siempre, sin envolver. */
@@ -352,7 +358,7 @@ button.nwtab-cal__d:hover { background: var(--nwtab-soft); }
   .nwtab-dp__it { white-space: nowrap; border: var(--naotech-app-border-1-300); border-radius: 999px; min-height: 44px; }
   .nwtab-dp__it[aria-current=true] { border-color: var(--naotech-primary-color-600); }
   .nwtab-dp__it[aria-current=true]::before, .nwtab-dp__it .nwtab-dp__ic { display: none; }
-  .nwtab-dp__ph, .nwtab-dp__sb { padding: 10px 12px; }
+  .nwtab-dp__sb { padding: 10px 12px; } .nwtab-dp__ph { padding: 16px 12px; }
   .nwtab-pt thead, .nwtab-pt--dt thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
   .nwtab-pt, .nwtab-pt tbody { display: block; }
   .nwtab-pt th:nth-child(n) { width: auto; }
@@ -499,7 +505,7 @@ dialog.nwtab-dpm::backdrop { background: rgb(10 10 10 / .6); }
 .nwtab-dpm *, .nwtab-dpm *::before, .nwtab-dpm *::after { box-sizing: border-box; }
 .nwtab-dpm :focus-visible { outline: 2px solid var(--naotech-primary-color-500); outline-offset: 2px; }
 .nwtab-dpm .nwtab-dp__p { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; border: 0; border-radius: 0; overflow: hidden; }
-.nwtab-dpm .nwtab-dp__ph { flex: 0 0 auto; flex-wrap: nowrap; padding: 12px 8px 12px 16px; gap: 10px; }
+.nwtab-dpm .nwtab-dp__ph { flex: 0 0 auto; flex-wrap: nowrap; padding: 18px 8px 18px 16px; gap: 10px; }
 .nwtab-dpm .nwtab-dp__t { min-width: 0; }
 .nwtab-dpm .nwtab-btn--cal { flex: 0 0 auto; width: 44px; padding: 0; } .nwtab-dpm .nwtab-btn--cal > span { display: none; }
 .nwtab-dpm__x { flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; border: 0; border-radius: 999px; background: var(--nwtab-soft); color: inherit; cursor: pointer; }
@@ -533,7 +539,7 @@ dialog.nwtab-dpm::backdrop { background: rgb(10 10 10 / .6); }
 .nwtab-dpm .nwtab-pt .nwtab-c-ins::before { content: 'Inscritos: '; }
 .nwtab-dpm .nwtab-pt tbody tr + tr { border-top: 8px solid var(--naotech-app-color-100); }
 .nwtab-dpm .nwtab-pi { flex-wrap: nowrap; }
-.nwtab-dpm .nwtab-pi__n { max-width: 55%; } .nwtab-dpm .nwtab-pi__m { flex: 1 1 0; }
+.nwtab-dpm .nwtab-pi__n { max-width: 68%; } .nwtab-dpm .nwtab-pi__m { flex: 1 1 0; }
 .nwtab-dpm .nwtab-pg { border-top: 0; padding: 12px 16px 16px; flex-direction: column; align-items: stretch; text-align: center; }
 .nwtab-dpm .nwtab-pg__b { justify-content: space-between; }
 .nwtab-dpm__mn { position: sticky; bottom: 0; z-index: 2; margin-top: auto; flex: 0 0 auto; display: grid; grid-template-columns: 1fr 1fr; border-top: var(--naotech-app-border-1-200); background: var(--nwtab-soft); box-shadow: 0 -6px 12px -8px rgb(10 10 10 / .25); }
@@ -549,6 +555,8 @@ dialog.nwtab-dpm::backdrop { background: rgb(10 10 10 / .6); }
 .nwtab-calres { position: relative; }
 .nwtab-cal-sent { position: absolute; top: 0; left: 0; width: 1px; height: 1px; pointer-events: none; }
 .nwtab-calres .nwtab-cr { align-items: start; }
+/* «Registrado desde la app» ocupa todo el ancho: sin esto cae en la columna de filtros. */
+.nwtab-cr > .nwtab-app { grid-column: 1 / -1; }
 @container nws (min-width: 761px) {
   .nwtab-calres { --nwtab-sk: calc(var(--nws-hh, 45px) + 49px); }
   .nwtab-calres > .nwtab-cr__cal { position: sticky; top: var(--nwtab-sk); z-index: 5; }
@@ -583,9 +591,7 @@ dialog.nwtab-dpm::backdrop { background: rgb(10 10 10 / .6); }
 .nwtab-cm__lk { border: 0; background: none; padding: 0; color: #d74009; font: inherit; font-weight: 700; text-decoration: underline; cursor: pointer; }
 .nwtab-cm__f { display: grid; gap: 6px; margin: 12px 0; font-weight: 600; }
 .nwtab-cm__e { color: #b3261e; }
-.nwtab-cm__t { max-height: 220px; overflow: auto; border: 1px solid #e3e5ea; border-radius: 8px; }
-.nwtab-cm__t table { width: 100%; border-collapse: collapse; font-size: 13px; } .nwtab-cm__t th, .nwtab-cm__t td { padding: 6px 10px; text-align: left; border-bottom: 1px solid #eef0f3; }
-.nwtab-cm__t .is-err td { background: #fdecea; }
+.nwtab-cm__t { max-height: 220px; overflow: auto; } /* el borde y las filas los pone shared/datatable.css */
 .nwtab-cm__a { display: flex; justify-content: flex-end; gap: 8px; margin-top: 16px; }
 .nwtab-cm__b h2 { margin: 0 0 8px; font: 700 22px/1.2 inherit; font-family: inherit; }
 
@@ -594,3 +600,24 @@ dialog.nwtab-dpm::backdrop { background: rgb(10 10 10 / .6); }
 
 /* Medallas nuevas en puestos 1.º–3.º */
 .nwtab-pm-m, .nwtab-md-rkm { display: inline-flex; align-items: center; justify-content: center; width: 34px; height: 34px; line-height: 0; }
+
+/* Podio dentro de la prueba (COC 13c): 2-1-3 en escritorio, 1-2-3 apilado en móvil; sin fondo, el aire hace de marco */
+.nwtab-pp { list-style: none; margin: 0 auto; max-width: 760px; padding: 32px 0 40px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: end; gap: 40px; }
+.nwtab-pp__i { display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center; min-width: 0; }
+.nwtab-pp__i--1 { order: 2; } .nwtab-pp__i--2 { order: 1; } .nwtab-pp__i--3 { order: 3; }
+.nwtab-pp__m { display: inline-flex; line-height: 0; margin-bottom: 8px; }
+.nwtab-pp__n { font-size: var(--naotech-sizing-16); line-height: 1.3; overflow-wrap: anywhere; }
+.nwtab-pp__i--1 .nwtab-pp__n { font-size: var(--naotech-sizing-18, 18px); }
+.nwtab-pp__i--co .nwtab-pp__n { color: var(--nwtab-co-ink, inherit); }
+.nwtab-pp__p { display: inline-flex; align-items: center; gap: 8px; font-size: var(--naotech-sizing-14); color: var(--nwtab-mut); }
+.nwtab-pp__k { margin-top: 4px; font-size: var(--naotech-sizing-20, 20px); font-weight: var(--naotech-font-weight-bold); }
+@media (max-width: 560px) { .nwtab-pp { grid-template-columns: 1fr; gap: 40px; padding: 24px 0 32px; } .nwtab-pp__i--1, .nwtab-pp__i--2, .nwtab-pp__i--3 { order: 0; } }
+
+.nwtab-eq { display: inline-flex; vertical-align: middle; margin-left: 6px; color: var(--nwtab-mut); }
+
+/* Sin doble línea: lo que va justo encima de una tabla (resumen, barra de herramientas, cabecera) no lleva borde inferior; la tabla ya trae el suyo, redondeado. */
+*:has(+ nwt-datatable) { border-bottom: 0 !important; }
+
+/* Paginado del SDK (nwt-pagination) de las tablas de pestañas: a la derecha, bajo la tabla. */
+.nws-pager { display: flex; justify-content: flex-end; padding: 12px 0 0; }
+.nwtab-dp__p .nws-pager { padding: 12px 14px 14px; }

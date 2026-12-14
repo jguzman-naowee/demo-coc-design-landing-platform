@@ -1,0 +1,49 @@
+/* Ciclo olímpico: etiquetas de clasificación, trayectoria, evaluaciones, «Mis deportes» y Mis asignaciones.
+   Solo tokens del SDK. Foundations no trae utilidades de espaciado ni alineación: el layout va aquí (sdk-mejoras). */
+
+/* Etiquetas (Ui.clasificacion) */
+.clasif{display:flex;flex-wrap:wrap;gap:var(--naotech-sizing-4)}
+.clasif:empty{display:none}
+.pf-head-txt .clasif,.dtile .clasif{margin-top:var(--naotech-sizing-8)}
+.evw-row .clasif{margin-left:var(--naotech-sizing-8)}
+
+/* Bloques del perfil del deportista */
+.co-card{display:block}
+.co-tit{margin:0;font-size:var(--naotech-subtitle-font-size);line-height:var(--naotech-subtitle-line-height);font-weight:var(--naotech-font-weight-bold);color:var(--naotech-app-color-900)}
+.co-tit:focus{outline:none} /* recibe el foco al saltar desde la trayectoria; no es un control */
+.co-def,.co-nota{margin:var(--naotech-sizing-8) 0 0;font-size:var(--naotech-smalltext-font-size);line-height:var(--naotech-smalltext-line-height);color:var(--naotech-app-color-700)}
+.co-select{margin-top:var(--naotech-sizing-4)}
+.co-linea{display:block;margin-top:var(--naotech-sizing-16)}
+.co-pie{display:flex;margin-top:var(--naotech-sizing-16)}
+[data-testid=perfil-evals]{scroll-margin-top:var(--naotech-sizing-64)} /* bajo la barra fija del perfil móvil */
+.co-evs{list-style:none;margin:var(--naotech-sizing-8) 0 0;padding:0}
+.co-ev{padding:var(--naotech-sizing-12) 0;border-top:1px solid var(--naotech-app-color-300)}
+.co-ev:first-child{padding-top:0;border-top:0}
+.co-ev p{margin:0}
+.co-ev-tit{display:flex;flex-direction:column;gap:var(--naotech-sizing-2);font-size:var(--naotech-body-font-size);line-height:var(--naotech-body-line-height);color:var(--naotech-app-color-900)}
+.co-ev-tit span,.co-ev-meta{font-size:var(--naotech-smalltext-font-size);line-height:var(--naotech-smalltext-line-height);color:var(--naotech-app-color-700)}
+.co-ev-meta{margin-top:var(--naotech-sizing-4)}
+.co-ev-txt{margin-top:var(--naotech-sizing-8);font-size:var(--naotech-smalltext-font-size);line-height:var(--naotech-smalltext-line-height);color:var(--naotech-app-color-800);overflow-wrap:anywhere}
+.co-ev .nwt-textlink{margin-top:var(--naotech-sizing-8)}
+
+/* Detalle del evento: «Mis deportes | Todos» y el filtro de clasificación en web */
+.evd-alcance{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--naotech-sizing-8) var(--naotech-sizing-12);padding-bottom:var(--naotech-sizing-8)}
+.evw-bar-l .evw-clasif{flex:0 0 auto;min-width:calc(var(--naotech-sizing-64) * 3)}
+
+/* Mis asignaciones */
+.asg{display:flex;flex-direction:column;gap:var(--naotech-sizing-16);padding:var(--naotech-sizing-16)}
+.asg-cab{display:flex;align-items:center;gap:var(--naotech-sizing-4)}
+.asg-cab h1,.asg-lead{margin:0}
+.asg-cab .backlink{align-self:center;margin:0}
+.asg-lead{font-size:var(--naotech-body-font-size);line-height:var(--naotech-body-line-height);color:var(--naotech-app-color-700)}
+.asg-vista{align-self:flex-start;max-width:100%}
+.asg-panel .co-nota{margin:0 0 var(--naotech-sizing-12)}
+.asg-lista{display:grid;gap:var(--naotech-sizing-12)}
+.asg-dep-cab{display:flex;flex-wrap:wrap;align-items:center;gap:var(--naotech-sizing-8)}
+.asg-datos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--naotech-sizing-12);margin:var(--naotech-sizing-8) 0 0}
+.asg-datos dt{font-size:var(--naotech-caption-font-size);line-height:var(--naotech-caption-line-height);color:var(--naotech-app-color-700)}
+.asg-datos dd{margin:0;font-size:var(--naotech-body-font-size);font-weight:var(--naotech-font-weight-bold);color:var(--naotech-app-color-900)}
+@media (min-width:900px){html.web .asg-lista{grid-template-columns:repeat(auto-fill,minmax(20rem,1fr))}}
+
+/* Mi perfil (móvil): aire entre «Mis asignaciones» y «Cerrar sesión» */
+.mp [data-testid=perfil-mis-asignaciones]{margin-bottom:var(--naotech-sizing-16)}

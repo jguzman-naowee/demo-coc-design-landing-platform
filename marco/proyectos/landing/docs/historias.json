@@ -18,6 +18,20 @@
       "pantallas": [
         "evento-finalizado"
       ]
+    },
+    {
+      "id": "HU-03",
+      "titulo": "Navegar de un resultado a su deportista, delegación y prueba",
+      "pantallas": [
+        "evento-en-curso"
+      ]
+    },
+    {
+      "id": "HU-04",
+      "titulo": "Saber dónde se juega una prueba: escenario, sede y ciudad",
+      "pantallas": [
+        "evento-en-curso"
+      ]
     }
   ]
 }

@@ -1,68 +1,25 @@
-/* Capa web (web.html): reacomoda la app móvil para escritorio SIN tocar sus pantallas. Solo aplica desde 900 px; por debajo se ve como la app móvil.
-   Look de los portales Naowee: encabezado con campana y usuario, menú lateral (NwtSidebar) con secciones, fondo blanco, tarjetas con borde
-   sin pie flotante. Listas en grilla y hojas como diálogos (NwtModal). */
-:root{--wside-w:17.125rem;--wtop-h:4.25rem;--web-max:1240px}
+/* Capa web (web.html): reacomoda la app móvil para escritorio SIN tocar sus pantallas. El menú y la barra superior son el shell
+   unificado (shared/shell) en todos los anchos, con drawer bajo 1024 px; las pantallas conservan su corte de 900 px.
+   Fondo blanco, tarjetas con borde sin pie flotante, listas en grilla y hojas como diálogos (NwtModal). */
+:root{--wside-w:17.125rem;--wtop-h:5.5rem;--web-max:1240px}
 
-/* Encabezado y menú lateral no existen en móvil */
-.wside,.wtop{display:none}
+/* El #app de la demo es fixed: el nwt-sidebar y la barra (nwt-toolbar) también, y el contenido se corre según su estado */
+html.web body{overflow:auto;background:var(--white-alpha-100)}
+html.web #app{background:var(--white-alpha-100);transition:left 200ms var(--naotech-animation-standard,ease)}
+html.web.con-menu #app{top:var(--wtop-h)}
+html.web.con-menu:not(.su-drawer) #app{left:var(--wside-w)}
+html.web.con-menu.su-colapsado:not(.su-drawer) #app{left:4rem}
+html.web .wside{height:100vh}
+html.web .wside:not(.nwt-sidebar--mode-drawer){position:fixed;z-index:10;top:0;left:0;bottom:0}
+html.web .wtop{position:fixed;z-index:9;top:0;right:0;left:0;height:var(--wtop-h);transition:left 200ms var(--naotech-animation-standard,ease)}
+html.web.con-menu:not(.su-drawer) .wtop{left:var(--wside-w)}
+html.web.con-menu.su-colapsado:not(.su-drawer) .wtop{left:4rem}
+/* Con el shell, la barra superior y la inferior de la app móvil sobran (el drawer reemplaza la navegación inferior) */
+html.web.con-menu .appbar,html.web.con-menu .bnav{display:none}
 
 @media (min-width:900px){
-  html.web body{overflow:auto;background:var(--white-alpha-100)}
-  html.web #app{background:var(--white-alpha-100);transition:left 200ms var(--naotech-animation-standard,ease)}
-  html.web.con-menu #app{left:var(--wside-w);top:var(--wtop-h)}
-  html.web.con-menu.menu-colapsado #app{left:4rem}
-
-  /* Menú lateral: lo pinta NwtSidebar (SDK). Su barra superior (hamburguesa + logos) se alinea con el encabezado */
-  html.web.con-menu .wside{position:fixed;z-index:10;top:0;left:0;bottom:0;display:flex;--naotech-toolbar-height:var(--wtop-h)}
-  html.web.con-menu .wside .nwt-sidebar{height:100%}
-  .wside .nwt-sidebar__toolbar{padding:0 var(--naotech-sizing-16)}
-  .wside-marca{display:flex;align-items:center;gap:var(--naotech-sizing-12,12px);color:var(--naotech-app-color-900,#181e47)}
-  .wside-marca img{width:44px;height:44px;object-fit:contain}
-  .wside-sep{align-self:stretch;width:1px;margin:10px 0;background:var(--gray-300)}
-  .wside .nwt-sidebar__menu__icon .icbox{display:flex}
-  .wside .nwt-sidebar__menu__section span{text-transform:uppercase;letter-spacing:.06em}
-  .wside-nombre,.wside-titulo{font-size:var(--naotech-subtitle-font-size);font-weight:var(--naotech-subtitle-font-weight);line-height:var(--naotech-subtitle-line-height)} /* tokens de subtítulo del SDK */
+  .wside-titulo{font-size:var(--naotech-subtitle-font-size);font-weight:var(--naotech-subtitle-font-weight);line-height:var(--naotech-subtitle-line-height)} /* tokens de subtítulo del SDK */
   .nwt-modal .sheet-pad > h2:first-child{display:none} /* el NwtModal ya trae el título en su cabecera */
-
-  /* Encabezado: campana con insignia (NwtBadge) y usuario (NwtAvatar) a la derecha */
-  html.web.con-menu .wtop{position:fixed;z-index:9;top:0;right:0;left:var(--wside-w);height:var(--wtop-h);display:flex;align-items:center;justify-content:flex-end;gap:12px;padding:0 24px;background:var(--white-alpha-100);border-bottom:1px solid var(--gray-200);transition:left 200ms var(--naotech-animation-standard,ease)}
-  html.web.con-menu.menu-colapsado .wtop{left:4rem}
-  .wtop-bell{position:relative;display:flex;align-items:center;justify-content:center;width:40px;height:40px;border:1px solid var(--gray-200);border-radius:50%;color:var(--gray-700);transition:background-color 140ms ease,transform 140ms var(--mo-out,ease-out)}
-  .wtop-bell:hover{background:var(--gray-100)}.wtop-bell:active{transform:scale(.96)}
-  .wtop-bell .wside-badge{position:absolute;top:-10px;right:-8px}
-  .wside-badge[hidden]{display:none}
-  /* Perfil: NwtAvatar + texto (tokens del SDK) y menú con la superficie de NwtPopover y las opciones de NwtDropdown */
-  .wtop-user{position:relative}
-  .wtop-chip{display:flex;align-items:center;gap:var(--naotech-sizing-12);height:44px;padding:0 var(--naotech-sizing-16) 0 var(--naotech-sizing-6);gap:var(--naotech-sizing-10);border:1px solid var(--naotech-app-color-200);border-radius:var(--naotech-sizing-32);background:transparent;color:var(--naotech-app-color-700);transition:background-color 140ms ease,transform 140ms var(--mo-out,ease-out)}
-  .wtop-chip:hover{border-color:var(--naotech-app-color-300)}.wtop-chip:active{transform:scale(.98)}
-  .wtop-chip[aria-expanded=true]{border-color:var(--naotech-app-color-300)}
-  .wtop-chip .wtop-flecha{transition:transform 180ms var(--mo-out,ease-out)}
-  .wtop-chip[aria-expanded=true] .wtop-flecha{transform:rotate(180deg)}
-  .wtop-av{position:relative}
-  .wtop-en{position:absolute;left:23px;top:23px;width:10px;height:10px;border-radius:50%;background:var(--naotech-color-green-700);border:2px solid #fff}
-  .wtop-id{display:flex;flex-direction:column;gap:var(--naotech-sizing-2);text-align:left}
-  .wtop-id b{font-size:var(--naotech-sizing-14);line-height:var(--naotech-sizing-18);font-weight:var(--naotech-font-weight-bold);color:var(--naotech-app-color-900)}
-  .wtop-id small{font-size:var(--naotech-sizing-12);line-height:var(--naotech-sizing-16);font-weight:var(--naotech-font-weight-regular);color:var(--naotech-app-color-700)}
-  .wtop-menu{position:absolute;right:0;top:calc(100% + var(--naotech-sizing-8));z-index:20;min-width:15rem;transform-origin:top right;animation:wtopMenu 160ms var(--mo-out,ease-out)}
-  .wtop-menu[hidden]{display:none}
-  .wtop-menu{min-width:21rem}
-  .wtop-menu .nwt-popover__surface{width:100%;background:#fff;border:1px solid var(--naotech-app-color-200);border-radius:var(--naotech-sizing-16);box-shadow:var(--naotech-shadow-medium)}
-  .wtop-seccion{padding:var(--naotech-sizing-12) var(--naotech-sizing-12) var(--naotech-sizing-8);font-size:var(--naotech-sizing-12);line-height:var(--naotech-sizing-16);font-weight:var(--naotech-font-weight-bold);letter-spacing:.06em;text-transform:uppercase;color:var(--naotech-app-color-500)}
-  .wtop-fila{display:flex;align-items:center;gap:var(--naotech-sizing-12);padding:var(--naotech-sizing-12);border-radius:var(--naotech-sizing-12);background:var(--naotech-color-amber-100);color:var(--naotech-color-orange-700)}
-  .wtop-fila .wtop-id{flex:1}.wtop-fila .wtop-id b{color:var(--naotech-color-orange-700)}
-  .wtop-menu .nwt-popover__content{gap:0;padding:var(--naotech-sizing-8) var(--naotech-sizing-4)}
-  /* El chip queda solo con avatar y chevron; quién es y su rol se leen al abrir el menú. */
-  .wtop-chip{padding:0 var(--naotech-sizing-8) 0 var(--naotech-sizing-6);gap:var(--naotech-sizing-4)}
-  .wtop-quien{display:flex;align-items:center;gap:var(--naotech-sizing-12);padding:var(--naotech-sizing-8) var(--naotech-sizing-12) var(--naotech-sizing-12);margin-bottom:var(--naotech-sizing-4);border-bottom:1px solid var(--naotech-app-color-200)}
-  .wtop-menu .nwt-dropdown__option{margin-top:var(--naotech-sizing-4);width:100%;height:var(--naotech-sizing-40);color:var(--naotech-app-color-900);text-align:left}
-  .wtop-menu .nwt-dropdown__option .nwt-icon,.wtop-menu .nwt-dropdown__option svg{flex:0 0 auto}
-  @keyframes wtopMenu{from{opacity:0;transform:scale(.96) translateY(-4px)}to{opacity:1;transform:none}}
-  @media (prefers-reduced-motion:reduce){.wtop-menu{animation:none}.wtop-chip .wtop-flecha{transition:none}}
-
-  /* Pie flotante de Naowee, abajo a la derecha */
-
-  /* Con menú lateral, la barra superior y la inferior de la app móvil sobran */
-  html.web.con-menu .appbar,html.web.con-menu .bnav{display:none}
 
   /* Contenido: fondo blanco, ancho amplio y centrado */
   html.web.con-menu .page,html.web.con-menu .page-body.tonal{background:var(--white-alpha-100)}
@@ -78,6 +35,8 @@
 
   html.web.con-menu .evs > .searchrow{box-shadow:none}
   html.web.con-menu .evd{padding:36px 48px 96px}
+  /* DC-178: la barra del nombre se ancla al padding real del scroll web (36/48), no al de la app (16) */
+  html.web.con-menu .evd-nombre{top:-36px;margin:0 -48px calc(-1 * (var(--nombre-h) + 36px));padding:0 48px}
   html.web.con-menu .pf-card,html.web.con-menu .mp-card{background:var(--white-alpha-100);border:1px solid var(--gray-200)}
 
   /* Eventos: tarjetas con borde (no sombra) en grilla */
@@ -236,17 +195,14 @@
   html.web .tabs.evd-tabs{min-height:var(--naotech-sizing-40)}
 }
 @media (min-width:900px){
-  /* DC-023: el icono del ítem activo del menú también va naranja, como su texto */
-  html.web .wside .nwt-sidebar__menu__item--active .nwt-sidebar__menu__icon .icbox{color:var(--naotech-color-orange-700)!important}
   /* DC-024: «Volver a eventos» en naranja */
   /* DC-025 y DC-026: título de la lista a 20 px y el contador pegado al nombre */
   html.web .evd-h2{flex:0 1 auto;font-size:var(--fs-body)}
   html.web .evd-listhead{gap:var(--naotech-sizing-12);justify-content:flex-start}
 }
 
-/* ── Notificaciones en web: panel bajo la campana ── */
-@media (min-width:900px){
-  .wtop-bellw{position:relative}
+/* ── Notificaciones en web: panel bajo la campana del shell, en todos los anchos ── */
+@media all{
   .wtop-avisos{position:absolute;top:calc(100% + var(--naotech-sizing-12));right:calc(-1 * var(--naotech-sizing-8));z-index:20;width:26rem;max-width:calc(100vw - 32px);background:#fff;border:1px solid var(--naotech-app-color-200);border-radius:var(--naotech-sizing-16);box-shadow:0 0 0 1px rgba(24,30,71,.04),0 6px 16px rgba(24,30,71,.12),0 28px 64px -8px rgba(24,30,71,.32);overflow:hidden;transform-origin:top right;animation:wtopMenu 160ms var(--mo-out,ease-out)}
   .wtop-avisos[hidden]{display:none}
   .wav-head{display:flex;align-items:center;justify-content:space-between;gap:var(--naotech-sizing-12);padding:var(--naotech-sizing-16) var(--naotech-sizing-20);border-bottom:1px solid var(--naotech-app-color-200)}
@@ -293,7 +249,7 @@
   /* Unificado: todos los «Volver a…» web llevan flecha + texto 16 px en negrita naranja (perfil, evento, notificaciones) */
   html.web.con-menu .backlink.evd-hero-back{top:calc(-1 * var(--naotech-sizing-40));left:0;width:auto;height:auto;gap:8px;padding:0;margin:0 0 0 -4px;border-radius:0;background:transparent;color:var(--orange-700);font-weight:var(--fw-bold);font-size:var(--fs-body)}
   html.web.con-menu .backlink.evd-hero-back:hover{text-decoration:underline}
-  html.web .pfw-head{display:flex;align-items:center;gap:20px;padding:24px 32px;background:var(--white-alpha-100);border:1px solid var(--gray-200);border-radius:var(--r-xlarge)}
+  html.web .pfw-head{display:flex;flex-direction:column;padding:0;background:var(--white-alpha-100);border:1px solid var(--gray-200);border-radius:var(--r-xlarge);overflow:hidden}
   html.web .pfw-head .pf-avatar{margin:0}
   html.web .pfw-id{min-width:0}
   html.web .pfw-eyebrow{margin:0 0 4px;font-size:var(--fs-caption);font-weight:var(--fw-bold);letter-spacing:.06em;text-transform:uppercase;color:var(--gray-700)}
@@ -352,18 +308,56 @@
 @media (min-width:900px) and (max-width:1100px){
   html.web .pfw-cols{grid-template-columns:1fr}
 }
-@media (min-width:900px){
-  html.web .pfw-top{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:24px;align-items:stretch;margin-bottom:24px}
-  html.web .pfw-top .pfw-head{flex-direction:column;align-items:flex-start;justify-content:center}
-  html.web .pfw-dep{display:inline-flex;align-items:center;gap:8px}
-  html.web .pfw-dep .icbox{position:relative;top:-1px}
-  html.web .pfw-datos .chip{position:relative;top:-2px}
-  html.web .pfw-datos{padding:24px 32px;background:var(--gray-100);border:0;border-radius:var(--r-xlarge)}
-  html.web .pfw-datos-tit{margin:0 0 20px;color:var(--negro)}
-}
-@media (min-width:900px) and (max-width:1100px){
-  html.web .pfw-top{grid-template-columns:1fr}
-}
+@media (max-width:1100px){html.web .pfw-dg{grid-template-columns:1fr}}
+
+/* Perfil web: jerarquía tipográfica y aire (propuesta punto 11) */
+html.web .pfw-head{margin-bottom:var(--naotech-sizing-24)}
+html.web .pfw-head-top{display:flex;align-items:center;gap:20px;padding:24px 32px}
+html.web .pfw-botones{display:flex;align-items:center;gap:var(--naotech-sizing-8);margin-left:auto}
+html.web .pfw-eyebrow{margin:0 0 4px}
+html.web .pfw-name{gap:8px 14px}
+html.web .pfw-strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:24px 32px;padding:20px 32px;background:var(--gray-100);border-top:1px solid var(--gray-200)}
+html.web .pfw-strip .pfw-label{font-size:var(--fs-caption);color:var(--gray-700)}
+html.web .pfw-strip .pfw-valor{font-size:var(--fs-body);font-weight:var(--fw-bold)}
+html.web .pfw-dep{display:inline-flex;align-items:center;gap:8px}
+html.web .pfw-dg+.dg-muestra{margin:12px 0 var(--naotech-sizing-24)}
+html.web .pfw-dg{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:24px;align-items:stretch}
+html.web .pfw-dg-izq,html.web .pfw-dg-der{display:flex;flex-direction:column;gap:24px;min-width:0}
+html.web .pfw-dg-izq>*,html.web .pfw-dg-der>*{flex:0 0 auto}
+html.web .pfw-dg-izq>:last-child,html.web .pfw-dg-der>:last-child{flex:1 1 auto}
+html.web .pfw-card{box-sizing:border-box;padding:24px 32px;background:var(--white-alpha-100);border:1px solid var(--gray-200);border-radius:var(--r-xlarge)}
+html.web .pfw-h{margin:0;font-size:var(--fs-subtitle);line-height:1.3;font-weight:var(--fw-bold);color:var(--negro)}
+html.web .pfw-pares{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 32px;margin:20px 0 0}
+html.web .pfw-par{display:flex;flex-direction:column;gap:4px;min-width:0}
+html.web .pfw-par.ancho{grid-column:1 / -1}
+html.web .pfw-par dt{font-size:var(--fs-caption);color:var(--gray-700)}
+html.web .pfw-par dd{margin:0;font-size:var(--fs-body);font-weight:var(--fw-bold);line-height:22px;color:var(--negro);overflow-wrap:anywhere}
+html.web .pfw-sep{height:1px;margin:28px 0;border:0;background:var(--gray-200)}
+html.web .pfw-hrow{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap}
+html.web .pfw-prog{font-size:var(--fs-body-small);color:var(--gray-800)}
+html.web .pfw-prog b{color:var(--negro)}
+html.web .pfw-bar{height:6px;margin:18px 0 6px;border-radius:999px;background:var(--gray-200);overflow:hidden}
+html.web .pfw-bar i{display:block;height:100%;border-radius:999px;background:var(--naotech-positive-color-700)}
+html.web .pfw-docs{list-style:none;margin:0;padding:0}
+html.web .pfw-doc{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 0;border-bottom:1px solid var(--gray-200);font-weight:var(--fw-medium,500)}
+html.web .pfw-doc:last-child{border-bottom:0;padding-bottom:0}
+html.web .pfw-doc .dg-est{padding:4px 12px 4px 10px;border-radius:999px;font-size:var(--fs-caption);font-weight:var(--fw-bold);white-space:nowrap}
+html.web .pfw-doc .dg-est.ok{background:var(--naotech-positive-color-100,#e3f4ea)}
+html.web .pfw-doc .dg-est.pend{background:var(--orange-50)}
+html.web .pfw-doc .dg-est.venc{background:var(--naotech-negative-color-100,#fdeaea)}
+html.web .pfw-comp{display:flex;flex-direction:column;gap:20px}
+html.web .pfw-medidas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+html.web .pfw-medida{display:flex;flex-direction:column;gap:2px;padding:16px 20px;border-radius:16px;background:var(--gray-100)}
+html.web .pfw-medida span,html.web .pfw-obs span{font-size:var(--fs-caption);color:var(--gray-700)}
+html.web .pfw-medida p{margin:0;color:var(--negro)}
+html.web .pfw-medida b{font-size:var(--fs-h2);line-height:1.3;font-weight:var(--fw-bold);font-variant-numeric:tabular-nums}
+html.web .pfw-medida small{margin-left:4px;font-size:var(--fs-body-small);font-weight:var(--fw-bold);color:var(--gray-800)}
+html.web .pfw-obs{display:flex;flex-direction:column;gap:6px}
+html.web .pfw-obs p{margin:0;font-weight:var(--fw-medium,500)}
+html.web .pfw-dg .dg-muestra{margin:0}
+html.web .pfw-dg-izq>.co-card{display:flex;flex-direction:column}
+html.web .pfw-dg-izq>.co-card .co-def{margin-top:var(--naotech-sizing-16);padding:14px 18px;border-radius:14px;background:var(--gray-100)}
+@media (max-width:640px){html.web .pfw-head-top{padding:20px;gap:16px;flex-wrap:wrap}html.web .pfw-botones{margin-left:0;width:100%}html.web .pfw-strip{padding:20px}html.web .pfw-pares{grid-template-columns:1fr}html.web .pfw-card{padding:20px}}
 
 /* Formulario de evaluación por pasos (web): stepper arriba, tarjetas numeradas por sección y pie fijo con Continuar.
    Mismo patrón que el wizard de Incentivos. El marcado lo genera pintarWeb() en js/screens/evaluacion.js. */
@@ -430,6 +424,9 @@
 
 /* Modal «Deportes a calificar»: NwtModal (título + descripción en la cabecera) con los deportes en cuadrícula de fichas */
 @media (min-width:900px){
+  html.web .nwt-modal:has(.rg){--naotech-modal-max-width:44rem}
+  html.web .nwt-modal:has(.rg) .nwt-modal__content{width:calc(100% - 48px)}
+  html.web .nwt-modal:has(.rg) .sheet-pad{padding:0}
   html.web .nwt-modal:has([data-testid=deportes-sheet-lista]){--naotech-modal-max-width:34rem}
   html.web .nwt-modal:has([data-testid=deportes-sheet-lista]) .nwt-modal__content{width:calc(100% - 48px);padding:var(--naotech-sizing-24) var(--naotech-sizing-8);row-gap:var(--naotech-sizing-20)}
   html.web .nwt-modal:has([data-testid=deportes-sheet-lista]) .sheet-pad{padding:0}
@@ -472,14 +469,6 @@
 @media (min-width:900px){
   html.web{--wm-out:cubic-bezier(.23,1,.32,1);--wm-fast:140ms;--wm-base:200ms}
 
-  /* Menú lateral (NwtSidebar): fondo y color suaves, el icono se desplaza un poco y el indicador activo crece desde el centro */
-  html.web .nwt-sidebar__menu__link,html.web .nwt-sidebar__footer__logout{transition:background-color var(--wm-fast) ease,color var(--wm-fast) ease,transform var(--wm-fast) var(--wm-out)}
-  html.web .nwt-sidebar__menu__link:hover,html.web .nwt-sidebar__footer__logout:hover{background:var(--naotech-app-color-100)}
-  html.web .nwt-sidebar__menu__link:active,html.web .nwt-sidebar__footer__logout:active{transform:scale(.98)}
-  html.web .nwt-sidebar__menu__icon{transition:transform var(--wm-base) var(--wm-out)}
-  html.web .nwt-sidebar__menu__link:hover .nwt-sidebar__menu__icon,html.web .nwt-sidebar__footer__logout:hover .nwt-sidebar__menu__icon{transform:translateX(2px)}
-  @keyframes wmInd{from{opacity:0;transform:scaleY(.2)}to{opacity:1;transform:none}}
-  html.web .nwt-sidebar__menu__item--active .nwt-sidebar__menu__indicator{animation:wmInd 260ms var(--wm-out) both}
 
   /* Botones: respuesta al toque en todos (SDK y propios) */
   html.web .btn,html.web .nwt-button,html.web .nwt-icon-button,html.web .wtop-bell,html.web .wtop-chip,html.web .evw-dd,html.web .wav-todas,html.web .web-volver,html.web .nwt-pagination__button{transition:transform var(--wm-fast) var(--wm-out),background-color var(--wm-fast) ease,border-color var(--wm-fast) ease,color var(--wm-fast) ease,box-shadow var(--wm-base) ease}
@@ -523,9 +512,9 @@
   html.web .wav-row:nth-child(2){animation-delay:40ms}html.web .wav-row:nth-child(3){animation-delay:80ms}html.web .wav-row:nth-child(n+4){animation-delay:120ms}
 
   @media (prefers-reduced-motion:reduce){
-    html.web .btn:active,html.web .nwt-button:active,html.web .nwt-icon-button:active,html.web .wtop-chip:active,html.web .evw-dd:active,html.web .nwt-sidebar__menu__link:active,html.web .evcard:hover,html.web .evcard:has(.evcard-link:active),html.web .nwt-pagination__button:active{transform:none}
-    html.web .nwt-sidebar__menu__item--active .nwt-sidebar__menu__indicator,html.web .wav-row{animation:none}
-    html.web .nwt-sidebar__menu__link:hover .nwt-sidebar__menu__icon,html.web .evcard:hover .icbox,html.web .evw-row:hover .icbox,html.web .web-volver:hover svg{transform:none}
+    html.web .btn:active,html.web .nwt-button:active,html.web .nwt-icon-button:active,html.web .wtop-chip:active,html.web .evw-dd:active,html.web .evcard:hover,html.web .evcard:has(.evcard-link:active),html.web .nwt-pagination__button:active{transform:none}
+    html.web .wav-row{animation:none}
+    html.web .evcard:hover .icbox,html.web .evw-row:hover .icbox,html.web .web-volver:hover svg{transform:none}
   }
 }
 
@@ -536,11 +525,6 @@
   html.web .pfw-main .pf-block.start{align-items:flex-start;text-align:start}
   html.web .pfw-main .pf-block > .pf-prog{display:flex;flex-direction:column;align-items:inherit;gap:var(--naotech-sizing-8);font-style:normal}
   html.web .pfw-main .pf-block > .pf-prog > span{font-size:var(--fs-body-small);color:var(--gray-800)}
-}
-
-/* Divisor entre el menú y «Cerrar sesión» */
-@media (min-width:900px){
-  html.web .nwt-sidebar__footer{border-top:1px solid var(--gray-200);padding-top:var(--naotech-sizing-12)}
 }
 
 /* Divisor entre una prueba y la siguiente */
@@ -559,18 +543,9 @@
   html.web.con-menu .evd,html.web.con-menu .pf{padding-left:0;padding-right:0;width:min(var(--web-max),calc(100% - 48px));max-width:none;margin-left:auto;margin-right:auto}
 }
 
-/* Pie del menú y pie de la evaluación: misma altura, así sus líneas quedan a la misma altura */
+/* Pie de la evaluación: alto fijo de 77 px */
 @media (min-width:900px){
-  html.web .nwt-sidebar__footer{box-sizing:border-box;height:77px;padding-top:0;display:flex;align-items:center}
-  html.web .nwt-sidebar__footer .nwt-sidebar__footer__logout{width:100%}
   html.web .efw-foot{box-sizing:border-box;height:77px;padding-top:0;padding-bottom:0}
-}
-@media (min-width:900px){
-  html.web .nwt-sidebar__content{padding-bottom:0}
-}
-@media (min-width:900px){
-  /* El divisor del pie llega de borde a borde del menú; el botón conserva su sangría */
-  html.web .nwt-sidebar__footer{margin-left:0;margin-right:0;width:100%;padding-left:12px;padding-right:12px}
 }
 
 /* Estado vacío de la tabla del evento: centrado en todo el ancho de la tabla */

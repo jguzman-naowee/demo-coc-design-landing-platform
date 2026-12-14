@@ -56,7 +56,91 @@
     "historias": "docs/historias.json"
   },
   "cambios": {
-    "pendiente": [],
+    "pendiente": [
+      {
+        "id": "CH-003",
+        "tipo": "ajuste",
+        "texto": "Todo nombre en resultados, podios, medallería y deportes lleva a su ficha",
+        "fecha": "2026-12-07",
+        "ver": "../../../landing/index.html#/eventos/suramericanos-sante-fe-2026?tab=medalleria",
+        "commits": [
+          "3ee3ebe"
+        ]
+      },
+      {
+        "id": "CH-004",
+        "tipo": "nuevo",
+        "texto": "Los datos que la API aún no trae llevan una marca «Supuesto» con lo que falta, y se pueden ocultar con ?supuestos=0",
+        "fecha": "2026-12-07",
+        "ver": "../../../landing/index.html#/eventos/suramericanos-sante-fe-2026/deportistas/giraldo-montoya-juan-jose-co",
+        "commits": [
+          "494060b"
+        ]
+      },
+      {
+        "id": "CH-005",
+        "tipo": "nuevo",
+        "texto": "Tres casos guiados: del medallero al deportista, dónde se juega y supuestos a la vista",
+        "fecha": "2026-12-07",
+        "commits": [
+          "f35df87"
+        ]
+      },
+      {
+        "id": "CH-006",
+        "tipo": "nuevo",
+        "texto": "Cada deporte, prueba, ronda, deportista, delegación, escenario, sede y ciudad tiene su ficha, con migas de pan y listados",
+        "detalle": "Las fichas se enlazan entre sí en los dos sentidos.",
+        "fecha": "2026-12-07",
+        "app": "landing",
+        "ver": "../../../landing/index.html#/eventos/suramericanos-sante-fe-2026/deportistas/giraldo-montoya-juan-jose-co",
+        "commits": [
+          "494060b"
+        ]
+      },
+      {
+        "id": "CH-007",
+        "tipo": "arreglo",
+        "texto": "El texto de los banners principales ya no se encima con el arte ni con el logo de la foto",
+        "fecha": "2026-12-09"
+      },
+      {
+        "id": "CH-008",
+        "tipo": "arreglo",
+        "texto": "Los eventos sin foto propia muestran el degradado de marca en el banner, sin el rótulo «EVENTOS» horneado en la imagen",
+        "fecha": "2026-12-09"
+      },
+      {
+        "id": "CH-009",
+        "tipo": "ajuste",
+        "texto": "El banner de cada evento crece según su contenido y deja de recortar títulos y etiquetas largos",
+        "fecha": "2026-12-09"
+      },
+      {
+        "id": "CH-010",
+        "tipo": "nuevo",
+        "texto": "Toda delegación declarada por un evento tiene ficha; las 11 sin resultados muestran una ficha mínima con sus eventos y «Aún no hay más información»",
+        "fecha": "2026-12-09"
+      },
+      {
+        "id": "CH-011",
+        "tipo": "nuevo",
+        "texto": "La ficha del evento enlaza a su medallería, delegaciones y deportistas, y la medallería y toda ficha enlazan de vuelta al evento",
+        "fecha": "2026-12-09"
+      },
+      {
+        "id": "CH-012",
+        "tipo": "nuevo",
+        "texto": "Las fichas de deportista, prueba y ronda enlazan a su ronda en Calendario y resultados",
+        "fecha": "2026-12-09"
+      },
+      {
+        "id": "CH-013",
+        "tipo": "arreglo",
+        "texto": "«Volver» regresa a la página de la que se venía y el scroll se restaura solo con atrás o adelante, no con un clic nuevo",
+        "fecha": "2026-12-09"
+      }
+    ],
     "versiones": [
       {
         "version": "0.1.0",

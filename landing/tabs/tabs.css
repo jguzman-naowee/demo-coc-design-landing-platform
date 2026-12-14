@@ -667,3 +667,16 @@ dialog.lp-dp-m::backdrop { background: rgb(10 10 10 / .6); }
 .lp-mt-tb .lp-md--tri { white-space: nowrap; }
 
 .lp-mico { display: inline-flex; vertical-align: middle; margin-right: 8px; color: #5b6472; }
+
+/* Podio dentro de la prueba (COC 13c): 2-1-3 en escritorio, 1-2-3 apilado en móvil; sin fondo, el aire hace de marco */
+.lp-pp { list-style: none; margin: 0 auto; max-width: 760px; padding: 32px 0 40px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: end; gap: 40px; }
+.lp-pp__i { display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center; min-width: 0; }
+.lp-pp__i--1 { order: 2; } .lp-pp__i--2 { order: 1; } .lp-pp__i--3 { order: 3; }
+.lp-pp__m { display: inline-flex; line-height: 0; margin-bottom: 8px; }
+.lp-pp__n { font-size: 16px; line-height: 1.3; overflow-wrap: anywhere; }
+.lp-pp__i--1 .lp-pp__n { font-size: 18px; }
+.lp-pp__p { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; opacity: .75; }
+.lp-pp__k { margin-top: 4px; font-size: 20px; font-weight: 700; }
+@media (max-width: 560px) { .lp-pp { grid-template-columns: 1fr; gap: 40px; padding: 24px 0 32px; } .lp-pp__i--1, .lp-pp__i--2, .lp-pp__i--3 { order: 0; } }
+
+.lp-eq { display: inline-flex; vertical-align: middle; margin-left: 6px; opacity: .7; }

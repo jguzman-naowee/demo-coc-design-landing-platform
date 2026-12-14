@@ -2,7 +2,7 @@
 (() => {
   "use strict";
   const WEB = document.documentElement.classList.contains("web"), EN_MARCO = window.parent !== window;
-  const KEYS = ["naowee.web.estado", "naowee.metodologos.sesion"];
+  const KEYS = ["naowee.web.estado", "naowee.metodologos.sesion", "met:web:sidebar:colapsado"]; /* la última: persist-key del menú web */
   const ESTADOS = [["normal", "Normal"], ["cargando", "Cargando"], ["error", "Error"], ["sinconexion", "Sin conexión"], ["vacio", "Vacío"]];
   const estado = () => { try { return localStorage.getItem(KEYS[0]) || "normal"; } catch (e) { return "normal"; } };
 

@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><title>Ciclo Olímpico · ajustes, punto por punto</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+:root{
+  --bg:#f3f2ef;--paper:#fff;--ink:#16172b;--ink2:#3c3e58;--mut:#787a94;--line:#e6e4df;--line2:#efeeea;
+  --acc:#e2470b;--acc2:#ff7a3d;--accbg:#fff1ea;
+  --ok:#14804a;--okbg:#e3f4ea;--pe:#a86500;--pebg:#fff2d9;--rv:#3d4fc4;--rvbg:#e9ecff;
+  --side:#121327;--side2:#1c1e38;--sideink:#c9cbe0;--sidemut:#7d80a3;
+  --r:16px;--sh:0 1px 2px rgba(22,23,43,.04),0 8px 24px -12px rgba(22,23,43,.12);
+}
+*{box-sizing:border-box}html,body{height:100%;margin:0}
+body{font:15px/1.55 "Inter",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:var(--bg);display:flex;overflow:hidden;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;cursor:pointer}
+a{color:inherit}
+
+/* ── Panel izquierdo ── */
+aside{width:316px;flex:none;background:var(--side);color:var(--sideink);display:flex;flex-direction:column;transition:margin-left .28s ease;height:100%}
+body.cerrado aside{margin-left:-316px}
+.s-top{display:flex;align-items:center;gap:10px;padding:18px 16px 14px}
+.logo{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,var(--acc),var(--acc2));display:grid;place-items:center;color:#fff;font-weight:800;font-size:13px;letter-spacing:-.02em}
+.s-top div{flex:1;line-height:1.2}.s-top b{display:block;color:#fff;font-size:14px}.s-top small{color:var(--sidemut);font-size:12px}
+.icon-btn{border:0;background:transparent;width:34px;height:34px;border-radius:10px;display:grid;place-items:center;color:var(--sidemut)}
+.icon-btn:hover{background:var(--side2);color:#fff}
+.s-prog{margin:0 16px 12px;padding:12px;border-radius:12px;background:var(--side2)}
+.s-prog .bar{display:flex;height:6px;border-radius:99px;overflow:hidden;background:#2a2c4a;margin-top:8px}
+.s-prog .bar i{display:block}.s-prog .row{display:flex;justify-content:space-between;font-size:12px;color:var(--sidemut)}
+.s-prog .row b{color:#fff;font-size:13px}
+.filtros{display:flex;gap:6px;padding:0 16px 10px;flex-wrap:wrap}
+.filtros button{border:1px solid #2e3052;background:transparent;color:var(--sidemut);border-radius:99px;padding:3px 10px;font-size:12px}
+.filtros button.on{background:#fff;color:var(--side);border-color:#fff}
+.s-list{flex:1;overflow:auto;padding:0 10px 18px;scrollbar-width:thin;scrollbar-color:#2e3052 transparent}
+.s-list h3{font-size:10.5px;letter-spacing:.09em;text-transform:uppercase;color:var(--sidemut);margin:16px 8px 6px;font-weight:600}
+.s-list a{display:flex;gap:10px;align-items:flex-start;padding:7px 8px;border-radius:9px;text-decoration:none;font-size:13px;line-height:1.35;color:var(--sideink);cursor:pointer}
+.s-list a:hover{background:var(--side2);color:#fff}
+.s-list a.on{background:var(--acc);color:#fff}
+.s-list a.on .num{color:#fff;opacity:.85}
+.s-list .num{flex:none;width:20px;text-align:right;color:var(--sidemut);font-variant-numeric:tabular-nums;font-size:12px;padding-top:1px}
+.s-list .dot{flex:none;width:7px;height:7px;border-radius:50%;margin-top:7px}
+.dot.ok{background:#3ccf86}.dot.pe{background:#f2b33d}.dot.rv{background:#8392ff}
+.s-list a.on .dot{box-shadow:0 0 0 2px rgba(255,255,255,.6)}
+
+/* ── Escenario ── */
+.stage{flex:1;min-width:0;display:flex;flex-direction:column;height:100%}
+.topbar{display:flex;align-items:center;gap:12px;padding:14px 28px;border-bottom:1px solid var(--line);background:rgba(243,242,239,.85);backdrop-filter:blur(8px)}
+.abrir{display:none;align-items:center;gap:8px;border:1px solid var(--line);background:var(--paper);border-radius:10px;padding:7px 12px;font-size:13px;font-weight:600}
+body.cerrado .abrir{display:inline-flex}
+.abrir:hover{border-color:var(--acc);color:var(--acc)}
+.crumb{font-size:13px;color:var(--mut);flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.crumb b{color:var(--ink);font-weight:600}
+.pager{display:flex;gap:6px;align-items:center;font-size:13px;color:var(--mut);font-variant-numeric:tabular-nums}
+.pager button{width:34px;height:34px;border-radius:10px;border:1px solid var(--line);background:var(--paper);display:grid;place-items:center}
+.pager button:hover:not(:disabled){border-color:var(--acc);color:var(--acc)}.pager button:disabled{opacity:.35;cursor:default}
+main{flex:1;overflow:auto;padding:34px 40px 60px;scroll-behavior:smooth}
+.slide{max-width:1240px;margin:0 auto;animation:in .35s ease}
+@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+/* Hero del punto */
+.hero{display:flex;gap:26px;align-items:flex-start;margin-bottom:28px}
+.bign{font-size:88px;line-height:.85;font-weight:800;letter-spacing:-.05em;color:transparent;-webkit-text-stroke:2px var(--acc);font-variant-numeric:tabular-nums;flex:none;min-width:120px}
+.hero-t{flex:1;min-width:0;padding-top:4px}
+.pills{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.pill{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;padding:4px 11px;border-radius:99px;background:var(--paper);border:1px solid var(--line);color:var(--ink2)}
+.pill.ok{background:var(--okbg);border-color:transparent;color:var(--ok)}.pill.pe{background:var(--pebg);border-color:transparent;color:var(--pe)}.pill.rv{background:var(--rvbg);border-color:transparent;color:var(--rv)}
+.pill.ok::before,.pill.pe::before,.pill.rv::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+h2{font-size:34px;line-height:1.15;letter-spacing:-.02em;margin:0;font-weight:750;text-wrap:balance}
+.vivo{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-weight:600;font-size:14px;border-radius:11px;padding:9px 15px;border:1px solid var(--line);background:var(--paper)}
+.btn:hover{border-color:var(--acc);color:var(--acc)}
+.btn.pri{background:var(--ink);color:#fff;border-color:var(--ink)}.btn.pri:hover{background:var(--acc);border-color:var(--acc);color:#fff}
+.btn svg{width:15px;height:15px}
+
+.grid{display:grid;grid-template-columns:minmax(0,4.3fr) minmax(0,6fr);gap:26px;align-items:start}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--sh);padding:20px 22px;margin-bottom:18px}
+.lbl{font-size:11px;letter-spacing:.09em;text-transform:uppercase;color:var(--mut);font-weight:700;margin:0 0 12px;display:flex;align-items:center;gap:8px}
+.lbl::after{content:"";flex:1;height:1px;background:var(--line2)}
+
+/* Origen: como un correo citado */
+.mail{display:flex;gap:12px;align-items:center;margin-bottom:14px}
+.av{width:38px;height:38px;border-radius:50%;background:var(--accbg);color:var(--acc);display:grid;place-items:center;font-weight:800;font-size:13px;flex:none}
+.mail b{display:block;font-size:14px;line-height:1.25}.mail small{color:var(--mut);font-size:12.5px;line-height:1.3;display:block}
+.ref{display:inline-block;font-size:12px;font-weight:700;color:var(--acc);background:var(--accbg);border-radius:6px;padding:2px 8px;margin-bottom:10px}
+blockquote{margin:0;font-size:17px;line-height:1.55;color:var(--ink);font-family:"Iowan Old Style","Charter","Georgia",serif;position:relative;padding-left:18px;border-left:3px solid var(--acc)}
+details.com{margin-top:16px;border-top:1px dashed var(--line);padding-top:12px}
+details.com summary{cursor:pointer;font-size:13px;font-weight:600;color:var(--ink2);list-style:none;display:flex;align-items:center;gap:6px}
+details.com summary::-webkit-details-marker{display:none}
+details.com summary::before{content:"+";width:18px;height:18px;border-radius:5px;background:var(--line2);display:grid;place-items:center;font-size:13px}
+details.com[open] summary::before{content:"–"}
+details.com summary em{font-style:normal;color:var(--mut);font-weight:400}
+textarea{width:100%;min-height:80px;margin-top:10px;font:inherit;font-size:14px;border:1px solid var(--line);border-radius:10px;padding:10px 12px;resize:vertical;background:#fbfaf8;outline:none}
+textarea:focus{border-color:var(--acc);background:#fff}
+
+/* Qué se hizo → cómo se resolvió */
+.steps{position:relative;padding-left:26px}
+.steps::before{content:"";position:absolute;left:7px;top:8px;bottom:8px;width:2px;background:var(--line)}
+.step{position:relative;margin-bottom:18px}.step:last-child{margin-bottom:0}
+.step::before{content:"";position:absolute;left:-26px;top:4px;width:16px;height:16px;border-radius:50%;background:var(--paper);border:2px solid var(--line)}
+.step.fin::before{background:var(--ok);border-color:var(--ok);box-shadow:inset 0 0 0 3px #fff}
+.step.pe::before{background:#f2b33d;border-color:#f2b33d;box-shadow:inset 0 0 0 3px #fff}
+.step.rv::before{background:var(--rv);border-color:var(--rv);box-shadow:inset 0 0 0 3px #fff}
+.step h5{margin:0 0 4px;font-size:13px;font-weight:700;color:var(--ink2)}
+.step p{margin:0;color:var(--ink2)}
+
+/* Visor de capturas */
+.viewer{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--sh);overflow:hidden;position:sticky;top:0}
+.v-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 14px;border-bottom:1px solid var(--line2)}
+.seg{display:inline-flex;background:var(--bg);border-radius:10px;padding:3px}
+.seg button{border:0;background:transparent;border-radius:8px;padding:5px 12px;font-size:13px;font-weight:600;color:var(--mut)}
+.seg button.on{background:var(--paper);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.seg button:disabled{opacity:.35;cursor:default}
+.v-hint{font-size:12px;color:var(--mut)}
+.v-body{padding:14px;display:grid;gap:14px}
+.v-body.lado{grid-template-columns:1fr 1fr}
+.frame{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fbfaf8}
+.chrome{display:flex;align-items:center;gap:6px;padding:7px 10px;border-bottom:1px solid var(--line);background:#f7f6f3}
+.chrome i{width:8px;height:8px;border-radius:50%;background:#dddad3}
+.chrome span{margin-left:6px;font-size:11.5px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:1}
+.chrome .tag{flex:none;font-size:10.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;border-radius:5px;padding:1px 6px}
+.tag.a{background:#ecebe7;color:var(--mut)}.tag.d{background:var(--okbg);color:var(--ok)}
+.frame .img{height:420px;overflow:hidden;cursor:zoom-in;position:relative}
+.v-body.lado .frame .img{height:360px}
+.frame img{width:100%;display:block}
+.frame .img::after{content:"Toca para agrandar";position:absolute;right:10px;bottom:10px;background:rgba(22,23,43,.78);color:#fff;font-size:11.5px;padding:4px 9px;border-radius:7px;opacity:0;transition:opacity .15s}
+.frame .img:hover::after{opacity:1}
+.thumbs{display:flex;gap:8px;padding:0 14px 14px;flex-wrap:wrap}
+.thumbs button{border:1px solid var(--line);background:var(--paper);border-radius:8px;padding:4px 10px;font-size:12px;color:var(--ink2)}
+.thumbs button.on{border-color:var(--ink);background:var(--ink);color:#fff}
+.vacio{height:200px;display:grid;place-items:center;text-align:center;color:var(--mut);font-size:14px;padding:20px;border:1px dashed var(--line);border-radius:12px}
+
+.foot-nav{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:30px}
+.foot-nav button{text-align:left;border:1px solid var(--line);background:var(--paper);border-radius:14px;padding:14px 18px;display:block}
+.foot-nav button:hover:not(:disabled){border-color:var(--acc)}
+.foot-nav button:disabled{visibility:hidden}
+.foot-nav .nx{text-align:right}
+.foot-nav small{display:block;font-size:12px;color:var(--mut);margin-bottom:2px}.foot-nav b{font-size:14px;font-weight:600}
+
+/* Portada */
+.cover{padding-top:10px}
+.eyebrow{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--acc);font-weight:700}
+.cover h1{font-size:54px;line-height:1.02;letter-spacing:-.035em;margin:10px 0 14px;max-width:880px;font-weight:800}
+.cover .lead{font-size:18px;color:var(--ink2);max-width:760px;margin:0 0 30px}
+.stats{display:grid;grid-template-columns:1.3fr 1fr 1fr 1fr;gap:16px;margin-bottom:22px}
+.stat{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:20px;box-shadow:var(--sh)}
+.stat .n{font-size:46px;font-weight:800;letter-spacing:-.04em;line-height:1}
+.stat .t{color:var(--mut);font-size:13px;margin-top:6px}
+.stat.big{background:var(--ink);color:#fff;border-color:var(--ink);display:flex;align-items:center;gap:18px}
+.stat.big .t{color:#b9bbd3}
+.ring{width:84px;height:84px;flex:none}
+.n.ok{color:var(--ok)}.n.rv{color:var(--rv)}.n.pe{color:#c27a00}
+.fuentes{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:22px}
+.fuente{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:16px 18px}
+.fuente b{display:block;font-size:14px}.fuente small{color:var(--mut)}
+.pend li{margin-bottom:10px;color:var(--ink2)}.pend li b{color:var(--ink)}
+.pend a{cursor:pointer;text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px}
+.cta{display:flex;gap:12px;margin-top:8px}
+
+/* Lightbox */
+#lb{position:fixed;inset:0;background:rgba(14,15,30,.92);display:none;z-index:50;flex-direction:column}
+#lb.on{display:flex}
+.lb-top{display:flex;align-items:center;gap:10px;padding:12px 20px;color:#fff}
+.lb-top span{flex:1;font-size:14px;font-weight:600}
+.lb-top button{border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.06);color:#fff;border-radius:9px;padding:6px 12px;font-size:13px}
+.lb-top button:disabled{opacity:.3;cursor:default}
+.lb-top button:hover{background:rgba(255,255,255,.16)}
+.lb-sc{flex:1;overflow:auto;padding:0 20px 30px}
+#lbi{display:block;margin:0 auto;max-width:min(100%,1300px);border-radius:10px;cursor:zoom-in;background:#fff}
+#lb.full #lbi{max-width:none;cursor:zoom-out}
+
+@media(max-width:1000px){.grid{grid-template-columns:1fr}.stats,.fuentes{grid-template-columns:1fr 1fr}.v-body.lado{grid-template-columns:1fr}.bign{font-size:60px;min-width:80px}main{padding:24px 20px}}
+@media(max-width:760px){aside{position:fixed;z-index:40;box-shadow:0 0 40px rgba(0,0,0,.3)}body.cerrado aside{margin-left:-316px}}
+
+/* ── Sin scroll: cada diapositiva cabe en la pantalla ── */
+main{overflow:hidden;padding:22px 34px 22px;display:flex}
+.slide{flex:1;min-height:0;display:flex;flex-direction:column;width:100%}
+.hero{gap:18px;align-items:center;margin-bottom:16px;flex:none}
+.bign{font-size:58px;min-width:84px}
+.hero-t .pills{margin-bottom:6px}
+h2{font-size:26px}
+.vivo{margin:0;gap:6px}
+.btn{font-size:13px;padding:6px 11px;border-radius:9px}
+.grid{flex:1;min-height:0;align-items:stretch}
+.col{display:flex;flex-direction:column;gap:10px;min-height:0}
+/* Acordeón: una sección abierta llena el alto; las demás quedan en una línea */
+.acc{background:var(--paper);border:1px solid var(--line);border-radius:14px;box-shadow:var(--sh);display:flex;flex-direction:column;min-height:0;flex:none;overflow:hidden}
+.acc.on{flex:0 1 auto}
+.acc>button{all:unset;cursor:pointer;display:flex;align-items:center;gap:10px;padding:12px 16px;flex:none}
+.acc>button:focus-visible{outline:2px solid var(--acc);outline-offset:-2px;border-radius:14px}
+.acc .h{font-size:11px;letter-spacing:.09em;text-transform:uppercase;color:var(--mut);font-weight:700;flex:none}
+.acc .pv{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:13.5px;color:var(--ink2)}
+.acc.on .pv{visibility:hidden}
+.acc .chev{flex:none;width:22px;height:22px;border-radius:6px;display:grid;place-items:center;color:var(--mut);transition:transform .2s}
+.acc.on .chev{transform:rotate(180deg)}
+.acc .bd{display:none;padding:0 18px 16px;min-height:0;overflow:hidden}
+.acc.on .bd{display:block;flex:0 1 auto;overflow:auto;scrollbar-width:thin}
+.acc .bd.fade{-webkit-mask-image:linear-gradient(#000 82%,transparent);mask-image:linear-gradient(#000 82%,transparent)}
+.mas{all:unset;cursor:pointer;font-size:12.5px;font-weight:600;color:var(--acc);padding:0 18px 12px;display:none}
+.acc.on .mas.si{display:block}
+.acc.on blockquote{font-size:16px}
+.leer{position:fixed;inset:0;background:rgba(14,15,30,.6);display:none;z-index:45;place-items:center;padding:30px}
+.leer.on{display:grid}
+.leer>div{background:var(--paper);border-radius:16px;max-width:720px;width:100%;max-height:100%;padding:26px 30px;overflow:auto;box-shadow:0 30px 80px rgba(0,0,0,.3)}
+.leer h4{margin:0 0 10px;font-size:12px;letter-spacing:.09em;text-transform:uppercase;color:var(--mut)}
+.leer p{font-size:17px;line-height:1.6;margin:0}
+.viewer{position:static;display:flex;flex-direction:column;min-height:0;height:100%}
+.v-body{flex:1;min-height:0;grid-template-rows:minmax(0,1fr)}
+.frame{display:flex;flex-direction:column;min-height:0}
+.frame .img,.v-body.lado .frame .img{height:auto;flex:1;min-height:0}
+.thumbs{flex:none}
+/* Controles mínimos: las flechas del teclado hacen lo mismo */
+.pager{gap:2px}
+.rev{display:inline-flex;align-items:center;gap:7px;flex:none;height:30px;padding:0 12px 0 9px;border-radius:999px;border:1px solid var(--line);background:var(--paper);font-size:13px;font-weight:600;color:var(--mut);white-space:nowrap}
+.rev[hidden]{display:none}
+.rev i{width:16px;height:16px;border-radius:50%;border:1.5px solid currentColor;display:grid;place-items:center;opacity:.6}
+.rev i svg{width:10px;height:10px;opacity:0}
+.rev:hover{border-color:var(--ok);color:var(--ok)}
+.rev[aria-pressed=true]{background:var(--okbg);border-color:var(--ok);color:var(--ok)}
+.rev[aria-pressed=true] i{background:var(--ok);border-color:var(--ok);opacity:1;color:#fff}.rev[aria-pressed=true] i svg{opacity:1}
+.s-list .chk{flex:none;margin-left:auto;margin-top:2px;width:14px;height:14px;color:#3ccf86}
+.pager button{width:26px;height:26px;border:0;background:transparent;border-radius:7px;font-size:18px;line-height:1;color:var(--mut)}
+.pager button:hover:not(:disabled){background:var(--paper);color:var(--acc)}
+.kbd{font-size:11px;color:var(--mut);border:1px solid var(--line);border-radius:5px;padding:0 5px;margin-left:6px}
+.topbar{padding:10px 24px}
+/* Portada compacta */
+.cover h1{font-size:42px;margin:6px 0 8px}.cover .lead{font-size:16px;margin-bottom:18px}
+.stats{margin-bottom:14px}.stat{padding:16px}.stat .n{font-size:38px}.ring{width:70px;height:70px}
+.fuentes{margin-bottom:14px}.fuente{padding:12px 16px}
+.cover .pend{flex:1;min-height:0;overflow:hidden;margin-bottom:12px;padding:16px 20px}
+.cover .pend li{margin-bottom:6px;font-size:14px}
+@media(max-width:1000px){main{overflow:auto;display:block}.slide{display:block}.acc.on{flex:none}.viewer{height:auto}.frame .img{height:360px!important}}
+</style></head><body>
+<aside id="side">
+  <div class="s-top"><span class="logo">CO</span><div><b>Ciclo Olímpico</b><small>Ajustes, punto por punto</small></div>
+    <button class="icon-btn" id="cerrar" title="Ocultar panel (M)" aria-label="Ocultar panel"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="4" width="14" height="12" rx="2.5"/><path d="M8 4v12M13 8l-2 2 2 2"/></svg></button></div>
+  <div class="s-prog" id="sprog"></div>
+  <div class="filtros" id="filtros"></div>
+  <nav class="s-list" id="menu"></nav>
+</aside>
+<div class="stage">
+  <div class="topbar">
+    <button class="abrir" id="abrir" title="Mostrar panel (M)"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 5h14M3 10h14M3 15h14"/></svg>Puntos</button>
+    <div class="crumb" id="crumb"></div>
+    <div class="pager"><button id="ant" aria-label="Anterior">‹</button><span id="pos"></span><button id="sig" aria-label="Siguiente">›</button><span class="kbd" title="Flechas ← → para pasar; ↑ ↓ para abrir secciones; M oculta el panel">← →</span></div>
+    <button class="rev" id="rev" aria-pressed="false" hidden title="Marca que revisaste este punto y la demo cumple (R)"><i><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 6.5l2.5 2.5 4.5-5.5"/></svg></i><span id="revT">Marcar revisado</span></button>
+  </div>
+  <main id="main"></main>
+</div>
+<div class="leer" id="leer"><div><h4 id="leerT"></h4><div id="leerB"></div></div></div>
+<div id="lb"><div class="lb-top"><button id="lbp" aria-label="Captura anterior">‹ Anterior</button><span id="lbt"></span><span id="lbn" style="flex:none;font-size:13px;color:#b9bbd3"></span><button id="lbs" aria-label="Captura siguiente">Siguiente ›</button><button id="lbz">Tamaño real</button><button id="lbx">Cerrar · Esc</button></div><div class="lb-sc" id="lbsc"><img id="lbi" alt=""></div></div>
+<script src="avance.js"></script>
+<script>
+const SEED=[
+['Plataforma · Dashboard','Pestaña «Potencial» → «Efectividad»','Le cambiamos el nombre a la pestaña: de «Potencial» a «Efectividad», porque lo que muestra es qué tan bien convertimos las finales en podios, no cuánto potencial tiene cada deporte.',1,'Es solo texto del dashboard.'],
+['Plataforma · Dashboard','Gráfico de efectividad ordenado de mayor a menor','El gráfico de efectividad se ordena del deporte más efectivo al menos efectivo.',1,'Los datos que ya tiene el dashboard.'],
+['Plataforma · Dashboard','Filtro de priorizados en el gráfico de dispersión','Ponemos una casilla en los filtros para ver solo los deportes que tienen deportistas priorizados.',0,'La etiqueta de priorizado sale del Excel de Vanessa: hoja 01 son los priorizados, hojas 02 a 04 los estratégicos.'],
+['Plataforma · Dashboard','Promedio de edad como variable de análisis','Mostramos la edad promedio de cada deporte para ver dónde hay reserva joven y comparar edades entre eventos.',0,'La edad sale de la fecha de nacimiento de los datos compartidos; si falta, uso datos de ejemplo marcados.'],
+['Plataforma · Dashboard','Clasificación del deporte: prioritarios / estratégicos / en desarrollo','Cada deporte lleva su etiqueta: prioritario, estratégico o en desarrollo, según la clasificación que definió el COC.',0,'Falta la lista oficial del COC; mientras tanto uso las hojas del Excel.'],
+['Plataforma · Dashboard','Pestaña nueva «Métricas de potencial»','Agregamos una pestaña nueva con las métricas de potencial. Por ahora queda el espacio con datos de ejemplo, hasta que PMO mande el análisis.',2,'PMO va a enviar el análisis. Lo de ejemplo queda marcado como «no pasa a prod».'],
+['Plataforma · Dashboard','Unificar pestañas Deportistas y Género','Juntamos «Deportistas» y «Género» en una sola pestaña, porque se leen mejor juntas.',0,'Los datos que ya tiene el dashboard.'],
+['Plataforma · Dashboard','Medallas: vista comparativa','Rehacemos la vista de medallas para que se pueda comparar, no solo listar.',0,'Las medallas que ya existen en la medallería. Falta definir contra qué se compara: ¿entre eventos, entre deportes o entre ciclos?'],
+['Plataforma · Transversal','Perfiles de deportes y delegaciones (validar inclusión)','Revisamos que cada deporte y cada delegación tengan su perfil, y creamos los que falten.',0,'Deportes: la pestaña de deportes. Delegaciones: los datos compartidos.'],
+['Plataforma · Transversal','Clasificar deportistas según priorización del comité (filtro + etiqueta en todas las vistas)','Cada deportista queda clasificado según lo que decidió el comité, y esa etiqueta se puede ver y filtrar en todas las pantallas donde aparecen deportistas.',0,'Las cuatro hojas del Excel de priorización. Quien marca es el metodólogo (ver el punto siguiente).'],
+['Plataforma · Transversal','Experiencia para que el metodólogo marque priorizados','El metodólogo puede marcar a un deportista como priorizado desde su perfil, escogiendo la categoría, y cambiarla después.',0,'Parte de la clasificación del Excel y luego se puede editar.'],
+['Plataforma · Transversal','Marcar deportes olímpicos + etiqueta donde aparezca el deporte','Cada deporte olímpico lleva una etiqueta «Olímpico» en cualquier lugar donde se muestre.',0,'Necesito la lista oficial de deportes olímpicos. Por ahora uso una lista provisional que hay que confirmar con el COC.'],
+['Plataforma · Dashboard de eventos','Conexión bidireccional deportistas ↔ resultados','Desde el dashboard de eventos se puede saltar de un deportista a sus resultados y de un resultado de vuelta al deportista.',0,'Los eventos y resultados de los datos compartidos.'],
+['Plataforma · Dashboard de eventos','Pestaña Deportistas: filtros priorizados, ligas, deporte, prueba','En la pestaña de deportistas del evento se puede filtrar por priorizados, liga, deporte y prueba.',0,'Priorizados: Excel. Ligas: no sé si ese dato existe todavía.'],
+['Perfil del deportista','6.1 Datos generales (identificación, contacto, foto, documentos, complementaria)','Armamos la sección de datos generales: identificación, contacto, foto y documentos.',2,'Datos de ejemplo. PMO validará con el cliente qué información complementaria se pide.'],
+['Perfil del deportista','6.2 Trayectoria deportiva (historial, resultados, posiciones, cronología)','Contamos la historia del deportista: en qué eventos ha competido, qué resultado sacó en cada prueba y en qué orden.',0,'La columna de evento y logro del Excel y los datos de deportistas de metodólogos.'],
+['Perfil del deportista','6.3 Progresión de marcas (comparar, gráficos, oficial vs. no oficial)','Mostramos cómo han cambiado sus marcas entre eventos, separando las oficiales de las de chequeos.',0,'No hay fuente de marcas todavía: van de ejemplo y con la nota «no pasa a prod».'],
+['Perfil del deportista','6.4 Evaluación cualitativa (por evento, prueba, fecha; histórico)','El perfil muestra las evaluaciones cualitativas, cada una ligada a su evento, prueba y fecha, y se llega a ellas desde el historial.',1,'Ya existe una base en la app de metodólogos.'],
+['Perfil del deportista','6.5 Clasificación (marcar, consultar desde metodólogo/gestor/comité, vista Dirección COC)','La clasificación aparece en el perfil y la pueden ver el metodólogo, el gestor y el comité, incluida la Dirección del COC.',0,'El Excel de priorización.'],
+['Perfil web del metodólogo','7.1 Asignación de metodólogos (a deportes, a eventos, restringir consulta, historial)','Cada metodólogo ve los deportes que tiene asignados y solo puede consultar esos, con su historial de asignaciones.',0,'La columna METODOLOGO del Excel (JPADILLA, RTELLEZ, MTALERO, JVERDUGO) dice qué deporte lleva cada uno.'],
+['Perfil web del metodólogo','7.2 Eventos, chequeos y competencias no oficiales','El metodólogo puede crear chequeos y competencias no oficiales, asociarles deportistas y pruebas, y registrar marcas, siempre diferenciadas de lo oficial.',0,'Datos de ejemplo. Lo no oficial se distingue visualmente.'],
+['Perfil web del metodólogo','7.3 Edición y descarga del perfil','Se puede editar el perfil y descargar un documento con todos los datos del deportista, para armar inscripciones a eventos internacionales.',2,'Falta definir qué entra del tema salud y consentimientos; lo decide PMO con el cliente. La descarga queda como maqueta.'],
+['Perfil web del metodólogo','7.4 Dashboard de trayectoria (marcas históricas, filtros, tendencias, detalle)','Un tablero con la trayectoria: marcas históricas, filtros por evento, deporte, modalidad y prueba, y tendencias.',0,'Los mismos datos de trayectoria y progresión de marcas.'],
+['Perfil web del metodólogo','7.5 Consulta de medallería (por deportista, deporte, modalidad, prueba; evento; tipo de competencia)','La consulta de medallas muestra cada medalla por deportista, deporte, modalidad y prueba, con el evento donde se ganó y el tipo de competencia.',0,'La medallería y los premios que ya existen en la plataforma.'],
+['Rol Gestor Comité','Crear el rol y su vista','Creamos el rol Gestor Comité para seguir cómo avanzan los metodólogos: asignaciones, evaluaciones hechas y pendientes.',0,'El Excel (qué metodólogo lleva qué deporte) y las evaluaciones de metodólogos.'],
+['Rol Gestor Comité','Asignar deportes a metodólogos (general y por evento)','Desde la plataforma se asignan deportes a metodólogos, de forma general o para un evento específico.',0,'La columna METODOLOGO del Excel.'],
+['Dashboard clasificación e inversión','Punto 9','Reservamos el lugar del dashboard de clasificación e inversión. No se puede diseñar todavía: falta el levantamiento con el cliente.',2,'Pendiente del cliente.'],
+['Tablero proyección olímpica','Punto 10','Reservamos el lugar del tablero de proyección olímpica, a la espera del levantamiento con analítica.',2,'Pendiente de analítica.'],
+['App Metodólogos','Consultar deportistas por deporte/disciplina asignados','En la app, el metodólogo ve los deportistas de los deportes que tiene asignados.',0,'La columna METODOLOGO del Excel y los deportistas de la app.'],
+['App Metodólogos','Registrar resultados y marcas','En la app se pueden registrar resultados y marcas.',0,'Datos de ejemplo.'],
+['App Metodólogos','Asignaciones de eventos y deportistas del usuario','El metodólogo ve en la app sus asignaciones de eventos y deportistas.',0,'Las mismas asignaciones del punto de metodólogos.'],
+['App Metodólogos','Perfil del deportista y validar la información','En el perfil dentro de la app se puede revisar la información del deportista y validarla.',1,'El perfil que ya existe.'],
+['App Metodólogos','Resultados de enfrentamientos de los eventos asignados','Se pueden agregar los resultados de los enfrentamientos de los eventos asignados.',0,'Datos de ejemplo.'],
+['App Metodólogos','Evaluar si se actualizan datos del deportista desde la app','Hay que decidir si el metodólogo podrá actualizar datos del deportista desde la app o solo consultarlos.',2,'Es una decisión de producto, tuya.'],
+['App Metodólogos','Lo registrado en la app se ve en la plataforma web','Lo que se registre en la app aparece enseguida en la plataforma web.',0,'Un almacén de datos compartido entre la app y la web.'],
+['Landing','Navegación e integración bidireccional (deportistas, eventos, pruebas, resultados, medallería)','En la landing, deportistas, eventos, pruebas, resultados y medallería se enlazan entre sí para navegar de ida y vuelta.',0,'Los datos compartidos de la demo.'],
+['Landing','Revisar diseño: coherencia e identidad de Naowee','Revisamos el diseño de la landing para que tenga la coherencia y la identidad de Naowee.',2,'La referencia es la identidad de Naowee. La revisión visual es tuya.'],
+['Transversal','Entrada en el changelog por cada tanda','Cada tanda de cambios queda anotada en el changelog del proyecto.',0,'Se escribe en el archivo de cambios del proyecto con el comando del marco.'],
+['Transversal','Nota «no pasa a prod» en datos de ejemplo','Los datos inventados llevan una nota en el código que dice «muestra, no pasa a prod».',0,'Regla de Jorge del 7 de diciembre.'],
+['Transversal','Usar Stencil y foundations al máximo (landing queda fuera)','Revisamos que todo lo nuevo use componentes Stencil y foundations; la landing queda fuera.',0,'La carpeta vendor del proyecto.'],
+['Plataforma · Dashboard','Arrancar con la selección de años y rediseñar cómo se eligen eventos y años','El dashboard general abre pidiendo los años y, con eso, se eligen los eventos de forma más fácil. Pedido en el Levantamiento COC del 4 de diciembre.',1,'Los años y eventos que ya existen en los datos de muestra del dashboard.'],
+['Plataforma · Dashboard','Textos descriptivos visibles debajo de cada gráfica','Cada gráfica lleva debajo un texto corto que explica qué se está viendo y cómo se calcula, sin tener que pasar el mouse.',1,'Se escribe a partir de lo que ya mide cada gráfica.'],
+['Plataforma · Transversal','Filtros olímpico / no olímpico en todas las vistas, y género, ligas y pruebas en los tableros','Un selector de «Olímpico / No olímpico / Todos» en cada vista donde aparecen deportes o deportistas, y filtros por género, liga y prueba en los tableros de gestión.',0,'La lista provisional de deportes olímpicos de priorizacion.js; género, liga y prueba ya están en los datos de muestra.'],
+['Landing','Quitar el texto encimado en los banners y actualizar fechas de eventos','En la landing se corrige la superposición de textos en los banners principales y se actualizan las fechas de los eventos. Las notas del 7 de diciembre dicen que es prioridad.',1,'Las fechas de los eventos que ya muestra la plataforma, para que ambos coincidan.'],
+['Plataforma · Dashboard','Tablero de los Juegos Olímpicos 2028 (espacio reservado)','Se reserva el lugar del tablero de seguimiento a la clasificación de los Juegos Olímpicos 2028. Vanessa va a hacer el levantamiento; por ahora queda un espacio con aviso.',2,'Pendiente del levantamiento de Vanessa.']
+];
+const ANTES={
+1:['dashboard-potencial'],2:['p02-foco','dashboard-potencial'],3:['dashboard-potencial'],4:['p04-foco','dashboard-deportes'],5:['dashboard-deportes'],6:['dashboard-potencial'],7:['dashboard-deportistas'],8:['dashboard-resumen'],9:['plataforma-inicio'],10:['dashboard-deportistas'],11:['metodologos-web-deportista'],12:['dashboard-deportes'],13:['dashboard-eventos'],15:['metodologos-web-deportista','metodologos-app-perfil-deportista'],16:['metodologos-web-deportista'],17:['metodologos-web-deportista'],18:['metodologos-web-deportista','metodologos-app-perfil-deportista'],19:['metodologos-web-deportista'],20:['metodologos-web-eventos'],21:['metodologos-web-evento'],22:['metodologos-web-perfil'],23:['metodologos-web-eventos'],24:['plataforma-medalleria'],25:['plataforma-eventos'],26:['plataforma-menu-original'],27:['plataforma-dashboards'],28:['plataforma-dashboards'],29:['metodologos-web-evento'],30:['metodologos-app-evento'],31:['metodologos-app-perfil'],32:['metodologos-app-perfil-deportista'],33:['metodologos-app-evento'],34:['metodologos-app-perfil-deportista'],35:['metodologos-app-evento'],36:['landing-inicio'],37:['landing-inicio'],38:['marco-portada'],39:['marco-portada'],40:['marco-portada'],41:['dashboard-resumen'],42:['dashboard-potencial','dashboard-deportes'],43:['dashboard-deportes','plataforma-eventos'],44:['landing-inicio'],45:['plataforma-dashboards']};
+const LBL={'p02-foco':'Dashboard · Efectividad ordenada (enfoque)','p04-foco':'Dashboard · Edad promedio (enfoque)','dashboard-potencial':'Dashboard · Potencial','dashboard-genero':'Dashboard · Género','dashboard-deportistas':'Dashboard · Deportistas y género','dashboard-deportistas-paginado':'Dashboard · Deportistas y género (paginado del SDK)','dashboard-resumen':'Dashboard · Resumen','dashboard-eventos':'Dashboard · Evolución','dashboard-deportes':'Dashboard · Deportes','plataforma-inicio':'Plataforma · Inicio','landing-inicio':'Landing · Inicio','metodologos-web':'Metodólogos · Web','metodologos-app':'Metodólogos · App','dashboard-potencial-filtro':'Dashboard · Efectividad con filtro (casilla sin marcar)','dashboard-potencial-filtro-activo':'Dashboard · Efectividad con filtro (casilla marcada)','plataforma-medalleria':'Plataforma · Medallería','plataforma-medalleria-consulta':'Medallería · Consulta de medallas','plataforma-menu-original':'Plataforma · Menú original','plataforma-dashboards':'Plataforma · Dashboards','marco-portada':'Portada del marco','plataforma-clasificacion':'Plataforma · Clasificación (marcada)','plataforma-seguimiento':'Plataforma · Seguimiento (marcado)','dashboard-periodo-eventos':'Dashboard · Periodo y eventos (marcado)','dashboard-textos-graficas':'Dashboard · Textos bajo gráficas (marcado)','landing-banner':'Landing · Banner (marcado)','dashboard-olimpico-2028':'Dashboard · Olímpico 2028','dashboard-filtros':'Dashboard · Filtros (marcado)','plataforma-selector-olimpico':'Plataforma · Selector olímpico (marcado)','dashboard-edad':'Dashboard · Edad promedio (marcado)','dashboard-etiqueta-deporte':'Dashboard · Etiqueta del deporte (marcado)','dashboard-comparar':'Dashboard · Comparar · evento contra evento','dashboard-comparar-deportes':'Dashboard · Comparar · deporte contra deporte','dashboard-clasificacion':'Dashboard · Clasificación y enlaces (marcado)','plataforma-eventos-olimpico':'Plataforma · Selector olímpico (marcado)','plataforma-deportes-etiqueta':'Plataforma · Etiqueta del deporte (marcado)','plataforma-perfil-deporte':'Plataforma · Perfil de deporte (marcado)','plataforma-perfil-delegacion':'Plataforma · Perfil de delegación (marcado)','plataforma-nominal-prueba':'Plataforma · Nominal con filtro Prueba (marcado)','plataforma-nominal-filtros':'Plataforma · Nominal: filtros de la nómina (marcado)','plataforma-registrado-app':'Plataforma · Registrado desde la app (marcado)','plataforma-seguimiento-app':'Plataforma · Seguimiento (marcado)','metodologos-web-datos-generales':'Web · Datos generales (marcado)','metodologos-web-progresion':'Web · Progresión (marcado)','metodologos-web-registrar':'Web · Registrar resultado (marcado)','metodologos-web-trayectoria':'Web · Trayectoria (marcado)','metodologos-web-chequeo':'Web · Nuevo chequeo (marcado)','metodologos-web-eventos-chequeo':'Web · Botón Nuevo chequeo (marcado)','metodologos-app-datos-generales':'App · Datos generales (marcado)','metodologos-app-progresion':'App · Progresión (marcado)','metodologos-app-enfrentamientos':'App · Enfrentamientos (marcado)','landing-evento-enlaces':'Landing · Accesos del evento (marcado)','landing-delegacion-minima':'Landing · Delegación mínima (marcado)','plataforma-eventos':'Plataforma · Eventos','metodologos-web-perfil':'Web · Mi perfil','metodologos-web-eventos':'Web · Eventos','metodologos-app-eventos':'App · Eventos','metodologos-app-evento':'App · Evento','plataforma-asignaciones':'Plataforma · Asignaciones','metodologos-web-evento':'Metodólogos · Evento','metodologos-web-deportista':'Metodólogos · Perfil del deportista','metodologos-web-deportista-clasif':'Metodólogos · Perfil: clasificación (marcado)','metodologos-web-deportista-trayectoria':'Metodólogos · Perfil: trayectoria (marcado)','metodologos-web-deportista-evaluaciones':'Metodólogos · Perfil: evaluaciones (marcado)','metodologos-web-chequeo-popup':'Metodólogos · Nuevo chequeo (pop up)','metodologos-web-perfil-acciones':'Metodólogos · Perfil: editar y descargar (marcado)','metodologos-web-perfil-editar':'Metodólogos · Perfil: pop up Editar perfil','metodologos-app-perfil-deportista':'App · Perfil del deportista','metodologos-app-perfil':'App · Mi perfil','metodologos-app-asignaciones':'App · Mis asignaciones','metodologos-web-asignaciones':'Web · Mis asignaciones'};
+const ORIGEN={"1": {"f": "Correo de Vanessa Angulo · «Requerimiento Ajustes Ciclo Olímpico» · 4 dic 2026", "r": "1. Dashboard general", "c": "Cambiar la denominación de la pestaña «Potencial» por «Efectividad», dado que la información presentada actualmente corresponde a indicadores de eficiencia o efectividad y no a una medición del potencial deportivo."}, "2": {"f": "Correo de Vanessa Angulo · «Requerimiento Ajustes Ciclo Olímpico» · 4 dic 2026", "r": "1. Dashboard general", "c": "Ajustar la visualización del gráfico de efectividad para ordenar los deportes desde el mayor hasta el menor nivel de efectividad."}, "3": {"f": "Correo de Vanessa Angulo · «Requerimiento Ajustes Ciclo Olímpico» · 4 dic 2026", "r": "1. Dashboard general", "c": "Agregar filtro de priorizados al gráfico de dispersión."}, "4": {"f": "Correo de Vanessa Angulo · «Requerimiento Ajustes Ciclo Olímpico» · 4 dic 2026", "r": "1. Dashboard general", "c": "Incorporar el promedio de edad de los deportistas como variable de análisis, permitiendo identificar la disponibilidad de reserva deportiva y comparar los rangos de edad entre eventos."}, "5": {"f": "Correo de Vanessa Angulo · «Requerimiento Ajustes Ciclo Olímpico» · 4 dic 2026", "r": "1. Dashboard general", "c": "Incorporar la clasificación de los deportes según su condición estratégica: prioritarios, estratégicos y en desarrollo, de acuerdo con la clasificación definida por el COC."}, "6": {"f": "Correo de Vanessa Angulo · «Requerimiento Ajustes Ciclo Olímpico» · 4 dic 2026", "r": "1. Dashboard general", "c": "Agregar pestaña de métricas de potencial (PMO compartirá el análisis a incluir)."}, "7": {"f": "Correo de Vanessa Angulo · «Requerimiento Ajustes Ciclo Olímpico» · 4 dic 2026", "r": "1. Dashboard general", "c": "Unificar las pestañas deportistas y género."}, "8": {"f": "Correo de Vanessa Angulo · «Requerimiento Ajustes Ciclo Olímpico» · 4 dic 2026", "r": "1. Dashboard general", "c": "Medallas: redefinir vista de medallas de manera que muestre una comparativa."}, "9": {"f": "Correo de Vanessa Angulo · «Requerimiento Ajustes Ciclo Olímpico» · 4 dic 2026", "r": "2.", "c": "Validar la inclusión de perfiles de deportes y delegaciones en plataforma."}, "10": {"f": "Correo de Vanessa Angulo · «Requerimiento Ajustes Ciclo Olímpico» · 4 dic 2026", "r": "3.", "c": "Clasificar deportistas teniendo en cuenta la priorización realizada por el comité. Esta clasificación debe quedar como filtro y etiqueta en todas las vistas que se requiera filtrar o reconocer deportistas."}, "11": {"f": "Correo de Vanessa Angulo · «Requerimiento Ajustes Ciclo Olímpico» · 4 dic 2026", "r": "3.", "c": "Se debe crear una experiencia para que el metodólogo pueda realizar esta marcación en la plataforma."}, "12": {"f": "Correo de Vanessa Angulo · «Requerimiento Ajustes Ciclo Olímpico» · 4 dic 2026", "r": "4.", "c": "Marcar deportes olímpicos, y que en cada lugar de la plataforma donde se muestre el deporte se visualice la etiqueta si es olímpico."}, "13": {"f": "Correo de Vanessa Angulo · «Requerimiento Ajustes Ciclo Olímpico» · 4 dic 2026", "r": "5. Dashboard de eventos", "c": "Incluir conexión de las vistas para la consulta de deportistas y resultados de manera bidireccional."}, "14": {"f": "Correo de Vanessa Angulo · «Requerimiento Ajustes Ciclo Olímpico» · 4 dic 2026", "r": "5. Dashboard de eventos", "c": "En la pestaña de deportistas incluir filtros de priorizados, ligas, deporte y prueba."}, "15": {"f": "Correo de Vanessa Angulo · «Requerimiento Ajustes Ciclo Olímpico» · 4 dic 2026", "r": "6.1 Datos generales", "c": "Información de identificación y datos personales · contacto y ubicación · fotografía y documentos de identificación · información complementaria para inscripción y participación (PMO validará con el cliente)."}, "16": {"f": "Correo de Vanessa Angulo · «Requerimiento Ajustes Ciclo Olímpico» · 4 dic 2026", "r": "6.2 Trayectoria deportiva", "c": "Historial de participación en eventos · resultados por evento, deporte, modalidad y prueba · posiciones y medallas · consulta cronológica."}, "17": {"f": "Correo de Vanessa Angulo · «Requerimiento Ajustes Ciclo Olímpico» · 4 dic 2026", "r": "6.3 Progresión de marcas y resultados", "c": "Visualización de la evolución de las marcas · comparación entre participaciones · gráficos de evolución según deporte y prueba · diferenciación entre resultados oficiales y marcas de chequeos o competencias no oficiales."}, "18": {"f": "Correo de Vanessa Angulo · «Requerimiento Ajustes Ciclo Olímpico» · 4 dic 2026", "r": "6.4 Evaluación cualitativa", "c": "Consulta de las evaluaciones cualitativas · asociación de cada evaluación con evento, prueba y fecha · acceso desde el historial y la progresión · consulta del histórico."}, "19": {"f": "Correo de Vanessa Angulo · «Requerimiento Ajustes Ciclo Olímpico» · 4 dic 2026", "r": "6.5 Clasificación de deportistas", "c": "Permitir que los metodólogos clasifiquen deportistas como priorizados · consultarlos desde el perfil del metodólogo, gestor y comité · visualizar la clasificación en la vista de seguimiento de la Dirección del COC."}, "20": {"f": "Correo de Vanessa Angulo · «Requerimiento Ajustes Ciclo Olímpico» · 4 dic 2026", "r": "7.1 Asignación y gestión de metodólogos", "c": "Asignación general de metodólogos a deportes o disciplinas · asignaciones específicas a eventos · cada metodólogo consulta los deportistas de sus deportes · restringir la consulta según las asignaciones · consultar asignaciones vigentes e historial."}, "21": {"f": "Correo de Vanessa Angulo · «Requerimiento Ajustes Ciclo Olímpico» · 4 dic 2026", "r": "7.2 Eventos, chequeos y competencias no oficiales", "c": "Registrar chequeos deportivos, controles técnicos y competencias no oficiales · asociar deportistas y pruebas · registrar marcas · diferenciarlos de las competencias oficiales · que alimenten el historial y las gráficas."}, "22": {"f": "Correo de Vanessa Angulo · «Requerimiento Ajustes Ciclo Olímpico» · 4 dic 2026", "r": "7.3 Edición y descarga del perfil", "c": "Consultar, editar y descargar la información del perfil (identidad, datos personales, fotografía, consentimientos, información de salud) en un documento consolidado."}, "23": {"f": "Correo de Vanessa Angulo · «Requerimiento Ajustes Ciclo Olímpico» · 4 dic 2026", "r": "7.4 Dashboard de trayectoria deportiva", "c": "Consultar resultados y marcas históricas · filtros por evento, deporte, modalidad y prueba · progresión · posiciones y medallas · tendencias · detalle de los resultados."}, "24": {"f": "Correo de Vanessa Angulo · «Requerimiento Ajustes Ciclo Olímpico» · 4 dic 2026", "r": "7.5 Consulta de medallería", "c": "Consultar las medallas por deportista, deporte, modalidad y prueba · identificar el evento · diferenciar por tipo de competencia · consultar el detalle de pruebas y eventos."}, "25": {"f": "Correo de Vanessa Angulo · «Requerimiento Ajustes Ciclo Olímpico» · 4 dic 2026", "r": "8. Rol Gestor Comité", "c": "Fortalecer el rol Gestor Comité: avance de cada metodólogo, estado de asignaciones, resumen de evaluaciones, registros pendientes e información consolidada de seguimiento."}, "26": {"f": "Correo de Vanessa Angulo · «Requerimiento Ajustes Ciclo Olímpico» · 4 dic 2026", "r": "8. Rol Gestor Comité", "c": "Asignar deportes a metodólogos (en general y eventos)."}, "27": {"f": "Correo de Vanessa Angulo · «Requerimiento Ajustes Ciclo Olímpico» · 4 dic 2026", "r": "9.", "c": "Dashboard de clasificación deportiva e indicadores de inversión (pendiente de levantamiento detallado con el cliente)."}, "28": {"f": "Correo de Vanessa Angulo · «Requerimiento Ajustes Ciclo Olímpico» · 4 dic 2026", "r": "10.", "c": "Tablero de seguimiento de deportistas con proyección olímpica (pendiente de levantamiento con analítica)."}, "29": {"f": "Correo de Vanessa Angulo · «Requerimiento Ajustes Ciclo Olímpico» · 4 dic 2026", "r": "APP Metodólogos", "c": "Permitir consultar los deportistas asociados a los deportes y disciplinas asignados."}, "30": {"f": "Correo de Vanessa Angulo · «Requerimiento Ajustes Ciclo Olímpico» · 4 dic 2026", "r": "APP Metodólogos", "c": "Habilitar el registro de resultados y marcas por parte de cada metodólogo."}, "31": {"f": "Correo de Vanessa Angulo · «Requerimiento Ajustes Ciclo Olímpico» · 4 dic 2026", "r": "APP Metodólogos", "c": "Permitir consultar las asignaciones de eventos y deportistas correspondientes a cada usuario."}, "32": {"f": "Correo de Vanessa Angulo · «Requerimiento Ajustes Ciclo Olímpico» · 4 dic 2026", "r": "APP Metodólogos", "c": "Permitir consultar el perfil del deportista y validar la información disponible."}, "33": {"f": "Correo de Vanessa Angulo · «Requerimiento Ajustes Ciclo Olímpico» · 4 dic 2026", "r": "APP Metodólogos", "c": "Agregar resultados de enfrentamientos de los eventos deportivos en los que se asigne."}, "34": {"f": "Correo de Vanessa Angulo · «Requerimiento Ajustes Ciclo Olímpico» · 4 dic 2026", "r": "APP Metodólogos", "c": "Evaluar la posibilidad de gestionar y actualizar información de los deportistas desde el aplicativo."}, "35": {"f": "Correo de Vanessa Angulo · «Requerimiento Ajustes Ciclo Olímpico» · 4 dic 2026", "r": "APP Metodólogos", "c": "Garantizar que la información registrada desde el aplicativo esté disponible para consulta desde la plataforma web."}, "36": {"f": "Correo de Vanessa Angulo · «Requerimiento Ajustes Ciclo Olímpico» · 4 dic 2026", "r": "Landing", "c": "Fortalecer la navegación y la integración de información entre las diferentes secciones, garantizando que los datos de deportistas, eventos, pruebas, resultados y medallería se encuentren vinculados y permitan una consulta dinámica y bidireccional."}, "37": {"f": "Correo de Vanessa Angulo · «Requerimiento Ajustes Ciclo Olímpico» · 4 dic 2026", "r": "Landing", "c": "Revisión del diseño para manejar coherencia e identidad de Naowee."}, "38": {"f": "Reglas de trabajo de esta entrega", "r": "Acuerdos del proyecto", "c": "Cada tanda de cambios queda anotada en el changelog del proyecto."}, "39": {"f": "Reglas de trabajo de esta entrega", "r": "Acuerdos del proyecto", "c": "Los datos inventados llevan la nota «muestra, no pasa a producción»."}, "40": {"f": "Reglas de trabajo de esta entrega", "r": "Acuerdos del proyecto", "c": "Todo lo nuevo se construye con Stencil y foundations; la landing queda fuera."}, "41": {"f": "Levantamiento COC · 4 dic 2026", "r": "Dashboard", "c": "Arrancar el dashboard con la selección de años y rediseñar cómo se eligen eventos y años."}, "42": {"f": "Levantamiento COC · 4 dic 2026", "r": "Dashboard", "c": "Textos descriptivos visibles debajo de cada gráfica."}, "43": {"f": "Levantamiento COC · 4 dic 2026", "r": "Transversal", "c": "Filtros olímpico / no olímpico en todas las vistas, y género, ligas y pruebas en los tableros."}, "44": {"f": "Comité de Ejecución · Portafolio Deportes · 7 dic 2026", "r": "Landing", "c": "Los ajustes de la landing son prioridad: quitar el texto encimado en los banners y actualizar las fechas de los eventos."}, "45": {"f": "Levantamiento COC · 4 dic 2026", "r": "Dashboard", "c": "Tablero de seguimiento a la clasificación de los Juegos Olímpicos 2028 (Vanessa hará el levantamiento)."}};
+const URLS={
+ "dashboard-potencial": "platform/dashboards/dashboard-general.html",
+ "dashboard-deportistas": "platform/dashboards/dashboard-general.html",
+ "dashboard-deportistas-paginado": "platform/dashboards/dashboard-general.html",
+ "plataforma-medalleria": "platform/index.html?rol=comite&perfil=comite#/eventos/jja-2026?tab=medalleria",
+ "metodologos-web-evento": "metodologos/web.html?sesion=1#/evento/e3",
+ "metodologos-web-deportista": "metodologos/web.html?sesion=1#/deportista/d1?evento=e3",
+ "metodologos-web-chequeo-popup": "metodologos/web.html?sesion=1#/eventos",
+ "metodologos-web-perfil-acciones": "metodologos/web.html?sesion=1#/deportista/d1?evento=e3",
+ "metodologos-web-perfil-editar": "metodologos/web.html?sesion=1#/deportista/d1?evento=e3",
+ "metodologos-web-deportista-clasif": "metodologos/web.html?sesion=1#/deportista/d1?evento=e3",
+ "metodologos-web-deportista-trayectoria": "metodologos/web.html?sesion=1#/deportista/d1?evento=e3",
+ "metodologos-web-deportista-evaluaciones": "metodologos/web.html?sesion=1#/deportista/d1?evento=e3",
+ "metodologos-app-perfil-deportista": "metodologos/index.html?sesion=1#/deportista/d1?evento=e3",
+ "metodologos-app-perfil": "metodologos/index.html?sesion=1#/perfil",
+ "plataforma-asignaciones": "platform/index.html?rol=comite&perfil=comite#/asignaciones",
+ "metodologos-web-asignaciones": "metodologos/web.html?sesion=1#/asignaciones",
+ "metodologos-app-asignaciones": "metodologos/index.html?sesion=1#/asignaciones",
+ "dashboard-potencial-filtro": "platform/dashboards/dashboard-general.html",
+ "dashboard-potencial-filtro-activo": "platform/dashboards/dashboard-general.html",
+ "metodologos-web-perfil": "metodologos/web.html?sesion=1#/perfil",
+ "metodologos-web-eventos": "metodologos/web.html?sesion=1#/eventos",
+ "metodologos-app-eventos": "metodologos/index.html?sesion=1#/eventos",
+ "metodologos-app-evento": "metodologos/index.html?sesion=1#/evento/e3",
+ "plataforma-eventos": "platform/index.html?rol=comite&perfil=comite#/eventos",
+ "dashboard-periodo-eventos": "platform/dashboards/dashboard-general.html",
+ "dashboard-textos-graficas": "platform/dashboards/dashboard-general.html",
+ "dashboard-filtros": "platform/dashboards/dashboard-general.html?perfil=comite&rol=comite",
+ "dashboard-olimpico-2028": "platform/dashboards/dashboard-general.html",
+ "plataforma-seguimiento": "platform/index.html?rol=comite&perfil=comite#/seguimiento",
+ "plataforma-clasificacion": "platform/index.html?rol=comite&perfil=comite#/eventos/copa-coc-cali-2026?tab=medalleria",
+ "plataforma-selector-olimpico": "platform/index.html?rol=comite&perfil=comite#/eventos/jja-2026?tab=deportes",
+ "landing-banner": "landing/index.html",
+ "plataforma-eventos-olimpico": "platform/index.html?rol=comite&perfil=comite#/eventos",
+ "plataforma-deportes-etiqueta": "platform/index.html?rol=comite&perfil=comite#/eventos/jja-2026?tab=deportes",
+ "plataforma-perfil-deporte": "platform/index.html?rol=comite&perfil=comite#/deportes/Judo",
+ "plataforma-perfil-delegacion": "platform/index.html?rol=comite&perfil=comite#/delegaciones/CO",
+ "plataforma-nominal-prueba": "platform/index.html?rol=comite&perfil=comite#/eventos/jja-2026?tab=inscripciones",
+ "plataforma-nominal-filtros": "platform/index.html?rol=comite&perfil=comite#/eventos/jja-2026?tab=inscripciones",
+ "plataforma-registrado-app": "platform/index.html?rol=comite&perfil=comite#/eventos/copa-coc-cali-2026?tab=calendario-resultados",
+ "plataforma-seguimiento-app": "platform/index.html?rol=comite&perfil=comite#/seguimiento",
+ "metodologos-web-datos-generales": "metodologos/web.html?sesion=1#/deportista/d1?evento=e3",
+ "metodologos-web-progresion": "metodologos/web.html?sesion=1#/deportista/d1?evento=e3",
+ "metodologos-web-registrar": "metodologos/web.html?sesion=1#/deportista/d1?evento=e3",
+ "metodologos-web-trayectoria": "metodologos/web.html?sesion=1#/trayectoria",
+ "metodologos-web-chequeo": "metodologos/web.html?sesion=1#/chequeo/nuevo",
+ "metodologos-web-eventos-chequeo": "metodologos/web.html?sesion=1#/eventos",
+ "metodologos-app-datos-generales": "metodologos/index.html?sesion=1#/deportista/d1?evento=e3",
+ "metodologos-app-progresion": "metodologos/index.html?sesion=1#/deportista/d1?evento=e3",
+ "metodologos-app-enfrentamientos": "metodologos/index.html?sesion=1#/evento/e3",
+ "landing-evento-enlaces": "landing/index.html#/eventos/jja-2026",
+ "landing-delegacion-minima": "landing/index.html#/eventos/intercolegiados-2026/delegaciones/pais-cl",
+ "dashboard-edad": "platform/dashboards/dashboard-general.html?perfil=comite&rol=comite",
+ "dashboard-etiqueta-deporte": "platform/dashboards/dashboard-general.html?perfil=comite&rol=comite",
+ "dashboard-comparar": "platform/dashboards/dashboard-general.html?perfil=comite&rol=comite",
+ "dashboard-comparar-deportes": "platform/dashboards/dashboard-general.html?perfil=comite&rol=comite",
+ "dashboard-clasificacion": "platform/dashboards/dashboard-general.html?perfil=comite&rol=comite"
+};
+const VIVO='http://localhost:7790/',LOCAL='http://localhost:4300/';
+const AV=window.AVANCE||{},esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const $=id=>document.getElementById(id);
+function marcoDe(u){const m=/^metodologos\/(index|web)\.html\?[^#]*#(\/[a-z]+)/.exec(u);if(!m)return u;const app=m[1]==='index',pant={'/eventos':'met-eventos','/evento':'met-evento','/deportista':'met-deportista','/perfil':'met-perfil','/asignaciones':'met-asignaciones'}[m[2]];return 'marco/proyecto/?p='+(app?'metodologos-app':'plataforma')+'&app=metodologos&rol=metodologo&plat='+(app?'mobile':'web')+(pant?'&pant='+pant:'')}
+function urlCapa(capa,desp,antes){const todas=desp.concat(antes);let n=todas[0]||'';if(capa==='App Metodólogos'){const a=todas.find(x=>/^metodologos-app/.test(x));if(a)n=a;let u=urlDe(n);return u.replace('metodologos/web.html','metodologos/index.html')}return urlDe(n)}
+function urlDe(n){if(URLS[n])return URLS[n];if(/^dashboard/.test(n))return'platform/dashboards/dashboard-general.html?perfil=comite&rol=comite';if(/^plataforma/.test(n))return'platform/index.html?rol=comite&perfil=comite';if(/^landing/.test(n))return'landing/index.html';if(/^metodologos-web/.test(n))return'metodologos/web.html?sesion=1';if(/^metodologos-app/.test(n))return'metodologos/index.html?sesion=1';if(/^marco/.test(n))return'marco/';return''}
+const P=SEED.map((r,i)=>{const id=i+1,a=AV[id];const desp=(a&&a.despues)||[],antes=ANTES[id]||[];return{id,capa:r[0],t:r[1],hacer:r[2],fuente:r[4],nota:a&&a.nota,desp,antes,estado:a?'ok':(r[3]===2?'pe':'rv'),o:ORIGEN[id],url:urlCapa(r[0],desp,antes)}});
+const NOM={ok:'Resuelto',pe:'Pendiente de un dato',rv:'Por revisar'};
+const cuenta=k=>P.filter(p=>p.estado===k).length;
+let cur=0,filtro='todos',vista={};
+const LK='coc-presentacion-comentarios-v1',LS='coc-presentacion-panel';let COM={};try{COM=JSON.parse(localStorage.getItem(LK)||'{}')}catch(e){}
+const LR='coc-presentacion-revisados-v1';let REV={};try{REV=JSON.parse(localStorage.getItem(LR)||'{}')}catch(e){}
+const ICO_CHK='<svg class="chk" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="8"/><path d="M6.5 10.3l2.4 2.4 4.6-5"/></svg>';
+function revPinta(){const b=$('rev'),on=!!REV[cur];b.hidden=!cur;b.setAttribute('aria-pressed',on);$('revT').textContent=on?'Revisado · cumple':'Marcar revisado'}
+function revAlterna(){if(!cur)return;if(REV[cur])delete REV[cur];else REV[cur]=1;try{localStorage.setItem(LR,JSON.stringify(REV))}catch(e){}revPinta();lateral()}
+try{if(localStorage.getItem(LS)==='cerrado'||innerWidth<760)document.body.classList.add('cerrado')}catch(e){}
+const ini=t=>t.split(/[\s·]+/).filter(w=>/^[A-ZÁÉÍÓÚ]/.test(w)).slice(0,2).map(w=>w[0]).join('')||'·';
+const ICO_EXT='<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4h5v5M16 4l-7 7M14 12v3a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h3"/></svg>';
+
+function lateral(){
+  const ok=cuenta('ok'),rv=cuenta('rv'),pe=cuenta('pe'),n=P.length;
+  $('sprog').innerHTML='<div class="row"><span>Avance</span><b>'+ok+' de '+n+' resueltos</b></div><div class="bar"><i style="width:'+ok/n*100+'%;background:#3ccf86"></i><i style="width:'+rv/n*100+'%;background:#8392ff"></i><i style="width:'+pe/n*100+'%;background:#f2b33d"></i></div>';
+  $('filtros').innerHTML=[['todos','Todos'],['ok','Resueltos'],['rv','Por revisar'],['pe','Pendientes']].map(f=>'<button data-f="'+f[0]+'" class="'+(filtro===f[0]?'on':'')+'">'+f[1]+'</button>').join('');
+  const g=[];P.filter(p=>filtro==='todos'||p.estado===filtro).forEach(p=>{let x=g.find(y=>y.n===p.capa);if(!x)g.push(x={n:p.capa,p:[]});x.p.push(p)});
+  $('menu').innerHTML='<a data-i="0" class="'+(cur===0?'on':'')+'"><span class="num">★</span><span>Resumen</span></a>'+g.map(x=>'<h3>'+esc(x.n)+'</h3>'+x.p.map(p=>'<a data-i="'+p.id+'" class="'+(cur===p.id?'on':'')+'"><span class="num">'+p.id+'</span><span class="dot '+p.estado+'"></span><span>'+esc(p.t)+'</span>'+(REV[p.id]?ICO_CHK:'')+'</a>').join('')).join('');
+  const on=document.querySelector('.s-list a.on');on&&on.scrollIntoView({block:'nearest'});
+}
+function frame(n,tipo){const u=urlDe(n);return'<div class="frame"><div class="chrome"><i></i><i></i><i></i><span>'+esc(LBL[n]||n)+(u?' · '+esc(u.split('?')[0]):'')+'</span><b class="tag '+(tipo==='antes'?'a':'d')+'">'+(tipo==='antes'?'Antes':'Después')+'</b></div><div class="img" data-src="'+(tipo==='antes'?'antes':'despues')+'/'+esc(n)+'.png" data-t="'+esc((tipo==='antes'?'Antes':'Después')+' · '+(LBL[n]||n))+'"><img src="'+(tipo==='antes'?'antes':'despues')+'/'+esc(n)+'.png" alt="'+esc(LBL[n]||n)+'" loading="lazy"></div></div>'}
+function visor(p){
+  const tieneA=p.antes.length,tieneD=p.desp.length;
+  let v=vista[p.id]||(tieneA&&tieneD?'lado':tieneD?'despues':'antes');
+  const ia=vista['a'+p.id]||0,id=vista['d'+p.id]||0;
+  const segs=[['lado','Lado a lado',tieneA&&tieneD],['antes','Antes',tieneA],['despues','Después',tieneD]];
+  let body;
+  if(!tieneA&&!tieneD)body='<div class="vacio">Este punto no tiene capturas.</div>';
+  else if(v==='lado')body=frame(p.antes[ia]||p.antes[0],'antes')+frame(p.desp[id]||p.desp[0],'despues');
+  else if(v==='antes')body=tieneA?frame(p.antes[ia]||p.antes[0],'antes'):'<div class="vacio">Sin captura de antes.</div>';
+  else body=tieneD?frame(p.desp[id]||p.desp[0],'despues'):'<div class="vacio">'+(p.estado==='ok'?'Sin captura del después.':'Todavía no hay un después: el punto no está resuelto.')+'</div>';
+  const th=(arr,k,t)=>arr.length>1?arr.map((n,i)=>'<button data-th="'+k+p.id+'" data-ix="'+i+'" class="'+((vista[k+p.id]||0)===i?'on':'')+'">'+t+' · '+esc((LBL[n]||n).replace(/ \(marcado\)$/,''))+'</button>').join(''):'';
+  const thumbs=(v!=='despues'?th(p.antes,'a','Antes'):'')+(v!=='antes'?th(p.desp,'d','Después'):'');
+  return'<div class="viewer"><div class="v-head"><div class="seg">'+segs.map(s=>'<button data-v="'+s[0]+'" class="'+(v===s[0]?'on':'')+'"'+(s[2]?'':' disabled')+'>'+s[1]+'</button>').join('')+'</div><span class="v-hint">El cambio va marcado en rojo</span></div><div class="v-body '+(v==='lado'?'lado':'')+'">'+body+'</div>'+(thumbs?'<div class="thumbs">'+thumbs+'</div>':'')+'</div>';
+}
+
+// Sección del acordeón: k = clave; abierta la elegida (por defecto «cómo se resolvió»).
+let abierta={};
+function sec(k,tit,prev,body){const on=(abierta[cur]||'r')===k;return'<section class="acc'+(on?' on':'')+'" data-k="'+k+'"><button data-acc="'+k+'" aria-expanded="'+on+'"><span class="h">'+esc(tit)+'</span><span class="pv">'+esc(prev)+'</span><span class="chev"><svg width="14" height="14" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 8l5 5 5-5"/></svg></span></button><div class="bd">'+body+'</div></section>'}
+function ajusta(){}
+function punto(p){
+  const prev=P[p.id-2],next=P[p.id];
+  const remit=p.o.f.startsWith('Correo')?'Vanessa Angulo':p.o.f.split(' · ')[0];
+  const origen=sec('o','De dónde viene',p.o.c,'<div class="mail"><span class="av">'+ini(remit)+'</span><div><b>'+esc(remit)+'</b><small>'+esc(p.o.f.replace(/^Correo de Vanessa Angulo · /,''))+'</small></div></div><span class="ref">'+esc(p.o.r)+'</span><blockquote>'+esc(p.o.c)+'</blockquote><details class="com"'+(COM[p.id]?' open':'')+'><summary>Tu comentario <em>'+(COM[p.id]?'':'· solo lo ves tú')+'</em></summary><textarea data-c="'+p.id+'" placeholder="Anota algo sobre el origen de este punto…">'+esc(COM[p.id]||'')+'</textarea></details>');
+  const finT=p.estado==='ok'?'Cómo se resolvió':p.estado==='pe'?'Qué lo frena':'Estado',finX=p.estado==='ok'?p.nota:p.estado==='pe'?p.fuente:'En la cola de revisión; todavía no se cierra.';
+  const pasos=sec('h','Qué se hizo',p.hacer,'<p>'+esc(p.hacer)+'</p>')+sec('r',finT,finX,'<p>'+esc(finX)+'</p>');
+  const vivo=p.url?'<div class="vivo"><a class="btn pri" href="'+LOCAL+esc(marcoDe(p.url))+'" target="_blank" rel="noopener">Abrir en local '+ICO_EXT+'</a></div>':'';
+  return'<div class="slide"><div class="hero"><div class="bign">'+String(p.id).padStart(2,'0')+'</div><div class="hero-t"><div class="pills"><span class="pill">'+esc(p.capa)+'</span><span class="pill '+p.estado+'">'+NOM[p.estado]+'</span></div><h2>'+esc(p.t)+'</h2>'+vivo+'</div></div><div class="grid"><div class="col">'+origen+pasos+'</div><div class="col">'+visor(p)+'</div></div></div>'}
+function portada(){
+  const ok=cuenta('ok'),n=P.length,pct=Math.round(ok/n*100),C=2*Math.PI*36;
+  const ring='<svg class="ring" viewBox="0 0 84 84"><circle cx="42" cy="42" r="36" fill="none" stroke="#2d2f4f" stroke-width="9"/><circle cx="42" cy="42" r="36" fill="none" stroke="#3ccf86" stroke-width="9" stroke-linecap="round" stroke-dasharray="'+(C*ok/n)+' '+C+'" transform="rotate(-90 42 42)"/><text x="42" y="47" text-anchor="middle" fill="#fff" font-size="17" font-weight="800">'+pct+'%</text></svg>';
+  return'<div class="slide cover" style="flex-direction:column"><div class="eyebrow">Comité Olímpico Colombiano · Ciclo Olímpico</div><h1>Ajustes del Ciclo Olímpico, punto por punto</h1><p class="lead">Cada punto muestra de dónde salió el pedido, cómo estaba antes, cómo quedó y cómo se resolvió. Todo se puede abrir en vivo sobre la demo local.</p>'+
+  '<div class="stats"><div class="stat big">'+ring+'<div><div class="n">'+ok+' / '+n+'</div><div class="t">puntos resueltos</div></div></div><div class="stat"><div class="n ok">'+ok+'</div><div class="t">Resueltos</div></div><div class="stat"><div class="n rv">'+cuenta('rv')+'</div><div class="t">Por revisar</div></div><div class="stat"><div class="n pe">'+cuenta('pe')+'</div><div class="t">Pendientes de un dato externo</div></div></div>'+
+  '<p class="lbl">De dónde salen los pedidos</p><div class="fuentes"><div class="fuente"><b>Correo de Vanessa Angulo</b><small>«Requerimiento Ajustes Ciclo Olímpico» · 4 dic · puntos 1 a 37</small></div><div class="fuente"><b>Levantamiento COC</b><small>4 dic · puntos 41, 42, 43 y 45</small></div><div class="fuente"><b>Comité de Ejecución</b><small>Portafolio Deportes · 7 dic · punto 44</small></div></div>'+
+  '<div class="card pend"><p class="lbl">Pendientes y qué los frena</p><ul style="margin:0;padding-left:18px">'+P.filter(p=>p.estado==='pe').map(p=>'<li><a data-go="'+p.id+'"><b>'+p.id+'. '+esc(p.t)+'</b></a> — '+esc(p.fuente)+'</li>').join('')+'</ul></div>'+
+  '<div class="cta"><button class="btn pri" data-go="1">Empezar por el punto 1 →</button><a class="btn" href="'+LOCAL+'platform/index.html?rol=comite&perfil=comite" target="_blank" rel="noopener">Abrir la plataforma en vivo '+ICO_EXT+'</a></div></div>'}
+function show(i){cur=Math.max(0,Math.min(P.length,i));const p=P[cur-1];
+  $('main').innerHTML=cur?punto(p):portada();$('main').scrollTop=0;
+  $('crumb').innerHTML=cur?esc(p.capa)+' / <b>'+esc(p.t)+'</b>':'<b>Resumen</b>';
+  $('pos').textContent=cur?cur+' / '+P.length:'— / '+P.length;$('ant').disabled=cur===0;$('sig').disabled=cur===P.length;
+  lateral();revPinta();history.replaceState(null,'','#'+cur);requestAnimationFrame(ajusta)}
+function panel(abierto){document.body.classList.toggle('cerrado',!abierto);try{localStorage.setItem(LS,abierto?'abierto':'cerrado')}catch(e){}}
+document.addEventListener('click',e=>{
+  const g=e.target.closest('[data-go]');if(g&&!g.disabled)return show(+g.dataset.go);
+  const a=e.target.closest('.s-list a');if(a){show(+a.dataset.i);if(innerWidth<760)panel(false);return}
+  const f=e.target.closest('[data-f]');if(f){filtro=f.dataset.f;return lateral()}
+  const v=e.target.closest('[data-v]');if(v&&!v.disabled){vista[cur]=v.dataset.v;return show(cur)}
+  const t=e.target.closest('[data-th]');if(t){vista[t.dataset.th]=+t.dataset.ix;return show(cur)}
+  const ac=e.target.closest('[data-acc]');if(ac){abierta[cur]=ac.dataset.acc;document.querySelectorAll('.acc').forEach(x=>{const on=x.dataset.k===ac.dataset.acc;x.classList.toggle('on',on);x.querySelector('[data-acc]').setAttribute('aria-expanded',on)});return requestAnimationFrame(ajusta)}
+  const le=e.target.closest('[data-leer]');if(le){const sx=le.closest('.acc');$('leerT').textContent=sx.querySelector('.h').textContent;$('leerB').innerHTML=sx.querySelector('.bd').innerHTML;$('leer').classList.add('on');return}
+  if(e.target.id==='leer'){$('leer').classList.remove('on');return}
+  const im=e.target.closest('.frame .img');if(im)return lb(im);
+});
+document.addEventListener('input',e=>{const t=e.target.closest('textarea[data-c]');if(t){COM[t.dataset.c]=t.value;try{localStorage.setItem(LK,JSON.stringify(COM))}catch(x){}}});
+// Lightbox: recorre todas las capturas del punto (antes y después) sin cerrarlo.
+let LBL_=[],LBI=0;
+function lb(im){const p=P[cur-1];LBL_=p?p.antes.map(n=>['antes',n]).concat(p.desp.map(n=>['despues',n])):[];LBI=Math.max(0,LBL_.findIndex(x=>x[0]+'/'+x[1]+'.png'===im.dataset.src));if(!LBL_.length){LBL_=[[im.dataset.src.split('/')[0],im.dataset.src.split('/')[1].replace('.png','')]];LBI=0}$('lb').classList.add('on');lbVer(0)}
+function lbVer(d){LBI=Math.max(0,Math.min(LBL_.length-1,LBI+d));const x=LBL_[LBI];$('lbi').src=x[0]+'/'+x[1]+'.png';$('lbt').textContent=(x[0]==='antes'?'Antes':'Después')+' · '+(LBL[x[1]]||x[1]);$('lbn').textContent=(LBI+1)+' de '+LBL_.length;$('lbp').disabled=LBI===0;$('lbs').disabled=LBI===LBL_.length-1;$('lb').classList.remove('full');$('lbsc').scrollTop=0;$('lbz').textContent='Tamaño real'}
+$('lbp').onclick=()=>lbVer(-1);$('lbs').onclick=()=>lbVer(1);
+function cierra(){$('lb').classList.remove('on')}
+$('lbx').onclick=cierra;$('lbi').onclick=()=>{const f=$('lb').classList.toggle('full');$('lbz').textContent=f?'Ajustar a la pantalla':'Tamaño real'};$('lbz').onclick=()=>$('lbi').click();
+$('lbsc').addEventListener('click',e=>{if(e.target===$('lbsc'))cierra()});
+$('cerrar').onclick=()=>panel(false);$('abrir').onclick=()=>panel(true);
+$('rev').onclick=revAlterna;$('ant').onclick=()=>show(cur-1);$('sig').onclick=()=>show(cur+1);
+document.addEventListener('keydown',e=>{if(e.target.matches('textarea,input'))return;if(e.key==='Escape'){cierra();$('leer').classList.remove('on')}else if($('lb').classList.contains('on')){if(e.key==='ArrowRight')lbVer(1);else if(e.key==='ArrowLeft')lbVer(-1);return}else if(e.key==='ArrowRight'||e.key==='PageDown'||e.key===' '){e.preventDefault();show(cur+1)}else if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();show(cur-1)}else if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();const ks=[...document.querySelectorAll('.acc')].map(x=>x.dataset.k);if(ks.length){const i=ks.indexOf(abierta[cur]||'r');const b=document.querySelector('[data-acc="'+ks[(i+(e.key==='ArrowDown'?1:ks.length-1))%ks.length]+'"]');b&&b.click()}}else if(e.key==='m'||e.key==='M')panel(document.body.classList.contains('cerrado'));else if(e.key==='r'||e.key==='R')revAlterna();else if(e.key==='Home')show(0)});
+addEventListener('resize',ajusta);
+show(+(location.hash||'#0').slice(1)||0);
+</script></body></html>

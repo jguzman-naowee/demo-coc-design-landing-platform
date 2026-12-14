@@ -1,0 +1,18 @@
+/* Asignaciones (rol Comité). Foundations no trae utilidades de alineación: la rejilla de la página va aquí, con tokens. */
+.asg__cab { display: flex; flex-direction: column; gap: var(--naotech-sizing-6); }
+.asg__cab h1, .asg__lead, .asg__nota { margin: 0; }
+.asg__lead { color: var(--naotech-app-color-700); }
+.asg__nota, .asg__mut { color: var(--naotech-app-color-700); font-size: var(--naotech-sizing-14); }
+.asg__ctrl { display: flex; flex-wrap: wrap; align-items: end; gap: var(--naotech-sizing-16); }
+.asg__ev { display: block; flex: 1 1 20rem; max-width: 32rem; }
+.asg__aviso:empty { display: none; }
+.asg__propia { display: flex; flex-direction: column; align-items: flex-start; gap: var(--naotech-sizing-8); }
+.asg__cuerpo { display: grid; grid-template-columns: minmax(0, 2fr) minmax(16rem, 1fr); gap: var(--naotech-sizing-24); align-items: start; }
+.asg__t { margin: 0 0 var(--naotech-sizing-12); font-size: var(--naotech-sizing-18); font-weight: 700; }
+.asg__dep { display: inline-flex; flex-wrap: wrap; align-items: center; gap: var(--naotech-sizing-6); }
+.asg__mets { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: var(--naotech-sizing-12); }
+.asg__met { display: flex; flex-direction: column; gap: var(--naotech-sizing-6); padding: var(--naotech-sizing-12) var(--naotech-sizing-16); border: var(--naotech-app-border-1-200); border-radius: var(--naotech-sizing-12); }
+.asg__met-h { display: flex; flex-wrap: wrap; align-items: center; gap: var(--naotech-sizing-8); }
+.asg__met-d { margin: 0; overflow-wrap: anywhere; }
+.asg__hist { display: flex; flex-direction: column; gap: var(--naotech-sizing-8); }
+@container nws (max-width: 900px) { .asg__cuerpo { grid-template-columns: minmax(0, 1fr); } }

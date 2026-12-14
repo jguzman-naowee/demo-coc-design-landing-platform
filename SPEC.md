@@ -15,7 +15,7 @@ Repos de referencia: `~/Naowee/suite-mf-events-lite` (plataforma: `src/events/pr
 ## Datos
 `shared/data.js` (global `window.OLC`, sin red). **Orden de scripts obligatorio** en los `index.html` de ambos prototipos: `<script src="../shared/real/model.js"></script>` ANTES de `<script src="../shared/data.js"></script>` (model.js define `window.OLC_REAL`; si falta, el evento principal cae al generador sintético). Después van `tabs/*.js`, `app.js` y `../shared/switcher.js` (`data-current="platform|landing"`: conmutador flotante entre ambos prototipos).
 
-**Reglas de dominio.** Las filas de un resultado son **deportistas** compitiendo contra otros deportistas; cada deportista tiene su país. «Colombia / los colombianos» = los deportistas colombianos (0, 1 o varios por prueba). Todos los eventos son **internacionales**, con países. Se dice «deportista», «país», «participantes»; no existen «delegaciones» ni «departamentos» en datos, textos ni UI. Códigos de país **ISO-2** (`CO` = Colombia, `BR`, `AR`…; no 3 letras). En relevos/equipos la fila puede ser el equipo («Colombia (relevo)»).
+**Reglas de dominio.** Las filas de un resultado son **deportistas** compitiendo contra otros deportistas; cada deportista tiene su país. «Colombia / los colombianos» = los deportistas colombianos (0, 1 o varios por prueba). Todos los eventos son **internacionales**, con países. Se dice «deportista», «participantes» y «delegación». La **delegación es una entidad propia** (país, municipio, departamento o independiente; decisión de Jorge, 7 dic 2026): en los datos de hoy toda delegación es un país (`tipo:'pais'`), pero el modelo ya admite los otros tipos. Códigos de país **ISO-2** (`CO` = Colombia, `BR`, `AR`…; no 3 letras). En relevos/equipos la fila puede ser el equipo («Colombia (relevo)»).
 
 **Tiempo.** `OLC.HOY = '2026-09-18'`; `OLC.estado(evento)` → Próximo | En curso | Finalizado contra HOY. Estado de prueba (sintético): fecha < HOY Finalizado, fecha > HOY Programado (sin filas ni resultados), fecha = HOY mixto. Real: el estado viene del fixture (el día 18 trae solo Finalizado); lo Finalizado con fecha > HOY (días 20 y 24: 359 fases) se degrada a Programado, sin filas, sin medallas, con `colombianos[]` conservados (puesto/marca/medalla en null) y `match.marcador/ganador` en null. `OLC.estado(evento)` no toma pruebas.
 
@@ -91,6 +91,14 @@ window.Tabs['calendario-resultados'] = { render(el, ctx) { el.innerHTML = '...';
 `ctx` lo construye el shell: `{ audience:'platform'|'landing', data: OLC.datosDe(code), event: data.evento, params:{...}, go(patch), href(patch), ui }`. `go(patch)` mezcla `patch` en los parámetros del hash y vuelve a renderizar (`render` se invoca de nuevo); `href(patch)` devuelve el `#/...` equivalente; `ctx.ui` es un objeto en memoria que sobrevive a los re-render (úsalo para colapsables abiertos/cerrados).
 - El shell incluye los scripts de las tabs con `<script src="tabs/<tab>.js">` y el CSS `tabs/tabs.css`; los archivos de tabs los escribe otro agente: el shell debe tolerar que aún no existan (muestra un mensaje «Sección en construcción»).
 
+## Explorador de fichas (landing)
+Todo nombre visible en la landing lleva a su ficha. Datos: `shared/explorador/indice.js` (`window.OLCX`, solo lectura sobre `OLC`; no toca `model.js`) y `shared/explorador/supuestos.js` (registro de supuestos y pedidos a dev). Vistas: `landing/fichas/fichas.js` (`window.Fichas`, `window.LPX` con los enlaces que usan las pestañas). Plan completo: `.claude/plans/total-navigation/`.
+- **Rutas** (hash): `#/eventos/:code/{deportes|pruebas|deportistas|delegaciones|escenarios|sedes}[/:id[/:ronda]]` y `#/ciudades/:slug` (la ciudad cruza eventos). Las URL se arman solo con `OLCX.href.*`.
+- **Entidades:** deporte (código), prueba (madre: deporte+nombre+sexo, **derivada**), ronda (`prueba.id`), deportista (`nombre-slug` + delegación, **id supuesto**), delegación (`pais-<iso>`, tipo `pais`), escenario, sede, ciudad. Una fila con el nombre del país (equipo) o con sufijo «(relevo)» enlaza a la delegación; una pareja «A / B» a dos deportistas; BYE sin enlace.
+- **Supuestos:** el dato que la API no trae se inventa de forma determinista y se marca con «Supuesto» (`nwt-badge` + `nwt-tooltip`); `?supuestos=0` oculta las marcas. En Santa Fe (real) el escenario y la sede son ilustrativos; en los eventos de muestra el escenario se reubica en una sede del propio evento.
+- **Stencil en la landing:** solo dentro de las fichas. `landing/fichas/naotech-tokens.css` se genera con `node landing/scripts/tokens-naotech.cjs` (solo variables de `styles.css`: el archivo completo trae reglas globales que cambiarían toda la landing).
+- **Pestañas:** `LPX.nom/del/dep/prueba/ronda` envuelven cada nombre; los encabezados que son `<button>` (fase colapsable) no llevan enlace adentro: el enlace va en el cuerpo («Ficha de la prueba»).
+
 ## Shell de la plataforma (sidebar)
 Archivos: `platform/index.html`, `platform/app.js` (sección «side panel»), `platform/shell.css` (bloque «shell»), `platform/assets/sdk-web-stub.js`, `platform/assets/ComiteOlimpico.png`. Referencia real: `suite-web-events-lite/src/App.tsx` y `src/config/menu.ts`.
 
@@ -149,7 +157,7 @@ Cuatro ítems (`Dashboards`, `Reportes`, `Gestión deportiva`, `Gestión de usua
 ## Calidad exigida
 - HTML/CSS/JS plano (sin build, sin frameworks, sin dependencias de red salvo Google Fonts (Mulish) en el landing y las banderas de flagcdn.com). Accesible: botones/enlaces reales, `aria-expanded`/`aria-pressed`/`aria-current`, foco visible, contraste AA, touch ≥ 44 px, responsive hasta 390 px.
 - Español formal. Sin emojis; iconos SVG inline (o `nwt-icon` / fuente `icons.css` en la plataforma).
-- Verifica visualmente: sirve con `python3 -m http.server` en un puerto propio y toma capturas con Chrome headless (`"/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless=new --screenshot=/tmp/x.png --window-size=1440,1800 "http://localhost:PUERTO/..."`), léelas con la herramienta Read y corrige lo roto. No commits, no push, no instalar dependencias globales; trabaja SOLO dentro de tu carpeta asignada.
+- La revisión visual es de Jorge (ver `CLAUDE.md`): nada de capturas ni navegador por parte del agente; se verifica leyendo el código y se reporta qué queda para su ojo. Sirve con `python3 -m http.server`. No commits, no push, no instalar dependencias globales.
 
 ## Revisión COC (oct 2026): parámetros y piezas añadidas
 

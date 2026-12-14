@@ -66,4 +66,28 @@
   D.deportesDelEvento = deportesDelEvento;
   D.deportesOrdenados = deportesOrdenados;
   D.deporteIcono = deporteIcono;
+
+  /* Datos generales de MUESTRA, no pasan a prod: se derivan del id del deportista, así que son siempre los mismos. */
+  const hh = (s) => { let h = 2166136261; for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; };
+  const pick = (xs, h, k) => xs[Math.floor(h / (k || 1)) % xs.length];
+  const ACUDIENTES = ["Marta Lucía Gómez", "Carlos Andrés Rojas", "Luz Marina Pardo", "Jorge Enrique Vélez", "Diana Patricia Mora", "Hernán Darío Cortés"];
+  const OBS = ["Sin observaciones", "Sin observaciones", "Alergia a la penicilina", "Usa lentes de contacto", "Lesión previa de tobillo, ya recuperada"];
+  const ESTADOS_DOC = ["ok", "ok", "ok", "pendiente", "vencido"];
+  const FOTOS = ["#FFE1CC", "#DDE1F4", "#D6F0DD", "#FDE9B8", "#E9D8F2"];
+  D.datosGenerales = (d) => {
+    const h = hh(d.id), nombreMail = D.norm(d.nombre).replace(/[^a-z]+/g, ".").replace(/^\.|\.$/g, "");
+    const menor = /juvenil|prejuvenil/i.test(d.categoria || "");
+    const anio = (/prejuvenil/i.test(d.categoria || "") ? 2011 : 2009) + (h % 2), mes = 1 + (h >>> 3) % 12, dia = 1 + (h >>> 7) % 27;
+    const iso = anio + "-" + String(mes).padStart(2, "0") + "-" + String(dia).padStart(2, "0");
+    /* La foto de muestra es una silueta; uno de cada cuatro no tiene y se ve la inicial */
+    const bg = pick(FOTOS, h, 5);
+    const foto = h % 4 === 0 ? null : "data:image/svg+xml;utf8," + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 88 88"><rect width="88" height="88" fill="' + bg + '"/><circle cx="44" cy="34" r="15" fill="#8788AB"/><path d="M14 88c0-17 13-28 30-28s30 11 30 28z" fill="#8788AB"/></svg>');
+    return {
+      foto,
+      identificacion: [["Tipo de documento", menor ? "Tarjeta de identidad" : "Cédula de ciudadanía"], ["N.º de documento", String(1000000000 + h % 90000000)], ["Fecha de nacimiento", D.fechaLarga(iso)], ["Nacionalidad", "Colombiana"]],
+      contacto: [["Teléfono", "3" + String(10 + h % 20) + " " + String(100 + (h >>> 4) % 900) + " " + String(1000 + (h >>> 9) % 9000)], ["Correo", nombreMail + "@ejemplo.co"], ["Acudiente", pick(ACUDIENTES, h, 3)]],
+      documentos: [["Documento de identidad", pick(ESTADOS_DOC, h, 7)], ["Autorización del acudiente", pick(ESTADOS_DOC, h, 11)], ["Certificado médico", pick(ESTADOS_DOC, h, 13)]],
+      complementaria: [["Talla", (1.5 + (h % 35) / 100).toFixed(2).replace(".", ",") + " m"], ["Peso", String(46 + (h >>> 5) % 30) + " kg"], ["Observaciones", pick(OBS, h, 17)]],
+    };
+  };
 })();

@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Puntos reunión COC</title>
+<style>
+  :root { --bg:#fff; --fg:#1a1a1a; --mut:#666; --line:#e4e4e4; --acc:#0b57d0; --chip:#f1f3f6; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#121212; --fg:#eee; --mut:#999; --line:#2c2c2c; --acc:#8ab4f8; --chip:#1e1e1e; }
+  }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--fg); font:16px/1.5 system-ui,sans-serif; }
+  main { max-width:760px; margin:0 auto; padding:32px 16px 64px; }
+  h1 { font-size:1.4rem; margin:0 0 4px; }
+  .sub { color:var(--mut); margin:0 0 24px; font-size:.9rem; }
+  h2 { font-size:.8rem; text-transform:uppercase; letter-spacing:.06em; color:var(--mut); margin:28px 0 8px; }
+  ul { list-style:none; margin:0; padding:0; }
+  li { border-bottom:1px solid var(--line); }
+  label { display:flex; gap:12px; padding:12px 0; cursor:pointer; align-items:flex-start; }
+  input { margin-top:5px; accent-color:var(--acc); }
+  b { display:block; }
+  span { color:var(--mut); font-size:.92rem; }
+  input:checked + div { opacity:.45; text-decoration:line-through; }
+  .n { color:var(--mut); font-variant-numeric:tabular-nums; min-width:1.6em; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Puntos de la reunión del COC</h1>
+  <p class="sub">20 nov 2026 · notas de Gemini · próxima reunión del comité: 14 ene</p>
+
+  <h2>Producto: plataforma y landing</h2>
+  <ul>
+    <li><label><input type="checkbox"><span class="n">1</span><div><b>Galería por evento</b><span>Añadir una galería de imágenes a cada evento en la web pública.</span></div></label></li>
+    <li><label><input type="checkbox"><span class="n">2</span><div><b>Filtro de olímpicos</b><span>Filtro de eventos olímpicos en el tablero principal.</span></div></label></li>
+    <li><label><input type="checkbox"><span class="n">3</span><div><b>Reordenar gráfico de efectividad</b><span>Invertir el orden: deportes de mayor a menor desempeño.</span></div></label></li>
+    <li><label><input type="checkbox"><span class="n">4</span><div><b>Renombrar «potencial» a «índices»</b><span>En todos los reportes y vistas del sistema.</span></div></label></li>
+    <li><label><input type="checkbox"><span class="n">5</span><div><b>Gráfico de evolución</b><span>Líneas con la evolución histórica de rendimiento de cada deportista.</span></div></label></li>
+    <li><label><input type="checkbox"><span class="n">6</span><div><b>Resaltar mejor marca</b><span>Color distintivo para la mejor marca histórica en el perfil.</span></div></label></li>
+    <li><label><input type="checkbox"><span class="n">7</span><div><b>Resultados por evento y prueba</b><span>Detalle por evento y por prueba específica en el perfil del deportista.</span></div></label></li>
+    <li><label><input type="checkbox"><span class="n">8</span><div><b>Registro de marcas no oficiales</b><span>Campo para marcas obtenidas en chequeos internacionales no oficiales.</span></div></label></li>
+    <li><label><input type="checkbox"><span class="n">9</span><div><b>Asteriscos en el medallero</b><span>Indicar información adicional relevante sobre los datos.</span></div></label></li>
+    <li><label><input type="checkbox"><span class="n">10</span><div><b>Reporte de inscripciones</b><span>Tablero gráfico del progreso de inscripciones de deportistas y oficiales por departamento.</span></div></label></li>
+  </ul>
+
+  <h2>Gestión y coordinación</h2>
+  <ul>
+    <li><label><input type="checkbox"><span class="n">11</span><div><b>Proponer prórroga</b><span>Prórroga del contrato actual para dar continuidad a los servicios.</span></div></label></li>
+    <li><label><input type="checkbox"><span class="n">12</span><div><b>Supervisar a los metodólogos</b><span>Que hagan seguimiento de campo y entreguen resultados detallados.</span></div></label></li>
+    <li><label><input type="checkbox"><span class="n">13</span><div><b>Validar instrucciones técnicas</b><span>Verificar que coincidan con el listado de pruebas por deporte.</span></div></label></li>
+    <li><label><input type="checkbox"><span class="n">14</span><div><b>Enviar base de datos 2019</b><span>Compartir con el equipo para procesamiento y validación técnica.</span></div></label></li>
+    <li><label><input type="checkbox"><span class="n">15</span><div><b>Coordinar con programación</b><span>Definir la especificidad de las pruebas y parametrizar el sistema.</span></div></label></li>
+    <li><label><input type="checkbox"><span class="n">16</span><div><b>Tutorial de inscripción numérica</b><span>Presentarlo, con el video corto, en el comité del 14 de enero.</span></div></label></li>
+    <li><label><input type="checkbox"><span class="n">17</span><div><b>Actualizar noticias</b><span>Con Fabián y prensa del Ministerio: enlaces y avances de infraestructura.</span></div></label></li>
+  </ul>
+</main>
+<script>
+  // Recuerda los checks en este navegador; si falla, la página funciona igual.
+  try {
+    const k = 'puntos-coc-20nov';
+    const boxes = [...document.querySelectorAll('input')];
+    const saved = JSON.parse(localStorage.getItem(k) || '[]');
+    boxes.forEach((b, i) => {
+      b.checked = !!saved[i];
+      b.addEventListener('change', () => localStorage.setItem(k, JSON.stringify(boxes.map(x => x.checked))));
+    });
+  } catch (e) {}
+</script>
+</body>
+</html>
