@@ -191,6 +191,11 @@
     w.title = z === 1 ? "" : "Escalado al " + Math.round(z * 100) + " %";
   }
   addEventListener("resize", escalar);
+  /* DC-205: la app móvil se maqueta a 390 px (iPhone) y se reduce al tamaño del teléfono; si no, el texto se ve grande. */
+  const TEL_W = 390;
+  const escalarTel = (vp) => { const fr = vp.querySelector("iframe"), z = vp.clientWidth / TEL_W; if (!fr || !z) return;
+    fr.style.width = TEL_W + "px"; fr.style.height = vp.clientHeight / z + "px"; fr.style.zoom = String(z); };
+  const telRO = window.ResizeObserver ? new ResizeObserver((es) => es.forEach((e) => escalarTel(e.target))) : null;
   let sig = "";
   function escena(forzar) {
     const st = $("#stage"), a = appActual(), v = ver(), cmp = v.web && S.w === "cmp";
@@ -207,6 +212,7 @@
       if (cmp) h += '<div class="surf" data-surf="web" data-sec style="width:375px">' + cap("375", "web") + ifr("web", "375") + "</div>";
       if (v.mobile) h += '<div class="phone"><div class="surf" data-surf="mobile">' + cap("Móvil", "mobile") + M.TEL.sup + '<div class="tel-vp">' + ifr("mobile") + "</div>" + M.TEL.inf + "</div></div>";
       st.innerHTML = h || M.vacio("Sin pantallas");
+      $$(".phone .tel-vp", st).forEach((vp) => { escalarTel(vp); if (telRO) telRO.observe(vp); });
       frames().forEach((fr) => fr.addEventListener("load", () => {
         try { fr.contentDocument.addEventListener("keydown", atajo); } catch (e) { /* otro origen */ }
         if (S.dev && R && target() && target().frame === fr) R.arm();
