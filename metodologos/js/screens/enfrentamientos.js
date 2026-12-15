@@ -24,15 +24,21 @@
   };
   const visibles = (ev) => items(ev).filter((e) => !Data.alcance.mis || Data.esMiDeporte(e.deporte));
   const ganoTxt = (e) => (e.ganador === "empate" ? "Empate" : e.ganador === "a" ? "Ganó " + e.a : e.ganador === "b" ? "Ganó " + e.b : "");
-  const origenTxt = (e) => (e.origen === "web" ? "la web" : "la app");
 
+  /* Marcador tipo tablero: equipo | vs | equipo, con el puntaje bajo cada nombre; el ganador va marcado y el perdedor baja de tono */
+  const lado = (e, nombre, pts, l) => {
+    const reg = e.registrado, gana = reg && e.ganador === l, pierde = reg && e.ganador !== l && e.ganador !== "empate";
+    return '<div class="enf-eq' + (gana ? " gana" : pierde ? " pierde" : "") + '">' +
+      (reg ? (gana ? '<nwt-badge class="enf-gano" nwt-theme="positive" nwt-variant="quiet" nwt-size="small">Ganador</nwt-badge>' : '<nwt-badge class="enf-gano enf-gano-vacio" nwt-theme="neutral" nwt-variant="quiet" nwt-size="small" aria-hidden="true">Ganador</nwt-badge>') : "") +
+      '<span class="enf-eq-n">' + esc(nombre) + "</span>" + (reg ? '<b class="enf-pts">' + esc(pts) + "</b>" : "") + "</div>";
+  };
+  const tablero = (e) => '<div class="enf-tablero" role="group" aria-label="' + (e.registrado ? "Marcador" : "Cruce") + '"' + (e.registrado ? ' data-testid="enfrentamiento-marcador-' + esc(e.id) + '"' : "") + ">" +
+    lado(e, e.a, e.marcadorA, "a") + '<span class="enf-vs" aria-label="contra">vs</span>' + lado(e, e.b, e.marcadorB, "b") + "</div>" +
+    (e.registrado && e.ganador === "empate" ? '<small class="enf-empate">Empate</small>' : "");
   const fila = (e, bloqueado) => '<li class="enf-item' + (e.registrado ? " reg" : "") + '" data-testid="enfrentamiento-' + esc(e.id) + '">' +
-    '<div class="enf-cab"><span class="enf-equipos"><b>' + esc(e.a) + '</b><span class="enf-vs" aria-label="contra">vs</span><b>' + esc(e.b) + "</b></span>" +
-      '<small class="enf-sub">' + esc([e.deporte, e.fase].filter(Boolean).join(" · ")) + "</small></div>" +
-    (e.registrado
-      ? '<div class="enf-res"><nwt-badge nwt-theme="positive" nwt-variant="quiet" nwt-size="medium">Registrado</nwt-badge><span class="enf-marcador" data-testid="enfrentamiento-marcador-' + esc(e.id) + '">' + esc(e.marcadorA) + " – " + esc(e.marcadorB) + "</span><small>" + esc(ganoTxt(e)) + "</small></div>" +
-        '<p class="enf-ok">Quedó registrado en la plataforma COC desde ' + origenTxt(e) + ".</p>"
-      : '<div class="enf-res"><nwt-badge nwt-theme="neutral" nwt-variant="quiet" nwt-size="medium">Pendiente</nwt-badge></div>') +
+    '<div class="enf-cab-fila"><small class="enf-sub">' + esc([e.deporte, e.fase].filter(Boolean).join(" · ")) + "</small>" +
+      (e.registrado ? '<nwt-badge nwt-theme="positive" nwt-variant="quiet" nwt-size="medium">Registrado</nwt-badge>' : '<nwt-badge nwt-theme="neutral" nwt-variant="quiet" nwt-size="medium">Pendiente</nwt-badge>') + "</div>" +
+    tablero(e) +
     '<nwt-button class="enf-btn" nwt-variant="' + (e.registrado ? "quiet" : "loud") + '" nwt-size="small" data-act="enf-abrir" data-id="' + esc(e.id) + '" data-testid="enfrentamiento-abrir-' + esc(e.id) + '"' + (bloqueado ? " disabled" : "") + ">" + (e.registrado ? "Editar marcador" : "Registrar marcador") + "</nwt-button></li>";
 
   /* Formulario de marcador y ganador en una hoja (modal en web) */
@@ -78,7 +84,7 @@
     box.dataset.k = key;
     const lista = visibles(ev), bloqueado = ev.estado === "programado";
     box.innerHTML = '<div class="enf-cab-sec"><h2 class="t-h2 enf-h2">Enfrentamientos</h2>' + Ui.chip("info", String(lista.length)) + "</div>" +
-      '<p class="enf-nota">Cruces de muestra para la demo (no pasan a producción). Lo que registres queda en la plataforma COC.</p>' +
+      '<p class="enf-nota">Lo que registres queda en la plataforma COC.</p>' +
       (bloqueado ? '<p class="enf-nota enf-bloq" data-testid="enfrentamientos-bloqueado">El evento aún no inicia: los marcadores se registran cuando empiece.</p>' : "") +
       (lista.length ? '<ul class="enf-lista" data-testid="enfrentamientos-lista" aria-live="polite">' + lista.map((e) => fila(e, bloqueado)).join("") + "</ul>"
         : Data.alcance.mis && items(ev).length
@@ -93,5 +99,11 @@
     }));
   }
 
-  window.Enfrentamientos = { pintar };
+  /* Vacío solo por «Mis deportes»: con «Todos» sí habría cruces. El detalle lo usa para no repetir el aviso de «sin deportistas». */
+  const vacioPorAlcance = (ev) => !!(Data.alcance.mis && items(ev).length && !visibles(ev).length);
+
+  /* El evento no trae deportes de conjunto: no hay cruces que mostrar */
+  const sinConjunto = (ev) => !items(ev).length;
+
+  window.Enfrentamientos = { pintar, vacioPorAlcance, sinConjunto };
 })();

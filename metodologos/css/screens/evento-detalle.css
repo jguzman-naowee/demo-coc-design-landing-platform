@@ -89,7 +89,7 @@ html:not(.web) .tab-txt{white-space:normal;overflow:visible;text-overflow:clip;f
 .evd-h2{flex:1 1 auto;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:var(--fs-body)}
 .evd-count{flex:none;display:flex}
 /* Alto mínimo ≈ lo visible bajo la barra fija (pestañas 38 + título 56 − relleno): la barra no se suelta con listas cortas */
-.evd-list{display:flex;flex-direction:column;min-height:calc(100% - 56px)} /* la barra llega a pegarse aun con pocos deportistas */
+.evd-list{display:flex;flex-direction:column;min-height:calc(40% - 56px)} /* poco aire bajo la última tarjeta; la barra se pega en cuanto hay scroll */
 .evd-list > .empty{flex:none;min-height:0;justify-content:flex-start;padding-top:var(--sp-l-L)} /* a la vista, no centrado en el alto mínimo */
 /* Pendiente = superficie tonal; calificado = en reposo (blanco + contorno, título gray-800) */
 .dtile{display:flex;align-items:center;margin-bottom:var(--sp-s-XL);padding:var(--sp-m-S) var(--sp-m-S) var(--sp-m-S) var(--sp-m-M);background:var(--gray-100);border-radius:var(--r-large)}

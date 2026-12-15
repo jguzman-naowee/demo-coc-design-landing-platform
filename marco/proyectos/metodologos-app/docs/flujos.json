@@ -1,0 +1,1285 @@
+{
+  "$schema": "../../../motor/schema/docs/flujos.schema.json",
+  "flujos": [
+    {
+      "id": "mi-dia",
+      "titulo": "Mi día: entrar y ver qué me toca",
+      "hu": [
+        "1.1",
+        "1.2",
+        "1.3",
+        "2.5",
+        "5.1",
+        "7.1",
+        "7.2"
+      ],
+      "carriles": [
+        {
+          "id": "metodologo",
+          "titulo": "Metodólogo",
+          "rol": "metodologo"
+        }
+      ],
+      "nodos": [
+        {
+          "id": "login",
+          "carril": "metodologo",
+          "t": "Inicio de sesión",
+          "camino": "principal",
+          "vista": "login",
+          "d": "Llego al inicio de sesión. La primera vez hay una animación de 3 segundos con el logo. «Iniciar sesión» entra sin validar el correo ni la contraseña; «Recuperar», «Política» y «Términos» solo avisan «Próximamente». Si ya tenía la sesión abierta, esta pantalla se salta.",
+          "tec": "#/login. login.js:20 (ruta), :54 (animación una vez), :65 (avisos «Próximamente»), :66 (entrar). main.js:6-10 salta el login si hay sesión (session.js, localStorage).",
+          "hu": [
+            "1.1"
+          ]
+        },
+        {
+          "id": "actualizar",
+          "carril": "metodologo",
+          "t": "Actualización obligatoria",
+          "de": "login",
+          "camino": "aparte",
+          "et": "App desactualizada",
+          "vista": "actualizar",
+          "d": "Caso aparte: si la versión de la app está vencida solo veo «Nueva versión disponible», sin barra ni salida. El botón «Actualizar» aparece solo si la app tiene enlace a la tienda (en la demo avisa que aquí no hay tienda). Ningún botón lleva aquí: se abre por enlace.",
+          "tec": "#/actualizar (y #/actualizar?tienda=1 con botón). actualizar.js:4. No actualiza datos: es el aviso de versión.",
+          "hu": [
+            "1.1"
+          ]
+        },
+        {
+          "id": "eventos",
+          "carril": "metodologo",
+          "t": "Eventos",
+          "de": "login",
+          "camino": "principal",
+          "rel": "accion",
+          "et": "Iniciar sesión",
+          "vista": "eventos",
+          "d": "Entro a Eventos: título, la frase «Estos son tus eventos asignados para diligenciar», buscador por evento, botón «Estado» y una tarjeta por evento con su estado. Los eventos finalizados traen un aviso «Editable hasta…» que se despliega al tocarlo. Abajo la barra con Eventos y Perfil; arriba, la campana de avisos.",
+          "tec": "#/eventos. eventos.js:68 (ruta), :44 (tarjeta y aviso de plazo), :98-107 (búsqueda y lista). Barra inferior y campana: ui.js:105-121.",
+          "hu": [
+            "1.1",
+            "1.2"
+          ]
+        },
+        {
+          "id": "conoce-mas",
+          "carril": "metodologo",
+          "t": "Conoce más",
+          "de": "eventos",
+          "camino": "aparte",
+          "et": "Menú de la barra superior",
+          "vista": "eventos",
+          "d": "Caso aparte: el menú de arriba abre un panel lateral «Conoce más» con un texto sobre el ciclo olímpico y el enlace «Visítanos». En la demo ese enlace solo avisa que se abre en la app real. Panel, no pantalla: sin dirección propia.",
+          "tec": "ui.js:299-307 (conoceMas, openSidePanel). Solo móvil: la web no tiene este panel.",
+          "hu": [
+            "1.3"
+          ]
+        },
+        {
+          "id": "filtro-estado",
+          "carril": "metodologo",
+          "t": "Filtrar por estado",
+          "de": "eventos",
+          "camino": "principal",
+          "rel": "accion",
+          "et": "Estado",
+          "vista": "eventos",
+          "d": "El botón «Estado» abre una hoja «Filtrar por estado» con En curso, Programado y Finalizado. Puedo marcar varios y pulsar «Aplicar»; el botón pasa a mostrar el estado elegido o «2 estados». Sin coincidencias dice «No encontramos eventos con esos filtros».",
+          "tec": "eventos.js:119-131 (hoja, marcar y Aplicar), :106 (vacío). Estados: eventos.js:6.",
+          "hu": [
+            "1.2"
+          ]
+        },
+        {
+          "id": "evento",
+          "carril": "metodologo",
+          "t": "Abrir un evento",
+          "de": "filtro-estado",
+          "camino": "principal",
+          "rel": "accion",
+          "et": "Abrir «Juegos panamericanos»",
+          "vista": "evento",
+          "ruta": "/evento/e1",
+          "d": "Abro el detalle del evento en curso: portada, estado, fechas y lugar. Un botón dice cuántos deportes tengo por calificar y abre una hoja con la lista (individuales y de conjunto). Debajo, la búsqueda, el filtro y las pestañas «Deportes individuales» y «Deportes de conjunto» con tarjetas de deportistas.",
+          "tec": "#/evento/e1. evento-detalle.js:159 (ruta), :35 y :53 (contador y hoja de deportes), :177-184 (búsqueda, pestañas, lista), :295 (pestañas).",
+          "hu": [
+            "2.1",
+            "2.3",
+            "2.4"
+          ]
+        },
+        {
+          "id": "mis-deportes",
+          "carril": "metodologo",
+          "t": "Solo mis deportes",
+          "de": "evento",
+          "camino": "principal",
+          "rel": "accion",
+          "et": "Mis deportes",
+          "vista": "evento",
+          "ruta": "/evento/e1",
+          "d": "Por defecto veo solo los deportistas de mis deportes asignados (Gimnasia, Tenis de mesa…): aquí, Laura Restrepo y Mariana López. El selector «Mis deportes | Todos» está sobre la lista y se recuerda entre eventos; al lado, el enlace «Mis deportes asignados».",
+          "tec": "evento-detalle.js:182 (selector), :201-205 (filtrar), :231-237. Data.alcance.mis: data-asignaciones.js:18; deportes: COC_PRIO (shared/priorizacion.js:40).",
+          "hu": [
+            "7.2"
+          ]
+        },
+        {
+          "id": "conjunto-vacio",
+          "carril": "metodologo",
+          "t": "Mis deportes sin conjunto",
+          "de": "mis-deportes",
+          "camino": "aparte",
+          "et": "Deportes de conjunto",
+          "vista": "evento",
+          "ruta": "/evento/e1",
+          "d": "Caso aparte: con «Mis deportes» activo, la pestaña «Deportes de conjunto» dice «Ninguno de tus deportes asignados tiene deportistas aquí» y ofrece «Ver todos los deportes». Es mi filtro, no un evento vacío.",
+          "tec": "evento-detalle.js:75 (vacioMisDeportes), :213 (soloPorAlcance), :237 (ver-todos).",
+          "hu": [
+            "7.2"
+          ]
+        },
+        {
+          "id": "filtros",
+          "carril": "metodologo",
+          "t": "Filtrar deportistas",
+          "de": "mis-deportes",
+          "camino": "principal",
+          "rel": "accion",
+          "et": "Filtro",
+          "vista": "evento",
+          "ruta": "/evento/e1",
+          "d": "El botón de filtros abre una hoja con etiquetas de estado de calificación, género y clasificación (se pueden marcar varias) y un selector de deporte. «Limpiar» deja todo como estaba y «Aplicar» cierra. El botón muestra cuántos filtros hay activos. Sin coincidencias: «No encontramos deportistas con esos filtros».",
+          "tec": "evento-detalle.js:78-125 (abrirFiltro), :200 (conteo).",
+          "hu": [
+            "2.1",
+            "2.2"
+          ]
+        },
+        {
+          "id": "todos",
+          "carril": "metodologo",
+          "t": "Ver a todos",
+          "de": "filtros",
+          "camino": "principal",
+          "rel": "accion",
+          "et": "Todos",
+          "vista": "evento",
+          "ruta": "/evento/e1",
+          "d": "Con «Todos» aparecen todos los inscritos, también los de deportes que no tengo asignados (Javier Manríquez, Valentina Ríos…). Los demás flujos parten de aquí cuando necesitan a alguien fuera de mis deportes.",
+          "tec": "evento-detalle.js:231-239 (ponerAlcance). Data.alcance.mis vuelve a true al recargar.",
+          "hu": [
+            "7.2"
+          ]
+        },
+        {
+          "id": "programado",
+          "carril": "metodologo",
+          "t": "Evento programado",
+          "de": "evento",
+          "camino": "aparte",
+          "et": "Abrir «Dakar 2026»",
+          "vista": "evento-programado",
+          "d": "Caso aparte: en un evento que aún no empieza (Dakar, 31 oct.) veo a los inscritos, pero no puedo calificar. Si mis deportes no coinciden sale el aviso de «Mis deportes» con «Ver todos». En cada perfil la prueba dice «El evento aún no inicia».",
+          "tec": "#/evento/e5. data.js:152 (blockedReason). Con la asignación de muestra ningún inscrito de e5 es de mis deportes: hace falta «Todos».",
+          "hu": [
+            "2.5"
+          ]
+        },
+        {
+          "id": "perfil",
+          "carril": "metodologo",
+          "t": "Mi perfil",
+          "de": "todos",
+          "camino": "principal",
+          "rel": "accion",
+          "et": "Barra: Perfil",
+          "vista": "perfil",
+          "d": "En la barra inferior abro Perfil: mi nombre, el rol de Metodólogo, mi correo, el botón «Mis asignaciones» y «Cerrar sesión».",
+          "tec": "#/perfil. perfil.js:2 (ruta), :22-34 (versión móvil), :30 (botón «Mis asignaciones»).",
+          "hu": [
+            "5.1"
+          ]
+        },
+        {
+          "id": "asignaciones",
+          "carril": "metodologo",
+          "t": "Mis asignaciones",
+          "de": "perfil",
+          "camino": "principal",
+          "rel": "accion",
+          "et": "Mis asignaciones",
+          "vista": "asignaciones",
+          "d": "Una tarjeta por cada deporte que el Comité me asignó, con los conteos del consolidado de priorización y cuántos inscritos tengo en mis eventos. Solo lectura: asignar es del Comité. Sin ninguno diría «Aún no tienes deportes asignados». Flecha arriba para volver al perfil.",
+          "tec": "#/asignaciones. asignaciones.js:38 (ruta), :22-28 (tarjetas y vacío), :13 (inscritos), :40 (flecha atrás). En el celular no hay menú lateral: se entra desde Mi perfil.",
+          "hu": [
+            "7.1"
+          ]
+        },
+        {
+          "id": "asignaciones-historial",
+          "carril": "metodologo",
+          "t": "Historial de asignaciones",
+          "de": "asignaciones",
+          "camino": "aparte",
+          "et": "Vista Historial",
+          "vista": "asignaciones",
+          "d": "Caso aparte: la vista «Historial» (misma pantalla) muestra una línea de tiempo con el consolidado del 4 de diciembre y, si el Comité cambió mis deportes, «Asignación actualizada por el Comité» sin fecha, porque todavía no se guarda.",
+          "tec": "asignaciones.js:30-36 (itemsHistorial), :52-53 (cambio de vista).",
+          "hu": [
+            "7.1"
+          ]
+        },
+        {
+          "id": "salir",
+          "carril": "metodologo",
+          "t": "Cerrar sesión",
+          "de": "asignaciones",
+          "camino": "principal",
+          "rel": "accion",
+          "et": "Volver → Cerrar sesión",
+          "vista": "login",
+          "ruta": "/login",
+          "d": "Al final de Mi perfil, «Cerrar sesión» me devuelve al inicio de sesión, ya sin animación. Una vez cerrada, cualquier otra dirección me devuelve al login.",
+          "tec": "perfil.js:36 (Session.logout y Router.go('/login')). Guard: main.js:8.",
+          "hu": [
+            "5.1"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "calificar-deportista",
+      "titulo": "Calificar a un deportista de punta a punta",
+      "hu": [
+        "3.1",
+        "3.3",
+        "4.1",
+        "4.3"
+      ],
+      "carriles": [
+        {
+          "id": "metodologo",
+          "titulo": "Metodólogo",
+          "rol": "metodologo"
+        }
+      ],
+      "nodos": [
+        {
+          "id": "evento",
+          "carril": "metodologo",
+          "t": "Elegir a quién calificar",
+          "camino": "principal",
+          "vista": "evento",
+          "ruta": "/evento/e1",
+          "d": "Estoy en el evento en curso con «Mis deportes» activo: veo a Laura Restrepo (Gimnasia, prueba «Suelo», «Sin calificación») y a Mariana López (Tenis de mesa, ya «Calificado»). Abro a Laura.",
+          "tec": "#/evento/e1. evento-detalle.js:159 (ruta), :201-205 (mis deportes), :47 (tarjeta con enlace al perfil con ?evento=e1).",
+          "hu": [
+            "3.1"
+          ]
+        },
+        {
+          "id": "perfil",
+          "carril": "metodologo",
+          "t": "Perfil de la deportista",
+          "de": "evento",
+          "camino": "principal",
+          "rel": "accion",
+          "et": "Tocar a Laura Restrepo",
+          "vista": "deportista",
+          "ruta": "/deportista/d4?evento=e1",
+          "d": "Veo su perfil en una columna de tarjetas: cabecera, Info. deportiva, datos generales, clasificación del ciclo y las pestañas Calificar, Historial y Progresión. En «Calificar» está «Suelo» con el botón «Iniciar calificación».",
+          "tec": "#/deportista/d4?evento=e1. deportista.js:470 (ruta), :477-481 (armado móvil), :175-179 (tarjeta de prueba), :292 (panelCalificar).",
+          "hu": [
+            "3.1"
+          ]
+        },
+        {
+          "id": "bloqueada",
+          "carril": "metodologo",
+          "t": "Prueba bloqueada",
+          "de": "perfil",
+          "camino": "aparte",
+          "et": "Evento programado",
+          "vista": "deportista",
+          "ruta": "/deportista/d15?evento=e2",
+          "d": "Caso aparte: en un evento programado (Festival escolar) la prueba no tiene botón y dice «El evento aún no inicia». Puedo ver el perfil, no calificar.",
+          "tec": "deportista.js:179 y :151 (bloqueado). El motivo viene de data.js:152.",
+          "hu": [
+            "2.5"
+          ]
+        },
+        {
+          "id": "sin-pendientes",
+          "carril": "metodologo",
+          "t": "Nada por calificar",
+          "de": "perfil",
+          "camino": "aparte",
+          "et": "Deportista ya calificada",
+          "vista": "deportista",
+          "ruta": "/deportista/d5?evento=e1",
+          "d": "Caso aparte: Mariana López ya está calificada y su plazo no es editable: «Calificar» dice «No hay evaluaciones por calificar. Las completadas están en el Historial».",
+          "tec": "deportista.js:296 (perfil-calificar-vacio).",
+          "hu": [
+            "3.1"
+          ]
+        },
+        {
+          "id": "formulario",
+          "carril": "metodologo",
+          "t": "Formulario de evaluación",
+          "de": "perfil",
+          "camino": "principal",
+          "rel": "accion",
+          "et": "Iniciar calificación",
+          "vista": "evaluacion",
+          "ruta": "/evaluacion/d4/0",
+          "d": "El formulario es una sola página larga con 4 secciones: identificación (precargada y bloqueada), contexto de la prueba (países opcional, «No. de atletas» obligatorio), evaluación técnico-metodológica (técnico, táctico, preparación física) y cierre (conclusiones y recomendaciones). Cada texto admite 1000 caracteres y tiene contador. Abajo, «Cancelar» y «Guardar evaluación».",
+          "tec": "#/evaluacion/d4/0. evaluacion.js:368 (ruta), :124-150 (pintar), :13-19 (CAMPOS), :162 (validación de atletas).",
+          "hu": [
+            "4.1"
+          ]
+        },
+        {
+          "id": "faltan",
+          "carril": "metodologo",
+          "t": "Errores de validación",
+          "de": "formulario",
+          "camino": "aparte",
+          "et": "Guardar incompleto",
+          "vista": "evaluacion",
+          "ruta": "/evaluacion/d4/0",
+          "d": "Caso aparte: al guardar con algo vacío sale el aviso «Faltan campos» y los campos vacíos se ponen en rojo («Ingresa el número de atletas.», «Ingresa un número válido.», «Este campo es obligatorio.»). Un segundo intento seguido rellena con datos de ejemplo para poder seguir sin escribir.",
+          "tec": "evaluacion.js:162-165 (mensajes), :169 (marcar), :186-210 (EJEMPLO y fallar), :271-279 (guardar).",
+          "hu": [
+            "4.1"
+          ]
+        },
+        {
+          "id": "confirmar",
+          "carril": "metodologo",
+          "t": "Confirmar el envío",
+          "de": "formulario",
+          "camino": "principal",
+          "rel": "accion",
+          "et": "Guardar evaluación",
+          "vista": "evaluacion",
+          "ruta": "/evaluacion/d4/0",
+          "d": "Una pantalla completa pregunta «Confirmar envío» y recuerda que podré editar dentro del plazo. Dos botones: «Sí, enviar» y «No, seguir editando» (vuelve al formulario con lo escrito).",
+          "tec": "evaluacion.js:282-300 (confirmación móvil a pantalla completa).",
+          "hu": [
+            "4.1"
+          ]
+        },
+        {
+          "id": "enviando",
+          "carril": "metodologo",
+          "t": "Enviando",
+          "de": "confirmar",
+          "camino": "principal",
+          "rel": "accion",
+          "et": "Sí, enviar",
+          "vista": "evaluacion",
+          "ruta": "/evaluacion/d4/0",
+          "d": "El logo animado cubre toda la pantalla unos 2 segundos y no deja tocar nada. Sin dirección propia. El celular no tiene modos de error forzado: el envío siempre resulta bien.",
+          "tec": "evaluacion.js:49-50 (CARGA_MS y loader), :319-326 (enviar). Los modos de error son solo de la web (web-estados.js).",
+          "hu": [
+            "4.1"
+          ]
+        },
+        {
+          "id": "registrada",
+          "carril": "metodologo",
+          "t": "Evaluación registrada",
+          "de": "enviando",
+          "camino": "principal",
+          "rel": "accion",
+          "et": "Guardado",
+          "vista": "deportista",
+          "ruta": "/deportista/d4?evento=e1",
+          "d": "Vuelvo al perfil con el aviso «Evaluación registrada: quedó guardada en el historial». La prueba pasa a «Calificado» con fecha, evaluador y «Editable hasta el 2 de septiembre de 2026». Su estado pasa a «Calificado» cuando no le quedan pruebas pendientes.",
+          "tec": "evaluacion.js:304-320 (registrar → Evaluaciones.save, PerfilRecientes). data-evaluacion.js:27 (plazo fijo) y :55 (save).",
+          "hu": [
+            "4.1"
+          ]
+        },
+        {
+          "id": "historial",
+          "carril": "metodologo",
+          "t": "Historial y descarga",
+          "de": "registrada",
+          "camino": "principal",
+          "rel": "accion",
+          "et": "Pestaña Historial",
+          "vista": "deportista",
+          "ruta": "/deportista/d4?evento=e1",
+          "d": "La pestaña «Historial» agrupa las evaluaciones completadas por evento. Arriba, «Descargar historial» baja un archivo de Excel y avisa «Historial descargado». Sin evaluaciones dice «Aún no hay evaluaciones completadas en los eventos del ciclo».",
+          "tec": "deportista.js:323 (panelHistorial), :330 (botón), :270 (descargarHistorial: historial-evaluaciones-<nombre>.xlsx), :328 (vacío).",
+          "hu": [
+            "3.3"
+          ]
+        },
+        {
+          "id": "lectura",
+          "carril": "metodologo",
+          "t": "Evaluación en solo lectura",
+          "de": "historial",
+          "camino": "principal",
+          "rel": "accion",
+          "et": "Ver",
+          "vista": "evaluacion-lectura",
+          "d": "«Ver» abre la evaluación ya enviada: franja «Evaluación registrada · solo lectura», campos bloqueados y un único botón «Volver al perfil». Si no tiene plazo de edición definido, no sale ningún aviso.",
+          "tec": "#/evaluacion/d1/0?modo=ver. evaluacion.js:66 (modo=ver), :74 (readOnly), :82 (infoEdicion).",
+          "hu": [
+            "4.3"
+          ]
+        },
+        {
+          "id": "editar",
+          "carril": "metodologo",
+          "t": "Editar dentro del plazo",
+          "de": "historial",
+          "camino": "aparte",
+          "et": "Editar",
+          "vista": "evaluacion",
+          "ruta": "/evaluacion/d1/3?modo=editar",
+          "d": "Caso aparte: mientras el plazo está abierto aparece el lápiz «Editar». Se abre el formulario con lo escrito y el aviso «Puedes editar esta evaluación hasta el 2 de septiembre de 2026». Al guardar, la confirmación dice «Confirmar cambios» y el aviso final es «Evaluación actualizada».",
+          "tec": "evaluacion.js:67-68 (solo edita si es editable), :288-290 (textos), :312 (mensaje). Lápiz: deportista.js:144-146.",
+          "hu": [
+            "4.3"
+          ]
+        },
+        {
+          "id": "vencida",
+          "carril": "metodologo",
+          "t": "Plazo vencido",
+          "de": "historial",
+          "camino": "aparte",
+          "et": "Plazo terminado",
+          "vista": "evaluacion-lectura",
+          "ruta": "/evaluacion/d1/4?modo=ver",
+          "d": "Caso aparte: pasados los 10 días de un evento finalizado ya no hay lápiz, solo «Ver», y la evaluación muestra el aviso rojo «El plazo de edición terminó el 18 de marzo de 2026».",
+          "tec": "evaluacion.js:82-88 (aviso rojo). Datos: data.js:30 (prueba del evento e3 con editableUntil 2026-03-18).",
+          "hu": [
+            "4.3"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "calificar-equipo",
+      "titulo": "Calificar un equipo y a sus integrantes",
+      "hu": [
+        "2.3",
+        "3.2",
+        "3.4",
+        "4.2",
+        "4.4",
+        "7.2"
+      ],
+      "carriles": [
+        {
+          "id": "metodologo",
+          "titulo": "Metodólogo",
+          "rol": "metodologo"
+        }
+      ],
+      "nodos": [
+        {
+          "id": "evento",
+          "carril": "metodologo",
+          "t": "Abrir el evento",
+          "camino": "principal",
+          "vista": "evento",
+          "ruta": "/evento/e1",
+          "d": "Estoy en el detalle del evento en curso con «Mis deportes» activo y voy a la pestaña «Deportes de conjunto».",
+          "tec": "#/evento/e1. evento-detalle.js:159 (ruta), :295 (pestañas).",
+          "hu": [
+            "2.3"
+          ]
+        },
+        {
+          "id": "mis-vacio",
+          "carril": "metodologo",
+          "t": "Sin conjunto en mis deportes",
+          "de": "evento",
+          "camino": "principal",
+          "rel": "accion",
+          "et": "Deportes de conjunto",
+          "vista": "evento",
+          "ruta": "/evento/e1",
+          "d": "Ninguno de mis deportes es de conjunto: la pestaña dice «Ninguno de tus deportes asignados tiene deportistas aquí» y ofrece «Ver todos los deportes». Es mi filtro, no un evento vacío.",
+          "tec": "evento-detalle.js:75 (vacioMisDeportes), :213 (soloPorAlcance).",
+          "hu": [
+            "7.2"
+          ]
+        },
+        {
+          "id": "sin-conjunto",
+          "carril": "metodologo",
+          "t": "Evento sin deportes de conjunto",
+          "de": "mis-vacio",
+          "camino": "aparte",
+          "et": "Otro evento",
+          "vista": "evento",
+          "ruta": "/evento/e2",
+          "d": "Caso aparte (CH-051): en el Festival escolar no hay deportes de conjunto. La pestaña dice «Este evento no tiene deportes de conjunto» y no muestra enfrentamientos. Un solo aviso.",
+          "tec": "evento-detalle.js:225-229 (sinConjunto y su texto), enfrentamientos.js:106 (sinConjunto).",
+          "hu": [
+            "2.3"
+          ]
+        },
+        {
+          "id": "todos",
+          "carril": "metodologo",
+          "t": "Ver todos los deportes",
+          "de": "mis-vacio",
+          "camino": "principal",
+          "rel": "accion",
+          "et": "Ver todos los deportes",
+          "vista": "evento",
+          "ruta": "/evento/e1",
+          "d": "Con «Todos» aparecen las selecciones: Baloncesto, Voleibol y Fútbol sala, cada una con su estado, y debajo la sección «Enfrentamientos».",
+          "tec": "evento-detalle.js:237 (ver-todos), :216-227 (lista y enfrentamientos).",
+          "hu": [
+            "2.3"
+          ]
+        },
+        {
+          "id": "deporte",
+          "carril": "metodologo",
+          "t": "Perfil del deporte",
+          "de": "todos",
+          "camino": "principal",
+          "rel": "accion",
+          "et": "Selección de Baloncesto",
+          "vista": "deporte-equipo",
+          "ruta": "/deportista/c1?evento=e1",
+          "d": "El perfil de un equipo se llama «Perfil del deporte». Tiene la prueba del equipo («Fase de grupos») con «Calificar en conjunto» y, debajo, los integrantes como filas. Un equipo no se clasifica ni tiene «Progresión». Si faltaran integrantes diría «El equipo se encuentra sin integrantes».",
+          "tec": "#/deportista/c1?evento=e1. deportista.js:362 (panelEquipo), :347 (Calificar en conjunto), :367 (sin integrantes), :71 (clasificable).",
+          "hu": [
+            "3.2"
+          ]
+        },
+        {
+          "id": "equipo-bloqueado",
+          "carril": "metodologo",
+          "t": "Equipo en evento programado",
+          "de": "deporte",
+          "camino": "aparte",
+          "et": "Evento programado",
+          "vista": "deporte-equipo",
+          "ruta": "/deportista/c4?evento=e5",
+          "d": "Caso aparte: en Dakar (programado) el equipo muestra «El evento aún no inicia» y cada integrante dice «No se puede calificar».",
+          "tec": "deportista.js:348 (perfil-bloqueado-equipo) y :356 (integrante bloqueado).",
+          "hu": [
+            "2.5"
+          ]
+        },
+        {
+          "id": "evaluar-equipo",
+          "carril": "metodologo",
+          "t": "Evaluación del equipo",
+          "de": "deporte",
+          "camino": "principal",
+          "rel": "accion",
+          "et": "Calificar en conjunto",
+          "vista": "evaluacion-conjunto",
+          "ruta": "/evaluacion/c1/0",
+          "d": "Mismo formulario de una página y mismas validaciones, pero la identificación es del equipo (deporte y delegación) y el ejemplo de atletas es 24. Al guardar sale la misma confirmación a pantalla completa y la misma carga.",
+          "tec": "#/evaluacion/c1/0 (también #/evaluacion-conjunto/c1/0). evaluacion.js:369, :124-150 (identificación del equipo, esEquipo).",
+          "hu": [
+            "4.2"
+          ]
+        },
+        {
+          "id": "integrantes",
+          "carril": "metodologo",
+          "t": "Integrantes del equipo",
+          "de": "evaluar-equipo",
+          "camino": "principal",
+          "rel": "accion",
+          "et": "Evaluación registrada",
+          "vista": "deporte-equipo",
+          "ruta": "/deportista/c1?evento=e1",
+          "d": "Vuelvo al perfil del deporte: el equipo queda «Calificado», pero eso no califica a los integrantes. La lista dice «Elige a quién calificar. Cada integrante tiene su propia evaluación y se califica de a uno, en cualquier orden».",
+          "tec": "deportista.js:367-369 (nota y filas), :352 (filaIntegrante). Cada integrante guarda su estado aparte (data.js:127-131).",
+          "hu": [
+            "4.2",
+            "4.4"
+          ]
+        },
+        {
+          "id": "editar-equipo",
+          "carril": "metodologo",
+          "t": "Editar al equipo",
+          "de": "integrantes",
+          "camino": "aparte",
+          "et": "Equipo ya calificado",
+          "vista": "evaluacion-conjunto",
+          "ruta": "/evaluacion/c2/0?modo=editar",
+          "d": "Caso aparte: la Selección de Voleibol ya está calificada y su plazo sigue abierto: su evaluación se abre en edición, con el aviso «Puedes editar esta evaluación hasta el 2 de septiembre de 2026».",
+          "tec": "evaluacion.js:68 y :82-88. Datos: data.js:74-77 (c2, editable hasta 2026-09-02).",
+          "hu": [
+            "4.3"
+          ]
+        },
+        {
+          "id": "integrante",
+          "carril": "metodologo",
+          "t": "Perfil del integrante",
+          "de": "integrantes",
+          "camino": "principal",
+          "rel": "accion",
+          "et": "Sofía Vargas",
+          "vista": "integrante",
+          "ruta": "/deportista/c1-m1?evento=e1",
+          "d": "Abro a una integrante. Un aviso explica que tiene dos evaluaciones en la prueba, la suya y la del equipo. Sí puede clasificarse. La flecha de arriba vuelve al deporte.",
+          "tec": "deportista.js:398-402 (miembroAviso), :404 (panelCalificarSujeto), :528 (volver al deporte).",
+          "hu": [
+            "3.2",
+            "4.4"
+          ]
+        },
+        {
+          "id": "evaluar-integrante",
+          "carril": "metodologo",
+          "t": "Evaluación del integrante",
+          "de": "integrante",
+          "camino": "principal",
+          "rel": "accion",
+          "et": "Iniciar calificación",
+          "vista": "evaluacion-integrante",
+          "ruta": "/evaluacion/c1-m1/0",
+          "d": "El formulario muestra a la integrante, su deporte, su equipo y la «Prueba de conjunto». Se llena y se envía igual que el de un deportista.",
+          "tec": "#/evaluacion/c1-m1/0. evaluacion.js:70 (eqDe: Data.equipoDeMiembro), :96-104 (campos Equipo y Prueba de conjunto).",
+          "hu": [
+            "4.4"
+          ]
+        },
+        {
+          "id": "integrante-listo",
+          "carril": "metodologo",
+          "t": "Integrante calificada",
+          "de": "evaluar-integrante",
+          "camino": "principal",
+          "rel": "accion",
+          "et": "Guardado",
+          "vista": "integrante",
+          "ruta": "/deportista/c1-m1?evento=e1",
+          "d": "Vuelvo a su perfil con la prueba «Calificada». El equipo no cambia y las demás integrantes siguen pendientes.",
+          "tec": "evaluacion.js:304-320; data-evaluacion.js:55 (save solo toca a quien se guarda).",
+          "hu": [
+            "4.4"
+          ]
+        },
+        {
+          "id": "historial-equipo",
+          "carril": "metodologo",
+          "t": "Historial del equipo, sin descarga",
+          "de": "integrante-listo",
+          "camino": "aparte",
+          "et": "Historial del deporte",
+          "vista": "deporte-equipo",
+          "ruta": "/deportista/c2?evento=e1",
+          "d": "Caso aparte: en el perfil del deporte, la pestaña «Historial» separa la «Evaluación del equipo» de las «Evaluaciones individuales» de cada integrante. El equipo no tiene botón de descarga: el archivo se baja desde el historial de cada integrante.",
+          "tec": "deportista.js:377-386 (historialEquipo; el comentario de :384 explica que no hay descarga del equipo).",
+          "hu": [
+            "3.4"
+          ]
+        },
+        {
+          "id": "historial-integrante",
+          "carril": "metodologo",
+          "t": "Historial y descarga del integrante",
+          "de": "integrante-listo",
+          "camino": "aparte",
+          "et": "Historial del integrante",
+          "vista": "integrante",
+          "ruta": "/deportista/c2-m1?evento=e1",
+          "d": "Caso aparte: el historial de una integrante ya calificada separa sus evaluaciones individuales (editables) de la del equipo, que sale solo en lectura con un aviso «Hazlo desde el perfil del deporte». Arriba trae «Descargar historial»: baja su archivo de Excel (también sirve para ver al equipo).",
+          "tec": "deportista.js:388-396 (historialMiembro, botón en :395), :164-171 (aviso plazoEquipo), :270 (descargarHistorial).",
+          "hu": [
+            "3.4",
+            "4.3",
+            "4.4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "seguir-deportista",
+      "titulo": "Seguir a un deportista: ficha, ciclo, progresión y resultados",
+      "hu": [
+        "3.1",
+        "7.3",
+        "7.4",
+        "7.6",
+        "7.7",
+        "7.8",
+        "7.9"
+      ],
+      "carriles": [
+        {
+          "id": "metodologo",
+          "titulo": "Metodólogo",
+          "rol": "metodologo"
+        }
+      ],
+      "nodos": [
+        {
+          "id": "evento",
+          "carril": "metodologo",
+          "t": "Buscar a Javier en «Todos»",
+          "camino": "principal",
+          "vista": "evento",
+          "ruta": "/evento/e1",
+          "d": "Javier Manríquez es de Paraatletismo, un deporte que no tengo asignado: para verlo paso a «Todos» y toco su tarjeta.",
+          "tec": "#/evento/e1. evento-detalle.js:231-239 (alcance), :47 (tarjeta con enlace).",
+          "hu": [
+            "3.1"
+          ]
+        },
+        {
+          "id": "perfil",
+          "carril": "metodologo",
+          "t": "Ficha del deportista",
+          "de": "evento",
+          "camino": "principal",
+          "rel": "accion",
+          "et": "Tocar a Javier Manríquez",
+          "vista": "deportista",
+          "ruta": "/deportista/d1?evento=e1",
+          "d": "La ficha es una columna de tarjetas: cabecera (nombre, colegio, estado, clasificación funcional), Info. deportiva, datos generales (Identificación, Contacto, Documentos entregados, Información complementaria) y clasificación del ciclo. Debajo, las pestañas, la trayectoria y las evaluaciones. En el celular no hay «Editar» ni «Descargar» perfil: eso es solo de la web.",
+          "tec": "#/deportista/d1?evento=e1. deportista.js:470 (ruta), :477-481 (armado móvil), :49 (datosGenerales, datos de muestra).",
+          "hu": [
+            "3.1",
+            "7.4"
+          ]
+        },
+        {
+          "id": "clasificar",
+          "carril": "metodologo",
+          "t": "Clasificar en el ciclo olímpico",
+          "de": "perfil",
+          "camino": "principal",
+          "rel": "accion",
+          "et": "Clasificación del ciclo",
+          "vista": "deportista",
+          "ruta": "/deportista/d1?evento=e1",
+          "d": "En la tarjeta «Clasificación del ciclo olímpico» elijo una categoría (Sin clasificar, Priorizado, Estratégico · Mundial, Mayores o Juvenil). Debajo se lee la definición y un aviso confirma «Clasificación guardada». Un equipo no se clasifica.",
+          "tec": "deportista.js:74-76 (tarjeta), :538-543 (nwtChange → COC_PRIO.marcar y aviso), :71 (clasificable). Se guarda en localStorage (shared/priorizacion.js:30).",
+          "hu": [
+            "7.3"
+          ]
+        },
+        {
+          "id": "trayectoria",
+          "carril": "metodologo",
+          "t": "Trayectoria deportiva",
+          "de": "clasificar",
+          "camino": "principal",
+          "rel": "accion",
+          "et": "Trayectoria",
+          "vista": "deportista",
+          "ruta": "/deportista/d1?evento=e1",
+          "d": "Más abajo, una línea de tiempo con los eventos del ciclo en orden: Nacionales (marzo), Suramericano y Panamericano (agosto), con prueba y «Sin resultado registrado». Un botón lleva a las evaluaciones. Sin dirección propia.",
+          "tec": "deportista.js:86-93 (bloqueTrayectoria), :81-84 (itemsTrayectoria ordena con Data.fechasIso, eventos.js:13).",
+          "hu": [
+            "7.6"
+          ]
+        },
+        {
+          "id": "evaluaciones",
+          "carril": "metodologo",
+          "t": "Evaluaciones del deportista",
+          "de": "trayectoria",
+          "camino": "principal",
+          "rel": "accion",
+          "et": "Ver sus evaluaciones",
+          "vista": "deportista",
+          "ruta": "/deportista/d1?evento=e1",
+          "d": "«Evaluaciones» lista las ya hechas, de la más reciente a la más antigua, cada una con «Ver evaluación». Si no hay, dice «Aún no tiene evaluaciones registradas».",
+          "tec": "deportista.js:94-121 (itemsEvaluaciones, bloqueEvaluaciones y anexarVerEvaluacion), :550-552 (clics).",
+          "hu": [
+            "7.6"
+          ]
+        },
+        {
+          "id": "ver-evaluacion",
+          "carril": "metodologo",
+          "t": "Abrir una evaluación",
+          "de": "evaluaciones",
+          "camino": "aparte",
+          "et": "Ver evaluación",
+          "vista": "evaluacion-lectura",
+          "d": "Caso aparte: «Ver evaluación» abre la evaluación en solo lectura, con su plazo si lo tiene.",
+          "tec": "#/evaluacion/d1/0?modo=ver. deportista.js:105 (data-href de cada fila).",
+          "hu": [
+            "7.6"
+          ]
+        },
+        {
+          "id": "progresion",
+          "carril": "metodologo",
+          "t": "Progresión de marcas",
+          "de": "evaluaciones",
+          "camino": "principal",
+          "rel": "accion",
+          "et": "Pestaña Progresión",
+          "vista": "progresion",
+          "ruta": "/deportista/d1?evento=e1",
+          "d": "La pestaña «Progresión» pinta una gráfica de línea con las marcas por prueba. Elijo prueba, líneas de referencia (su mejor marca y el promedio) y puedo comparar con otro deportista. Las marcas se listan como tarjetas con evento, fecha, valor y etiqueta Oficial o No oficial.",
+          "tec": "progresion.js:12 (panel), :25 (montar), :42-50 (dibujar), :58-63 (tarjetas móviles). Datos de muestra: data-marcas.js:12 (ESPEC) y COC_REG.marcas.",
+          "hu": [
+            "7.7"
+          ]
+        },
+        {
+          "id": "sin-progresion",
+          "carril": "metodologo",
+          "t": "Deporte sin marca numérica",
+          "de": "progresion",
+          "camino": "aparte",
+          "et": "Tenis de mesa",
+          "vista": "deportista",
+          "ruta": "/deportista/d5?evento=e1",
+          "d": "Caso aparte: en un deporte sin marca numérica, como Tenis de mesa, la pestaña Progresión dice «Sin progresión por marca». Los equipos y sus integrantes no tienen la pestaña.",
+          "tec": "progresion.js:13-15 (vacío), deportista.js:185 (tabsDe).",
+          "hu": [
+            "7.7"
+          ]
+        },
+        {
+          "id": "registrar",
+          "carril": "metodologo",
+          "t": "Registrar un resultado",
+          "de": "progresion",
+          "camino": "principal",
+          "rel": "accion",
+          "et": "Registrar resultado",
+          "vista": "progresion",
+          "ruta": "/deportista/d1?evento=e1",
+          "d": "El botón «Registrar resultado» sobre las pestañas abre una hoja inferior: prueba, marca (con su unidad), tipo Oficial o No oficial, posición opcional y nota. Dice a qué evento se guarda y la fecha de hoy.",
+          "tec": "registrar.js:22 (abrir), :6-19 (formulario), deportista.js:188 y :524 (botón). Aplica solo si Marcas.aplica(d) (data-marcas.js:56).",
+          "hu": [
+            "7.8"
+          ]
+        },
+        {
+          "id": "registrar-error",
+          "carril": "metodologo",
+          "t": "Marca vacía",
+          "de": "registrar",
+          "camino": "aparte",
+          "et": "Guardar sin marca",
+          "vista": "progresion",
+          "ruta": "/deportista/d1?evento=e1",
+          "d": "Caso aparte: si guardo sin marca o con cero, el campo se marca y dice «Escribe la marca en segundos (por ejemplo 12,84)». Nada se guarda.",
+          "tec": "registrar.js:40 (mensaje y campo en error).",
+          "hu": [
+            "7.8"
+          ]
+        },
+        {
+          "id": "registrado",
+          "carril": "metodologo",
+          "t": "Resultado registrado",
+          "de": "registrar",
+          "camino": "principal",
+          "rel": "accion",
+          "et": "Guardar resultado",
+          "vista": "progresion",
+          "ruta": "/deportista/d1?evento=e1",
+          "d": "Sale «Resultado registrado: ya aparece en su progresión», la hoja se cierra y la gráfica suma el punto nuevo. La plataforma lo lee como un registro hecho desde la app.",
+          "tec": "registrar.js:45-48 (COC_REG.agregarMarca, aviso, alGuardar abre Progresión). shared/registros.js:15.",
+          "hu": [
+            "7.8"
+          ]
+        },
+        {
+          "id": "trayectoria-grupo",
+          "carril": "metodologo",
+          "t": "Trayectoria de mi grupo",
+          "de": "registrado",
+          "camino": "principal",
+          "rel": "accion",
+          "et": "Enlace directo a #/trayectoria",
+          "vista": "trayectoria",
+          "d": "El tablero de todo mi grupo: elijo alcance (Mis deportes o Todos) y filtro por evento, deporte, modalidad y prueba. Veo la tendencia promedio y la mejor marca del grupo y una tabla por deportista (última marca, mejor marca y variación). En el celular ningún botón lleva aquí: no hay menú lateral, solo el enlace directo; arriba hay una flecha para volver a Eventos.",
+          "tec": "#/trayectoria. trayectoria.js:43 (ruta), :45 (flecha atrás), :15 (filtros en cascada), :63 (pintar). La barra inferior solo tiene Eventos y Perfil (router.js:48, ui.js:121).",
+          "hu": [
+            "7.9"
+          ]
+        },
+        {
+          "id": "trayectoria-vacia",
+          "carril": "metodologo",
+          "t": "Grupo sin marcas",
+          "de": "trayectoria-grupo",
+          "camino": "aparte",
+          "et": "Sin coincidencias",
+          "vista": "trayectoria",
+          "d": "Caso aparte: si los filtros no dejan a nadie con marcas, la gráfica y la tabla se reemplazan por «No hay deportistas con marcas para estos filtros». Solo cuentan las marcas oficiales y no entran equipos.",
+          "tec": "trayectoria.js:74 (gr-vacio). Con la asignación de muestra no se alcanza salvo que el Comité me quite todos los deportes.",
+          "hu": [
+            "7.9"
+          ]
+        },
+        {
+          "id": "nota-perfil",
+          "carril": "metodologo",
+          "t": "Editar y descargar perfil: solo web",
+          "de": "perfil",
+          "camino": "aparte",
+          "et": "Nota",
+          "vista": "deportista",
+          "d": "Nota: en la web, la ficha trae «Editar» (cambia los datos de contacto) y «Descargar» (archivo de Excel del perfil). En el celular no existen: lo único que se descarga es el historial. Esta nota no es una pantalla del celular.",
+          "tec": "deportista.js:461 (botones solo en la versión web), :227 (abrirEditarPerfil) y :254 (descargarPerfil), no se arman en el celular (:477-481).",
+          "hu": [
+            "7.5"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "enfrentamientos",
+      "titulo": "Registrar el marcador de un enfrentamiento",
+      "hu": [
+        "2.3",
+        "2.5",
+        "7.2",
+        "7.12"
+      ],
+      "carriles": [
+        {
+          "id": "metodologo",
+          "titulo": "Metodólogo",
+          "rol": "metodologo"
+        }
+      ],
+      "nodos": [
+        {
+          "id": "evento",
+          "carril": "metodologo",
+          "t": "Abrir el evento",
+          "camino": "principal",
+          "vista": "evento",
+          "ruta": "/evento/e1",
+          "d": "Estoy en el detalle del evento en curso y voy a la pestaña «Deportes de conjunto».",
+          "tec": "#/evento/e1. evento-detalle.js:159 (ruta), :295 (pestañas).",
+          "hu": [
+            "2.3"
+          ]
+        },
+        {
+          "id": "mis-vacio",
+          "carril": "metodologo",
+          "t": "Sin cruces en mis deportes",
+          "de": "evento",
+          "camino": "principal",
+          "rel": "accion",
+          "et": "Deportes de conjunto",
+          "vista": "evento",
+          "ruta": "/evento/e1",
+          "d": "Con «Mis deportes» activo no tengo deportes de conjunto: sale «Ninguno de tus deportes asignados tiene deportistas aquí» y la sección de enfrentamientos no aparece. Se resuelve con «Ver todos los deportes».",
+          "tec": "evento-detalle.js:75 y :213; enfrentamientos.js:91 (vacío por alcance).",
+          "hu": [
+            "7.2"
+          ]
+        },
+        {
+          "id": "sin-conjunto",
+          "carril": "metodologo",
+          "t": "Evento sin deportes de conjunto",
+          "de": "mis-vacio",
+          "camino": "aparte",
+          "et": "Otro evento",
+          "vista": "evento",
+          "ruta": "/evento/e2",
+          "d": "Caso aparte (CH-051): en el Festival escolar no hay deportes de conjunto: un solo aviso, «Este evento no tiene deportes de conjunto», sin sección de enfrentamientos.",
+          "tec": "enfrentamientos.js:106 (sinConjunto), evento-detalle.js:225-229.",
+          "hu": [
+            "7.12"
+          ]
+        },
+        {
+          "id": "cruces",
+          "carril": "metodologo",
+          "t": "Enfrentamientos del evento",
+          "de": "mis-vacio",
+          "camino": "principal",
+          "rel": "accion",
+          "et": "Ver todos los deportes",
+          "vista": "evento",
+          "ruta": "/evento/e1",
+          "d": "Con «Todos», la sección «Enfrentamientos» muestra un cruce «equipo vs equipo» por cada selección, «Pendiente» o «Registrado», con su contador. Los cruces son de muestra.",
+          "tec": "enfrentamientos.js:12 (cruces de muestra), :81 (pintar). Se monta desde evento-detalle.js:228.",
+          "hu": [
+            "7.12"
+          ]
+        },
+        {
+          "id": "marcador",
+          "carril": "metodologo",
+          "t": "Hoja del marcador",
+          "de": "cruces",
+          "camino": "principal",
+          "rel": "accion",
+          "et": "Registrar marcador",
+          "vista": "evento",
+          "ruta": "/evento/e1",
+          "d": "Una hoja inferior pide el marcador de cada equipo y el ganador (o empate); el ganador se sugiere según los números y puedo cambiarlo. Aclara que queda en la plataforma COC como registro de la app. Sin dirección propia.",
+          "tec": "enfrentamientos.js:45-69 (abrirFormulario con Ui.openSheet: hoja inferior en el celular).",
+          "hu": [
+            "7.12"
+          ]
+        },
+        {
+          "id": "marcador-error",
+          "carril": "metodologo",
+          "t": "Marcador inválido",
+          "de": "marcador",
+          "camino": "aparte",
+          "et": "Guardar mal",
+          "vista": "evento",
+          "ruta": "/evento/e1",
+          "d": "Caso aparte: sin los dos marcadores o sin ganador sale «Escribe los dos marcadores (enteros desde 0) y elige el ganador»; si el ganador no coincide con los números, «El ganador no coincide con el marcador».",
+          "tec": "enfrentamientos.js:70-72.",
+          "hu": [
+            "7.12"
+          ]
+        },
+        {
+          "id": "registrado",
+          "carril": "metodologo",
+          "t": "Marcador registrado",
+          "de": "marcador",
+          "camino": "principal",
+          "rel": "accion",
+          "et": "Guardar",
+          "vista": "evento",
+          "ruta": "/evento/e1",
+          "d": "Aviso «Marcador registrado». El cruce pasa a «Registrado» con el ganador marcado y el botón «Editar marcador» para corregirlo.",
+          "tec": "enfrentamientos.js:73 (guardarEnfrentamiento), :95-98 (repintado y aviso), :42 (botón Editar).",
+          "hu": [
+            "7.12"
+          ]
+        },
+        {
+          "id": "editar",
+          "carril": "metodologo",
+          "t": "Corregir un marcador",
+          "de": "registrado",
+          "camino": "aparte",
+          "et": "Editar marcador",
+          "vista": "evento",
+          "ruta": "/evento/e1",
+          "d": "Caso aparte: «Editar marcador» reabre la hoja con los números y el ganador ya escritos; al guardar, el cruce se actualiza y vuelve a salir «Marcador registrado».",
+          "tec": "enfrentamientos.js:42 (botón), :45-52 (abrirFormulario con el registro previo), :73 (guardarEnfrentamiento reemplaza el mismo id).",
+          "hu": [
+            "7.12"
+          ]
+        },
+        {
+          "id": "programado",
+          "carril": "metodologo",
+          "t": "Marcador en evento programado",
+          "de": "cruces",
+          "camino": "aparte",
+          "et": "Evento programado",
+          "vista": "evento-programado",
+          "d": "Caso aparte: en un evento programado los botones de marcador quedan desactivados y una nota dice «El evento aún no inicia: los marcadores se registran cuando empiece».",
+          "tec": "#/evento/e5. enfrentamientos.js:84-88 (bloqueado = estado programado).",
+          "hu": [
+            "2.5",
+            "7.12"
+          ]
+        },
+        {
+          "id": "sin-chequeo",
+          "carril": "metodologo",
+          "t": "Chequeos: solo web",
+          "de": "cruces",
+          "camino": "aparte",
+          "et": "Nota",
+          "vista": "eventos",
+          "d": "Nota: el chequeo y la competencia no oficial (botón «Nuevo chequeo» en Eventos) existen solo en la web. En el celular Eventos no tiene el botón y la dirección #/chequeo/nuevo muestra «Pantalla pendiente».",
+          "tec": "index.html no carga js/screens/chequeos.js (solo web.html). router.js:43-46 (pantalla pendiente).",
+          "hu": [
+            "7.10"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "avisos",
+      "titulo": "Avisos y notificaciones: del celular a la bandeja",
+      "hu": [
+        "6.1",
+        "6.2",
+        "6.3",
+        "6.4"
+      ],
+      "carriles": [
+        {
+          "id": "metodologo",
+          "titulo": "Metodólogo",
+          "rol": "metodologo"
+        }
+      ],
+      "nodos": [
+        {
+          "id": "compite",
+          "carril": "metodologo",
+          "t": "Aviso: va a competir",
+          "camino": "principal",
+          "vista": "aviso-celular",
+          "ruta": "/celular?ntf=compite",
+          "d": "Simulación del celular bloqueado: unos instantes después baja el aviso «Valentina Ríos compite pronto», 30 minutos antes de su prueba, con la insignia en la app. Es un aviso automático, no una pantalla de la app.",
+          "tec": "#/celular?ntf=compite. celular.js:36 (ruta), :61 (el aviso baja a los 250 ms). Reglas y textos: data-alertas.js:21 (compite).",
+          "hu": [
+            "6.1"
+          ]
+        },
+        {
+          "id": "termino",
+          "carril": "metodologo",
+          "t": "Aviso: terminó su prueba",
+          "de": "compite",
+          "camino": "aparte",
+          "et": "Otro aviso",
+          "vista": "aviso-celular",
+          "ruta": "/celular?ntf=termino",
+          "d": "Caso aparte: cuando la prueba termina y aún no la califiqué llega «terminó su prueba: califícala para que quede en el historial».",
+          "tec": "data-alertas.js:27 (termino).",
+          "hu": [
+            "6.2"
+          ]
+        },
+        {
+          "id": "recibida",
+          "carril": "metodologo",
+          "t": "Aviso al gestor",
+          "de": "compite",
+          "camino": "aparte",
+          "et": "Evaluación recibida",
+          "vista": "aviso-celular",
+          "ruta": "/celular?ntf=recibida",
+          "d": "Caso aparte, lo recibe el gestor del comité y no yo: «Nueva evaluación recibida» cuando califico a alguien. Al tocarlo no abre la app: avisa que ese aviso se atiende en la plataforma web.",
+          "tec": "data-alertas.js:33 (recibida, destino null); celular.js:63-65 (aviso «Solo en la plataforma web»).",
+          "hu": [
+            "6.3"
+          ]
+        },
+        {
+          "id": "abrir-aviso",
+          "carril": "metodologo",
+          "t": "Tocar el aviso",
+          "de": "compite",
+          "camino": "principal",
+          "rel": "accion",
+          "et": "Tocar el aviso",
+          "vista": "deportista",
+          "ruta": "/deportista/d2?evento=e1",
+          "d": "Al tocar el aviso la app se abre en el perfil de Valentina Ríos, ya con la sesión iniciada aunque estuviera cerrada, lista para calificar su prueba.",
+          "tec": "celular.js:62-65 (Session.login y Router.go al destino del aviso).",
+          "hu": [
+            "6.1",
+            "6.2"
+          ]
+        },
+        {
+          "id": "sesion-cerrada",
+          "carril": "metodologo",
+          "t": "Aviso con la sesión cerrada",
+          "de": "abrir-aviso",
+          "camino": "aparte",
+          "et": "Sin sesión",
+          "vista": "aviso-celular",
+          "ruta": "/celular?ntf=compite",
+          "d": "Caso aparte: aunque haya cerrado sesión en la app, tocar el aviso o el ícono entra solo, sin pedir correo ni contraseña, y abre directo la pantalla del aviso (en la demo, la sesión simulada se reabre sola).",
+          "tec": "celular.js:62 (abrir: Session.login y Router.go). main.js:6-7 deja pasar #/celular con o sin sesión.",
+          "hu": [
+            "6.1"
+          ]
+        },
+        {
+          "id": "abrir-icono",
+          "carril": "metodologo",
+          "t": "Abrir la app desde el ícono",
+          "de": "compite",
+          "camino": "aparte",
+          "et": "Ícono de la app",
+          "vista": "eventos",
+          "d": "Caso aparte: si en cambio toco el ícono «Metodólogos» del celular, la app abre en Eventos.",
+          "tec": "celular.js:67 (abrir-app → #/eventos).",
+          "hu": [
+            "6.1"
+          ]
+        },
+        {
+          "id": "bandeja",
+          "carril": "metodologo",
+          "t": "Bandeja de notificaciones",
+          "de": "abrir-aviso",
+          "camino": "principal",
+          "rel": "accion",
+          "et": "Campana",
+          "vista": "notificaciones",
+          "d": "La campana de la barra superior lleva a la bandeja: título con el ícono de doble chulo (marcar todas), pestañas «Recientes» (con el contador de sin leer) y «Todas», y una fila por aviso con un punto en los nuevos. Flecha arriba para volver a Eventos.",
+          "tec": "#/notificaciones. notificaciones.js:16 (ruta), :33-48 (pintar y contadores). Campana: ui.js:105 y :308 (navegación).",
+          "hu": [
+            "6.4"
+          ]
+        },
+        {
+          "id": "todas",
+          "carril": "metodologo",
+          "t": "Avisos anteriores",
+          "de": "bandeja",
+          "camino": "aparte",
+          "et": "Pestaña Todas",
+          "vista": "notificaciones",
+          "d": "Caso aparte: «Todas» suma los de ayer, ya leídos, a los recientes. Sin avisos dice «No tienes notificaciones.»; en «Recientes», «No tienes avisos nuevos.». El celular no permite eliminar avisos, así que ese vacío no se alcanza en la demo.",
+          "tec": "notificaciones.js:7 (grupos), :35 (vacíos).",
+          "hu": [
+            "6.4"
+          ]
+        },
+        {
+          "id": "leer",
+          "carril": "metodologo",
+          "t": "Abrir un aviso",
+          "de": "bandeja",
+          "camino": "principal",
+          "rel": "accion",
+          "et": "Tocar un aviso",
+          "vista": "deportista",
+          "ruta": "/deportista/d3?evento=e1",
+          "d": "Tocar un aviso lo marca como leído, baja la insignia de la campana y me lleva al perfil del deportista del que habla.",
+          "tec": "notificaciones.js:57 (marcarLeida y Router.go al destino).",
+          "hu": [
+            "6.4"
+          ]
+        },
+        {
+          "id": "marcar-todas",
+          "carril": "metodologo",
+          "t": "Marcar todas como leídas",
+          "de": "bandeja",
+          "camino": "aparte",
+          "et": "Doble chulo",
+          "vista": "notificaciones",
+          "d": "Caso aparte: el doble chulo deja todo leído y la insignia desaparece; el botón queda deshabilitado cuando ya no hay nada sin leer.",
+          "tec": "notificaciones.js:43 y :58 (marcarTodas).",
+          "hu": [
+            "6.4"
+          ]
+        }
+      ]
+    }
+  ]
+}

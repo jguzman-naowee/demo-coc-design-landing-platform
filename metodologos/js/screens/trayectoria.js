@@ -53,7 +53,7 @@
           '<nwt-select class="tr-prueba" nwt-size="medium" data-testid="trayectoria-prueba"></nwt-select></div>' +
           '<section class="tr-bloque"><h2 class="co-tit">Tendencia del grupo</h2><div class="tr-resumen co-nota" data-testid="trayectoria-resumen"></div><div class="pg-grafica" data-testid="trayectoria-grafica"></div></section>' +
           '<section class="tr-bloque"><h2 class="co-tit">Detalle por deportista</h2><div class="tr-tabla" data-testid="trayectoria-tabla"></div></section>' +
-          '<p class="co-nota pg-muestra" data-testid="trayectoria-muestra">Marcas de muestra: no pasan a producción. Solo cuentan las oficiales; los equipos y los deportes sin marca numérica no aparecen.</p></div>',
+          '<p class="co-nota pg-muestra" data-testid="trayectoria-muestra">Solo cuentan las oficiales; los equipos y los deportes sin marca numérica no aparecen.</p></div>',
       });
     },
     mount(root) {

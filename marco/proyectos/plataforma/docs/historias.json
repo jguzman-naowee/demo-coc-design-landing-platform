@@ -2,175 +2,1562 @@
   "$schema": "../../../motor/schema/docs/historias.schema.json",
   "origen": {
     "fuente": "manual",
-    "detalle": "Provisional: títulos tomados de los casos para habilitar el recorrido; reemplazar por las historias reales"
+    "detalle": "Redactadas desde el código de la demo y el changelog CH-001…059, 2026-12-15; sin validar con producto. Las del Metodólogo (1.1…7.13) también, desde el código de metodologos/ y el changelog.",
+    "sincronizado": "2026-12-15"
   },
   "historias": [
     {
       "id": "HU-01",
-      "rol": "comite",
+      "grupo": "eventos",
       "titulo": "Abrir un evento desde el listado",
-      "pantallas": [
-        "eventos"
-      ]
+      "como": "integrante del Comité Olímpico",
+      "quiero": "abrir un evento desde el listado",
+      "para": "ver su información y sus pestañas",
+      "criterios": [
+        "Desde el listado se abre un evento con un clic en su tarjeta.",
+        [
+          "Dado que el código del evento no existe",
+          "Cuando abro su ruta",
+          "Entonces veo «No encontramos este evento» y un botón para volver a eventos"
+        ],
+        "El Admin ve el mismo listado y el mismo detalle."
+      ],
+      "vistas": [
+        "eventos",
+        "evento-finalizado",
+        "evento-no-encontrado"
+      ],
+      "rol": "comite"
     },
     {
       "id": "HU-02",
-      "rol": "comite",
+      "grupo": "medalleria",
       "titulo": "Consultar la medallería",
-      "pantallas": [
-        "medalleria"
-      ]
+      "como": "integrante del Comité Olímpico",
+      "quiero": "ver las medallas de Colombia en un evento por deporte, género y país",
+      "para": "saber cómo nos fue y en qué",
+      "criterios": [
+        "Veo cinco indicadores de Colombia: medallas, oros, platas, bronces y puesto en el evento.",
+        "La medallería solo se consulta: no hay botón «Registrar medallas».",
+        [
+          "Dado que el evento no tiene medallas aún",
+          "Cuando abro Medallería",
+          "Entonces veo «Aún no hay medallas» y cuántas pruebas disputa Colombia"
+        ],
+        [
+          "Dado que la carga falla",
+          "Cuando abro Medallería",
+          "Entonces veo un aviso con «Reintentar»"
+        ]
+      ],
+      "vistas": [
+        "tab-medalleria-comite"
+      ],
+      "rol": "comite"
     },
     {
       "id": "HU-03",
-      "rol": "admin",
+      "grupo": "medalleria",
       "titulo": "Registrar medallas",
-      "pantallas": [
-        "medalleria"
+      "como": "persona con rol Admin",
+      "quiero": "registrar la medalla de un competidor que el resultado oficial no reparte",
+      "para": "que el medallero cuadre con lo entregado",
+      "criterios": [
+        "Encima de los indicadores de Medallería hay un bloque «Registro de medallas» con el botón «Registrar medallas».",
+        [
+          "Dado que estoy en el registro",
+          "Cuando elijo Oro, Plata o Bronce para un deportista y pulso «Guardar medallas»",
+          "Entonces la medalla baja a «Medallas registradas» y suma al medallero"
+        ],
+        "La medalla se elige aparte del puesto: el puesto es solo referencia.",
+        "Puedo quitar una medalla registrada.",
+        "Las medallas del resultado oficial no se editan desde esta pantalla.",
+        "Lo registrado vive en memoria: se pierde al recargar."
+      ],
+      "vistas": [
+        "tab-medalleria-admin"
+      ],
+      "rol": "admin"
+    },
+    {
+      "id": "HU-04",
+      "grupo": "analitica",
+      "titulo": "Elegir el periodo y los eventos del dashboard",
+      "como": "integrante del Comité Olímpico",
+      "quiero": "elegir un rango de fechas y los eventos a comparar antes de ver cifras",
+      "para": "consultar solo lo que me interesa",
+      "criterios": [
+        "Puedo usar un atajo («Ciclo actual (2025–2028)», «Últimos 12 meses», «Desde 2023») o escribir las fechas.",
+        "Solo se listan los eventos internacionales ya finalizados.",
+        [
+          "Dado que no hay rango válido o no marqué ningún evento",
+          "Cuando miro «Ver dashboard»",
+          "Entonces está deshabilitado"
+        ],
+        [
+          "Dado que pulso «Ver dashboard»",
+          "Cuando cargan los datos",
+          "Entonces veo un aviso de carga y después el dashboard con mi consulta arriba"
+        ],
+        "Con «Cambiar periodo y eventos» vuelvo al paso anterior con mi búsqueda cargada."
+      ],
+      "vistas": [
+        "dashboard"
+      ],
+      "rol": "comite"
+    },
+    {
+      "id": "HU-05",
+      "grupo": "analitica",
+      "titulo": "Ver el desempeño de Colombia en el ciclo",
+      "como": "integrante del Comité Olímpico",
+      "quiero": "ver el resumen, la evolución por evento y la comparación por deporte",
+      "para": "entender cómo evoluciona el desempeño",
+      "criterios": [
+        "El Resumen muestra indicadores, el peso en el medallero por evento y los deportes más constantes.",
+        "La Evolución se mide en % de medallas, puesto, medallas o deportistas.",
+        "En Deportes elijo entre mapa de calor y «Comparar» (evento contra evento, deporte contra deporte, Colombia contra otros países).",
+        "Debajo de cada gráfica un texto explica qué se ve y cómo se calcula.",
+        "La pestaña Olímpico 2028 solo muestra «Pendiente del levantamiento de requerimientos»."
+      ],
+      "vistas": [
+        "dashboard"
+      ],
+      "rol": "comite"
+    },
+    {
+      "id": "HU-06",
+      "grupo": "analitica",
+      "titulo": "Ver en qué deportes la inversión se vuelve medalla",
+      "como": "integrante del Comité Olímpico",
+      "quiero": "ver la efectividad de cada deporte y los que estuvieron cerca del podio",
+      "para": "decidir dónde apretar",
+      "criterios": [
+        "La dispersión cruza deportistas enviados con porcentaje con medalla, con zoom.",
+        "Puedo dejar solo los deportes con priorizados.",
+        "Puedo filtrar por tipo de deporte (Todos, Olímpico, No olímpico) y por género.",
+        [
+          "Dado que un filtro no deja deportes",
+          "Cuando miro la gráfica",
+          "Entonces veo qué filtro quitar"
+        ]
+      ],
+      "vistas": [
+        "dashboard"
+      ],
+      "rol": "comite"
+    },
+    {
+      "id": "HU-07",
+      "grupo": "analitica",
+      "titulo": "Ver deportistas y género del ciclo",
+      "como": "integrante del Comité Olímpico",
+      "quiero": "ver los medallistas del periodo, los recurrentes, la edad promedio y el peso de las mujeres",
+      "para": "seguir el relevo y la equidad del equipo",
+      "criterios": [
+        "Los medallistas recurrentes se pueden buscar y paginar.",
+        "Puedo filtrar por clasificación del ciclo.",
+        [
+          "Dado que pulso el nombre de un medallista recurrente",
+          "Cuando se abre la plataforma",
+          "Entonces veo sus resultados en ese evento"
+        ],
+        "Las edades son de muestra."
+      ],
+      "vistas": [
+        "dashboard",
+        "tab-calendario"
+      ],
+      "rol": "comite"
+    },
+    {
+      "id": "HU-08",
+      "grupo": "eventos",
+      "titulo": "Buscar y filtrar eventos",
+      "como": "integrante del Comité Olímpico",
+      "quiero": "buscar por nombre, lugar u organismo y filtrar por estado y por Olímpico",
+      "para": "llegar al evento que necesito",
+      "criterios": [
+        "Puedo ver tarjetas, lista o calendario.",
+        "El filtro de estado solo ofrece los estados que existen: sin eventos en curso no aparece «En curso».",
+        [
+          "Dado que ningún evento cumple los criterios",
+          "Cuando termino de filtrar",
+          "Entonces veo «No hay eventos con estos criterios»"
+        ],
+        "Con el perfil Gestor Comité abre en «Todos los eventos»; con el de gestor de eventos, en «Mis eventos».",
+        "La regla de evento olímpico es provisional y está escrita en pantalla."
+      ],
+      "vistas": [
+        "eventos",
+        "eventos-sin-en-curso"
+      ],
+      "rol": "comite"
+    },
+    {
+      "id": "HU-09",
+      "grupo": "evento",
+      "titulo": "Entender el momento de un evento al abrirlo",
+      "como": "integrante del Comité Olímpico",
+      "quiero": "ver su información y las pestañas que corresponden a su estado",
+      "para": "ir a lo importante sin buscar",
+      "criterios": [
+        "Información abre por defecto con organismo, alcance, fechas, lugar, sedes y gestor.",
+        "Un evento próximo muestra «Días que faltan» y no tiene Medallería ni Boletines.",
+        "Un evento en curso muestra «Día X/Y» y marca Calendario y resultados.",
+        "Un evento finalizado marca Medallería."
+      ],
+      "vistas": [
+        "evento-finalizado",
+        "evento-en-curso",
+        "evento-proximo"
+      ],
+      "rol": "comite"
+    },
+    {
+      "id": "HU-10",
+      "grupo": "evento",
+      "titulo": "Revisar los deportes y pruebas de un evento",
+      "como": "integrante del Comité Olímpico",
+      "quiero": "ver los deportes donde compite Colombia, sus pruebas y su estado",
+      "para": "saber qué se compite y cuándo",
+      "criterios": [
+        "Puedo buscar deporte, filtrar por Olímpico y por género.",
+        "El buscador de pruebas solo aparece con más de 8 pruebas.",
+        [
+          "Dado que el deporte no tiene pruebas con el filtro",
+          "Cuando miro la tabla",
+          "Entonces veo «Ninguna prueba con este filtro.»"
+        ],
+        "Desde un deporte salto a su calendario o a su perfil."
+      ],
+      "vistas": [
+        "tab-deportes"
+      ],
+      "rol": "comite"
+    },
+    {
+      "id": "HU-11",
+      "grupo": "evento",
+      "titulo": "Ver la nómina de Colombia en un evento",
+      "como": "integrante del Comité Olímpico",
+      "quiero": "ver los deportistas de Colombia, sus pruebas y el avance por jornada",
+      "para": "saber quién compite y cuánto falta",
+      "criterios": [
+        "Cuatro indicadores: Deportistas, Deportes, Pruebas y Participaciones.",
+        "La nómina se busca, filtra, ordena y pagina.",
+        "El nombre de un deportista lleva a sus resultados y desde ahí vuelvo a su fila.",
+        [
+          "Dado que el evento no tiene pruebas",
+          "Cuando abro Nominal",
+          "Entonces veo «Sin datos disponibles»"
+        ]
+      ],
+      "vistas": [
+        "tab-nominal"
+      ],
+      "rol": "comite"
+    },
+    {
+      "id": "HU-12",
+      "grupo": "evento",
+      "titulo": "Seguir calendario y resultados por jornada",
+      "como": "integrante del Comité Olímpico",
+      "quiero": "elegir un día y ver las pruebas con Colombia y su podio",
+      "para": "seguir la competencia",
+      "criterios": [
+        "Los filtros Deporte, Prueba, Género y Ronda se encadenan y se limpian de una vez.",
+        [
+          "Dado que Colombia no compite el día elegido",
+          "Cuando lo abro",
+          "Entonces veo «Colombia no compite este día.»"
+        ],
+        "Lo que un metodólogo registró desde la app aparece en «Registrado desde la app» (muestra).",
+        "Si llego desde un deportista, un chip dice «Resultados de …» y lo puedo quitar."
+      ],
+      "vistas": [
+        "tab-calendario"
+      ],
+      "rol": "comite"
+    },
+    {
+      "id": "HU-13",
+      "grupo": "evento",
+      "titulo": "Descargar los boletines técnicos",
+      "como": "integrante del Comité Olímpico",
+      "quiero": "bajar el boletín de cada jornada en PDF o CSV",
+      "para": "trabajar con los resultados oficiales",
+      "criterios": [
+        "Hay un boletín por jornada con resultados.",
+        "Puedo ver el PDF o descargar el CSV.",
+        "Sin jornadas con resultados no aparece la pestaña.",
+        "Los archivos de la demo se generan al vuelo."
+      ],
+      "vistas": [
+        "tab-boletines"
+      ],
+      "rol": "comite"
+    },
+    {
+      "id": "HU-14",
+      "grupo": "medalleria",
+      "titulo": "Consultar medallas por deportista, deporte, modalidad y prueba",
+      "como": "integrante del Comité Olímpico",
+      "quiero": "buscar una medalla de Colombia y ver en qué evento se ganó",
+      "para": "responder preguntas puntuales",
+      "criterios": [
+        "La consulta se filtra por deportista, deporte, modalidad y prueba.",
+        "Puedo dejar solo deportes olímpicos o una clasificación.",
+        "Cada medalla abre su detalle."
+      ],
+      "vistas": [
+        "tab-medalleria-comite",
+        "tab-medalleria-admin"
+      ],
+      "rol": "comite"
+    },
+    {
+      "id": "HU-15",
+      "grupo": "metodologos",
+      "titulo": "Asignar deportes a metodólogos",
+      "como": "integrante del Comité Olímpico",
+      "quiero": "marcar qué deportes acompaña cada metodólogo, en general o por evento",
+      "para": "que cada deporte tenga quien lo califique",
+      "criterios": [
+        "Cada casilla guarda al marcar.",
+        [
+          "Dado que un evento no tiene asignación propia",
+          "Cuando marco una casilla",
+          "Entonces se copia la general y el evento queda con la suya"
+        ],
+        "Con «Volver a la asignación general» el evento deja la suya.",
+        "El historial anota quién, cuándo, qué y alcance; se ven los 10 más recientes.",
+        "Un deporte sin metodólogo se marca «Sin metodólogo».",
+        "Se guarda en el navegador y no pasa a producción."
+      ],
+      "vistas": [
+        "asignaciones-comite"
+      ],
+      "rol": "comite"
+    },
+    {
+      "id": "HU-16",
+      "grupo": "metodologos",
+      "titulo": "Consultar las asignaciones sin editarlas",
+      "como": "persona con rol Admin",
+      "quiero": "ver quién acompaña qué deporte, en general y por evento",
+      "para": "revisar sin cambiar lo que decide el Comité",
+      "criterios": [
+        "Las casillas están deshabilitadas.",
+        "El texto dice «Tu rol solo consulta: los cambios los hace el Comité.»",
+        "No aparece el botón para volver a la asignación general.",
+        "La edición para Admin está apagada por un indicador interno; pendiente de que producto confirme la regla."
+      ],
+      "vistas": [
+        "asignaciones-admin"
+      ],
+      "rol": "admin"
+    },
+    {
+      "id": "HU-17",
+      "grupo": "metodologos",
+      "titulo": "Seguir el cumplimiento de las evaluaciones",
+      "como": "integrante del Comité Olímpico",
+      "quiero": "ver por metodólogo cuántas evaluaciones tiene asignadas, hechas y pendientes",
+      "para": "avisar a quien se atrasa",
+      "criterios": [
+        "Cinco tarjetas con metodólogos, asignadas, hechas, pendientes y avance.",
+        "Puedo filtrar por evento y por deporte.",
+        [
+          "Dado que el filtro no deja filas",
+          "Cuando miro la tabla",
+          "Entonces veo que solo hay seguimiento en eventos en curso o finalizados"
+        ],
+        "Lo registrado desde la app se suma a «hechas».",
+        "Las cifras son de muestra."
+      ],
+      "vistas": [
+        "seguimiento"
+      ],
+      "rol": "comite"
+    },
+    {
+      "id": "HU-18",
+      "grupo": "metodologos",
+      "titulo": "Consultar el seguimiento de evaluaciones",
+      "como": "persona con rol Admin",
+      "quiero": "ver el cumplimiento de los metodólogos",
+      "para": "apoyar la operación",
+      "criterios": [
+        "Veo lo mismo que el Comité, en modo consulta.",
+        "Puedo filtrar por evento y por deporte."
+      ],
+      "vistas": [
+        "seguimiento"
+      ],
+      "rol": "admin"
+    },
+    {
+      "id": "HU-19",
+      "grupo": "clasificacion",
+      "titulo": "Ver la clasificación del ciclo y la etiqueta Olímpico",
+      "como": "integrante del Comité Olímpico",
+      "quiero": "ver si un deportista es Priorizado o Estratégico y si un deporte es olímpico",
+      "para": "priorizar la atención",
+      "criterios": [
+        "La clasificación sale junto al nombre en la nómina, en Medallería y en el dashboard.",
+        "Puedo filtrar por clasificación y por Olímpico o No olímpico.",
+        "Los deportes llevan una etiqueta provisional (Prioritario, Estratégico, En desarrollo).",
+        "Todo es de muestra y no pasa a producción."
+      ],
+      "vistas": [
+        "tab-nominal",
+        "tab-medalleria-comite",
+        "dashboard",
+        "eventos"
+      ],
+      "rol": "comite"
+    },
+    {
+      "id": "HU-20",
+      "grupo": "clasificacion",
+      "titulo": "Ver la clasificación del ciclo en modo consulta",
+      "como": "persona con rol Admin",
+      "quiero": "ver las mismas etiquetas y filtros de clasificación que el Comité",
+      "para": "trabajar con la misma información",
+      "criterios": [
+        "La clasificación y sus filtros aparecen igual que para el Comité.",
+        "No hay ninguna acción de edición sobre ella."
+      ],
+      "vistas": [
+        "tab-nominal",
+        "tab-medalleria-admin",
+        "dashboard"
+      ],
+      "rol": "admin"
+    },
+    {
+      "id": "HU-21",
+      "grupo": "clasificacion",
+      "titulo": "Abrir el perfil de un deporte",
+      "como": "integrante del Comité Olímpico",
+      "quiero": "abrir el perfil de un deporte desde las listas",
+      "para": "ver todo lo suyo en un lugar",
+      "criterios": [
+        "Desde la nómina, las asignaciones, Deportes y Medallería, el nombre del deporte abre su perfil.",
+        "El perfil trae eventos, medallas de Colombia, deportistas y clasificación del ciclo (muestra).",
+        [
+          "Dado que el deporte aún no aparece en ningún evento",
+          "Cuando abro su perfil",
+          "Entonces veo «Aún no hay más información»"
+        ]
+      ],
+      "vistas": [
+        "perfil-deporte"
+      ],
+      "rol": "comite"
+    },
+    {
+      "id": "HU-22",
+      "grupo": "clasificacion",
+      "titulo": "Abrir el perfil de una delegación",
+      "como": "integrante del Comité Olímpico",
+      "quiero": "abrir el perfil de un país desde el Medallero completo",
+      "para": "ver su participación en todos los eventos",
+      "criterios": [
+        "El perfil trae eventos, puesto, medallas, deportes y deportistas.",
+        "Solo los deportistas de Colombia tienen enlace a sus resultados.",
+        [
+          "Dado que el país no aparece en ningún evento",
+          "Cuando abro su perfil",
+          "Entonces veo «Aún no hay más información»"
+        ]
+      ],
+      "vistas": [
+        "perfil-delegacion"
+      ],
+      "rol": "comite"
+    },
+    {
+      "id": "HU-23",
+      "grupo": "analitica",
+      "titulo": "Consultar el ciclo y los eventos como el Comité",
+      "como": "persona con rol Admin",
+      "quiero": "ver el dashboard, el listado y el detalle de los eventos",
+      "para": "trabajar con el mismo panorama",
+      "criterios": [
+        "Veo lo mismo que el Comité en el dashboard y en los eventos.",
+        "La única diferencia en un evento es el registro de medallas (HU-03)."
+      ],
+      "vistas": [
+        "dashboard",
+        "eventos",
+        "evento-finalizado"
+      ],
+      "rol": "admin"
+    },
+    {
+      "id": "HU-24",
+      "grupo": "evento",
+      "titulo": "Cargar competencias pasadas con un archivo",
+      "como": "persona con perfil Gestor de eventos",
+      "quiero": "subir las competencias de un evento ya iniciado en un archivo CSV",
+      "para": "no registrarlas una por una",
+      "criterios": [
+        "El botón «Carga masiva» sale en Calendario y resultados solo con el perfil Gestor de eventos y en eventos que ya empezaron.",
+        "Puedo descargar la plantilla CSV.",
+        [
+          "Dado que subo un archivo con una fecha posterior a hoy",
+          "Cuando miro la vista previa",
+          "Entonces esa fila queda marcada con error"
+        ],
+        "La demo no guarda lo cargado."
+      ],
+      "vistas": [
+        "tab-calendario"
       ]
     },
     {
       "id": "1.1",
       "grupo": "met-mejoras",
+      "rol": "metodologo",
       "titulo": "Iniciar sesión",
-      "rol": "metodologo"
+      "como": "metodólogo del Comité Olímpico",
+      "quiero": "entrar a la app con mi cuenta",
+      "para": "ver los eventos que me asignaron",
+      "criterios": [
+        [
+          "que abro la app sin sesión",
+          "termina la animación del logo",
+          "veo el formulario de correo y contraseña"
+        ],
+        [
+          "que estoy en el formulario",
+          "toco «Iniciar sesión»",
+          "entro a Eventos sin validar los campos (demo)"
+        ],
+        [
+          "que ya inicié sesión",
+          "vuelvo a abrir la app",
+          "entro directo a Eventos hasta que cierre sesión"
+        ],
+        "Pendiente: el inicio real pasa por Keycloak y valida los datos; «Recuperar», la política y los términos solo avisan que no están disponibles."
+      ],
+      "vistas": [
+        "met-login-web",
+        "met-login-movil"
+      ]
     },
     {
       "id": "1.2",
       "grupo": "met-mejoras",
+      "rol": "metodologo",
       "titulo": "Filtrar eventos por estado",
-      "rol": "metodologo"
+      "como": "metodólogo del Comité Olímpico",
+      "quiero": "buscar mis eventos por nombre y filtrarlos por estado",
+      "para": "llegar rápido al evento que me toca",
+      "criterios": [
+        [
+          "que estoy en Eventos",
+          "abro el filtro «Estado»",
+          "puedo marcar En curso, Programado o Finalizado, uno o varios"
+        ],
+        [
+          "que apliqué un estado",
+          "veo la lista",
+          "solo quedan los eventos de ese estado y el botón muestra el filtro"
+        ],
+        [
+          "que nada coincide",
+          "busco o filtro",
+          "veo «No encontramos eventos con esos filtros»"
+        ],
+        "La búsqueda por texto no se puede escribir desde un caso guiado; funciona al teclear."
+      ],
+      "vistas": [
+        "met-eventos-web",
+        "met-eventos-movil"
+      ]
     },
     {
       "id": "1.3",
       "grupo": "met-mejoras",
+      "rol": "metodologo",
       "titulo": "Abrir «Conoce más»",
-      "rol": "metodologo"
+      "como": "metodólogo del Comité Olímpico",
+      "quiero": "abrir el menú «Conoce más» de la barra superior",
+      "para": "enterarme de los eventos y las iniciativas del ciclo olímpico",
+      "criterios": [
+        [
+          "que estoy en cualquier pantalla con barra superior",
+          "toco el menú",
+          "entra por la derecha el panel «Conoce más» con «Visítanos»"
+        ],
+        [
+          "que el panel está abierto",
+          "toco «Visítanos»",
+          "la demo avisa que el sitio solo abre en la app real"
+        ],
+        "Solo en la app móvil: la web oculta la barra superior cuando hay menú lateral."
+      ],
+      "vistas": [
+        "met-eventos-web",
+        "met-eventos-movil"
+      ]
     },
     {
       "id": "2.1",
       "grupo": "met-mejoras",
+      "rol": "metodologo",
       "titulo": "Abrir un evento y filtrar deportistas",
-      "rol": "metodologo"
+      "como": "metodólogo del Comité Olímpico",
+      "quiero": "abrir un evento y filtrar a sus deportistas por deporte, estado, género o clasificación",
+      "para": "encontrar a quién me toca calificar",
+      "criterios": [
+        [
+          "que abro un evento",
+          "se carga la pantalla",
+          "veo la fila de deportes por calificar y la lista de deportistas inscritos"
+        ],
+        [
+          "que abro el filtro",
+          "elijo estado y género y aplico",
+          "la lista queda con los que cumplen ambos y el botón cuenta los filtros activos"
+        ],
+        "El filtro por deporte (lista desplegable) no se recorre en los casos guiados."
+      ],
+      "vistas": [
+        "met-evento-web",
+        "met-evento-movil"
+      ]
     },
     {
       "id": "2.2",
       "grupo": "met-mejoras",
+      "rol": "metodologo",
       "titulo": "Limpiar los filtros de deportistas",
-      "rol": "metodologo"
+      "como": "metodólogo del Comité Olímpico",
+      "quiero": "quitar todos los filtros de una vez",
+      "para": "volver a ver a todos los deportistas",
+      "criterios": [
+        [
+          "que apliqué filtros",
+          "vuelvo a abrir la hoja",
+          "conserva lo que marqué"
+        ],
+        [
+          "que abrí la hoja de filtros",
+          "toco «Limpiar» y «Aplicar»",
+          "la lista vuelve a mostrar a todos"
+        ]
+      ],
+      "vistas": [
+        "met-evento-web",
+        "met-evento-movil"
+      ]
     },
     {
       "id": "2.3",
       "grupo": "met-mejoras",
+      "rol": "metodologo",
       "titulo": "Deportes individuales y de conjunto",
-      "rol": "metodologo"
+      "como": "metodólogo del Comité Olímpico",
+      "quiero": "ver por separado los deportes individuales y los de conjunto",
+      "para": "no mezclar deportistas con equipos",
+      "criterios": [
+        [
+          "que abro un evento",
+          "veo las pestañas",
+          "hay «Deportes individuales» (una fila por deportista) y «Deportes de conjunto» (una fila por equipo)"
+        ],
+        [
+          "que cambio de pestaña",
+          "se actualiza la lista",
+          "cambian el título y el contador (deportistas o deportes inscritos)"
+        ]
+      ],
+      "vistas": [
+        "met-evento-web",
+        "met-evento-movil"
+      ]
     },
     {
       "id": "2.4",
       "grupo": "met-mejoras",
+      "rol": "metodologo",
       "titulo": "Ver los deportes a calificar",
-      "rol": "metodologo"
+      "como": "metodólogo del Comité Olímpico",
+      "quiero": "ver cuáles deportes tengo para calificar en un evento",
+      "para": "saber el alcance de mi trabajo en ese evento",
+      "criterios": [
+        [
+          "que abro un evento con deportes asignados",
+          "veo la fila resumen",
+          "dice cuántos deportes son y cuáles"
+        ],
+        [
+          "que toco la fila",
+          "se abre la lista",
+          "veo todos los deportes asignados; la hoja es informativa"
+        ]
+      ],
+      "vistas": [
+        "met-evento-web",
+        "met-evento-movil"
+      ]
     },
     {
       "id": "2.5",
       "grupo": "met-prod-59",
-      "titulo": "Ver mis atletas en un evento programado",
       "rol": "metodologo",
-      "jira": "PROD-59"
+      "titulo": "Ver mis atletas en un evento programado",
+      "como": "metodólogo del Comité Olímpico",
+      "quiero": "ver a mis atletas y equipos en un evento que aún no empieza",
+      "para": "saber a quién voy a calificar cuando arranque",
+      "criterios": [
+        [
+          "que tengo deportes asignados en un evento programado",
+          "abro el evento",
+          "veo mis atletas y equipos, no una lista vacía"
+        ],
+        [
+          "que abro a uno de ellos",
+          "reviso sus pruebas",
+          "dice «No se puede calificar» con el motivo «El evento aún no inicia»"
+        ],
+        [
+          "que abro un equipo",
+          "reviso su evaluación",
+          "el botón de calificar en conjunto está bloqueado por la misma razón"
+        ],
+        "Caso de origen: al metodólogo le salían 0 atletas en un evento programado aunque tuviera deportes asignados. Los atletas y equipos son de muestra."
+      ],
+      "jira": "PROD-59",
+      "vistas": [
+        "met-evento-programado-web",
+        "met-evento-programado-movil"
+      ]
     },
     {
       "id": "3.1",
       "grupo": "met-mejoras",
+      "rol": "metodologo",
       "titulo": "Abrir el perfil de un deportista",
-      "rol": "metodologo"
+      "como": "metodólogo del Comité Olímpico",
+      "quiero": "abrir el perfil de un deportista",
+      "para": "ver sus datos y calificar sus pruebas",
+      "criterios": [
+        [
+          "que toco a un deportista en el evento",
+          "se abre su perfil",
+          "veo su información deportiva, su estado y una tarjeta por prueba"
+        ],
+        [
+          "que una prueba está sin calificar",
+          "miro su tarjeta",
+          "tiene «Iniciar calificación»"
+        ],
+        [
+          "que toco la flecha de volver",
+          "vuelvo",
+          "regreso a la lista del evento"
+        ]
+      ],
+      "vistas": [
+        "met-deportista-web",
+        "met-deportista-movil"
+      ]
     },
     {
       "id": "3.2",
       "grupo": "met-mejoras",
+      "rol": "metodologo",
       "titulo": "Perfil del deporte e integrante del equipo",
-      "rol": "metodologo"
+      "como": "metodólogo del Comité Olímpico",
+      "quiero": "abrir un equipo y a cada uno de sus integrantes",
+      "para": "calificar al equipo y a sus integrantes por separado",
+      "criterios": [
+        [
+          "que abro un equipo",
+          "se abre el perfil",
+          "dice «Perfil del deporte» y trae la «Evaluación del equipo» y las «Evaluaciones individuales»"
+        ],
+        [
+          "que abro a un integrante",
+          "veo su perfil",
+          "un aviso explica que tiene dos evaluaciones independientes: la suya y la del equipo"
+        ],
+        "No se recorren en los casos el equipo ya calificado ni un equipo sin integrantes."
+      ],
+      "vistas": [
+        "met-deporte-equipo-web",
+        "met-deporte-equipo-movil",
+        "met-integrante-web",
+        "met-integrante-movil"
+      ]
     },
     {
       "id": "3.3",
       "grupo": "met-prod-59",
-      "titulo": "Descarga de historial del atleta",
       "rol": "metodologo",
-      "jira": "PROD-59"
+      "titulo": "Descarga de historial del atleta",
+      "como": "metodólogo del Comité Olímpico",
+      "quiero": "ver y descargar todas las evaluaciones cualitativas que se le han hecho a un deportista",
+      "para": "revisar su evolución a lo largo de los eventos del ciclo",
+      "criterios": [
+        [
+          "que abro el perfil de un deportista",
+          "voy a «Historial»",
+          "veo todas sus evaluaciones completadas, de todos los eventos, agrupadas por evento"
+        ],
+        [
+          "que toco «Descargar historial»",
+          "termina la descarga",
+          "se baja un Excel con una fila por evaluación y la app lo confirma con un aviso"
+        ],
+        [
+          "que una evaluación ya no es editable",
+          "la abro con el ojo",
+          "se ve en solo lectura y explica que el plazo terminó"
+        ],
+        "El Excel se arma en el navegador con datos de muestra; en la app real lo pediría al servicio."
+      ],
+      "jira": "PROD-59",
+      "vistas": [
+        "met-deportista-web",
+        "met-deportista-movil"
+      ]
     },
     {
       "id": "3.4",
       "grupo": "met-prod-59",
-      "titulo": "Descarga de historial del atleta: deporte de conjunto",
       "rol": "metodologo",
-      "jira": "PROD-59"
+      "titulo": "Descarga de historial del atleta: deporte de conjunto",
+      "como": "metodólogo del Comité Olímpico",
+      "quiero": "descargar el historial de un integrante de un equipo",
+      "para": "tener sus evaluaciones individuales y la de su equipo",
+      "criterios": [
+        [
+          "que abro a un integrante",
+          "voy a «Historial»",
+          "veo sus evaluaciones individuales y, aparte, la del equipo en su evento"
+        ],
+        [
+          "que toco «Descargar historial»",
+          "termina la descarga",
+          "el Excel trae las del integrante y la del equipo como fila aparte"
+        ],
+        "El equipo no tiene descarga propia. La evaluación del equipo se ve desde el integrante pero se edita en el perfil del deporte."
+      ],
+      "jira": "PROD-59",
+      "vistas": [
+        "met-integrante-web",
+        "met-integrante-movil"
+      ]
     },
     {
       "id": "4.1",
       "grupo": "met-mejoras",
+      "rol": "metodologo",
       "titulo": "Calificar una prueba individual: errores de validación",
-      "rol": "metodologo"
+      "como": "metodólogo del Comité Olímpico",
+      "quiero": "calificar una prueba individual con la evaluación técnico-metodológica",
+      "para": "dejar registrado el desempeño del deportista",
+      "criterios": [
+        [
+          "que inicio la calificación",
+          "se abre el formulario",
+          "los datos del deportista vienen precargados y bloqueados"
+        ],
+        [
+          "que guardo sin escribir nada",
+          "toco «Guardar evaluación»",
+          "cada campo obligatorio marca su error y aparece «Revisa los campos obligatorios»"
+        ],
+        [
+          "que todo está completo",
+          "guardo y confirmo el envío",
+          "vuelvo al perfil con «Evaluación registrada» y la prueba queda calificada"
+        ],
+        "Los casos guiados solo pulsan: no se llega a la confirmación. Las evaluaciones se guardan en memoria y se pierden al recargar."
+      ],
+      "vistas": [
+        "met-evaluacion-web",
+        "met-evaluacion-movil"
+      ]
     },
     {
       "id": "4.2",
       "grupo": "met-mejoras",
+      "rol": "metodologo",
       "titulo": "Calificar un deporte de conjunto",
-      "rol": "metodologo"
+      "como": "metodólogo del Comité Olímpico",
+      "quiero": "calificar a un equipo en una sola evaluación",
+      "para": "registrar el desempeño del equipo en su prueba",
+      "criterios": [
+        [
+          "que abro un equipo",
+          "toco «Calificar en conjunto»",
+          "el formulario muestra la delegación o institución"
+        ],
+        [
+          "que guardo vacío",
+          "toco «Guardar evaluación»",
+          "los campos obligatorios marcan error"
+        ],
+        "Los casos guiados no recorren el llenado ni la confirmación."
+      ],
+      "vistas": [
+        "met-evaluacion-conjunto-web",
+        "met-evaluacion-conjunto-movil"
+      ]
     },
     {
       "id": "4.4",
       "grupo": "met-mejoras",
+      "rol": "metodologo",
       "titulo": "Calificar a un integrante del equipo",
-      "rol": "metodologo"
+      "como": "metodólogo del Comité Olímpico",
+      "quiero": "calificar a cada integrante aparte de la evaluación del equipo",
+      "para": "registrar su desempeño individual dentro del equipo",
+      "criterios": [
+        [
+          "que estoy en «Evaluaciones individuales»",
+          "miro a cada integrante",
+          "cada uno tiene su estado y su acción, sin depender de la del equipo"
+        ],
+        [
+          "que toco «Iniciar calificación» en un integrante",
+          "se abre el formulario",
+          "es el mismo, con el equipo en la identificación"
+        ],
+        "El back todavía no soporta la evaluación por integrante: la demo la simula en memoria."
+      ],
+      "vistas": [
+        "met-evaluacion-integrante-web",
+        "met-evaluacion-integrante-movil"
+      ]
     },
     {
       "id": "4.3",
       "grupo": "met-mejoras",
+      "rol": "metodologo",
       "titulo": "Ver una evaluación en solo lectura",
-      "rol": "metodologo"
+      "como": "metodólogo del Comité Olímpico",
+      "quiero": "abrir una evaluación ya enviada",
+      "para": "consultarla sin modificarla",
+      "criterios": [
+        [
+          "que una prueba está calificada",
+          "toco el ojo en el historial",
+          "el formulario se abre en solo lectura con su banner"
+        ],
+        [
+          "que el plazo de edición terminó",
+          "veo el aviso",
+          "dice «El plazo de edición terminó el …»"
+        ],
+        "La edición dentro del plazo no se recorre: ninguna prueba de los datos fijos es editable."
+      ],
+      "vistas": [
+        "met-evaluacion-lectura-web",
+        "met-evaluacion-lectura-movil"
+      ]
     },
     {
       "id": "5.1",
       "grupo": "met-mejoras",
+      "rol": "metodologo",
       "titulo": "Mi perfil y cerrar sesión",
-      "rol": "metodologo"
+      "como": "metodólogo del Comité Olímpico",
+      "quiero": "ver mis datos y cerrar sesión",
+      "para": "controlar con qué cuenta estoy trabajando",
+      "criterios": [
+        [
+          "que estoy en la app",
+          "abro «Mi perfil»",
+          "veo mi nombre, rol y correo"
+        ],
+        [
+          "que toco «Cerrar sesión»",
+          "termina",
+          "vuelvo al inicio de sesión, ya sin animación"
+        ],
+        "En la web el cierre de sesión está en el menú lateral, no en la página."
+      ],
+      "vistas": [
+        "met-perfil-web",
+        "met-perfil-movil"
+      ]
     },
     {
       "id": "6.1",
       "grupo": "met-prod-59",
-      "titulo": "Aviso: tu deportista va a competir",
       "rol": "metodologo",
-      "jira": "PROD-59"
+      "titulo": "Aviso: tu deportista va a competir",
+      "como": "metodólogo del Comité Olímpico",
+      "quiero": "recibir un aviso 30 minutos antes de que compita un deportista mío",
+      "para": "no olvidar calificarlo cuando termine",
+      "criterios": [
+        [
+          "que faltan 30 minutos para su prueba",
+          "llega el aviso",
+          "dice «<deportista> compite pronto» y recuerda calificarla"
+        ],
+        [
+          "que toco el aviso",
+          "se abre la app",
+          "queda en el perfil de la deportista"
+        ],
+        "Simulado: no hay notificaciones push reales ni reloj del evento."
+      ],
+      "jira": "PROD-59",
+      "vistas": [
+        "met-aviso-celular-movil"
+      ]
     },
     {
       "id": "6.2",
       "grupo": "met-prod-59",
-      "titulo": "Aviso: tu deportista terminó su prueba",
       "rol": "metodologo",
-      "jira": "PROD-59"
+      "titulo": "Aviso: tu deportista terminó su prueba",
+      "como": "metodólogo del Comité Olímpico",
+      "quiero": "recibir un aviso cuando termina la prueba de un deportista mío sin calificar",
+      "para": "calificarlo para que quede en el historial",
+      "criterios": [
+        [
+          "que terminó su prueba y no la he calificado",
+          "llega el aviso",
+          "dice «<deportista> terminó su prueba»"
+        ],
+        [
+          "que toco el aviso",
+          "se abre la app",
+          "queda en el perfil, con «Iniciar calificación»"
+        ],
+        "Simulado: el celular marca siempre la misma hora."
+      ],
+      "jira": "PROD-59",
+      "vistas": [
+        "met-aviso-celular-movil"
+      ]
     },
     {
       "id": "6.3",
       "grupo": "met-prod-59",
-      "titulo": "Aviso al gestor del comité: evaluación recibida",
       "rol": "metodologo",
-      "jira": "PROD-59"
+      "titulo": "Aviso al gestor del comité: evaluación recibida",
+      "como": "metodólogo del Comité Olímpico",
+      "quiero": "que el gestor del comité reciba un aviso cuando registro una evaluación",
+      "para": "que sepa que ya está lista",
+      "criterios": [
+        [
+          "que un metodólogo registra una evaluación",
+          "se guarda",
+          "al gestor le llega «Nueva evaluación recibida» con quién, a quién y en qué evento"
+        ],
+        [
+          "que se toca ese aviso",
+          "se intenta abrir",
+          "la demo explica que ese paso es de la plataforma web"
+        ],
+        "El gestor trabaja en Plataforma, no en esta app: aquí solo se muestra el aviso en un celular simulado."
+      ],
+      "jira": "PROD-59",
+      "vistas": [
+        "met-aviso-celular-movil"
+      ]
     },
     {
       "id": "6.4",
       "grupo": "met-prod-59",
-      "titulo": "Bandeja de notificaciones",
       "rol": "metodologo",
-      "jira": "PROD-59"
+      "titulo": "Bandeja de notificaciones",
+      "como": "metodólogo del Comité Olímpico",
+      "quiero": "ver en la app los avisos que ya me llegaron",
+      "para": "no perder ninguno",
+      "criterios": [
+        [
+          "que tengo avisos sin leer",
+          "miro la campana",
+          "muestra cuántos son"
+        ],
+        [
+          "que abro la bandeja",
+          "elijo «Recientes» o «Todas»",
+          "veo los avisos de hoy, o todos con los de días anteriores"
+        ],
+        [
+          "que toco un aviso",
+          "se abre",
+          "voy al perfil del deportista y el aviso queda leído"
+        ],
+        "Solo es la bandeja: no hay preferencias ni silencio por evento. El estado de lectura se pierde al recargar."
+      ],
+      "jira": "PROD-59",
+      "vistas": [
+        "met-notificaciones-web",
+        "met-notificaciones-movil"
+      ]
+    },
+    {
+      "id": "7.1",
+      "grupo": "met-ciclo",
+      "rol": "metodologo",
+      "titulo": "Mis asignaciones",
+      "como": "metodólogo del Comité Olímpico",
+      "quiero": "ver los deportes del ciclo olímpico que el Comité me asignó",
+      "para": "saber cuáles me toca seguir",
+      "criterios": [
+        [
+          "que abro Mis asignaciones",
+          "se carga",
+          "veo una tarjeta por deporte con Priorizados, Estratégicos e «Inscritos en tus eventos»"
+        ],
+        [
+          "que abro el «Historial»",
+          "lo reviso",
+          "veo el consolidado del 4 dic. 2026 y, si cambió, «Asignación actualizada por el Comité» sin inventar la fecha"
+        ],
+        [
+          "que no tengo deportes asignados",
+          "abro la pantalla",
+          "dice «Aún no tienes deportes asignados»"
+        ],
+        "Solo lectura: asignar es del Comité, desde Plataforma. En la app se entra desde «Mi perfil»; en la web, desde el menú lateral."
+      ],
+      "recorrido": false,
+      "vistas": [
+        "met-asignaciones-web",
+        "met-asignaciones-movil",
+        "met-perfil-web",
+        "met-perfil-movil"
+      ]
+    },
+    {
+      "id": "7.2",
+      "grupo": "met-ciclo",
+      "rol": "metodologo",
+      "titulo": "Ver mis deportes dentro de un evento",
+      "como": "metodólogo del Comité Olímpico",
+      "quiero": "alternar entre «Mis deportes» y «Todos» en el detalle de un evento",
+      "para": "centrarme en lo que me asignaron",
+      "criterios": [
+        [
+          "que abro un evento",
+          "veo la lista",
+          "arranca en «Mis deportes», con solo los deportes que me asignaron"
+        ],
+        [
+          "que ninguno de mis deportes tiene deportistas en el evento",
+          "miro la lista",
+          "un solo aviso lo explica y ofrece «Ver todos los deportes»"
+        ],
+        [
+          "que el evento no tiene deportes de conjunto o ninguno es mío",
+          "miro Enfrentamientos",
+          "no se repite el aviso en esa sección"
+        ],
+        "El enlace «Mis deportes asignados» lleva a Mis asignaciones."
+      ],
+      "recorrido": false,
+      "vistas": [
+        "met-evento-web",
+        "met-evento-movil"
+      ]
+    },
+    {
+      "id": "7.3",
+      "grupo": "met-ciclo",
+      "rol": "metodologo",
+      "titulo": "Clasificar al deportista en el ciclo olímpico",
+      "como": "metodólogo del Comité Olímpico",
+      "quiero": "marcar al deportista como priorizado o estratégico según los criterios del Comité",
+      "para": "dejar visible su categoría para todos",
+      "criterios": [
+        [
+          "que abro el perfil de un deportista",
+          "elijo una categoría en «Clasificación del ciclo olímpico»",
+          "se guarda al instante y avisa «Clasificación guardada»"
+        ],
+        [
+          "que elijo una categoría",
+          "leo debajo de la lista",
+          "veo su definición, o «Sin clasificar» con la invitación a elegir"
+        ],
+        [
+          "que clasifiqué a un deportista",
+          "vuelvo al evento",
+          "su etiqueta (y «Olímpico» si su deporte lo es) aparece en la lista y puedo filtrar por ella"
+        ],
+        "Los equipos no se clasifican; sí los integrantes. La clasificación se guarda en el navegador (muestra); la lista de deportes olímpicos es provisional."
+      ],
+      "recorrido": false,
+      "vistas": [
+        "met-deportista-web",
+        "met-deportista-movil",
+        "met-evento-web",
+        "met-evento-movil"
+      ]
+    },
+    {
+      "id": "7.4",
+      "grupo": "met-ciclo",
+      "rol": "metodologo",
+      "titulo": "Ver los datos generales del deportista",
+      "como": "metodólogo del Comité Olímpico",
+      "quiero": "ver la identificación, el contacto, los documentos y la información complementaria de un deportista",
+      "para": "tener su ficha a la mano al calificar",
+      "criterios": [
+        [
+          "que abro el perfil de un deportista individual",
+          "bajo a los datos generales",
+          "veo tarjetas de Identificación, Contacto, Documentos y Complementaria"
+        ],
+        [
+          "que reviso los documentos",
+          "miro cada uno",
+          "tiene estado Entregado, Pendiente o Vencido"
+        ],
+        "Datos y foto de muestra: no pasan a producción. Los perfiles de equipo no los traen. Salud y consentimientos quedan fuera (pendiente de PMO)."
+      ],
+      "recorrido": false,
+      "vistas": [
+        "met-deportista-web",
+        "met-deportista-movil"
+      ]
+    },
+    {
+      "id": "7.5",
+      "grupo": "met-ciclo",
+      "rol": "metodologo",
+      "titulo": "Editar y descargar el perfil del deportista",
+      "como": "metodólogo del Comité Olímpico",
+      "quiero": "corregir los datos generales de un deportista y bajar su ficha en Excel",
+      "para": "mantener la ficha al día y compartirla",
+      "criterios": [
+        [
+          "que estoy en la web, en el perfil de un deportista individual",
+          "toco «Editar»",
+          "se abre un pop up con identificación, contacto e información complementaria"
+        ],
+        [
+          "que guardo los cambios",
+          "se cierra el pop up",
+          "avisa «Perfil actualizado» y el perfil muestra los datos nuevos, también en el móvil"
+        ],
+        [
+          "que toco «Descargar perfil»",
+          "termina",
+          "se baja un Excel con identificación, contacto, documentos e información complementaria"
+        ],
+        "Solo web: la app móvil no muestra estos botones (el changelog de la app los lista; falta confirmar si deben ir). Los cambios se guardan en el navegador (muestra)."
+      ],
+      "recorrido": false,
+      "vistas": [
+        "met-deportista-web"
+      ]
+    },
+    {
+      "id": "7.6",
+      "grupo": "met-ciclo",
+      "rol": "metodologo",
+      "titulo": "Ver la trayectoria y las evaluaciones del deportista",
+      "como": "metodólogo del Comité Olímpico",
+      "quiero": "ver en el perfil el recorrido del deportista por los eventos del ciclo y sus evaluaciones",
+      "para": "entender su historia antes de calificar",
+      "criterios": [
+        [
+          "que abro el perfil de un deportista con pruebas",
+          "bajo a «Trayectoria deportiva»",
+          "veo una línea de tiempo del evento más antiguo al más reciente, con deporte, modalidad, prueba y «Sin resultado registrado»"
+        ],
+        [
+          "que bajo a «Evaluaciones»",
+          "las miro",
+          "salen de la más reciente a la más antigua, cada una con «Ver evaluación» que la abre en solo lectura"
+        ],
+        [
+          "que no hay datos",
+          "miro cada bloque",
+          "dice «Aún no participa en eventos del ciclo.» o «Aún no tiene evaluaciones registradas.»"
+        ],
+        "La trayectoria no trae resultados: no se inventan."
+      ],
+      "recorrido": false,
+      "vistas": [
+        "met-deportista-web",
+        "met-deportista-movil"
+      ]
+    },
+    {
+      "id": "7.7",
+      "grupo": "met-ciclo",
+      "rol": "metodologo",
+      "titulo": "Ver la progresión de marcas del deportista",
+      "como": "metodólogo del Comité Olímpico",
+      "quiero": "ver cómo evolucionan las marcas de un deportista en una prueba, contra su mejor marca, el promedio o otro deportista",
+      "para": "saber si está mejorando",
+      "criterios": [
+        [
+          "que abro la pestaña «Progresión» de un deportista con marcas numéricas",
+          "elijo una prueba",
+          "veo la gráfica de línea, con oficial en trazo sólido y no oficial punteado"
+        ],
+        [
+          "que cambio las referencias o elijo comparar con otro deportista",
+          "se redibuja",
+          "aparecen las líneas de su mejor marca o promedio, o la serie del otro"
+        ],
+        [
+          "que miro las marcas",
+          "reviso el listado",
+          "en la app son tarjetas con el nombre del evento completo; en la web, una tabla"
+        ],
+        [
+          "que el deporte no tiene marca numérica",
+          "abro Progresión",
+          "dice «Sin progresión por marca»"
+        ],
+        "Las series de muestra son deterministas; las marcas registradas se suman. La pestaña no existe para equipos ni integrantes."
+      ],
+      "recorrido": false,
+      "vistas": [
+        "met-progresion-web",
+        "met-progresion-movil"
+      ]
+    },
+    {
+      "id": "7.8",
+      "grupo": "met-ciclo",
+      "rol": "metodologo",
+      "titulo": "Registrar un resultado",
+      "como": "metodólogo del Comité Olímpico",
+      "quiero": "registrar la marca de un deportista en una prueba",
+      "para": "que quede en su progresión",
+      "criterios": [
+        [
+          "que estoy en el perfil de un deportista con marca numérica",
+          "toco «Registrar resultado»",
+          "se abre una hoja inferior en la app o un modal en la web, con la prueba, la marca, el tipo y la posición opcional"
+        ],
+        [
+          "que escribo una marca válida y guardo",
+          "se cierra",
+          "avisa «Resultado registrado» y la marca aparece en Progresión"
+        ],
+        [
+          "que dejo la marca vacía o inválida",
+          "guardo",
+          "el campo marca error y explica en qué unidad escribirla"
+        ],
+        "Primera versión de muestra: la real la define el módulo de digitación. Se guarda con origen app o web."
+      ],
+      "recorrido": false,
+      "vistas": [
+        "met-deportista-web",
+        "met-deportista-movil",
+        "met-progresion-web",
+        "met-progresion-movil"
+      ]
+    },
+    {
+      "id": "7.9",
+      "grupo": "met-ciclo",
+      "rol": "metodologo",
+      "titulo": "Ver la trayectoria de mi grupo de deportistas",
+      "como": "metodólogo del Comité Olímpico",
+      "quiero": "ver la tendencia de marcas de mi grupo por evento, deporte, modalidad y prueba",
+      "para": "detectar quién mejora y quién baja",
+      "criterios": [
+        [
+          "que abro «Trayectoria» desde el menú",
+          "se carga",
+          "veo por defecto «Mis deportes», con la tendencia del grupo (promedio y mejor)"
+        ],
+        [
+          "que cambio un filtro",
+          "se ajustan los demás",
+          "las opciones se recalculan y el que ya no existe vuelve a «Todos»"
+        ],
+        [
+          "que miro el detalle",
+          "leo cada fila",
+          "veo última marca, mejor marca y la variación («Mejora» o «Baja»), y abro su perfil"
+        ],
+        "Solo web: la ruta existe en la app móvil, pero nada la enlaza. Cuentan solo las marcas oficiales."
+      ],
+      "recorrido": false,
+      "vistas": [
+        "met-trayectoria-web"
+      ]
+    },
+    {
+      "id": "7.10",
+      "grupo": "met-ciclo",
+      "rol": "metodologo",
+      "titulo": "Registrar un chequeo o una competencia no oficial",
+      "como": "metodólogo del Comité Olímpico",
+      "quiero": "registrar un chequeo o una competencia no oficial con mis deportistas",
+      "para": "dejar constancia de lo que pasa fuera de un evento oficial",
+      "criterios": [
+        [
+          "que estoy en Eventos de la web",
+          "toco «Nuevo chequeo»",
+          "se abre un pop up con tipo, nombre, fecha, deporte, lugar, deportistas y observaciones"
+        ],
+        [
+          "que dejo vacío el nombre, la fecha, el deporte o los deportistas",
+          "guardo",
+          "los campos marcan error y aparece «Revisa los campos obligatorios»"
+        ],
+        [
+          "que guardo el chequeo",
+          "vuelvo al listado",
+          "sale con la etiqueta «No oficial» y avisa que no entra a medallería ni al dashboard"
+        ],
+        "Solo web: el código de la app móvil no carga esta función. Es de muestra y se guarda en el navegador."
+      ],
+      "recorrido": false,
+      "vistas": [
+        "met-eventos-web",
+        "met-chequeo-nuevo-web"
+      ]
+    },
+    {
+      "id": "7.11",
+      "grupo": "met-ciclo",
+      "rol": "metodologo",
+      "titulo": "Registrar resultados no oficiales en un chequeo",
+      "como": "metodólogo del Comité Olímpico",
+      "quiero": "registrar la marca de un deportista dentro de un chequeo",
+      "para": "alimentar su progresión sin tocar la medallería",
+      "criterios": [
+        [
+          "que abro un chequeo",
+          "veo su detalle",
+          "salen sus datos, sus deportistas y «Registrar resultado»"
+        ],
+        [
+          "que registro una marca",
+          "guardo",
+          "queda como no oficial y avisa «Resultado registrado»"
+        ],
+        [
+          "que miro la progresión del deportista",
+          "busco esa marca",
+          "aparece punteada, como no oficial"
+        ],
+        "Solo web. Los resultados de chequeo no se suman al Seguimiento de la plataforma."
+      ],
+      "recorrido": false,
+      "vistas": [
+        "met-chequeo-detalle-web"
+      ]
+    },
+    {
+      "id": "7.12",
+      "grupo": "met-ciclo",
+      "rol": "metodologo",
+      "titulo": "Registrar el marcador de un enfrentamiento",
+      "como": "metodólogo del Comité Olímpico",
+      "quiero": "registrar el marcador y el ganador de un enfrentamiento de un deporte de conjunto",
+      "para": "que quede en la plataforma COC",
+      "criterios": [
+        [
+          "que abro «Deportes de conjunto» de un evento",
+          "miro Enfrentamientos",
+          "veo cada cruce como un marcador «equipo vs equipo», pendiente o registrado"
+        ],
+        [
+          "que registro el marcador",
+          "elijo ganador o empate",
+          "se valida que el ganador coincida con el marcador y el cruce queda como registrado, con «Ganador» sobre el nombre o «Empate»"
+        ],
+        [
+          "que el evento aún no inicia",
+          "miro el cruce",
+          "el registro está bloqueado hasta que empiece"
+        ],
+        "Los cruces son de muestra, generados por evento y equipo. Lo registrado se guarda en un almacén compartido con Plataforma."
+      ],
+      "recorrido": false,
+      "vistas": [
+        "met-evento-web",
+        "met-evento-movil"
+      ]
+    },
+    {
+      "id": "7.13",
+      "grupo": "met-ciclo",
+      "rol": "metodologo",
+      "titulo": "Estados de la web: cargando, error, sin conexión y vacío",
+      "como": "metodólogo del Comité Olímpico",
+      "quiero": "ver cómo responde la web cuando carga, falla, no hay conexión o no hay datos",
+      "para": "entender qué pasó y poder reintentar",
+      "criterios": [
+        [
+          "que se simula «Cargando» desde el marco",
+          "abro Eventos, un evento, un deportista o Mi perfil",
+          "veo un esqueleto de la pantalla"
+        ],
+        [
+          "que se simula «Error» o «Sin conexión»",
+          "termina la carga",
+          "veo el mensaje con «Reintentar»"
+        ],
+        [
+          "que se simula «Vacío»",
+          "abro esas pantallas",
+          "veo el mensaje de que aún no hay datos"
+        ],
+        "Propuesta solo web (no existe en la app). Con Error o Sin conexión, enviar una evaluación también falla y avisa que los datos siguen ahí."
+      ],
+      "recorrido": false,
+      "vistas": [
+        "met-eventos-web",
+        "met-evento-web",
+        "met-deportista-web",
+        "met-perfil-web"
+      ]
     }
   ],
   "grupos": [
     {
+      "id": "analitica",
+      "titulo": "Analítica"
+    },
+    {
+      "id": "eventos",
+      "titulo": "Eventos"
+    },
+    {
+      "id": "evento",
+      "titulo": "Dentro de un evento"
+    },
+    {
+      "id": "medalleria",
+      "titulo": "Medallería"
+    },
+    {
+      "id": "metodologos",
+      "titulo": "Gestión de metodólogos"
+    },
+    {
+      "id": "clasificacion",
+      "titulo": "Clasificación y perfiles"
+    },
+    {
       "id": "met-prod-59",
-      "titulo": "HU · Solicitudes COC App"
+      "titulo": "HU · Solicitudes COC App (Metodólogos)"
     },
     {
       "id": "met-mejoras",
-      "titulo": "Mejoras de interfaz"
+      "titulo": "Mejoras de interfaz (Metodólogos)"
+    },
+    {
+      "id": "met-ciclo",
+      "titulo": "Ciclo olímpico y registros (Metodólogos)"
     }
   ]
 }

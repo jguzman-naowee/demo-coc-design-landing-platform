@@ -1,0 +1,1800 @@
+{
+  "$schema": "../../../motor/schema/docs/vistas.schema.json",
+  "grupos": [
+    {
+      "id": "analitica",
+      "titulo": "Analítica"
+    },
+    {
+      "id": "eventos",
+      "titulo": "Eventos"
+    },
+    {
+      "id": "evento-pestanas",
+      "titulo": "Evento por pestaña"
+    },
+    {
+      "id": "gestion-metodologos",
+      "titulo": "Gestión de metodólogos"
+    },
+    {
+      "id": "perfiles",
+      "titulo": "Perfiles de deporte y de delegación"
+    },
+    {
+      "id": "met-acceso",
+      "titulo": "Metodólogos · Acceso"
+    },
+    {
+      "id": "met-eventos",
+      "titulo": "Metodólogos · Eventos"
+    },
+    {
+      "id": "met-deportista",
+      "titulo": "Metodólogos · Deportista y calificación"
+    },
+    {
+      "id": "met-trabajo",
+      "titulo": "Metodólogos · Mi trabajo"
+    }
+  ],
+  "vistas": {
+    "dashboard": {
+      "grupo": "analitica",
+      "titulo": "Dashboard Ciclo Olímpico",
+      "app": "plataforma",
+      "plataforma": "web",
+      "rol": "comite",
+      "pantalla": "dashboard",
+      "query": {
+        "perfil": "gestor"
+      },
+      "para": "Ver cómo le ha ido a Colombia en los eventos internacionales del ciclo. Comité y Admin lo ven igual.",
+      "contiene": [
+        "Paso «Configura tu consulta»: rango de fechas (Desde, Hasta), atajos «Ciclo actual (2025–2028)», «Últimos 12 meses» y «Desde 2023», y la lista de eventos a comparar con casillas",
+        "Aviso de que solo se listan eventos internacionales ya finalizados",
+        "Barra de la consulta aplicada: rango, hasta tres eventos y «+N más»",
+        "Seis pestañas: Resumen, Evolución, Deportes, Efectividad, Deportistas y género, Olímpico 2028",
+        "Resumen: indicadores, peso en el medallero por evento y deportes más constantes",
+        "Evolución: gráfico por evento con selector de medida (% de medallas, Puesto, Medallas, Deportistas) y detalle por evento",
+        "Deportes: mapa de calor de medallas por deporte y evento (Total, Oro, Plata, Bronce) o vista «Comparar» (evento contra evento, deporte contra deporte, Colombia contra otros países)",
+        "Efectividad: dispersión de deportistas enviados contra % con medalla, con zoom, y «Cerca del podio»",
+        "Deportistas y género: medallistas del periodo, recurrentes, edad promedio por deporte y peso de las mujeres en el equipo y en las medallas",
+        "Filtros por tipo de deporte (Todos, Olímpico, No olímpico) y por género en Deportes, Efectividad y Deportistas y género; «Solo deportes con priorizados» en Efectividad; filtro por clasificación en Deportistas y género",
+        "Debajo de cada gráfica, un texto que explica qué se ve y cómo se calcula"
+      ],
+      "acciones": [
+        "Elegir un atajo o fechas y marcar eventos (Elegir todos, Quitar todos)",
+        "Pulsar «Ver dashboard»; «Cambiar periodo y eventos» vuelve al paso anterior y «Cancelar» lo cierra",
+        "Cambiar de pestaña, de medida o de vista",
+        "Filtrar por tipo, género, priorizados y clasificación; «Limpiar filtros»",
+        "Pulsar el nombre de un medallista recurrente: lleva a sus resultados en el evento"
+      ],
+      "estados": [
+        "Antes de consultar: «Ver dashboard» queda deshabilitado hasta tener rango válido y al menos un evento",
+        "Cargando: esqueleto y aviso «Cargando los datos de la consulta…» durante 1,2 s",
+        "Vacío: «Elige al menos un evento…» o «Sin datos para el rango»",
+        "Con filtros sin coincidencias: mensaje propio en cada bloque",
+        "Olímpico 2028: solo el aviso «Pendiente del levantamiento de requerimientos»",
+        "Error de carga «No pudimos cargar el Dashboard. Tu consulta se conserva» con «Reintentar»: pendiente, solo se ve abriendo el dashboard suelto con ?rangoError=1; no se alcanza desde la plataforma",
+        "Las pestañas no tienen URL propia: se elige con clic y se recuerda en la sesión"
+      ],
+      "hu": [
+        "HU-04",
+        "HU-05",
+        "HU-06",
+        "HU-07",
+        "HU-19",
+        "HU-23"
+      ]
+    },
+    "eventos": {
+      "grupo": "eventos",
+      "titulo": "Listado de eventos",
+      "app": "plataforma",
+      "plataforma": "web",
+      "rol": "comite",
+      "pantalla": "eventos",
+      "query": {
+        "perfil": "gestor"
+      },
+      "para": "Encontrar un evento y abrirlo. Comité y Admin lo ven igual; lo que cambia es el perfil de gestor (variante).",
+      "contiene": [
+        "Título «Eventos» y texto «Consulta los eventos a los que tienes acceso.»",
+        "Buscador «Buscar evento, lugar u organismo»",
+        "Pestañas «Mis eventos» y «Todos los eventos»",
+        "Filtro por estado (Todos, En curso, Próximos, Finalizados): solo aparecen los estados que existen",
+        "Selector Olímpico, No olímpico o Todos, con la regla provisional escrita («más de la mitad de sus deportes son olímpicos»)",
+        "Tarjetas con alcance, «Ciclo Olímpico» y estado; en los finalizados, el enlace «Ver medallería»",
+        "Vistas de tarjetas, de lista y de calendario; paginación de 12 en 12",
+        "Menú lateral: Dashboard Ciclo Olímpico, Eventos, Asignaciones, Seguimiento (los dos últimos solo Comité y Admin)"
+      ],
+      "acciones": [
+        "Buscar, filtrar por estado y por Olímpico",
+        "Cambiar entre tarjetas, lista y calendario (en el calendario, la barra del evento abre su detalle)",
+        "Abrir un evento",
+        "Ir a «Ver medallería» de un evento finalizado",
+        "Cambiar de perfil con ?perfil=gestor o ?perfil=comite (se recuerda en el navegador)"
+      ],
+      "estados": [
+        "Perfil Gestor de eventos (por defecto): usuario Laura Marcela Ortiz, abre en «Mis eventos» y el menú suma Ciudadanía y Organismos, deshabilitados",
+        "Perfil Gestor Comité (?perfil=comite): usuario Paulo Restrepo, abre en «Todos los eventos» y no muestra Ciudadanía ni Organismos",
+        "Sin resultados: «No hay eventos con estos criterios»",
+        "Sin eventos asignados: «Aún no tienes eventos asignados.»",
+        "Escenario «Sin eventos en curso»: el filtro En curso desaparece (ver la vista siguiente)"
+      ],
+      "hu": [
+        "HU-01",
+        "HU-08",
+        "HU-19"
+      ]
+    },
+    "eventos-sin-en-curso": {
+      "grupo": "eventos",
+      "titulo": "Listado sin eventos en curso",
+      "app": "plataforma",
+      "plataforma": "web",
+      "rol": "comite",
+      "pantalla": "eventos",
+      "query": {
+        "perfil": "gestor",
+        "hoy": "2026-10-05"
+      },
+      "para": "Cómo queda el listado cuando ningún evento está en curso. Es el escenario «Sin eventos en curso» del marco.",
+      "contiene": [
+        "El mismo listado, con la fecha de la demo en 2026-10-05",
+        "Filtro de estado solo con Todos, Próximos y Finalizados"
+      ],
+      "acciones": [
+        "Las mismas del listado de eventos"
+      ],
+      "estados": [
+        "Sin tarjetas «En curso»: los eventos se reparten entre Próximos y Finalizados",
+        "El escenario se activa con el parámetro hoy=2026-10-05"
+      ],
+      "hu": [
+        "HU-08"
+      ]
+    },
+    "evento-finalizado": {
+      "grupo": "eventos",
+      "titulo": "Evento finalizado",
+      "app": "plataforma",
+      "plataforma": "web",
+      "rol": "comite",
+      "pantalla": "evento-finalizado",
+      "query": {
+        "perfil": "gestor"
+      },
+      "para": "Ver un evento que ya terminó. Ejemplo: Copa Internacional Ciclo Olímpico Cali 2026. Comité y Admin lo ven igual.",
+      "contiene": [
+        "Encabezado del evento: imagen oficial (solo algunos eventos; los demás llevan degradado de marca), «Ciclo Olímpico» si aplica, nombre y descripción",
+        "Barra de pestañas pegada al hacer scroll",
+        "Pestaña Información (abre por defecto): Organismo, Alcance, Fecha de inicio, Fecha final con el estado, Lugar, Sedes y Gestor asignado",
+        "Orden de pestañas: Información, Medallería, Deportes, Nominal, Calendario y resultados, Boletines técnicos; Medallería queda marcada como la importante",
+        "Crédito de la foto del encabezado"
+      ],
+      "acciones": [
+        "Cambiar de pestaña (queda en el hash con ?tab=)",
+        "Volver al listado desde «Volver a eventos»"
+      ],
+      "estados": [
+        "Sin contador de días",
+        "Boletines técnicos solo aparece si hay jornadas con resultados"
+      ],
+      "hu": [
+        "HU-01",
+        "HU-09"
+      ]
+    },
+    "evento-en-curso": {
+      "grupo": "eventos",
+      "titulo": "Evento en curso",
+      "app": "plataforma",
+      "plataforma": "web",
+      "rol": "comite",
+      "pantalla": "evento-en-curso",
+      "query": {
+        "perfil": "gestor"
+      },
+      "para": "Ver un evento que se está jugando. Ejemplo: Juegos Juveniles de las Américas 2026.",
+      "contiene": [
+        "Encabezado del evento: imagen oficial (solo algunos eventos; los demás llevan degradado de marca), «Ciclo Olímpico» si aplica, nombre y descripción",
+        "Barra de pestañas pegada al hacer scroll",
+        "Pestaña Información (abre por defecto): Organismo, Alcance, Fecha de inicio, Fecha final con el estado, Lugar, Sedes y Gestor asignado",
+        "Contador «Día X/Y» en el encabezado",
+        "Orden de pestañas: Información, Calendario y resultados, Deportes, Nominal, Medallería, Boletines técnicos; Calendario y resultados queda marcada"
+      ],
+      "acciones": [
+        "Cambiar de pestaña"
+      ],
+      "estados": [
+        "Medallería ya está disponible porque el evento empezó"
+      ],
+      "hu": [
+        "HU-01",
+        "HU-09"
+      ]
+    },
+    "evento-proximo": {
+      "grupo": "eventos",
+      "titulo": "Evento próximo",
+      "app": "plataforma",
+      "plataforma": "web",
+      "rol": "comite",
+      "pantalla": "evento-proximo",
+      "query": {
+        "perfil": "gestor"
+      },
+      "para": "Ver un evento que aún no empieza. Ejemplo: Juegos Intercolegiados Internacionales 2026.",
+      "contiene": [
+        "Encabezado del evento: imagen oficial (solo algunos eventos; los demás llevan degradado de marca), «Ciclo Olímpico» si aplica, nombre y descripción",
+        "Barra de pestañas pegada al hacer scroll",
+        "Pestaña Información (abre por defecto): Organismo, Alcance, Fecha de inicio, Fecha final con el estado, Lugar, Sedes y Gestor asignado",
+        "Contador «Días que faltan» (o «Día que falta»)",
+        "Pestañas: Información, Deportes, Nominal, Calendario; Nominal queda marcada"
+      ],
+      "acciones": [
+        "Cambiar de pestaña"
+      ],
+      "estados": [
+        "Sin Medallería ni Boletines técnicos",
+        "La pestaña se llama «Calendario» y no «Calendario y resultados»",
+        "Un ?tab=medalleria escrito a mano abre Información"
+      ],
+      "hu": [
+        "HU-01",
+        "HU-09"
+      ]
+    },
+    "evento-no-encontrado": {
+      "grupo": "eventos",
+      "titulo": "Evento no encontrado",
+      "app": "plataforma",
+      "plataforma": "web",
+      "rol": "comite",
+      "ruta": "#/eventos/no-existe",
+      "query": {
+        "perfil": "gestor"
+      },
+      "para": "Qué pasa si el código del evento no existe.",
+      "contiene": [
+        "Título «No encontramos este evento»",
+        "Texto con el código escrito",
+        "Botón «Volver a eventos»"
+      ],
+      "acciones": [
+        "Volver a eventos"
+      ],
+      "estados": [
+        "Ruta de ejemplo con un código que no existe"
+      ],
+      "hu": [
+        "HU-01"
+      ]
+    },
+    "tab-deportes": {
+      "grupo": "evento-pestanas",
+      "titulo": "Pestaña Deportes",
+      "app": "plataforma",
+      "plataforma": "web",
+      "rol": "comite",
+      "ruta": "#/eventos/jja-2026?tab=deportes",
+      "query": {
+        "perfil": "gestor"
+      },
+      "para": "Revisar los deportes y pruebas de un evento donde compite Colombia. Ejemplo: Juegos Juveniles de las Américas 2026.",
+      "contiene": [
+        "Selector Todos, Olímpico, No olímpico y buscador «Buscar deporte»",
+        "Lista de deportes con ícono, nombre, etiquetas Olímpico y de prioridad (provisional) y cantidad de pruebas",
+        "Panel del deporte elegido con «Ver perfil del deporte» y «Ver en Calendario y resultados»",
+        "Filtro de género (Todos, Femenino, Masculino, Mixto) y buscador de pruebas (solo con más de 8 pruebas)",
+        "Tabla: Prueba, Próxima competencia, Estado e Inscritos; paginación de 10 en 10",
+        "Solo lo de Colombia: no se listan pruebas sin colombianos"
+      ],
+      "acciones": [
+        "Elegir otro deporte (queda en ?deporte=)",
+        "Filtrar por género y buscar prueba",
+        "Abrir el perfil del deporte",
+        "Saltar al calendario del deporte"
+      ],
+      "estados": [
+        "Sin deporte que coincida: «Ningún deporte coincide.»",
+        "Sin pruebas con el filtro: «Ninguna prueba con este filtro.»",
+        "Con el selector Olímpico vacío: «Ningún deporte de este evento es olímpico» (o no olímpico)",
+        "Contenedor angosto (720 px o menos): la lista pasa a tarjetas y las pruebas se abren en un diálogo (?modal=1) con «Anterior» y «Siguiente»",
+        "La cifra de Inscritos es de muestra, no viene del dato real"
+      ],
+      "hu": [
+        "HU-10",
+        "HU-19",
+        "HU-21"
+      ]
+    },
+    "tab-nominal": {
+      "grupo": "evento-pestanas",
+      "titulo": "Pestaña Nominal",
+      "app": "plataforma",
+      "plataforma": "web",
+      "rol": "comite",
+      "ruta": "#/eventos/jja-2026?tab=inscripciones",
+      "query": {
+        "perfil": "gestor"
+      },
+      "para": "Ver los deportistas de Colombia en un evento, sus deportes, pruebas y avance. Ejemplo: Juegos Juveniles de las Américas 2026.",
+      "contiene": [
+        "Texto de contexto y cuatro indicadores: Deportistas, Deportes, Pruebas, Participaciones",
+        "Tarjetas de cupos usados, participaciones por jornada, participaciones según deportes (individual o conjunto), género y género por deporte; los títulos cambian según el evento haya pasado, esté en curso o falte",
+        "Tarjeta de deportes con sus deportistas",
+        "Tabla «Nómina de Colombia» con buscador «Deportista o prueba», filtros por deporte, prueba, categoría (género), jornada, Olímpico y Clasificación, orden por columna, filtro rápido y paginación de 10 en 10",
+        "Etiqueta de clasificación (Priorizado, Estratégico) junto al nombre del deportista, y etiqueta del deporte"
+      ],
+      "acciones": [
+        "Buscar y filtrar la nómina",
+        "Ordenar por columna",
+        "Pulsar el nombre de un deportista: lleva a sus resultados en Calendario y resultados",
+        "Pulsar el deporte: abre su perfil"
+      ],
+      "estados": [
+        "Sin pruebas: «Sin datos disponibles — Este evento todavía no tiene pruebas publicadas.»",
+        "En equipos, la fila dice «Equipo» y no tiene enlace ni clasificación",
+        "La clasificación es de muestra y no pasa a producción",
+        "Si el dato oficial trae más atletas que los de las pruebas, una nota lo aclara"
+      ],
+      "hu": [
+        "HU-11",
+        "HU-19",
+        "HU-21"
+      ]
+    },
+    "tab-calendario": {
+      "grupo": "evento-pestanas",
+      "titulo": "Pestaña Calendario y resultados",
+      "app": "plataforma",
+      "plataforma": "web",
+      "rol": "comite",
+      "ruta": "#/eventos/jja-2026?tab=calendario-resultados",
+      "query": {
+        "perfil": "gestor"
+      },
+      "para": "Seguir las jornadas del evento y los resultados de cada prueba donde compite Colombia. Ejemplo: Juegos Juveniles de las Américas 2026.",
+      "contiene": [
+        "Tira de jornadas por mes, con flechas «Día anterior» y «Día siguiente»",
+        "Filtros en cascada Deporte, Prueba, Género y Ronda (cada uno aparece solo si hay más de una opción) y «Limpiar filtros»",
+        "Encabezado del día con la fecha, una etiqueta Pasada, Hoy o Próxima, y «Faltan N días» si viene",
+        "Grupos por deporte y pruebas plegables, con «Expandir todo» y «Contraer todo»; todo carga colapsado",
+        "Cada prueba muestra el podio y «ver completo» si tiene más de cinco filas; abre un modal con ?prueba=",
+        "Medalla de Colombia en la prueba",
+        "Chip «Resultados de <deportista>» con botón para quitarlo, cuando se llega desde la nómina",
+        "Sección «Registrado desde la app» (muestra) con lo que los metodólogos registraron"
+      ],
+      "acciones": [
+        "Elegir un día (queda en ?dia=)",
+        "Filtrar y limpiar filtros",
+        "Abrir y cerrar pruebas",
+        "Abrir el modal de una prueba",
+        "Pulsar el nombre de un colombiano: lleva a su fila en Nominal",
+        "Carga masiva (solo con perfil Gestor de eventos y evento no próximo): descargar plantilla CSV, subir archivo, revisar la vista previa y confirmar"
+      ],
+      "estados": [
+        "Día sin competencias: «Colombia no compite este día.»",
+        "Sin coincidencias: «Ninguna competencia coincide con los filtros.»",
+        "Evento sin competencias de Colombia: «Este evento aún no tiene competencias con Colombia.»",
+        "En un evento próximo la pestaña se llama «Calendario»",
+        "Carga masiva: filas con error marcadas (fecha con formato AAAA-MM-DD, fecha posterior a hoy, falta deporte o prueba); la demo no guarda",
+        "El botón de carga masiva no aparece con el perfil Gestor Comité"
+      ],
+      "hu": [
+        "HU-12",
+        "HU-24"
+      ]
+    },
+    "tab-medalleria-comite": {
+      "grupo": "evento-pestanas",
+      "titulo": "Pestaña Medallería · Comité",
+      "app": "plataforma",
+      "plataforma": "web",
+      "rol": "comite",
+      "ruta": "#/eventos/copa-coc-cali-2026?tab=medalleria",
+      "query": {
+        "perfil": "gestor"
+      },
+      "para": "Consultar cuántas medallas ganó Colombia en un evento y en qué. El Comité no registra medallas. Ejemplo: Copa Internacional Ciclo Olímpico Cali 2026.",
+      "contiene": [
+        "Cinco indicadores: Medallas de Colombia, Oros, Platas, Bronces y Puesto en el evento",
+        "Medallero por país (los cinco primeros y Colombia) y Medallero completo, donde el nombre de cada país lleva a su perfil",
+        "Consulta de medallas: buscador por deportista, filtros por deporte, modalidad y prueba, selector Olímpico y filtro por clasificación, con paginación y detalle de cada medalla",
+        "Colombia en cada deporte, con enlace al perfil del deporte y buscador de deporte",
+        "Medallas por género y por cada 100 participaciones",
+        "Medallas que estuvieron cerca (finales de Colombia sin medalla)"
+      ],
+      "acciones": [
+        "Consultar y filtrar medallas",
+        "Abrir el detalle de una medalla",
+        "Ver más o menos filas de un bloque",
+        "Abrir el perfil de un deporte o de una delegación"
+      ],
+      "estados": [
+        "Sin medallas todavía: «Aún no hay medallas»",
+        "Error de carga con «Reintentar»: se fuerza con ?medError=1",
+        "No existe el bloque «Registro de medallas» ni el botón «Registrar medallas»"
+      ],
+      "hu": [
+        "HU-02",
+        "HU-14",
+        "HU-19",
+        "HU-21",
+        "HU-22"
+      ]
+    },
+    "tab-medalleria-admin": {
+      "grupo": "evento-pestanas",
+      "titulo": "Pestaña Medallería · Admin",
+      "app": "plataforma",
+      "plataforma": "web",
+      "rol": "admin",
+      "ruta": "#/eventos/copa-coc-cali-2026?tab=medalleria",
+      "query": {
+        "perfil": "gestor"
+      },
+      "para": "Lo mismo que ve el Comité, y además registrar medallas que el resultado oficial no reparte. Ejemplo: Copa Internacional Ciclo Olímpico Cali 2026.",
+      "contiene": [
+        "Todo lo de Medallería · Comité",
+        "Bloque «Registro de medallas» con el botón «Registrar medallas», encima de los indicadores",
+        "Modo registro (se abre con el botón; no tiene URL propia): «Volver a Medallería», filtros de ronda, sexo de la prueba, Individuales o Equipos y buscador de deportista",
+        "Aviso con la regla: la medalla no depende del puesto (empates, combates por el bronce) y en eventos internacionales aparecen rivales extranjeros",
+        "Por cada deportista, una medalla a elegir (Oro, Plata, Bronce) y su puesto como referencia",
+        "«Medallas registradas» con «Quitar» y «Medallero general» con origen Automático o Manual"
+      ],
+      "acciones": [
+        "Pulsar «Registrar medallas»",
+        "Elegir medalla por deportista y «Guardar medallas»",
+        "Quitar una medalla registrada",
+        "«Ver el efecto en Medallería»",
+        "Agregar, editar o eliminar país: solo visual"
+      ],
+      "estados": [
+        "Cargando: esqueleto al cambiar de modo (0,5 s)",
+        "Sin candidatos: «No hay deportistas por asignar con estos filtros»",
+        "Equipos: «No hay pruebas por equipos en este evento»",
+        "Aún sin registros: «Aún no registraste medallas»",
+        "Lo guardado vive en memoria: se pierde al recargar",
+        "Las medallas del resultado oficial no se editan desde acá"
+      ],
+      "hu": [
+        "HU-03",
+        "HU-02",
+        "HU-14"
+      ]
+    },
+    "tab-boletines": {
+      "grupo": "evento-pestanas",
+      "titulo": "Pestaña Boletines técnicos",
+      "app": "plataforma",
+      "plataforma": "web",
+      "rol": "comite",
+      "ruta": "#/eventos/copa-coc-cali-2026?tab=boletines",
+      "query": {
+        "perfil": "gestor"
+      },
+      "para": "Bajar los resultados oficiales de cada jornada. Ejemplo: Copa Internacional Ciclo Olímpico Cali 2026.",
+      "contiene": [
+        "Texto: resultados oficiales por jornada, en PDF para leer y en CSV para trabajar con los datos",
+        "Una fila por jornada con resultados: «Boletín técnico · Jornada N de M», fecha y número de pruebas"
+      ],
+      "acciones": [
+        "«Ver PDF»",
+        "«Descargar CSV»"
+      ],
+      "estados": [
+        "Sin jornadas con resultados: «Aún no hay boletines» (en ese caso la pestaña ni aparece en el evento)",
+        "Los archivos se generan al vuelo; no son documentos reales"
+      ],
+      "hu": [
+        "HU-13"
+      ]
+    },
+    "asignaciones-comite": {
+      "grupo": "gestion-metodologos",
+      "titulo": "Asignaciones · Comité",
+      "app": "plataforma",
+      "plataforma": "web",
+      "rol": "comite",
+      "ruta": "#/asignaciones",
+      "query": {
+        "perfil": "gestor"
+      },
+      "para": "Definir qué deportes acompaña cada metodólogo, en general o para un evento puntual.",
+      "contiene": [
+        "Texto «Los cambios se guardan al marcar.» y nota «Muestra: se guarda en este navegador y no pasa a producción.»",
+        "Alcance General o Por evento (con selector de evento)",
+        "Matriz de deportes por metodólogo con casillas, etiqueta Olímpico y de prioridad, enlace al perfil del deporte y columna Cobertura",
+        "Resumen por metodólogo con sus deportes",
+        "Historial de cambios (quién, cuándo, qué, alcance), los 10 más recientes"
+      ],
+      "acciones": [
+        "Marcar o quitar un deporte a un metodólogo",
+        "Cambiar a «Por evento» y elegir evento",
+        "«Volver a la asignación general»",
+        "Abrir el perfil de un deporte"
+      ],
+      "estados": [
+        "Evento que hereda: aviso «usa la asignación general»; al marcar se copia la general y queda propia",
+        "Evento con asignación propia: aviso verde y botón para volver a la general",
+        "Deporte sin metodólogo: etiqueta «Sin metodólogo»",
+        "Historial vacío: «Aún no hay cambios»",
+        "Se guarda en el navegador (máximo 50 cambios)"
+      ],
+      "hu": [
+        "HU-15"
+      ]
+    },
+    "asignaciones-admin": {
+      "grupo": "gestion-metodologos",
+      "titulo": "Asignaciones · Admin (consulta)",
+      "app": "plataforma",
+      "plataforma": "web",
+      "rol": "admin",
+      "ruta": "#/asignaciones",
+      "query": {
+        "perfil": "gestor"
+      },
+      "para": "Ver las mismas asignaciones sin poder cambiarlas.",
+      "contiene": [
+        "Mismo contenido que el Comité",
+        "Texto «Tu rol solo consulta: los cambios los hace el Comité.»",
+        "Casillas deshabilitadas",
+        "Sin botón «Volver a la asignación general»"
+      ],
+      "acciones": [
+        "Cambiar entre General y Por evento",
+        "Abrir el perfil de un deporte"
+      ],
+      "estados": [
+        "Casillas sin efecto",
+        "La edición para Admin está apagada con un indicador en app.js (ADMIN_EDITA), no con una regla de producto"
+      ],
+      "hu": [
+        "HU-16"
+      ]
+    },
+    "seguimiento": {
+      "grupo": "gestion-metodologos",
+      "titulo": "Seguimiento de evaluaciones",
+      "app": "plataforma",
+      "plataforma": "web",
+      "rol": "comite",
+      "ruta": "#/seguimiento",
+      "query": {
+        "perfil": "gestor"
+      },
+      "para": "Revisar cuántas evaluaciones tiene asignadas cada metodólogo, cuántas hizo y cuántas le faltan. Comité y Admin lo ven igual, solo consulta.",
+      "contiene": [
+        "Filtros por evento y por deporte",
+        "Cinco tarjetas: Metodólogos, Asignadas, Hechas, Pendientes y Avance, con cifras animadas al filtrar",
+        "Tabla «Por metodólogo» con barra de cumplimiento y última evaluación; el metodólogo de la demo lleva una etiqueta",
+        "Tabla «Detalle por evento y deporte» con paginación de 10 en 10; lo registrado desde la app se anota como «(N desde la app)»"
+      ],
+      "acciones": [
+        "Elegir evento y deporte",
+        "Paginar el detalle"
+      ],
+      "estados": [
+        "Sin filas: «Sin evaluaciones con estos filtros. Solo hay seguimiento en eventos en curso o finalizados.»",
+        "Solo cuenta eventos ya iniciados y las asignaciones vigentes (general o del evento)",
+        "Las cifras son de muestra y se calculan por una función fija; no vienen de evaluaciones reales",
+        "Se actualiza solo si se registra algo desde la app en otra pestaña"
+      ],
+      "hu": [
+        "HU-17",
+        "HU-18"
+      ]
+    },
+    "perfil-deporte": {
+      "grupo": "perfiles",
+      "titulo": "Perfil de deporte",
+      "app": "plataforma",
+      "plataforma": "web",
+      "rol": "comite",
+      "ruta": "#/deportes/Atletismo",
+      "query": {
+        "perfil": "gestor"
+      },
+      "para": "Ver todo lo de un deporte en un lugar. Ejemplo: Atletismo.",
+      "contiene": [
+        "Nombre, texto «Aparece en N eventos de la plataforma» y etiquetas Olímpico y de prioridad (provisional)",
+        "Eventos donde aparece: estado, modalidades, pruebas, pruebas con Colombia y deportistas, con enlace a la pestaña Deportes del evento",
+        "Medallas de Colombia: oros, platas, bronces y total",
+        "Deportistas de Colombia con eventos y medallas, paginados, con enlace a sus resultados",
+        "Clasificación del ciclo (muestra): conteos por categoría y metodólogos asignados"
+      ],
+      "acciones": [
+        "Abrir un evento en su pestaña Deportes",
+        "Abrir los resultados de un deportista",
+        "Volver al evento desde el que se llegó, o al listado"
+      ],
+      "estados": [
+        "Deporte sin eventos: «Aún no hay más información»",
+        "Sin medallas o sin deportistas de Colombia: mensaje propio en cada bloque",
+        "La sección de clasificación solo sale si el deporte está en la lista del COC"
+      ],
+      "hu": [
+        "HU-21",
+        "HU-19"
+      ]
+    },
+    "perfil-delegacion": {
+      "grupo": "perfiles",
+      "titulo": "Perfil de delegación",
+      "app": "plataforma",
+      "plataforma": "web",
+      "rol": "comite",
+      "ruta": "#/delegaciones/CO",
+      "query": {
+        "perfil": "gestor"
+      },
+      "para": "Ver la participación de un país en los eventos cargados. Ejemplo: Colombia (CO).",
+      "contiene": [
+        "Bandera, nombre y chips: código del país, deportes, deportistas y medallas",
+        "Eventos donde participa: estado, puesto, medallas, deportes y deportistas",
+        "Deportes con etiqueta y medallas, con enlace al perfil del deporte",
+        "Deportistas con sus deportes y eventos, paginados"
+      ],
+      "acciones": [
+        "Abrir un evento (en Medallería o Nominal según su estado)",
+        "Abrir el perfil de un deporte",
+        "Abrir los resultados de un deportista (solo de Colombia)"
+      ],
+      "estados": [
+        "País sin eventos: «Aún no hay más información»",
+        "Se llega desde el nombre de un país en el Medallero completo de Medallería; no hay otro enlace",
+        "Los deportistas de otros países se muestran sin enlace"
+      ],
+      "hu": [
+        "HU-22"
+      ]
+    },
+    "met-login-web": {
+      "grupo": "met-acceso",
+      "titulo": "Inicio de sesión · Web",
+      "app": "metodologos",
+      "plataforma": "web",
+      "rol": "metodologo",
+      "pantalla": "met-login",
+      "para": "Entrar a la web del metodólogo.",
+      "contiene": [
+        "Misma pantalla que en móvil, a sangre y sin menú lateral",
+        "Logo animado y formulario de correo y contraseña",
+        "Enlaces «Recuperar», «Política de tratamiento de datos» y «Términos y condiciones»"
+      ],
+      "acciones": [
+        "Iniciar sesión: entra directo y abre Eventos",
+        "Ver u ocultar la contraseña",
+        "Tocar un enlace: avisa que todavía no está disponible"
+      ],
+      "estados": [
+        "Primer arranque: con la animación del logo",
+        "Con la sesión guardada: entra a Eventos sin pedir datos"
+      ],
+      "hu": [
+        "1.1"
+      ]
+    },
+    "met-login-movil": {
+      "grupo": "met-acceso",
+      "titulo": "Inicio de sesión · Móvil",
+      "app": "metodologos",
+      "plataforma": "mobile",
+      "rol": "metodologo",
+      "pantalla": "met-login",
+      "para": "Entrar a la app con la cuenta del metodólogo.",
+      "contiene": [
+        "Pantalla de entrada del Comité Olímpico con logo animado (unos 3 s), que pasa al formulario",
+        "Correo y contraseña, con ojo para ver la clave",
+        "Enlaces «Recuperar», «Política de tratamiento de datos» y «Términos y condiciones»",
+        "Botón «Iniciar sesión» y logos de Naowee y del Ministerio del Deporte"
+      ],
+      "acciones": [
+        "Iniciar sesión: entra directo, sin validar los campos, y abre Eventos",
+        "Ver u ocultar la contraseña",
+        "Tocar un enlace: avisa «Esta opción todavía no está disponible»"
+      ],
+      "estados": [
+        "Primer arranque: con la animación del logo",
+        "Tras cerrar sesión, o con movimiento reducido: directo al formulario",
+        "Con la sesión guardada: no se muestra, entra a Eventos (la sesión dura hasta cerrar sesión)"
+      ],
+      "hu": [
+        "1.1"
+      ]
+    },
+    "met-actualizar-web": {
+      "grupo": "met-acceso",
+      "titulo": "Actualización obligatoria · Web",
+      "app": "metodologos",
+      "plataforma": "web",
+      "rol": "metodologo",
+      "ruta": "/actualizar",
+      "query": {
+        "sesion": "1"
+      },
+      "para": "Misma pantalla de actualización obligatoria; solo se abre por enlace directo.",
+      "contiene": [
+        "Logo del Comité y el aviso «Nueva versión disponible»",
+        "Sin menú lateral"
+      ],
+      "acciones": [
+        "«Actualizar» (solo con ?tienda=1): avisa que solo existe en la app real"
+      ],
+      "estados": [
+        "Sin enlace a la tienda: sin botón"
+      ],
+      "hu": []
+    },
+    "met-actualizar-movil": {
+      "grupo": "met-acceso",
+      "titulo": "Actualización obligatoria · Móvil",
+      "app": "metodologos",
+      "plataforma": "mobile",
+      "rol": "metodologo",
+      "ruta": "/actualizar",
+      "query": {
+        "sesion": "1"
+      },
+      "para": "Avisar que hay una versión nueva y no dejar seguir sin actualizar. Pantalla de la app real; nada de la demo lleva a ella.",
+      "contiene": [
+        "Logo del Comité",
+        "«Nueva versión disponible» y el texto «Una nueva versión se encuentra disponible, por favor actualice la aplicación»",
+        "Sin barra superior ni navegación"
+      ],
+      "acciones": [
+        "«Actualizar» (solo existe con ?tienda=1): avisa que en la app real abre la tienda"
+      ],
+      "estados": [
+        "Sin enlace a la tienda (por defecto): sin botón",
+        "Con enlace a la tienda: con botón «Actualizar»"
+      ],
+      "hu": []
+    },
+    "met-eventos-web": {
+      "grupo": "met-eventos",
+      "titulo": "Eventos · Web",
+      "app": "metodologos",
+      "plataforma": "web",
+      "rol": "metodologo",
+      "pantalla": "met-eventos",
+      "para": "Ver los eventos asignados y abrir el que toca calificar, o crear un chequeo.",
+      "contiene": [
+        "Listado compartido con Plataforma: título, la frase de eventos asignados y pestañas «Mis eventos» y «Todos los eventos»",
+        "Búsqueda por evento o lugar, filtro de estado y vista en tarjetas, lista o calendario, con paginación",
+        "Botón «Nuevo chequeo» sobre el título",
+        "Los chequeos salen mezclados con la etiqueta «No oficial»",
+        "Menú lateral (Eventos, Mis asignaciones, Trayectoria, Perfil) y barra superior con migas y campana"
+      ],
+      "acciones": [
+        "Cambiar entre «Mis eventos» y «Todos los eventos» (en la demo ambos muestran lo mismo)",
+        "Buscar, filtrar por estado y cambiar de vista",
+        "Abrir un evento, o un chequeo",
+        "Nuevo chequeo: abre un pop up con el formulario",
+        "Abrir el panel de notificaciones desde la campana"
+      ],
+      "estados": [
+        "Normal",
+        "Cargando, Error, Sin conexión y Vacío: se simulan desde el panel del marco y solo existen en la web",
+        "El alcance, los filtros y la vista se conservan al volver desde el detalle"
+      ],
+      "hu": [
+        "1.2",
+        "1.3",
+        "7.10",
+        "7.13"
+      ]
+    },
+    "met-eventos-movil": {
+      "grupo": "met-eventos",
+      "titulo": "Eventos · Móvil",
+      "app": "metodologos",
+      "plataforma": "mobile",
+      "rol": "metodologo",
+      "pantalla": "met-eventos",
+      "para": "Ver los eventos asignados y abrir el que toca calificar.",
+      "contiene": [
+        "Título «Eventos» y la frase «¡Estos son tus eventos asignados para diligenciar!»",
+        "Barra fija con búsqueda por nombre y botón de filtro «Estado»",
+        "Tarjetas con imagen, etiqueta «Internacional» si aplica, estado, nombre, fecha y lugar",
+        "En eventos finalizados con plazo, aviso «Editable hasta el …» que se despliega",
+        "Barra superior con logo, campana con contador y menú «Conoce más»",
+        "Barra inferior con Eventos y Mi perfil"
+      ],
+      "acciones": [
+        "Buscar por nombre",
+        "Filtrar por Estado (En curso, Programado, Finalizado; se pueden marcar varios) en una hoja inferior",
+        "Abrir un evento",
+        "Desplegar el aviso de plazo de edición",
+        "Abrir la bandeja desde la campana",
+        "Abrir «Conoce más»: panel lateral con «Visítanos», que avisa que el sitio solo abre en la app real"
+      ],
+      "estados": [
+        "Con eventos",
+        "Con filtro activo: el botón se pinta en naranja con el estado, o «n estados»",
+        "Sin resultados: «No encontramos eventos con esos filtros»",
+        "Sin eventos asignados: «Aún no tienes eventos asignados.»"
+      ],
+      "hu": [
+        "1.2",
+        "1.3"
+      ]
+    },
+    "met-evento-web": {
+      "grupo": "met-eventos",
+      "titulo": "Detalle de evento · Web",
+      "app": "metodologos",
+      "plataforma": "web",
+      "rol": "metodologo",
+      "pantalla": "met-evento",
+      "para": "Ver los deportistas y equipos de un evento en una tabla y elegir a quién calificar.",
+      "contiene": [
+        "Encabezado del evento con flecha para volver y la fila «n deportes por calificar», que abre un modal con los deportes separados en individuales y de conjunto",
+        "Barra con búsqueda, desplegables «Estado» y «Deporte» y selector «Clasificación» (un solo valor)",
+        "Tabla de deportistas o equipos (nombre, deporte, categoría, género, estado), de 4 en 4, con paginación y «Mostrando x–y de n»",
+        "Selector «Mis deportes | Todos», enlace «Mis deportes asignados» y pestañas individuales y de conjunto",
+        "Sección «Enfrentamientos» en «Deportes de conjunto»",
+        "Migas «Eventos › nombre del evento»"
+      ],
+      "acciones": [
+        "Buscar y filtrar con los desplegables",
+        "Abrir una fila (deportista o equipo)",
+        "Cambiar de página",
+        "Alternar «Mis deportes» y «Todos»",
+        "Registrar un marcador en un modal"
+      ],
+      "estados": [
+        "Con filas",
+        "«Mis deportes» sin coincidencias, con botón «Ver todos los deportes»",
+        "Sin resultados del filtro",
+        "Cargando, Error, Sin conexión y Vacío (simulados desde el marco)",
+        "La búsqueda, la pestaña y el filtro se conservan al volver desde el perfil"
+      ],
+      "hu": [
+        "2.1",
+        "2.2",
+        "2.3",
+        "2.4",
+        "7.2",
+        "7.3",
+        "7.12",
+        "7.13"
+      ]
+    },
+    "met-evento-movil": {
+      "grupo": "met-eventos",
+      "titulo": "Detalle de evento · Móvil",
+      "app": "metodologos",
+      "plataforma": "mobile",
+      "rol": "metodologo",
+      "pantalla": "met-evento",
+      "para": "Ver los deportistas y equipos de un evento y elegir a quién calificar.",
+      "contiene": [
+        "Encabezado con imagen, etiqueta «Internacional», estado, nombre, fecha y lugar, y flecha para volver",
+        "Una fila resumen «n deportes por calificar» que abre la lista completa",
+        "Búsqueda «Buscar deportista» y botón de filtro con contador",
+        "Pestañas «Deportes individuales» y «Deportes de conjunto»",
+        "Selector «Mis deportes | Todos» (arranca en «Mis deportes») y enlace «Mis deportes asignados»",
+        "Lista de deportistas (estado, nombre, deporte, categoría y etiquetas de clasificación) o de equipos (deporte, prueba y colegio)",
+        "En «Deportes de conjunto», la sección «Enfrentamientos» con marcador y ganador"
+      ],
+      "acciones": [
+        "Buscar por nombre, deporte o colegio",
+        "Filtrar en una hoja inferior: deporte, estado de calificación, género y clasificación del ciclo (varias a la vez), con «Limpiar» y «Aplicar»",
+        "Cambiar de pestaña",
+        "Alternar «Mis deportes» y «Todos»",
+        "Abrir un deportista o un equipo",
+        "Abrir la lista de deportes a calificar",
+        "Ir a Mis asignaciones desde «Mis deportes asignados»",
+        "Registrar el marcador de un enfrentamiento"
+      ],
+      "estados": [
+        "Con deportistas",
+        "«Mis deportes» sin coincidencias: aviso con botón «Ver todos los deportes»",
+        "Sin resultados de la búsqueda o del filtro",
+        "Evento sin deportes de conjunto: «Este evento no tiene deportes de conjunto», sin Enfrentamientos",
+        "Evento no encontrado"
+      ],
+      "hu": [
+        "2.1",
+        "2.2",
+        "2.3",
+        "2.4",
+        "7.2",
+        "7.3",
+        "7.12"
+      ]
+    },
+    "met-evento-programado-web": {
+      "grupo": "met-eventos",
+      "titulo": "Detalle de evento programado · Web",
+      "app": "metodologos",
+      "plataforma": "web",
+      "rol": "metodologo",
+      "ruta": "/evento/e5",
+      "query": {
+        "sesion": "1"
+      },
+      "para": "Ver a quién tengo asignado en un evento que todavía no empieza.",
+      "contiene": [
+        "Mismo detalle de evento en tabla, con el evento «Programado» (Dakar 2026)",
+        "Enfrentamientos con el aviso «El evento aún no inicia»"
+      ],
+      "acciones": [
+        "Abrir un deportista o un equipo: se ve su perfil, sin poder calificar",
+        "Botones de marcador deshabilitados"
+      ],
+      "estados": [
+        "Evento programado: calificación y marcadores bloqueados hasta que empiece"
+      ],
+      "hu": [
+        "2.5"
+      ]
+    },
+    "met-evento-programado-movil": {
+      "grupo": "met-eventos",
+      "titulo": "Detalle de evento programado · Móvil",
+      "app": "metodologos",
+      "plataforma": "mobile",
+      "rol": "metodologo",
+      "ruta": "/evento/e5",
+      "query": {
+        "sesion": "1"
+      },
+      "para": "Ver a quién tengo asignado en un evento que todavía no empieza.",
+      "contiene": [
+        "Mismo detalle de evento, con el evento «Programado» (Dakar 2026)",
+        "Resumen de los deportes asignados y lista de sus atletas y equipos",
+        "En «Deportes de conjunto», Enfrentamientos con el aviso «El evento aún no inicia»"
+      ],
+      "acciones": [
+        "Abrir un deportista o un equipo: se ve su perfil, sin poder calificar",
+        "Los botones de marcador quedan deshabilitados"
+      ],
+      "estados": [
+        "Evento programado: la calificación y los marcadores están bloqueados hasta que empiece"
+      ],
+      "hu": [
+        "2.5"
+      ]
+    },
+    "met-chequeo-nuevo-web": {
+      "grupo": "met-eventos",
+      "titulo": "Nuevo chequeo · Web",
+      "app": "metodologos",
+      "plataforma": "web",
+      "rol": "metodologo",
+      "ruta": "/chequeo/nuevo",
+      "query": {
+        "sesion": "1"
+      },
+      "para": "Registrar un chequeo o una competencia no oficial con mis deportistas. Es el mismo formulario del pop up de Eventos, abierto como página.",
+      "contiene": [
+        "Texto de apoyo y aviso «Muestra, no pasa a producción»: no entra a medallería ni al dashboard",
+        "Tipo: «Chequeo» o «Competencia no oficial»",
+        "Nombre, Fecha, Deporte y Lugar (nombre, fecha y deporte son obligatorios)",
+        "Selector «Mis deportes | Todos» para los deportes disponibles",
+        "Lista de deportistas del deporte elegido, con «Elegir todos»",
+        "Observaciones y botones «Cancelar» y «Guardar chequeo»"
+      ],
+      "acciones": [
+        "Elegir tipo, deporte y deportistas",
+        "Guardar chequeo: vuelve a Eventos y avisa «Chequeo registrado»",
+        "Cancelar: vuelve atrás"
+      ],
+      "estados": [
+        "Sin errores",
+        "Con campos obligatorios vacíos: campos en rojo y aviso «Revisa los campos obligatorios»",
+        "Con el pop up de Eventos, al guardar se cierra y el listado muestra el chequeo con «No oficial»"
+      ],
+      "hu": [
+        "7.10"
+      ]
+    },
+    "met-chequeo-detalle-web": {
+      "grupo": "met-eventos",
+      "titulo": "Detalle de chequeo · Web",
+      "app": "metodologos",
+      "plataforma": "web",
+      "rol": "metodologo",
+      "ruta": "/chequeo/ejemplo",
+      "query": {
+        "sesion": "1"
+      },
+      "para": "Ver un chequeo y registrar resultados no oficiales de sus deportistas. La ruta lleva el id que se genera al guardar un chequeo; la de esta vista es de ejemplo.",
+      "contiene": [
+        "Volver a Eventos, nombre, etiquetas «No oficial» y el tipo, y la línea fecha · deporte · lugar",
+        "Observaciones, si las hay, y el aviso «Muestra, no pasa a producción»",
+        "Tarjeta «Deportistas (n)» con enlace a cada perfil",
+        "Tarjeta «Registrar resultado»: deportista, prueba, marca (obligatoria), unidad y nota",
+        "Tarjeta «Resultados registrados»"
+      ],
+      "acciones": [
+        "Abrir el perfil de un deportista",
+        "Registrar resultado: lo guarda como no oficial y avisa «Resultado registrado»"
+      ],
+      "estados": [
+        "Con resultados o «Aún no hay resultados registrados.»",
+        "Marca vacía: campo en rojo",
+        "Chequeo que no existe: «No encontramos este chequeo» (es lo que muestra la previa hasta que se crea uno)"
+      ],
+      "hu": [
+        "7.11"
+      ]
+    },
+    "met-deportista-web": {
+      "grupo": "met-deportista",
+      "titulo": "Perfil del deportista · Web",
+      "app": "metodologos",
+      "plataforma": "web",
+      "rol": "metodologo",
+      "pantalla": "met-deportista",
+      "para": "Conocer a un deportista, calificar sus pruebas y consultar su historial.",
+      "contiene": [
+        "Cabecera en tarjeta: avatar, «Perfil del deportista», nombre, estado, clasificación, colegio y botones «Editar» y «Descargar perfil»",
+        "Franja con deporte, categoría, tipo, sexo y clasificación funcional",
+        "Datos generales de muestra: Identificación y Contacto, Documentos con avance («n de m entregados») e Información complementaria con medidas",
+        "Bloque «Clasificación del ciclo olímpico»",
+        "«Registrar resultado» y pestañas «Calificar», «Historial» y «Progresión»",
+        "«Trayectoria deportiva» y «Evaluaciones» en línea de tiempo"
+      ],
+      "acciones": [
+        "Editar: pop up con identificación, contacto e información complementaria; se guarda en el navegador y avisa «Perfil actualizado»",
+        "Descargar perfil: Excel con identificación, contacto, documentos e información complementaria",
+        "Iniciar calificación, Registrar resultado y Cambiar la clasificación",
+        "Historial en tabla (Evento, Prueba, Fecha, Evaluador, Plazo de edición) con «Descargar historial»",
+        "Volver al evento (o a eventos)"
+      ],
+      "estados": [
+        "Prueba sin calificar, calificada o bloqueada («El evento aún no inicia»)",
+        "Cargando, Error, Sin conexión y Vacío (simulados desde el marco)"
+      ],
+      "hu": [
+        "3.1",
+        "3.3",
+        "7.3",
+        "7.4",
+        "7.5",
+        "7.6",
+        "7.8",
+        "7.13"
+      ]
+    },
+    "met-deportista-movil": {
+      "grupo": "met-deportista",
+      "titulo": "Perfil del deportista · Móvil",
+      "app": "metodologos",
+      "plataforma": "mobile",
+      "rol": "metodologo",
+      "pantalla": "met-deportista",
+      "para": "Conocer a un deportista, calificar sus pruebas y consultar su historial.",
+      "contiene": [
+        "Barra «Perfil del deportista» con flecha para volver (al bajar pasa a «Perfil de nombre»)",
+        "Avatar con foto de muestra, nombre, colegio y etiquetas de clasificación del ciclo",
+        "Información deportiva: deporte, tipo, sexo, clasificación funcional y estado",
+        "Datos generales de muestra en tarjetas: identificación, contacto, documentos y complementaria",
+        "«Clasificación del ciclo olímpico»: selector y definición de la categoría",
+        "«Registrar resultado», si el deporte tiene marca numérica",
+        "Pestañas «Calificar», «Historial» y «Progresión»",
+        "«Trayectoria deportiva» y «Evaluaciones» en línea de tiempo"
+      ],
+      "acciones": [
+        "Iniciar calificación de una prueba",
+        "Cambiar la clasificación: se guarda al elegir y avisa «Clasificación guardada»",
+        "Registrar resultado",
+        "Cambiar de pestaña",
+        "Descargar historial (Excel)",
+        "Ver una evaluación en solo lectura",
+        "«Ver su evaluación»: baja al bloque Evaluaciones"
+      ],
+      "estados": [
+        "Prueba sin calificar, con «Iniciar calificación»",
+        "Prueba calificada, con fecha, evaluador y plazo de edición",
+        "Prueba bloqueada: «No se puede calificar» y el motivo",
+        "Sin trayectoria: «Aún no participa en eventos del ciclo.»",
+        "Sin evaluaciones: «Aún no tiene evaluaciones registradas.»",
+        "Deportista no encontrado"
+      ],
+      "hu": [
+        "3.1",
+        "3.3",
+        "7.3",
+        "7.4",
+        "7.6",
+        "7.8"
+      ]
+    },
+    "met-progresion-web": {
+      "grupo": "met-deportista",
+      "titulo": "Progresión del deportista · Web",
+      "app": "metodologos",
+      "plataforma": "web",
+      "rol": "metodologo",
+      "ruta": "/deportista/d1?evento=e1",
+      "query": {
+        "sesion": "1"
+      },
+      "para": "Ver cómo evolucionan las marcas de un deportista por prueba. Es una pestaña del perfil: no tiene enlace propio y la previa abre «Calificar».",
+      "contiene": [
+        "Mismos selectores y gráfica que en móvil",
+        "Las marcas van en una tabla (Evento, Fecha, Marca, Tipo) en lugar de tarjetas"
+      ],
+      "acciones": [
+        "Elegir prueba, referencias o con quién comparar",
+        "Tocar un punto de la gráfica",
+        "Registrar resultado: abre un modal"
+      ],
+      "estados": [
+        "Con marcas",
+        "Prueba sin marcas: «Aún no hay marcas en esta prueba.»",
+        "Deporte sin marca numérica: «Sin progresión por marca»"
+      ],
+      "hu": [
+        "7.7",
+        "7.8"
+      ]
+    },
+    "met-progresion-movil": {
+      "grupo": "met-deportista",
+      "titulo": "Progresión del deportista · Móvil",
+      "app": "metodologos",
+      "plataforma": "mobile",
+      "rol": "metodologo",
+      "ruta": "/deportista/d1?evento=e1",
+      "query": {
+        "sesion": "1"
+      },
+      "para": "Ver cómo evolucionan las marcas de un deportista por prueba. Es una pestaña del perfil: no tiene enlace propio y la previa abre «Calificar».",
+      "contiene": [
+        "Título «Progresión» y texto «Toca un punto para ver el evento y la fecha»",
+        "Selectores «Prueba», «Líneas de referencia» (sin líneas, su mejor marca, promedio de la prueba, ambas) y «Comparar con otro deportista»",
+        "Gráfica de línea: oficial en trazo sólido y no oficial punteado",
+        "Una tarjeta por marca con evento, fecha, marca y la etiqueta «Oficial» o «No oficial»"
+      ],
+      "acciones": [
+        "Elegir prueba, referencias o con quién comparar",
+        "Tocar un punto de la gráfica",
+        "Registrar resultado: la marca nueva aparece aquí"
+      ],
+      "estados": [
+        "Con marcas",
+        "Prueba sin marcas: «Aún no hay marcas en esta prueba.»",
+        "Deporte sin marca numérica: «Sin progresión por marca»",
+        "Equipos e integrantes: no tienen la pestaña"
+      ],
+      "hu": [
+        "7.7",
+        "7.8"
+      ]
+    },
+    "met-deporte-equipo-web": {
+      "grupo": "met-deportista",
+      "titulo": "Perfil del deporte (equipo) · Web",
+      "app": "metodologos",
+      "plataforma": "web",
+      "rol": "metodologo",
+      "ruta": "/deportista/c1?evento=e1",
+      "query": {
+        "sesion": "1"
+      },
+      "para": "Ver un equipo y calificar su evaluación y la de cada integrante.",
+      "contiene": [
+        "Cabecera en tarjeta con «Perfil del deporte», el número de integrantes y el colegio",
+        "Pestañas «Calificar» e «Historial»",
+        "«Evaluación del equipo» y «Evaluaciones individuales»",
+        "«Trayectoria deportiva» y «Evaluaciones»"
+      ],
+      "acciones": [
+        "«Calificar en conjunto»",
+        "Abrir un integrante",
+        "Iniciar calificación de un integrante",
+        "Volver al evento"
+      ],
+      "estados": [
+        "Evaluación del equipo sin calificar, calificada o bloqueada",
+        "Cargando, Error, Sin conexión y Vacío (simulados desde el marco)"
+      ],
+      "hu": [
+        "3.2"
+      ]
+    },
+    "met-deporte-equipo-movil": {
+      "grupo": "met-deportista",
+      "titulo": "Perfil del deporte (equipo) · Móvil",
+      "app": "metodologos",
+      "plataforma": "mobile",
+      "rol": "metodologo",
+      "ruta": "/deportista/c1?evento=e1",
+      "query": {
+        "sesion": "1"
+      },
+      "para": "Ver un equipo y calificar su evaluación y la de cada integrante.",
+      "contiene": [
+        "Título «Perfil del deporte», con el icono del deporte, el nombre del deporte y el colegio",
+        "Información deportiva: deporte, tipo, género y estado",
+        "Pestaña «Calificar»: «Evaluación del equipo» (una sola para todo el equipo) y «Evaluaciones individuales» con cada integrante, su estado y su acción",
+        "Pestaña «Historial» del equipo",
+        "«Trayectoria deportiva» y «Evaluaciones» del equipo"
+      ],
+      "acciones": [
+        "«Calificar en conjunto»",
+        "Abrir un integrante",
+        "Iniciar calificación de un integrante, sin depender de la del equipo",
+        "Volver al evento"
+      ],
+      "estados": [
+        "Evaluación del equipo sin calificar, calificada o bloqueada («El evento aún no inicia»)",
+        "Equipo sin integrantes"
+      ],
+      "hu": [
+        "3.2"
+      ]
+    },
+    "met-integrante-web": {
+      "grupo": "met-deportista",
+      "titulo": "Perfil del integrante del equipo · Web",
+      "app": "metodologos",
+      "plataforma": "web",
+      "rol": "metodologo",
+      "ruta": "/deportista/c1-m1?evento=e1",
+      "query": {
+        "sesion": "1"
+      },
+      "para": "Calificar a un integrante dentro de la prueba de su equipo.",
+      "contiene": [
+        "Cabecera en tarjeta con «Perfil del deportista» e «Integrante del equipo»",
+        "Aviso de las dos evaluaciones independientes",
+        "Pestañas «Calificar» e «Historial»",
+        "Clasificación del ciclo olímpico"
+      ],
+      "acciones": [
+        "Iniciar calificación",
+        "Descargar historial",
+        "Ver evaluaciones en solo lectura",
+        "Volver al deporte"
+      ],
+      "estados": [
+        "Sin calificar o calificado"
+      ],
+      "hu": [
+        "3.2",
+        "3.4"
+      ]
+    },
+    "met-integrante-movil": {
+      "grupo": "met-deportista",
+      "titulo": "Perfil del integrante del equipo · Móvil",
+      "app": "metodologos",
+      "plataforma": "mobile",
+      "rol": "metodologo",
+      "ruta": "/deportista/c1-m1?evento=e1",
+      "query": {
+        "sesion": "1"
+      },
+      "para": "Calificar a un integrante dentro de la prueba de su equipo.",
+      "contiene": [
+        "Título «Perfil del deportista» con los datos del integrante",
+        "Aviso: tiene dos evaluaciones en la prueba, la suya y la del equipo, y son independientes",
+        "Pestañas «Calificar» e «Historial»; en el historial, sus evaluaciones y, aparte, la del equipo",
+        "Clasificación del ciclo olímpico"
+      ],
+      "acciones": [
+        "Iniciar calificación de su evaluación",
+        "Descargar historial (Excel con la del equipo como fila aparte)",
+        "Ver evaluaciones en solo lectura",
+        "Volver al deporte"
+      ],
+      "estados": [
+        "Sin calificar o calificado",
+        "Evaluación del equipo editable: manda a editarla desde el perfil del deporte"
+      ],
+      "hu": [
+        "3.2",
+        "3.4"
+      ]
+    },
+    "met-evaluacion-web": {
+      "grupo": "met-deportista",
+      "titulo": "Evaluación de una prueba individual · Web",
+      "app": "metodologos",
+      "plataforma": "web",
+      "rol": "metodologo",
+      "ruta": "/evaluacion/d2/0",
+      "query": {
+        "sesion": "1"
+      },
+      "para": "Calificar una prueba individual con la evaluación técnico-metodológica.",
+      "contiene": [
+        "Formulario en tres pasos con stepper: «Datos generales», «Evaluación» y «Cierre»",
+        "Tarjetas numeradas por sección y barras fijas arriba y abajo, con sombra al pasar el contenido",
+        "Los mismos campos y reglas que en móvil"
+      ],
+      "acciones": [
+        "Continuar al paso siguiente o saltar entre pasos",
+        "Guardar evaluación: abre un modal «Confirmar envío» con «Sí, enviar»; muestra el logo animado mientras envía",
+        "Volver al perfil"
+      ],
+      "estados": [
+        "Con errores: se vuelve al paso que falla y avisa «Faltan campos»",
+        "Error o Sin conexión simulados desde el marco: el envío falla y avisa que los datos siguen ahí",
+        "Guardada (en memoria)"
+      ],
+      "hu": [
+        "4.1"
+      ]
+    },
+    "met-evaluacion-movil": {
+      "grupo": "met-deportista",
+      "titulo": "Evaluación de una prueba individual · Móvil",
+      "app": "metodologos",
+      "plataforma": "mobile",
+      "rol": "metodologo",
+      "ruta": "/evaluacion/d2/0",
+      "query": {
+        "sesion": "1"
+      },
+      "para": "Calificar una prueba individual con la evaluación técnico-metodológica.",
+      "contiene": [
+        "Datos del deportista y de la prueba precargados y bloqueados",
+        "Países en la prueba (opcional) y número de atletas (obligatorio, entero mayor que cero)",
+        "Evaluación de los aspectos técnico, táctico y de preparación física, más conclusiones y recomendaciones (todos obligatorios, hasta 1000 caracteres)",
+        "Botón «Guardar evaluación»"
+      ],
+      "acciones": [
+        "Escribir los campos",
+        "Guardar evaluación: valida y abre una pantalla completa «Confirmar envío» con «Sí, enviar» y «No, seguir editando»",
+        "Al confirmar, un cargador con el logo y luego vuelve al perfil con «Evaluación registrada»",
+        "Volver"
+      ],
+      "estados": [
+        "Vacía",
+        "Con errores: cada campo marca el suyo y avisa «Revisa los campos obligatorios»",
+        "Enviando, y guardada (queda solo en memoria: se pierde al recargar)"
+      ],
+      "hu": [
+        "4.1"
+      ]
+    },
+    "met-evaluacion-conjunto-web": {
+      "grupo": "met-deportista",
+      "titulo": "Evaluación del equipo · Web",
+      "app": "metodologos",
+      "plataforma": "web",
+      "rol": "metodologo",
+      "ruta": "/evaluacion/c1/0",
+      "query": {
+        "sesion": "1"
+      },
+      "para": "Calificar la prueba de un deporte de conjunto, una sola vez para todo el equipo.",
+      "contiene": [
+        "El formulario por pasos, con la delegación o institución del equipo",
+        "Confirmación en modal"
+      ],
+      "acciones": [
+        "Continuar, Guardar evaluación y confirmar",
+        "Volver al perfil del deporte"
+      ],
+      "estados": [
+        "Con errores: vuelve al paso que falla",
+        "Guardada (en memoria)"
+      ],
+      "hu": [
+        "4.2"
+      ]
+    },
+    "met-evaluacion-conjunto-movil": {
+      "grupo": "met-deportista",
+      "titulo": "Evaluación del equipo · Móvil",
+      "app": "metodologos",
+      "plataforma": "mobile",
+      "rol": "metodologo",
+      "ruta": "/evaluacion/c1/0",
+      "query": {
+        "sesion": "1"
+      },
+      "para": "Calificar la prueba de un deporte de conjunto, una sola vez para todo el equipo.",
+      "contiene": [
+        "El mismo formulario, con la delegación o institución del equipo en la identificación",
+        "Los mismos campos obligatorios y la misma confirmación"
+      ],
+      "acciones": [
+        "Escribir los campos",
+        "Guardar evaluación y confirmar el envío",
+        "Volver al perfil del deporte"
+      ],
+      "estados": [
+        "Vacía",
+        "Con errores",
+        "Guardada (en memoria)"
+      ],
+      "hu": [
+        "4.2"
+      ]
+    },
+    "met-evaluacion-integrante-web": {
+      "grupo": "met-deportista",
+      "titulo": "Evaluación de un integrante · Web",
+      "app": "metodologos",
+      "plataforma": "web",
+      "rol": "metodologo",
+      "ruta": "/evaluacion/c1-m1/0",
+      "query": {
+        "sesion": "1"
+      },
+      "para": "Calificar a un integrante dentro de la prueba de su equipo, aparte de la del equipo.",
+      "contiene": [
+        "El formulario por pasos, con el equipo en la identificación",
+        "Confirmación en modal"
+      ],
+      "acciones": [
+        "Continuar, Guardar evaluación y confirmar",
+        "Volver al perfil del integrante"
+      ],
+      "estados": [
+        "Con errores",
+        "Guardada (en memoria)"
+      ],
+      "hu": [
+        "4.4"
+      ]
+    },
+    "met-evaluacion-integrante-movil": {
+      "grupo": "met-deportista",
+      "titulo": "Evaluación de un integrante · Móvil",
+      "app": "metodologos",
+      "plataforma": "mobile",
+      "rol": "metodologo",
+      "ruta": "/evaluacion/c1-m1/0",
+      "query": {
+        "sesion": "1"
+      },
+      "para": "Calificar a un integrante dentro de la prueba de su equipo, aparte de la del equipo.",
+      "contiene": [
+        "El mismo formulario, con el equipo en la identificación",
+        "Los mismos campos obligatorios y la misma confirmación"
+      ],
+      "acciones": [
+        "Escribir los campos",
+        "Guardar evaluación y confirmar el envío",
+        "Volver al perfil del integrante"
+      ],
+      "estados": [
+        "Vacía",
+        "Con errores",
+        "Guardada (la demo la simula en memoria)"
+      ],
+      "hu": [
+        "4.4"
+      ]
+    },
+    "met-evaluacion-lectura-web": {
+      "grupo": "met-deportista",
+      "titulo": "Evaluación en solo lectura · Web",
+      "app": "metodologos",
+      "plataforma": "web",
+      "rol": "metodologo",
+      "ruta": "/evaluacion/d1/0?modo=ver",
+      "query": {
+        "sesion": "1"
+      },
+      "para": "Consultar una evaluación ya enviada.",
+      "contiene": [
+        "Formulario por pasos con los campos bloqueados",
+        "Banner de solo lectura y aviso del plazo de edición"
+      ],
+      "acciones": [
+        "Volver al perfil",
+        "Con ?modo=editar y una evaluación editable, entra en edición"
+      ],
+      "estados": [
+        "Plazo cerrado (el caso de la previa)",
+        "Plazo abierto: el aviso dice hasta cuándo se puede editar"
+      ],
+      "hu": [
+        "4.3"
+      ]
+    },
+    "met-evaluacion-lectura-movil": {
+      "grupo": "met-deportista",
+      "titulo": "Evaluación en solo lectura · Móvil",
+      "app": "metodologos",
+      "plataforma": "mobile",
+      "rol": "metodologo",
+      "ruta": "/evaluacion/d1/0?modo=ver",
+      "query": {
+        "sesion": "1"
+      },
+      "para": "Consultar una evaluación ya enviada.",
+      "contiene": [
+        "Banner de solo lectura",
+        "Campos bloqueados con lo que se escribió",
+        "Aviso del plazo: «Puedes editar esta evaluación hasta el …» o «El plazo de edición terminó el …»"
+      ],
+      "acciones": [
+        "Volver al perfil",
+        "Con ?modo=editar y una evaluación editable, el formulario entra en edición"
+      ],
+      "estados": [
+        "Plazo cerrado (el caso de la previa)",
+        "Plazo abierto: el aviso dice hasta cuándo se puede editar"
+      ],
+      "hu": [
+        "4.3"
+      ]
+    },
+    "met-perfil-web": {
+      "grupo": "met-trabajo",
+      "titulo": "Mi perfil · Web",
+      "app": "metodologos",
+      "plataforma": "web",
+      "rol": "metodologo",
+      "pantalla": "met-perfil",
+      "para": "Ver mis datos.",
+      "contiene": [
+        "Cabecera en tarjeta: avatar, «Perfil del metodólogo», nombre y rol",
+        "«Info. Personal» con el correo"
+      ],
+      "acciones": [
+        "Cerrar sesión desde el menú lateral (la página no trae el botón)"
+      ],
+      "estados": [
+        "Cargando, Error, Sin conexión y Vacío (simulados desde el marco)"
+      ],
+      "hu": [
+        "5.1",
+        "7.1",
+        "7.13"
+      ]
+    },
+    "met-perfil-movil": {
+      "grupo": "met-trabajo",
+      "titulo": "Mi perfil · Móvil",
+      "app": "metodologos",
+      "plataforma": "mobile",
+      "rol": "metodologo",
+      "pantalla": "met-perfil",
+      "para": "Ver mis datos, ir a Mis asignaciones y cerrar sesión.",
+      "contiene": [
+        "Título «Mi perfil», avatar con la inicial, nombre y rol",
+        "Tarjeta «Info. Personal» con el correo",
+        "Botón «Mis asignaciones»",
+        "Botón «Cerrar sesión»"
+      ],
+      "acciones": [
+        "Abrir Mis asignaciones",
+        "Cerrar sesión: vuelve al inicio de sesión"
+      ],
+      "estados": [
+        "Con datos de la sesión"
+      ],
+      "hu": [
+        "5.1",
+        "7.1"
+      ]
+    },
+    "met-asignaciones-web": {
+      "grupo": "met-trabajo",
+      "titulo": "Mis asignaciones · Web",
+      "app": "metodologos",
+      "plataforma": "web",
+      "rol": "metodologo",
+      "pantalla": "met-asignaciones",
+      "para": "Ver los deportes del ciclo olímpico que el Comité me asignó. Solo lectura.",
+      "contiene": [
+        "Misma pantalla, con el menú lateral (sin flecha de volver)",
+        "Selector «Deportes asignados | Historial», tarjetas por deporte e historial"
+      ],
+      "acciones": [
+        "Alternar entre deportes asignados e historial"
+      ],
+      "estados": [
+        "Con deportes",
+        "Sin deportes: «Aún no tienes deportes asignados»"
+      ],
+      "hu": [
+        "7.1"
+      ]
+    },
+    "met-asignaciones-movil": {
+      "grupo": "met-trabajo",
+      "titulo": "Mis asignaciones · Móvil",
+      "app": "metodologos",
+      "plataforma": "mobile",
+      "rol": "metodologo",
+      "pantalla": "met-asignaciones",
+      "para": "Ver los deportes del ciclo olímpico que el Comité me asignó. Solo lectura: asignar es del Comité, desde Plataforma.",
+      "contiene": [
+        "Flecha para volver a Mi perfil y el código del metodólogo en el consolidado",
+        "Selector «Deportes asignados | Historial»",
+        "Una tarjeta por deporte: icono, nombre, etiqueta del ciclo, Priorizados, Estratégicos (Mundial, Mayores, Juvenil) e «Inscritos en tus eventos»",
+        "Historial en línea de tiempo: consolidado de priorización del 4 dic. 2026 y, si cambió, «Asignación actualizada por el Comité»"
+      ],
+      "acciones": [
+        "Alternar entre deportes asignados e historial"
+      ],
+      "estados": [
+        "Con deportes",
+        "Sin deportes: «Aún no tienes deportes asignados»",
+        "Historial sin fecha para el cambio de asignación: lo dice, no la inventa"
+      ],
+      "hu": [
+        "7.1"
+      ]
+    },
+    "met-trayectoria-web": {
+      "grupo": "met-trabajo",
+      "titulo": "Tablero «Trayectoria» · Web",
+      "app": "metodologos",
+      "plataforma": "web",
+      "rol": "metodologo",
+      "ruta": "/trayectoria",
+      "query": {
+        "sesion": "1"
+      },
+      "para": "Ver cómo evolucionan las marcas de mis deportistas por prueba y comparar el grupo.",
+      "contiene": [
+        "Selector «Mis deportes | Todos» y filtros Evento, Deporte, Modalidad y Prueba, que se ajustan entre sí",
+        "«Tendencia del grupo»: gráfica con el promedio y el mejor del grupo, solo marcas oficiales",
+        "«Detalle por deportista»: última marca, mejor marca y variación («Mejora» o «Baja»)",
+        "Nota: los equipos y los deportes sin marca numérica no aparecen"
+      ],
+      "acciones": [
+        "Filtrar",
+        "Tocar un punto de la gráfica",
+        "Abrir el perfil de un deportista desde la tabla"
+      ],
+      "estados": [
+        "Con marcas",
+        "«No hay deportistas con marcas para estos filtros.»"
+      ],
+      "hu": [
+        "7.9"
+      ]
+    },
+    "met-trayectoria-movil": {
+      "grupo": "met-trabajo",
+      "titulo": "Tablero «Trayectoria» · Móvil",
+      "app": "metodologos",
+      "plataforma": "mobile",
+      "rol": "metodologo",
+      "ruta": "/trayectoria",
+      "query": {
+        "sesion": "1"
+      },
+      "para": "Ver la tendencia de marcas de un grupo de deportistas. La ruta existe en la demo móvil, pero ninguna pantalla de la app enlaza a ella (pendiente de decidir).",
+      "contiene": [
+        "Flecha para volver a Eventos",
+        "Selector «Mis deportes | Todos» y filtros Evento, Deporte, Modalidad y Prueba",
+        "«Tendencia del grupo» y «Detalle por deportista»"
+      ],
+      "acciones": [
+        "Filtrar",
+        "Abrir el perfil de un deportista desde la tabla"
+      ],
+      "estados": [
+        "Con marcas",
+        "Sin deportistas con marcas para los filtros"
+      ],
+      "hu": []
+    },
+    "met-notificaciones-web": {
+      "grupo": "met-trabajo",
+      "titulo": "Notificaciones · Web",
+      "app": "metodologos",
+      "plataforma": "web",
+      "rol": "metodologo",
+      "pantalla": "met-notificaciones",
+      "para": "Ver los avisos de evaluación que ya llegaron y abrir al deportista. En la web son un panel bajo la campana; la ruta sigue existiendo como página, sin enlace propio.",
+      "contiene": [
+        "Campana en la barra superior con contador",
+        "Panel «Notificaciones» con «Marcar como leídas», pestañas «Recientes» y «Todas» y un botón para eliminar cada aviso",
+        "La página #/notificaciones, con «Volver a eventos» y las mismas pestañas"
+      ],
+      "acciones": [
+        "Abrir y cerrar el panel (también con Escape)",
+        "Cambiar de pestaña",
+        "Tocar un aviso: abre al deportista y lo marca leído",
+        "Eliminar un aviso",
+        "Marcar como leídas"
+      ],
+      "estados": [
+        "Con avisos",
+        "Sin avisos nuevos o sin notificaciones"
+      ],
+      "hu": [
+        "6.4"
+      ]
+    },
+    "met-notificaciones-movil": {
+      "grupo": "met-trabajo",
+      "titulo": "Notificaciones · Móvil",
+      "app": "metodologos",
+      "plataforma": "mobile",
+      "rol": "metodologo",
+      "pantalla": "met-notificaciones",
+      "para": "Ver los avisos de evaluación que ya llegaron y abrir al deportista.",
+      "contiene": [
+        "Barra «Notificaciones» y flecha para volver",
+        "Título con el icono «Marcar todas como leídas»",
+        "Pestañas «Recientes» (con los avisos sin leer) y «Todas» (con el total)",
+        "Filas con quién, qué pasó, la hora, la prueba y el evento; las nuevas llevan un punto"
+      ],
+      "acciones": [
+        "Cambiar de pestaña",
+        "Tocar un aviso: abre el perfil del deportista y lo marca leído",
+        "Marcar todas como leídas"
+      ],
+      "estados": [
+        "Con avisos",
+        "Sin avisos nuevos: «No tienes avisos nuevos.»",
+        "Sin avisos: «No tienes notificaciones.»",
+        "El estado de lectura se pierde al recargar"
+      ],
+      "hu": [
+        "6.4"
+      ]
+    },
+    "met-aviso-celular-movil": {
+      "grupo": "met-trabajo",
+      "titulo": "Aviso en el celular (simulado) · Móvil",
+      "app": "metodologos",
+      "plataforma": "mobile",
+      "rol": "metodologo",
+      "ruta": "/celular?ntf=compite",
+      "para": "Mostrar cómo llega al celular un aviso automático de evaluación. Es un extra de la demo, no una pantalla de la app.",
+      "contiene": [
+        "Inicio de un celular simulado, con calendario, apps genéricas y la app «Metodólogos» con insignia",
+        "Aviso que baja desde arriba; tres tipos: «compite» (30 min antes), «termino» (terminó la prueba) y «recibida» (para el gestor del comité)"
+      ],
+      "acciones": [
+        "Tocar el aviso «compite» o «termino»: abre la app en el perfil de la deportista",
+        "Tocar el aviso «recibida»: avisa que ese paso es de la plataforma web"
+      ],
+      "estados": [
+        "Se elige con ?ntf=compite, termino o recibida",
+        "Sin sesión también se ve: el celular está bloqueado a la app"
+      ],
+      "hu": [
+        "6.1",
+        "6.2",
+        "6.3"
+      ]
+    },
+    "seguimiento-admin": {
+      "grupo": "gestion-metodologos",
+      "titulo": "Seguimiento de evaluaciones · Admin",
+      "app": "plataforma",
+      "plataforma": "web",
+      "rol": "admin",
+      "ruta": "#/seguimiento",
+      "query": {
+        "perfil": "gestor"
+      },
+      "para": "El Admin ve el mismo seguimiento que el Comité, en consulta.",
+      "contiene": [
+        "Filtros por evento y por deporte",
+        "Cinco tarjetas: Metodólogos, Asignadas, Hechas, Pendientes y Avance, con cifras animadas al filtrar",
+        "Tabla «Por metodólogo» con barra de cumplimiento y última evaluación; el metodólogo de la demo lleva una etiqueta",
+        "Tabla «Detalle por evento y deporte» con paginación de 10 en 10; lo registrado desde la app se anota como «(N desde la app)»"
+      ],
+      "acciones": [
+        "Elegir evento y deporte",
+        "Paginar el detalle"
+      ],
+      "estados": [
+        "Sin filas: «Sin evaluaciones con estos filtros. Solo hay seguimiento en eventos en curso o finalizados.»",
+        "Solo cuenta eventos ya iniciados y las asignaciones vigentes (general o del evento)",
+        "Las cifras son de muestra y se calculan por una función fija; no vienen de evaluaciones reales",
+        "Se actualiza solo si se registra algo desde la app en otra pestaña"
+      ],
+      "hu": [
+        "HU-18"
+      ]
+    }
+  }
+}

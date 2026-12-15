@@ -17,7 +17,7 @@
     '<p class="rg-err" role="alert" data-testid="registrar-error" hidden></p>' +
     '<div class="rg-acc"><nwt-button nwt-variant="quiet" data-act="cancelar" data-testid="registrar-cancelar">Cancelar</nwt-button>' +
     '<nwt-button data-act="guardar" data-testid="registrar-guardar">Guardar resultado</nwt-button></div>' +
-    '<p class="co-nota">Versión de muestra: se guarda solo en este navegador y no pasa a producción.</p></form>';
+    '</form>';
 
   function abrir(d, ctx) {
     const Mk = M(), pruebas = Mk.pruebasDe(d); if (!pruebas.length) return null;

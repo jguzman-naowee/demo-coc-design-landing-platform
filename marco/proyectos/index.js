@@ -16,7 +16,14 @@ window.PROYECTOS = [
     "etiqueta": "COC",
     "orden": 1,
     "descripcion": "Sitio público de eventos: calendario, resultados y medallería.",
-    "roles": [],
+    "roles": [
+      {
+        "id": "visitante",
+        "etiqueta": "Visitante",
+        "ini": "VI",
+        "desc": "Consulta eventos, medallería y fichas sin iniciar sesión."
+      }
+    ],
     "capacidades": [],
     "apps": [
       {
@@ -62,7 +69,45 @@ window.PROYECTOS = [
       }
     ],
     "docs": {
-      "fases": [],
+      "fases": [
+        {
+          "id": "f1",
+          "nombre": "Fase 1",
+          "actual": true,
+          "pestanas": [
+            {
+              "id": "para",
+              "etiqueta": "Para qué existe",
+              "seccion": "para",
+              "fuente": "docs/trabajos.json"
+            },
+            {
+              "id": "historias",
+              "etiqueta": "Historias",
+              "seccion": "historias"
+            },
+            {
+              "id": "superficie",
+              "etiqueta": "Superficie",
+              "seccion": "superficie"
+            },
+            {
+              "id": "flujos",
+              "etiqueta": "Flujos",
+              "seccion": "flujos",
+              "fuente": "docs/flujos.json"
+            },
+            {
+              "id": "supuestos",
+              "etiqueta": "Supuestos",
+              "seccion": "anexos",
+              "fuente": "docs/supuestos.json",
+              "final": true
+            }
+          ]
+        }
+      ],
+      "vistas": "docs/vistas.json",
       "historias": "docs/historias.json"
     },
     "cambios": {
@@ -149,6 +194,38 @@ window.PROYECTOS = [
           "tipo": "arreglo",
           "texto": "«Volver» regresa a la página de la que se venía y el scroll se restaura solo con atrás o adelante, no con un clic nuevo",
           "fecha": "2026-12-09"
+        },
+        {
+          "id": "CH-014",
+          "tipo": "ajuste",
+          "texto": "Menú lateral reorganizado: Inicio, Eventos e «Iniciar sesión» arriba, Comité, Olimpismo y Programas con sus hijos siempre visibles (tres columnas en escritorio), redes y «Reporta novedad» en el pie fijo",
+          "fecha": "2026-12-15",
+          "app": "landing"
+        },
+        {
+          "id": "CH-015",
+          "tipo": "ajuste",
+          "texto": "«Eventos» del menú lleva al listado de eventos de la propia landing, sin depender del marco, y la cabecera gana sombra al hacer scroll",
+          "fecha": "2026-12-15",
+          "app": "landing"
+        },
+        {
+          "id": "CH-016",
+          "tipo": "rompe",
+          "texto": "La pestaña Deportes pasa a ser una lista de deportes desplegable: al abrir uno se ven sus pruebas agrupadas por género en columnas, con accesos a «Calendario y resultados» y a la ficha del deporte",
+          "detalle": "Salen la tabla con estado y fecha por prueba, el filtro de género, el buscador de pruebas y el modal de móvil; el estado y las fechas viven en Calendario y resultados.",
+          "fecha": "2026-12-15",
+          "app": "landing",
+          "ver": "deportes",
+          "doc": "cambios/CH-016-la-pestana-deportes-pasa-a-ser-una.md"
+        },
+        {
+          "id": "CH-017",
+          "tipo": "ajuste",
+          "texto": "Todas las fichas comparten un encabezado nuevo: imagen según el tipo, título solo con el nombre, género, estado y «Nuestro país» como etiquetas, cifras clave en casillas y acciones a la derecha",
+          "detalle": "La ronda se titula con su fase y nombra la prueba debajo; los listados de sedes, deportistas y delegaciones muestran el total como etiqueta; las migas ya no repiten el nombre y «Volver» solo aparece en móvil.",
+          "fecha": "2026-12-15",
+          "app": "landing"
         }
       ],
       "versiones": [
@@ -187,19 +264,51 @@ window.PROYECTOS = [
         "id": "comite",
         "etiqueta": "Comité Olímpico",
         "ini": "CO",
-        "desc": "Consulta eventos, resultados y medallería."
+        "desc": "Consulta eventos, resultados y medallería.",
+        "puede": [
+          "dashboard",
+          "eventos",
+          "perfiles",
+          "clasificacion-ver",
+          "medalleria-ver",
+          "asignaciones-ver",
+          "asignaciones-editar",
+          "seguimiento"
+        ]
       },
       {
         "id": "admin",
         "etiqueta": "Admin",
         "ini": "AD",
-        "desc": "Además registra medallas."
+        "desc": "Además registra medallas.",
+        "puede": [
+          "dashboard",
+          "eventos",
+          "perfiles",
+          "clasificacion-ver",
+          "medalleria-ver",
+          "medalleria-registrar",
+          "asignaciones-ver",
+          "seguimiento"
+        ]
       },
       {
         "id": "metodologo",
         "etiqueta": "Metodólogo",
         "ini": "ME",
-        "desc": "Califica a los deportistas de un evento."
+        "desc": "Califica a los deportistas de un evento.",
+        "puede": [
+          "clasificacion-ver",
+          "mis-asignaciones",
+          "eventos-calificar",
+          "calificar",
+          "registrar-resultado",
+          "clasificacion-marcar",
+          "trayectoria",
+          "chequeo",
+          "perfil-deportista",
+          "notificaciones"
+        ]
       }
     ],
     "apps": [
@@ -258,7 +367,8 @@ window.PROYECTOS = [
             "admin"
           ],
           "diferencias": {
-            "admin": "Registra medallas en Medallería."
+            "comite": "Asigna deportes a metodólogos; consulta medallería y seguimiento.",
+            "admin": "Registra medallas; ve Asignaciones solo en consulta."
           }
         },
         "casos": "casos/plataforma.js"
@@ -273,7 +383,7 @@ window.PROYECTOS = [
             "metodologo"
           ],
           "diferencias": {
-            "metodologo": "Ve solo eventos y deportistas para calificar."
+            "metodologo": "Otra app: no ve dashboard, medallería, asignaciones de otros ni seguimiento. Solo sus deportes, para calificar y registrar."
           }
         },
         "mobile": {
@@ -350,6 +460,46 @@ window.PROYECTOS = [
           "actual": true,
           "pestanas": [
             {
+              "id": "para",
+              "etiqueta": "Para qué existe",
+              "seccion": "para",
+              "fuente": "docs/trabajos.json"
+            },
+            {
+              "id": "historias",
+              "etiqueta": "Historias",
+              "seccion": "historias"
+            },
+            {
+              "id": "superficie",
+              "etiqueta": "Superficie",
+              "seccion": "superficie"
+            },
+            {
+              "id": "flujos",
+              "etiqueta": "Flujos · Comité y Admin",
+              "seccion": "flujos",
+              "fuente": "docs/flujos-comite-admin.json"
+            },
+            {
+              "id": "flujos-metodologo",
+              "etiqueta": "Flujos · Metodólogo",
+              "seccion": "flujos",
+              "fuente": "docs/flujos-metodologo.json"
+            },
+            {
+              "id": "flujos-roles",
+              "etiqueta": "Entre roles",
+              "seccion": "flujos",
+              "fuente": "docs/flujos-roles.json"
+            },
+            {
+              "id": "anexos",
+              "etiqueta": "Anexos",
+              "seccion": "anexos",
+              "fuente": "docs/anexos.json"
+            },
+            {
               "id": "prd-web",
               "etiqueta": "PRD web Metodólogos",
               "url": "../../../metodologos/docs/web-prd-calificacion-individual-conjunto.html"
@@ -357,6 +507,7 @@ window.PROYECTOS = [
           ]
         }
       ],
+      "vistas": "docs/vistas.json",
       "historias": "docs/historias.json"
     },
     "cambios": {
@@ -635,6 +786,90 @@ window.PROYECTOS = [
           "texto": "Dashboard general: «Medallistas recurrentes» y las tres vistas de «Comparar» pasan a nwt-datatable, y los badges de constancia a nwt-badge",
           "fecha": "2026-12-09",
           "app": "plataforma"
+        },
+        {
+          "id": "CH-048",
+          "tipo": "nuevo",
+          "texto": "Perfil del deportista: botones «Editar perfil» (datos generales guardados en el navegador) y «Descargar perfil» (Excel)",
+          "fecha": "2026-12-15",
+          "app": "metodologos"
+        },
+        {
+          "id": "CH-049",
+          "tipo": "nuevo",
+          "texto": "Eventos: «Nuevo chequeo» abre un pop up en la web, con el mismo formulario de la app",
+          "fecha": "2026-12-15",
+          "app": "metodologos"
+        },
+        {
+          "id": "CH-050",
+          "tipo": "ajuste",
+          "texto": "Enfrentamientos: el registro se ve como marcador (equipo, vs, equipo) con la marca «Ganador» arriba del nombre o «Empate», sin el bloque verde",
+          "fecha": "2026-12-15",
+          "app": "metodologos"
+        },
+        {
+          "id": "CH-051",
+          "tipo": "ajuste",
+          "texto": "Detalle de evento: sin deportes de conjunto o sin deportes asignados sale un solo aviso, sin la sección Enfrentamientos; estados vacíos del SDK más pequeños y con botón de fondo; menos alto de la lista",
+          "fecha": "2026-12-15",
+          "app": "metodologos"
+        },
+        {
+          "id": "CH-052",
+          "tipo": "ajuste",
+          "texto": "Perfil del deportista: «Trayectoria deportiva» y «Evaluaciones» van como secciones con título y subtítulo afuera de la tarjeta, ambas en línea de tiempo, y el botón «Ver evaluación» alineado al texto",
+          "fecha": "2026-12-15",
+          "app": "metodologos"
+        },
+        {
+          "id": "CH-053",
+          "tipo": "ajuste",
+          "texto": "Progresión en la app: las marcas pasan de tabla a tarjetas para que no se corten los nombres de evento; la web conserva la tabla",
+          "fecha": "2026-12-15",
+          "app": "metodologos"
+        },
+        {
+          "id": "CH-054",
+          "tipo": "ajuste",
+          "texto": "Seguimiento: totales con nwt-stat-card (cifras animadas al filtrar), nombre largo del evento con puntos suspensivos y nwt-tooltip, y columnas reorganizadas",
+          "fecha": "2026-12-15",
+          "app": "plataforma"
+        },
+        {
+          "id": "CH-055",
+          "tipo": "ajuste",
+          "texto": "Paginado alineado a la derecha en Perfiles, Seguimiento y Medallería",
+          "fecha": "2026-12-15",
+          "app": "plataforma"
+        },
+        {
+          "id": "CH-056",
+          "tipo": "ajuste",
+          "texto": "Etiqueta «Olímpico» con punto del color del SDK en las listas y en el dashboard",
+          "fecha": "2026-12-15",
+          "app": "plataforma"
+        },
+        {
+          "id": "CH-057",
+          "tipo": "arreglo",
+          "texto": "Selectores y campos de texto del SDK mostraban doble borde al enfocarse, también dentro del dashboard",
+          "fecha": "2026-12-15",
+          "app": "plataforma"
+        },
+        {
+          "id": "CH-058",
+          "tipo": "ajuste",
+          "texto": "Colores y medidas sueltos pasan a tokens --naotech-* y a componentes del SDK en lo nuevo de Plataforma y Metodólogos",
+          "fecha": "2026-12-15",
+          "app": "plataforma"
+        },
+        {
+          "id": "CH-059",
+          "tipo": "nuevo",
+          "texto": "La app móvil de Metodólogos sale también dentro de Plataforma, con selector Web / Móvil / Ambos, y suma la pantalla «Mis asignaciones»",
+          "fecha": "2026-12-15",
+          "app": "plataforma"
         }
       ],
       "versiones": [
@@ -697,7 +932,99 @@ window.PROYECTOS = [
         }
       ],
       "repo": "https://github.com/jguzman-naowee/demo-coc-design-landing-platform"
-    }
+    },
+    "capacidades": [
+      {
+        "id": "dashboard",
+        "etiqueta": "Consultar el Dashboard Ciclo Olímpico",
+        "grupo": "Analítica y eventos"
+      },
+      {
+        "id": "eventos",
+        "etiqueta": "Consultar eventos con todas sus pestañas (Información, Deportes, Nominal, Calendario y resultados, Boletines)",
+        "grupo": "Analítica y eventos"
+      },
+      {
+        "id": "perfiles",
+        "etiqueta": "Abrir perfiles de deporte y de delegación",
+        "grupo": "Analítica y eventos"
+      },
+      {
+        "id": "clasificacion-ver",
+        "etiqueta": "Ver la clasificación del ciclo (Priorizado o Estratégico) en listas y filtros",
+        "grupo": "Analítica y eventos"
+      },
+      {
+        "id": "medalleria-ver",
+        "etiqueta": "Consultar la medallería del evento",
+        "grupo": "Medallería"
+      },
+      {
+        "id": "medalleria-registrar",
+        "etiqueta": "Registrar medallas",
+        "grupo": "Medallería"
+      },
+      {
+        "id": "asignaciones-ver",
+        "etiqueta": "Consultar qué deportes acompaña cada metodólogo",
+        "grupo": "Gestión de metodólogos"
+      },
+      {
+        "id": "asignaciones-editar",
+        "etiqueta": "Asignar deportes a metodólogos, en general o por evento",
+        "grupo": "Gestión de metodólogos"
+      },
+      {
+        "id": "seguimiento",
+        "etiqueta": "Ver el seguimiento de evaluaciones por metodólogo",
+        "grupo": "Gestión de metodólogos"
+      },
+      {
+        "id": "mis-asignaciones",
+        "etiqueta": "Ver sus deportes asignados («Mis asignaciones» y filtro «Mis deportes»)",
+        "grupo": "Trabajo del metodólogo"
+      },
+      {
+        "id": "eventos-calificar",
+        "etiqueta": "Ver los eventos y deportistas que le toca calificar",
+        "grupo": "Trabajo del metodólogo"
+      },
+      {
+        "id": "calificar",
+        "etiqueta": "Calificar deportistas: individual, de conjunto y por integrante",
+        "grupo": "Trabajo del metodólogo"
+      },
+      {
+        "id": "registrar-resultado",
+        "etiqueta": "Registrar resultados y marcadores de enfrentamientos",
+        "grupo": "Trabajo del metodólogo"
+      },
+      {
+        "id": "clasificacion-marcar",
+        "etiqueta": "Marcar la clasificación del ciclo de un deportista",
+        "grupo": "Trabajo del metodólogo"
+      },
+      {
+        "id": "trayectoria",
+        "etiqueta": "Ver progresión y trayectoria de los deportistas",
+        "grupo": "Trabajo del metodólogo"
+      },
+      {
+        "id": "chequeo",
+        "etiqueta": "Crear chequeos o competencias no oficiales (solo web)",
+        "grupo": "Trabajo del metodólogo"
+      },
+      {
+        "id": "perfil-deportista",
+        "etiqueta": "Editar y descargar el perfil del deportista (solo web)",
+        "grupo": "Trabajo del metodólogo"
+      },
+      {
+        "id": "notificaciones",
+        "etiqueta": "Recibir avisos de sus deportistas",
+        "grupo": "Trabajo del metodólogo"
+      }
+    ]
   },
   {
     "id": "metodologos-app",
@@ -707,7 +1034,14 @@ window.PROYECTOS = [
     "etiqueta": "COC",
     "orden": 3,
     "descripcion": "App móvil del metodólogo: eventos, deportistas y calificación.",
-    "roles": [],
+    "roles": [
+      {
+        "id": "metodologo",
+        "etiqueta": "Metodólogo",
+        "ini": "ME",
+        "desc": "Califica a los deportistas de un evento."
+      }
+    ],
     "capacidades": [],
     "apps": [
       {
@@ -780,7 +1114,44 @@ window.PROYECTOS = [
       }
     ],
     "docs": {
-      "fases": [],
+      "fases": [
+        {
+          "id": "f1",
+          "nombre": "Fase 1",
+          "actual": true,
+          "pestanas": [
+            {
+              "id": "para",
+              "etiqueta": "Para qué existe",
+              "seccion": "para",
+              "fuente": "docs/trabajos.json"
+            },
+            {
+              "id": "historias",
+              "etiqueta": "Historias",
+              "seccion": "historias"
+            },
+            {
+              "id": "superficie",
+              "etiqueta": "Superficie",
+              "seccion": "superficie"
+            },
+            {
+              "id": "flujos",
+              "etiqueta": "Flujos",
+              "seccion": "flujos",
+              "fuente": "docs/flujos.json"
+            },
+            {
+              "id": "anexos",
+              "etiqueta": "Anexos",
+              "seccion": "anexos",
+              "fuente": "docs/anexos.json"
+            }
+          ]
+        }
+      ],
+      "vistas": "docs/vistas.json",
       "historias": "docs/historias.json"
     },
     "cambios": {
@@ -826,6 +1197,48 @@ window.PROYECTOS = [
           "tipo": "nuevo",
           "texto": "Perfil del deportista: «Registrar resultado» en hoja inferior; la marca aparece en Progresión",
           "fecha": "2026-12-09"
+        },
+        {
+          "id": "CH-012",
+          "tipo": "nuevo",
+          "texto": "Perfil del deportista: botones «Editar perfil» y «Descargar perfil» (Excel)",
+          "fecha": "2026-12-15"
+        },
+        {
+          "id": "CH-013",
+          "tipo": "nuevo",
+          "texto": "Eventos: «Nuevo chequeo» abre un pop up en la web",
+          "fecha": "2026-12-15"
+        },
+        {
+          "id": "CH-014",
+          "tipo": "ajuste",
+          "texto": "Enfrentamientos: marcador con «Ganador» arriba del nombre o «Empate», sin el bloque verde",
+          "fecha": "2026-12-15"
+        },
+        {
+          "id": "CH-015",
+          "tipo": "ajuste",
+          "texto": "Detalle de evento: un solo aviso cuando no hay deportes de conjunto o asignados; estados vacíos del SDK más pequeños",
+          "fecha": "2026-12-15"
+        },
+        {
+          "id": "CH-016",
+          "tipo": "ajuste",
+          "texto": "Perfil del deportista: «Trayectoria deportiva» y «Evaluaciones» como secciones con línea de tiempo y botón «Ver evaluación» alineado",
+          "fecha": "2026-12-15"
+        },
+        {
+          "id": "CH-017",
+          "tipo": "ajuste",
+          "texto": "Progresión: marcas en tarjetas en la app, sin nombres cortados",
+          "fecha": "2026-12-15"
+        },
+        {
+          "id": "CH-018",
+          "tipo": "arreglo",
+          "texto": "Selectores y campos de texto sin doble borde al enfocarse",
+          "fecha": "2026-12-15"
         }
       ],
       "versiones": [

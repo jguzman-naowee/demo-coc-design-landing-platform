@@ -45,10 +45,10 @@
   /* Etiqueta sutil (nwt-badge quiet); vacía si el rol no la ve o el deportista no tiene categoría. */
   function etiqueta(id, tam) {
     var c = VE && id && cat(id); if (!c) return '';
-    return '<span class="plc" title="Clasificación de muestra: no pasa a prod"><nwt-badge nwt-theme="' + esc(c.tema || 'neutral') + '" nwt-variant="quiet" nwt-size="' + (tam || 'small') + '">' + esc(c.nombre) + '</nwt-badge></span>';
+    return '<span class="plc"><nwt-badge nwt-theme="' + esc(c.tema || 'neutral') + '" nwt-variant="quiet" nwt-size="' + (tam || 'small') + '">' + esc(c.nombre) + '</nwt-badge></span>';
   }
   function etiquetaDe(nombre, deporteNombre, tam) { return VE ? etiqueta(clasificacionDe(nombre, deporteNombre), tam) : ''; }
-  function nota() { return VE ? '<p class="plc__nota">Clasificación de muestra: se asigna por deporte y no pasa a producción.</p>' : ''; }
+  function nota() { return ''; }
 
   /* Selector «Todos / Olímpico / No olímpico»: host es un <nwt-tag-group> ya en el DOM. */
   var ITEMS_OLIM = [{ id: 'todos', label: 'Todos', value: 'todos' }, { id: 'si', label: 'Olímpico', value: 'si' }, { id: 'no', label: 'No olímpico', value: 'no' }];

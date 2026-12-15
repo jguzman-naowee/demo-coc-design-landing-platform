@@ -2,35 +2,384 @@
   "$schema": "../../../motor/schema/docs/historias.schema.json",
   "origen": {
     "fuente": "manual",
-    "detalle": "Provisional: títulos tomados de los casos para habilitar el recorrido; reemplazar por las historias reales"
+    "detalle": "Redactadas desde el código de la demo y el changelog, 2026-12-15; sin validar con producto",
+    "sincronizado": "2026-12-15"
   },
+  "grupos": [
+    {
+      "id": "eventos",
+      "titulo": "Portada y eventos"
+    },
+    {
+      "id": "evento",
+      "titulo": "Un evento"
+    },
+    {
+      "id": "fichas",
+      "titulo": "Fichas"
+    },
+    {
+      "id": "soporte",
+      "titulo": "Soporte y navegación"
+    }
+  ],
   "historias": [
     {
       "id": "HU-01",
+      "grupo": "eventos",
       "titulo": "Ver los eventos del ciclo en la portada",
+      "como": "aficionado",
+      "quiero": "ver en la portada los eventos que se juegan, los que vienen y los que ya terminaron",
+      "para": "elegir cuál seguir sin buscarlo en otro lado",
+      "criterios": [
+        [
+          "Dado que hay eventos en curso o próximos",
+          "Cuando abro la portada",
+          "Entonces veo el carrusel de destacados y las tarjetas con su estado, nombre, fechas y lugar"
+        ],
+        "Los próximos se muestran solo si empiezan dentro de 6 meses; los finalizados van aparte, en «Eventos anteriores».",
+        [
+          "Dado que quiero ver todos",
+          "Cuando elijo «Ver todos los eventos»",
+          "Entonces abro el listado con pestañas Todos, En curso, Próximamente y Finalizados y el número de cada una"
+        ],
+        [
+          "Dado que hoy no hay eventos en curso",
+          "Cuando abro esa pestaña",
+          "Entonces leo que no hay eventos en competencia, cuándo empieza el próximo y cómo ir a los próximos o a los finalizados"
+        ],
+        "La tarjeta de un evento próximo se ve pero no abre nada."
+      ],
+      "rol": "visitante",
+      "vistas": [
+        "portada",
+        "eventos",
+        "eventos-vacio"
+      ],
       "pantallas": [
         "portada"
       ]
     },
     {
       "id": "HU-02",
+      "grupo": "evento",
       "titulo": "Consultar la medallería de un evento",
+      "como": "aficionado o prensa",
+      "quiero": "ver las medallas por país, en general y por deporte",
+      "para": "saber quién va ganando",
+      "criterios": [
+        "La medallería muestra el podio con los tres primeros y la tabla con posición, país, oro, plata, bronce y total.",
+        "Colombia lleva la etiqueta «Nuestro país».",
+        [
+          "Dado que estoy en el corte General",
+          "Cuando expando un país",
+          "Entonces veo sus medallas deporte por deporte"
+        ],
+        [
+          "Dado que hay dos o más deportes con medallas",
+          "Cuando elijo «Por deporte»",
+          "Entonces la tabla se recalcula para el deporte que elija en el selector"
+        ],
+        "El nombre de cada país lleva a su ficha de delegación.",
+        "La pestaña no aparece en un evento sin medallas."
+      ],
+      "rol": "visitante",
+      "vistas": [
+        "medalleria",
+        "evento-finalizado",
+        "ficha-delegacion"
+      ],
       "pantallas": [
         "evento-finalizado"
       ]
     },
     {
       "id": "HU-03",
+      "grupo": "fichas",
       "titulo": "Navegar de un resultado a su deportista, delegación y prueba",
+      "como": "aficionado o familiar",
+      "quiero": "pasar de un resultado a la ficha de la persona, de su delegación y de su prueba",
+      "para": "seguir a quien me interesa",
+      "criterios": [
+        "En resultados, podios, medallería y deportes, cada nombre de deportista o delegación es un enlace a su ficha.",
+        [
+          "Dado que estoy en una ficha de deportista",
+          "Cuando miro sus resultados",
+          "Entonces veo por cada ronda el puesto, la marca y la medalla, con enlaces a la prueba y a la ronda"
+        ],
+        "Las fichas de deportista, prueba y ronda tienen un enlace a su ronda en Calendario y resultados.",
+        [
+          "Dado que un deportista aún no ha disputado rondas finalizadas",
+          "Cuando abro su ficha",
+          "Entonces leo «Aún sin resultados» y, si aplica, sus rondas por competir"
+        ],
+        "«Volver» regresa a la página de la que se venía."
+      ],
+      "rol": "visitante",
+      "vistas": [
+        "calendario-resultados",
+        "resultado-completo",
+        "ficha-deportista",
+        "ficha-delegacion",
+        "ficha-prueba",
+        "ficha-ronda",
+        "deportistas"
+      ],
       "pantallas": [
         "evento-en-curso"
       ]
     },
     {
       "id": "HU-04",
+      "grupo": "fichas",
       "titulo": "Saber dónde se juega una prueba: escenario, sede y ciudad",
+      "como": "aficionado",
+      "quiero": "llegar desde una ronda a su escenario, su sede y su ciudad",
+      "para": "planear dónde ver la competencia",
+      "criterios": [
+        "En Calendario y resultados, la ronda y el escenario de cada prueba son enlaces.",
+        [
+          "Dado que estoy en la ficha de una ronda",
+          "Cuando miro sus datos",
+          "Entonces veo fecha, hora y escenario, y «Por confirmar» donde el dato falta"
+        ],
+        "De la ficha del escenario se pasa a su sede, y de la sede a su ciudad; la ciudad lista los eventos y las sedes que reúne.",
+        "La pestaña Sedes y el listado de sedes enlazan a la ficha de cada sede.",
+        "Las sedes y escenarios del evento de Santa Fe son ilustrativos; los datos reales siguen pedidos a dev (Supuestos P-03 y P-07)."
+      ],
+      "rol": "visitante",
+      "vistas": [
+        "ficha-ronda",
+        "ficha-escenario",
+        "ficha-sede",
+        "ficha-ciudad",
+        "sedes",
+        "sedes-listado",
+        "calendario-resultados"
+      ],
       "pantallas": [
         "evento-en-curso"
+      ]
+    },
+    {
+      "id": "HU-05",
+      "grupo": "evento",
+      "titulo": "Ver el estado y los datos de un evento",
+      "como": "aficionado",
+      "quiero": "abrir un evento y ver su estado, sus fechas, su lugar y sus secciones",
+      "para": "saber de qué trata y qué puedo consultar",
+      "criterios": [
+        "La ficha del evento abre siempre en «Información»: fechas, estado, lugar, organismo, alcance y sedes.",
+        [
+          "Dado que el evento está en curso o es próximo",
+          "Cuando abro su ficha",
+          "Entonces el banner trae un contador: «Día N de M» o los días que faltan"
+        ],
+        "Solo aparecen las pestañas que tienen datos: Medallería, Sedes, Delegaciones, Deportistas y Boletines no salen si no hay nada que mostrar.",
+        "En un evento próximo, la pestaña se llama «Calendario» y no hay Medallería ni Boletines.",
+        "La pestaña elegida queda en el enlace (?tab=); una pestaña que no existe abre la primera.",
+        "Cada pestaña sale en un orden según el estado: en un evento finalizado la Medallería va segunda; en uno en curso, Calendario y resultados."
+      ],
+      "rol": "visitante",
+      "vistas": [
+        "evento-finalizado",
+        "evento-en-curso",
+        "evento-proximo"
+      ],
+      "pantallas": [
+        "evento-finalizado",
+        "evento-en-curso",
+        "evento-proximo"
+      ]
+    },
+    {
+      "id": "HU-06",
+      "grupo": "evento",
+      "titulo": "Consultar el calendario y los resultados de cada jornada",
+      "como": "aficionado o prensa",
+      "quiero": "ver las pruebas de un día y su resultado",
+      "para": "enterarme de qué se juega y cómo terminó",
+      "criterios": [
+        [
+          "Dado que abro Calendario y resultados",
+          "Cuando carga la pestaña",
+          "Entonces veo la jornada de hoy o, si no hay pruebas, la más cercana, con su estado: Pasada, Hoy o los días que faltan"
+        ],
+        "La tira de jornadas permite elegir un día del evento o pasar al anterior y al siguiente.",
+        "Los filtros Deporte, Prueba, Género y Ronda se ajustan a lo que existe; «Limpiar filtros» los quita.",
+        [
+          "Dado que una prueba tiene resultado",
+          "Cuando la abro",
+          "Entonces veo el podio o los mejores puestos y puedo abrir el resultado completo en una ventana"
+        ],
+        [
+          "Dado que una prueba aún no se juega",
+          "Cuando miro la jornada",
+          "Entonces solo veo su cabecera con el estado «Programada»"
+        ],
+        "Una prueba en vivo marca la clasificación como parcial."
+      ],
+      "rol": "visitante",
+      "vistas": [
+        "calendario-resultados",
+        "resultado-completo"
+      ],
+      "pantallas": [
+        "evento-en-curso"
+      ]
+    },
+    {
+      "id": "HU-07",
+      "grupo": "evento",
+      "titulo": "Conocer los deportes de un evento y sus pruebas",
+      "como": "aficionado",
+      "quiero": "ver los deportes del evento y las pruebas de cada uno por género",
+      "para": "encontrar la competencia que me interesa",
+      "criterios": [
+        "La pestaña Deportes lista cada deporte con su número de pruebas y sus géneros; todo carga cerrado.",
+        [
+          "Dado que abro un deporte",
+          "Cuando se despliega",
+          "Entonces veo su resumen, los accesos a «Calendario y resultados» y a la «Ficha del deporte», y sus pruebas en columnas por género"
+        ],
+        "Solo hay un deporte abierto a la vez y queda en el enlace (?deporte=).",
+        "La búsqueda por nombre dice «Ningún deporte coincide» cuando no hay resultados.",
+        "La ficha del deporte reúne sus pruebas, su medallero y sus deportistas."
+      ],
+      "rol": "visitante",
+      "vistas": [
+        "deportes",
+        "ficha-deporte",
+        "ficha-prueba"
+      ],
+      "pantallas": [
+        "evento-en-curso"
+      ]
+    },
+    {
+      "id": "HU-08",
+      "grupo": "fichas",
+      "titulo": "Encontrar a un deportista o una delegación",
+      "como": "familiar o aficionado",
+      "quiero": "buscar una persona por nombre y ver las delegaciones del evento",
+      "para": "llegar rápido a su ficha",
+      "criterios": [
+        [
+          "Dado que estoy en la pestaña Deportistas",
+          "Cuando escribo un nombre o elijo un deporte o una delegación",
+          "Entonces la lista se reduce y el contador dice cuántas personas quedan"
+        ],
+        "Con filtros sin coincidencias aparece «Ningún deportista coincide».",
+        "La pestaña Delegaciones muestra posición, medallas y deportistas de cada una.",
+        [
+          "Dado que una delegación está declarada pero no tiene resultados",
+          "Cuando abro su ficha",
+          "Entonces veo «Sin resultados todavía», sus eventos y «Aún no hay más información»"
+        ],
+        "La ficha de una delegación enlaza a la lista de sus deportistas."
+      ],
+      "rol": "visitante",
+      "vistas": [
+        "deportistas",
+        "delegaciones",
+        "ficha-delegacion",
+        "ficha-delegacion-minima",
+        "ficha-deportista"
+      ]
+    },
+    {
+      "id": "HU-09",
+      "grupo": "evento",
+      "titulo": "Descargar los boletines técnicos",
+      "como": "prensa o analista",
+      "quiero": "ver o descargar el boletín de cada jornada",
+      "para": "usar los resultados oficiales fuera del sitio",
+      "criterios": [
+        "Cada jornada con resultados tiene un boletín con su fecha y su número de pruebas.",
+        "El boletín se puede ver en PDF o descargar en CSV.",
+        "La pestaña no aparece en un evento sin jornadas cerradas."
+      ],
+      "rol": "visitante",
+      "vistas": [
+        "boletines"
+      ]
+    },
+    {
+      "id": "HU-10",
+      "grupo": "soporte",
+      "titulo": "Reportar una novedad",
+      "como": "visitante",
+      "quiero": "avisar de un error o una novedad sin crear una cuenta",
+      "para": "que el equipo la corrija",
+      "criterios": [
+        "«Reporta novedad» está en el pie de todas las páginas y en el menú lateral.",
+        "Nombre, correo y «¿Qué pasó?» son obligatorios; la captura es opcional (JPG o PNG, hasta 2 MB).",
+        [
+          "Dado que un campo falta o es inválido",
+          "Cuando intento enviar",
+          "Entonces el error aparece junto al campo y el foco va al primero"
+        ],
+        [
+          "Dado que el envío falla",
+          "Cuando termina",
+          "Entonces el mensaje explica qué pasó, lo escrito se conserva y puedo reintentar"
+        ],
+        [
+          "Dado que el envío sale bien",
+          "Cuando termina",
+          "Entonces veo «Recibimos tu reporte» con el correo y el número de caso"
+        ]
+      ],
+      "rol": "visitante",
+      "vistas": [
+        "reportar-novedad",
+        "portada"
+      ]
+    },
+    {
+      "id": "HU-11",
+      "grupo": "soporte",
+      "titulo": "Moverse por el sitio sin perderse",
+      "como": "visitante",
+      "quiero": "moverme con el menú, las migas y «Volver»",
+      "para": "saber siempre dónde estoy y volver con facilidad",
+      "criterios": [
+        "El menú lateral trae Inicio, Eventos, «Iniciar sesión» (aún sin efecto) y los grupos Comité, Olimpismo y Programas, con sus enlaces de muestra.",
+        "Las migas dicen en qué parte del evento estoy y cada tramo es un enlace.",
+        "«Volver» regresa a la página de la que se venía y la página recupera su posición.",
+        "El botón «Volver arriba» aparece al bajar y respeta el movimiento reducido.",
+        "La cabecera gana sombra al desplazarse."
+      ],
+      "rol": "visitante",
+      "vistas": [
+        "portada",
+        "ficha-deportista",
+        "evento-finalizado"
+      ]
+    },
+    {
+      "id": "HU-12",
+      "grupo": "soporte",
+      "titulo": "Saber qué pasó cuando un enlace no lleva a nada",
+      "como": "visitante",
+      "quiero": "recibir un mensaje claro cuando el evento o la ficha no existen",
+      "para": "volver a un lugar útil sin quedarme en una página en blanco",
+      "criterios": [
+        [
+          "Dado que el evento del enlace no existe",
+          "Cuando lo abro",
+          "Entonces leo «No encontramos este evento» y un botón a Eventos"
+        ],
+        [
+          "Dado que la ficha del enlace no existe",
+          "Cuando la abro",
+          "Entonces leo qué no se encontró y un botón al listado correspondiente"
+        ]
+      ],
+      "rol": "visitante",
+      "vistas": [
+        "evento-no-encontrado",
+        "ficha-no-encontrada"
       ]
     }
   ]

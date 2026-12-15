@@ -241,12 +241,14 @@ h2{font-size:26px}
     <div class="crumb" id="crumb"></div>
     <div class="pager"><button id="ant" aria-label="Anterior">‹</button><span id="pos"></span><button id="sig" aria-label="Siguiente">›</button><span class="kbd" title="Flechas ← → para pasar; ↑ ↓ para abrir secciones; M oculta el panel">← →</span></div>
     <button class="rev" id="rev" aria-pressed="false" hidden title="Marca que revisaste este punto y la demo cumple (R)"><i><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 6.5l2.5 2.5 4.5-5.5"/></svg></i><span id="revT">Marcar revisado</span></button>
+    <button class="rev" id="expRev" title="Descarga tus puntos revisados y comentarios para compartirlos"><span>Exportar</span></button>
   </div>
   <main id="main"></main>
 </div>
 <div class="leer" id="leer"><div><h4 id="leerT"></h4><div id="leerB"></div></div></div>
 <div id="lb"><div class="lb-top"><button id="lbp" aria-label="Captura anterior">‹ Anterior</button><span id="lbt"></span><span id="lbn" style="flex:none;font-size:13px;color:#b9bbd3"></span><button id="lbs" aria-label="Captura siguiente">Siguiente ›</button><button id="lbz">Tamaño real</button><button id="lbx">Cerrar · Esc</button></div><div class="lb-sc" id="lbsc"><img id="lbi" alt=""></div></div>
 <script src="avance.js"></script>
+<script src="revisados.js"></script>
 <script>
 const SEED=[
 ['Plataforma · Dashboard','Pestaña «Potencial» → «Efectividad»','Le cambiamos el nombre a la pestaña: de «Potencial» a «Efectividad», porque lo que muestra es qué tan bien convertimos las finales en podios, no cuánto potencial tiene cada deporte.',1,'Es solo texto del dashboard.'],
@@ -364,11 +366,15 @@ function marcoDe(u){const m=/^metodologos\/(index|web)\.html\?[^#]*#(\/[a-z]+)/.
 function urlCapa(capa,desp,antes){const todas=desp.concat(antes);let n=todas[0]||'';if(capa==='App Metodólogos'){const a=todas.find(x=>/^metodologos-app/.test(x));if(a)n=a;let u=urlDe(n);return u.replace('metodologos/web.html','metodologos/index.html')}return urlDe(n)}
 function urlDe(n){if(URLS[n])return URLS[n];if(/^dashboard/.test(n))return'platform/dashboards/dashboard-general.html?perfil=comite&rol=comite';if(/^plataforma/.test(n))return'platform/index.html?rol=comite&perfil=comite';if(/^landing/.test(n))return'landing/index.html';if(/^metodologos-web/.test(n))return'metodologos/web.html?sesion=1';if(/^metodologos-app/.test(n))return'metodologos/index.html?sesion=1';if(/^marco/.test(n))return'marco/';return''}
 const P=SEED.map((r,i)=>{const id=i+1,a=AV[id];const desp=(a&&a.despues)||[],antes=ANTES[id]||[];return{id,capa:r[0],t:r[1],hacer:r[2],fuente:r[4],nota:a&&a.nota,desp,antes,estado:a?'ok':(r[3]===2?'pe':'rv'),o:ORIGEN[id],url:urlCapa(r[0],desp,antes)}});
-const NOM={ok:'Resuelto',pe:'Pendiente de un dato',rv:'Por revisar'};
+const NOM={ok:'Resuelto',pe:'Pendiente de validación por negocio',rv:'Por revisar'};
+const CLIENTE={27:1,28:1}; /* los puntos 27 y 28 (Punto 9 y Punto 10) esperan al cliente; el resto de amarillos, a negocio */
+const nomDe=p=>p.estado==='pe'&&CLIENTE[p.id]?'Pendiente de validación del cliente':NOM[p.estado];
 const cuenta=k=>P.filter(p=>p.estado===k).length;
 let cur=0,filtro='todos',vista={};
 const LK='coc-presentacion-comentarios-v1',LS='coc-presentacion-panel';let COM={};try{COM=JSON.parse(localStorage.getItem(LK)||'{}')}catch(e){}
 const LR='coc-presentacion-revisados-v1';let REV={};try{REV=JSON.parse(localStorage.getItem(LR)||'{}')}catch(e){}
+const SEMILLA=window.REVISADOS||{};REV=Object.assign({},SEMILLA.rev,REV);COM=Object.assign({},SEMILLA.com,COM);
+function exportaRev(){const t='/* Revisados y comentarios compartidos: se exportan desde el botón «Exportar» de la presentación. */\nwindow.REVISADOS='+JSON.stringify({rev:REV,com:COM},null,1)+';\n',a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t],{type:'text/javascript'}));a.download='revisados.js';a.click()}
 const ICO_CHK='<svg class="chk" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="8"/><path d="M6.5 10.3l2.4 2.4 4.6-5"/></svg>';
 function revPinta(){const b=$('rev'),on=!!REV[cur];b.hidden=!cur;b.setAttribute('aria-pressed',on);$('revT').textContent=on?'Revisado · cumple':'Marcar revisado'}
 function revAlterna(){if(!cur)return;if(REV[cur])delete REV[cur];else REV[cur]=1;try{localStorage.setItem(LR,JSON.stringify(REV))}catch(e){}revPinta();lateral()}
@@ -408,17 +414,17 @@ function punto(p){
   const prev=P[p.id-2],next=P[p.id];
   const remit=p.o.f.startsWith('Correo')?'Vanessa Angulo':p.o.f.split(' · ')[0];
   const origen=sec('o','De dónde viene',p.o.c,'<div class="mail"><span class="av">'+ini(remit)+'</span><div><b>'+esc(remit)+'</b><small>'+esc(p.o.f.replace(/^Correo de Vanessa Angulo · /,''))+'</small></div></div><span class="ref">'+esc(p.o.r)+'</span><blockquote>'+esc(p.o.c)+'</blockquote><details class="com"'+(COM[p.id]?' open':'')+'><summary>Tu comentario <em>'+(COM[p.id]?'':'· solo lo ves tú')+'</em></summary><textarea data-c="'+p.id+'" placeholder="Anota algo sobre el origen de este punto…">'+esc(COM[p.id]||'')+'</textarea></details>');
-  const finT=p.estado==='ok'?'Cómo se resolvió':p.estado==='pe'?'Qué lo frena':'Estado',finX=p.estado==='ok'?p.nota:p.estado==='pe'?p.fuente:'En la cola de revisión; todavía no se cierra.';
+  const finT=p.estado==='ok'?'Cómo se resolvió':p.estado==='pe'?'Qué falta validar':'Estado',finX=p.estado==='ok'?p.nota:p.estado==='pe'?p.fuente:'En la cola de revisión; todavía no se cierra.';
   const pasos=sec('h','Qué se hizo',p.hacer,'<p>'+esc(p.hacer)+'</p>')+sec('r',finT,finX,'<p>'+esc(finX)+'</p>');
   const vivo=p.url?'<div class="vivo"><a class="btn pri" href="'+LOCAL+esc(marcoDe(p.url))+'" target="_blank" rel="noopener">Abrir en local '+ICO_EXT+'</a></div>':'';
-  return'<div class="slide"><div class="hero"><div class="bign">'+String(p.id).padStart(2,'0')+'</div><div class="hero-t"><div class="pills"><span class="pill">'+esc(p.capa)+'</span><span class="pill '+p.estado+'">'+NOM[p.estado]+'</span></div><h2>'+esc(p.t)+'</h2>'+vivo+'</div></div><div class="grid"><div class="col">'+origen+pasos+'</div><div class="col">'+visor(p)+'</div></div></div>'}
+  return'<div class="slide"><div class="hero"><div class="bign">'+String(p.id).padStart(2,'0')+'</div><div class="hero-t"><div class="pills"><span class="pill">'+esc(p.capa)+'</span><span class="pill '+p.estado+'">'+nomDe(p)+'</span></div><h2>'+esc(p.t)+'</h2>'+vivo+'</div></div><div class="grid"><div class="col">'+origen+pasos+'</div><div class="col">'+visor(p)+'</div></div></div>'}
 function portada(){
   const ok=cuenta('ok'),n=P.length,pct=Math.round(ok/n*100),C=2*Math.PI*36;
   const ring='<svg class="ring" viewBox="0 0 84 84"><circle cx="42" cy="42" r="36" fill="none" stroke="#2d2f4f" stroke-width="9"/><circle cx="42" cy="42" r="36" fill="none" stroke="#3ccf86" stroke-width="9" stroke-linecap="round" stroke-dasharray="'+(C*ok/n)+' '+C+'" transform="rotate(-90 42 42)"/><text x="42" y="47" text-anchor="middle" fill="#fff" font-size="17" font-weight="800">'+pct+'%</text></svg>';
   return'<div class="slide cover" style="flex-direction:column"><div class="eyebrow">Comité Olímpico Colombiano · Ciclo Olímpico</div><h1>Ajustes del Ciclo Olímpico, punto por punto</h1><p class="lead">Cada punto muestra de dónde salió el pedido, cómo estaba antes, cómo quedó y cómo se resolvió. Todo se puede abrir en vivo sobre la demo local.</p>'+
-  '<div class="stats"><div class="stat big">'+ring+'<div><div class="n">'+ok+' / '+n+'</div><div class="t">puntos resueltos</div></div></div><div class="stat"><div class="n ok">'+ok+'</div><div class="t">Resueltos</div></div><div class="stat"><div class="n rv">'+cuenta('rv')+'</div><div class="t">Por revisar</div></div><div class="stat"><div class="n pe">'+cuenta('pe')+'</div><div class="t">Pendientes de un dato externo</div></div></div>'+
+  '<div class="stats"><div class="stat big">'+ring+'<div><div class="n">'+ok+' / '+n+'</div><div class="t">puntos resueltos</div></div></div><div class="stat"><div class="n ok">'+ok+'</div><div class="t">Resueltos</div></div><div class="stat"><div class="n rv">'+cuenta('rv')+'</div><div class="t">Por revisar</div></div><div class="stat"><div class="n pe">'+cuenta('pe')+'</div><div class="t">Pendientes de validación</div></div></div>'+
   '<p class="lbl">De dónde salen los pedidos</p><div class="fuentes"><div class="fuente"><b>Correo de Vanessa Angulo</b><small>«Requerimiento Ajustes Ciclo Olímpico» · 4 dic · puntos 1 a 37</small></div><div class="fuente"><b>Levantamiento COC</b><small>4 dic · puntos 41, 42, 43 y 45</small></div><div class="fuente"><b>Comité de Ejecución</b><small>Portafolio Deportes · 7 dic · punto 44</small></div></div>'+
-  '<div class="card pend"><p class="lbl">Pendientes y qué los frena</p><ul style="margin:0;padding-left:18px">'+P.filter(p=>p.estado==='pe').map(p=>'<li><a data-go="'+p.id+'"><b>'+p.id+'. '+esc(p.t)+'</b></a> — '+esc(p.fuente)+'</li>').join('')+'</ul></div>'+
+  '<div class="card pend"><p class="lbl">Pendientes de validación y qué falta</p><ul style="margin:0;padding-left:18px">'+P.filter(p=>p.estado==='pe').map(p=>'<li><a data-go="'+p.id+'"><b>'+p.id+'. '+esc(p.t)+'</b></a> — '+esc(p.fuente)+'</li>').join('')+'</ul></div>'+
   '<div class="cta"><button class="btn pri" data-go="1">Empezar por el punto 1 →</button><a class="btn" href="'+LOCAL+'platform/index.html?rol=comite&perfil=comite" target="_blank" rel="noopener">Abrir la plataforma en vivo '+ICO_EXT+'</a></div></div>'}
 function show(i){cur=Math.max(0,Math.min(P.length,i));const p=P[cur-1];
   $('main').innerHTML=cur?punto(p):portada();$('main').scrollTop=0;
@@ -447,7 +453,7 @@ function cierra(){$('lb').classList.remove('on')}
 $('lbx').onclick=cierra;$('lbi').onclick=()=>{const f=$('lb').classList.toggle('full');$('lbz').textContent=f?'Ajustar a la pantalla':'Tamaño real'};$('lbz').onclick=()=>$('lbi').click();
 $('lbsc').addEventListener('click',e=>{if(e.target===$('lbsc'))cierra()});
 $('cerrar').onclick=()=>panel(false);$('abrir').onclick=()=>panel(true);
-$('rev').onclick=revAlterna;$('ant').onclick=()=>show(cur-1);$('sig').onclick=()=>show(cur+1);
+$('rev').onclick=revAlterna;$('expRev').onclick=exportaRev;$('ant').onclick=()=>show(cur-1);$('sig').onclick=()=>show(cur+1);
 document.addEventListener('keydown',e=>{if(e.target.matches('textarea,input'))return;if(e.key==='Escape'){cierra();$('leer').classList.remove('on')}else if($('lb').classList.contains('on')){if(e.key==='ArrowRight')lbVer(1);else if(e.key==='ArrowLeft')lbVer(-1);return}else if(e.key==='ArrowRight'||e.key==='PageDown'||e.key===' '){e.preventDefault();show(cur+1)}else if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();show(cur-1)}else if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();const ks=[...document.querySelectorAll('.acc')].map(x=>x.dataset.k);if(ks.length){const i=ks.indexOf(abierta[cur]||'r');const b=document.querySelector('[data-acc="'+ks[(i+(e.key==='ArrowDown'?1:ks.length-1))%ks.length]+'"]');b&&b.click()}}else if(e.key==='m'||e.key==='M')panel(document.body.classList.contains('cerrado'));else if(e.key==='r'||e.key==='R')revAlterna();else if(e.key==='Home')show(0)});
 addEventListener('resize',ajusta);
 show(+(location.hash||'#0').slice(1)||0);

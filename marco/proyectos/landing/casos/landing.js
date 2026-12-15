@@ -24,10 +24,5 @@ window.CASOS = [
       { t: "note", sel: ".lp-sub a", body: "La ronda y el escenario de cada prueba son enlaces." },
       { t: "goto", url: "../../../landing/index.html#/eventos/jja-2026/sedes", body: "Sedes del evento con sus escenarios." },
       { t: "goto", url: "../../../landing/index.html#/ciudades/barranquilla", body: "La ciudad reúne los eventos y las sedes que alberga." }
-    ], falta: "Catálogo de sedes con escenarios, dirección y coordenadas (pedido a dev n.º 3); la ciudad como entidad (n.º 7)." },
-  { id: "5", hu: ["HU-03"], titulo: "Lo que falta del dato: supuestos a la vista", plataforma: "web",
-    steps: [
-      { t: "goto", url: "../../../landing/index.html#/eventos/suramericanos-sante-fe-2026/deportistas/giraldo-montoya-juan-jose-co", body: "Cada dato inventado lleva una marca «Supuesto» con lo que falta y el pedido a dev." },
-      { t: "goto", url: "../../../landing/index.html#/eventos/suramericanos-sante-fe-2026/deportistas/giraldo-montoya-juan-jose-co?supuestos=0", body: "Con «?supuestos=0» las marcas se ocultan para presentar limpio." }
-    ], falta: "Los 7 pedidos a dev están en shared/explorador/supuestos.js." }
+    ], falta: "Catálogo de sedes con escenarios, dirección y coordenadas (pedido a dev n.º 3); la ciudad como entidad (n.º 7)." }
 ];

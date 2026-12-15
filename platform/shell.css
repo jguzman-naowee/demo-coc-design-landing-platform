@@ -6,6 +6,8 @@ body{margin:0;font-family:Inter,system-ui,-apple-system,'Segoe UI',sans-serif;co
 h1,h2,h3,p{margin:0}
 a{color:inherit}
 :focus-visible{outline:2px solid var(--naotech-primary-color-normal);outline-offset:2px}
+/* Los campos del SDK ya dibujan su propio anillo de foco en el contenedor: sin esto el control nativo de adentro lo duplica. */
+nwt-select :focus-visible,nwt-text-field :focus-visible,nwt-searchbox :focus-visible,nwt-datepicker :focus-visible,nwt-textarea :focus-visible,nwt-select :focus,nwt-text-field input:focus,nwt-searchbox input:focus,nwt-datepicker input:focus,nwt-textarea textarea:focus{outline:none}
 .nws-muted{color:var(--naotech-app-color-700)}
 .nws-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .nws-skip{position:absolute;left:-999px;top:8px;z-index:10;background:#fff;padding:10px 16px;border-radius:10px;border:var(--naotech-app-border-1-200)}
@@ -138,7 +140,7 @@ body:has(.nwt-sidebar--mode-drawer.nwt-sidebar--open) .olc-sw{visibility:hidden}
 
 /* Pestaña clave del momento del evento: punto con el token primario, sin texto extra. */
 
-.nws-dashframe{display:block;width:100%;height:calc(100vh - var(--naotech-toolbar-height, 5.5rem) - 1px);min-height:40rem;border:0;background:var(--naotech-app-background,#fff)}
+.nws-dashframe{display:block;width:100%;height:calc(100vh - var(--naotech-toolbar-height, 5.5rem) - 1px);min-height:40rem;border:0;background:var(--naotech-app-background)}
 
 /* DC-107: título en 1 línea con elipsis en escritorio; a ≤767px puede ocupar 2 */
 @container nws (min-width:768px){.nws-event-detail__name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;overflow-wrap:normal}}

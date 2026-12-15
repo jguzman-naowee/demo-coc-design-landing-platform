@@ -28,6 +28,7 @@
   }
 
   var IC = {
+    chev: '<svg class="lp-chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>',
     cal: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>',
     pin: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>',
     org: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 21V7l8-4 8 4v14M9 21v-6h6v6M9 10h.01M15 10h.01"/></svg>',
@@ -37,6 +38,7 @@
     check: '<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg>',
     empty: '<svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M9 15h6"/></svg>',
     menu: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>',
+    arr: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>',
     close: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>',
     prev: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>',
     next: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>',
@@ -154,6 +156,8 @@
     ['smartfit', 'Smart Fit', 'pat'], ['positiva', 'Positiva', 'pat'], ['totto', 'TOTTO', 'pat'], ['rcn-radio', 'RCN Radio', 'pat'], ['canal-rcn', 'Canal RCN', 'pat']
   ];
   var PARTNER_TABS = [{ id: 'org', label: 'Organizaciones' }, { id: 'top', label: 'Programa TOP' }, { id: 'pat', label: 'Patrocinadores' }];
+  /* DC-247: «Eventos» va al listado de la propia landing, sin depender del marco que la muestre. */
+  var EVENTOS = '#/eventos?estado=todos';
   var PIE = [
     ['Comité', ['Información general', 'Historia del COC', 'Presidente', 'Federaciones', 'Ciclo Olímpico', 'Noticias']],
     ['Olimpismo', ['Educación en valores olímpicos', 'Academia Olímpica Colombiana', 'Comité Pierre de Coubertín']],
@@ -275,7 +279,7 @@
   }
   function pastRow(e) {
     return '<li class="lp-past__row"><div class="lp-past__img lp-ph' + variante(e.code) + '">' + fotoImg(e.code) + '</div><div class="lp-past__b">' +
-      pillR(e.estado) + '<h4>' + esc(e.nombre) + '</h4><p>' + dateLabel(e) + ' · ' + esc(e.lugar) + '</p>' +
+      pillR(e.estado) + '<h3>' + esc(e.nombre) + '</h3><p>' + dateLabel(e) + ' · ' + esc(e.lugar) + '</p>' +
       '<a class="lp-past__a" href="#/eventos/' + encodeURIComponent(e.code) + '" aria-label="Ver resultados de ' + esc(e.nombre) + '">Ver resultados <span aria-hidden="true">→</span></a></div></li>';
   }
 
@@ -284,15 +288,24 @@
     return '<a class="lp-logo" href="#/">' + fallbackImg('logos/logo-header.webp', 'Colombia Comité Olímpico · Eventos', 'Comité Olímpico · Eventos') + '</a>';
   }
   function header() {
-    var login = function (cls) { return '<button type="button" class="lp-login ' + cls + '" data-inert title="Enlace de ejemplo en el prototipo">Iniciar sesión</button>'; };
+    var login = function (cls) { return '<button type="button" class="lp-login ' + cls + '" data-inert>Iniciar sesión</button>'; };
     return '<header class="lp-header"><div class="lp-wrap lp-header__in">' + logo() +
-      '<nav class="lp-nav" aria-label="Principal"><a href="#/" data-goto="eventos">Eventos</a></nav>' + login('lp-login--bar') +
+      '<nav class="lp-nav" aria-label="Principal"><a href="#/">Inicio</a><a href="' + EVENTOS + '">Eventos</a></nav>' + login('lp-login--bar') +
       '<span class="lp-hdiv" aria-hidden="true"></span>' +
-      '<button type="button" class="lp-menu" id="lp-menu" aria-expanded="false" aria-controls="lp-drawer" aria-haspopup="dialog"><span class="lp-menu__dots" aria-hidden="true">•••</span><span class="lp-menu__t">Menú</span></button>' +
+      '<button type="button" class="lp-menu" id="lp-menu" aria-expanded="false" aria-controls="lp-drawer" aria-haspopup="dialog" aria-label="Menú"><svg class="lp-menu__ic" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>' +
       '</div></header><div class="lp-ovl" id="lp-ovl"></div>' +
       '<aside class="lp-drawer" id="lp-drawer" role="dialog" aria-modal="true" aria-label="Menú principal" inert>' +
-      '<button type="button" class="lp-drawer__x" id="lp-menu-x"><span>Cerrar el menú</span>' + IC.close + '</button>' +
-      '<nav class="lp-drawer__nav" aria-label="Menú"><a href="#/">Inicio</a><a href="#/" data-goto="eventos">Eventos</a></nav>' + login('lp-login--lg') + '</aside>';
+      '<div class="lp-drawer__top"><p class="lp-drawer__t">Ciclo Olímpico</p>' +
+      '<button type="button" class="lp-drawer__x" id="lp-menu-x" aria-label="Cerrar el menú"><span>Cerrar</span>' + IC.close + '</button></div>' +
+      '<div class="lp-drawer__body"><div class="lp-drawer__main">' + login('lp-drawer__login') +
+      '<nav class="lp-drawer__nav" aria-label="Principal"><a href="#/">Inicio</a><a href="' + EVENTOS + '">Eventos' + IC.arr + '</a></nav></div>' +
+      /* Los hijos de cada grupo van siempre visibles (sus enlaces aún son de ejemplo). */
+      '<nav class="lp-drawer__groups" aria-label="Secciones">' + PIE.map(function (c) {
+        return '<section class="lp-drawer__grp"><h2>' + c[0] + '</h2><ul>' + c[1].map(function (t) { return '<li><a href="#" data-inert>' + t + '</a></li>'; }).join('') + '</ul></section>';
+      }).join('') + '</nav></div>' +
+      '<div class="lp-drawer__foot"><ul class="lp-social lp-drawer__soc" aria-label="Redes">' + [['Instagram', IC.ig], ['Facebook', IC.fb], ['X', IC.x], ['YouTube', IC.yt]].map(function (x) {
+        return '<li><a href="#" data-inert aria-label="' + x[0] + '">' + x[1] + '</a></li>';
+      }).join('') + '</ul><button type="button" class="lp-supbtn lp-drawer__sup" data-support>' + IC.msg + 'Reporta novedad</button></div></aside>';
   }
   function footer() {
     var inert = function (txt) { return '<a href="#" data-inert>' + txt + '</a>'; };
@@ -300,7 +313,7 @@
       return '<div><h2>' + c[0] + '</h2><ul>' + c[1].map(function (t) { return '<li>' + inert(t) + '</li>'; }).join('') + '</ul></div>';
     }).join('');
     var soc = [['Instagram', IC.ig], ['Facebook', IC.fb], ['X', IC.x], ['YouTube', IC.yt]].map(function (s) {
-      return '<li><a href="#" data-inert aria-label="' + s[0] + '" title="Enlace de ejemplo">' + s[1] + '</a></li>';
+      return '<li><a href="#" data-inert aria-label="' + s[0] + '">' + s[1] + '</a></li>';
     }).join('');
     return '<footer class="lp-footer"><div class="lp-peak" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>' +
       '<div class="lp-wrap lp-footer__in"><a class="lp-footer__logo" href="#/">' + fallbackImg('logos/logo-footer.webp', 'Comité Olímpico Colombiano', 'Comité Olímpico Colombiano') + '</a>' +
@@ -323,15 +336,16 @@
       if (on) x.focus(); else if (back) b.focus();
     }
     closeMenu = function () { if (open) set(false, false); };
+    sombraCabecera();
     b.addEventListener('click', function () { set(!open, true); });
     x.addEventListener('click', function () { set(false, true); });
     o.addEventListener('click', function () { set(false, true); });
-    d.addEventListener('click', function (e) { if (e.target.closest('a[href]')) set(false, false); });
+    d.addEventListener('click', function (e) { if (e.target.closest('a[href],[data-support]')) set(false, false); });
     menuKey = function (e) {
       if (!open) return;
       if (e.key === 'Escape') { e.preventDefault(); set(false, true); return; }
       if (e.key !== 'Tab') return;
-      var f = Array.prototype.slice.call(d.querySelectorAll('a[href],button:not([disabled])'));
+      var f = Array.prototype.slice.call(d.querySelectorAll('a[href],button:not([disabled]),summary'));
       if (!f.length) return;
       var first = f[0], last = f[f.length - 1];
       if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
@@ -340,6 +354,9 @@
     };
     wireSupport();
   }
+  /* DC-246: la cabecera pegada gana sombra cuando la página pasa por debajo; un solo oyente, la cabecera se repinta en cada ruta. */
+  function sombraCabecera() { var h = document.querySelector('.lp-header'); if (h) h.classList.toggle('is-scrolled', window.scrollY > 0); }
+  window.addEventListener('scroll', sombraCabecera, { passive: true });
   document.addEventListener('keydown', function (e) { if (menuKey) menuKey(e); });
   document.addEventListener('click', function (e) {
     var t = e.target.closest && e.target.closest('[data-skip],[data-inert],[data-goto],[data-volver]');
@@ -430,7 +447,7 @@
   }
 
   function homeEvents() {
-    var g = agrupar(), live = g['En curso'], soon = proximosEnHorizonte(g), past = g['Finalizado'].slice(0, 5);
+    var g = agrupar(), live = g['En curso'], soon = proximosEnHorizonte(g);
     var CUR = 6;
     var sets = { todos: live.concat(soon), live: live, soon: soon };
     var tab = homeState.tab;
@@ -438,9 +455,13 @@
     var msg = estadoVacio(g, soon, tab);
     var panel = list.length ? '<div class="lp-cards">' + list.map(function (e) { return card(e, 'h3'); }).join('') + '</div>' : vacio(msg[0], msg[1], msg[2]);
     return tabsHtml('lp-h', [{ id: 'todos', label: 'Todos (' + sets.todos.length + ')' }, { id: 'live', label: 'En curso (' + live.length + ')' }, { id: 'soon', label: 'Próximamente (' + soon.length + ')' }], tab, 'Filtrar eventos por estado') +
-      '<div class="lp-tpanel" role="tabpanel" id="lp-h-p" aria-labelledby="lp-h-t-' + tab + '">' + panel + '</div>' +
-      '<div class="lp-past"><div class="lp-tabs lp-tabs--solo"><h3>Eventos anteriores</h3></div>' + (past.length ? '<ul>' + past.map(pastRow).join('') + '</ul>' : '<p class="lp-past__none">Aún no hay eventos finalizados.</p>') + '</div>' +
-      '<div class="lp-more"><a class="lp-cta lp-cta--dark lp-cta--lg" href="#/eventos?estado=todos">Ver todos los eventos</a></div>';
+      '<div class="lp-tpanel" role="tabpanel" id="lp-h-p" aria-labelledby="lp-h-t-' + tab + '">' + panel + '</div>';
+  }
+  /* DC-231: los finalizados van en su propia sección, debajo de los asociados. */
+  function pastHtml() {
+    var past = agrupar()['Finalizado'].slice(0, 5);
+    return '<section class="lp-past" aria-labelledby="lp-past-h"><div class="lp-wrap"><div class="lp-tabs lp-tabs--solo"><h2 id="lp-past-h">Eventos anteriores</h2></div>' + (past.length ? '<ul>' + past.map(pastRow).join('') + '</ul>' : '<p class="lp-past__none">Aún no hay eventos finalizados.</p>') +
+      '<div class="lp-more"><a class="lp-cta lp-cta--dark lp-cta--lg" href="#/eventos?estado=todos">Ver todos los eventos</a></div></div></section>';
   }
   function wireHomeEvents() {
     var box = $('lp-events-box'); if (!box) return;
@@ -475,6 +496,9 @@
       Array.prototype.forEach.call(box.querySelectorAll('[data-s]'), function (b) {
         b.addEventListener('click', function () { tr.scrollBy({ left: parseInt(b.getAttribute('data-s'), 10) * tr.clientWidth * 0.8, behavior: REDUCE ? 'auto' : 'smooth' }); });
       });
+      /* DC-221: el degradado de cada borde se apaga cuando ya no queda nada por ese lado. */
+      var bordes = function () { var max = tr.scrollWidth - tr.clientWidth; tr.classList.toggle('at-ini', tr.scrollLeft <= 1); tr.classList.toggle('at-fin', tr.scrollLeft >= max - 1); };
+      tr.addEventListener('scroll', bordes, { passive: true }); bordes();
     }
     function pick(id, kb) {
       homeState.partners = id;
@@ -489,7 +513,8 @@
     var html = heroHtml() + statsHtml() +
       '<section class="lp-events" id="eventos" aria-labelledby="lp-events-h"><div class="lp-wrap"><div class="lp-events__head"><span class="lp-eyebrow">No te pierdas los</span>' +
       '<h2 class="lp-h2" id="lp-events-h">Eventos del Ciclo Olímpico</h2></div><div id="lp-events-box">' + homeEvents() + '</div></div></section>' +
-      '<section class="lp-partners" aria-labelledby="lp-pt-h"><div class="lp-wrap"><h2 class="lp-h2 lp-partners__h" id="lp-pt-h">Asociados olímpicos</h2><div id="lp-partners-box">' + partnersHtml() + '</div></div></section>';
+      '<section class="lp-partners" aria-labelledby="lp-pt-h"><div class="lp-wrap"><h2 class="lp-h2 lp-partners__h" id="lp-pt-h">Asociados olímpicos</h2><div id="lp-partners-box">' + partnersHtml() + '</div></div></section>' +
+      pastHtml();
     return { title: 'Eventos', html: html, after: function () { wireHero(); wireStats(); wireHomeEvents(); wirePartners(); } };
   }
 
@@ -524,7 +549,7 @@
       sel = LISTA_TABS[1];
       if (!g['En curso'].length) sel = g['Próximo'].length ? LISTA_TABS[2] : LISTA_TABS[0];
     }
-    var html = '<section class="lp-list"><div class="lp-wrap"><a class="lp-volver" href="#/" data-volver aria-label="Volver">← Volver</a>' +
+    var html = '<section class="lp-list"><div class="lp-wrap">' +
       '<div class="lp-events__head lp-list__head"><span class="lp-eyebrow">No te pierdas los</span><h1 class="lp-h2">Eventos del Ciclo Olímpico</h1></div>' +
       '<div id="lp-list-box">' + listaHtml(sel.id) + '</div></div></section>';
     return { title: 'Eventos del Ciclo Olímpico', html: html, after: function () {
@@ -662,14 +687,17 @@
     'medalleria': 'Medallería',
     'boletines': 'Boletines técnicos',
     'deportes': 'Deportes',
-    'informacion': 'Información'
+    'sedes': 'Sedes',
+    'informacion': 'Información',
+    'delegaciones': 'Delegaciones',
+    'deportistas': 'Deportistas'
   };
   /* Información primero y por defecto en todo evento; Deportes le sigue. */
-  var ORDEN_TABS = ['informacion', 'deportes', 'calendario-resultados', 'medalleria', 'boletines'];
+  var ORDEN_TABS = ['informacion', 'deportes', 'sedes', 'delegaciones', 'deportistas', 'calendario-resultados', 'medalleria', 'boletines'];
   /* Revisión COC (21 y 22): finalizado abre por resultados; en curso, por el calendario. */
   var ORDEN_POR_ESTADO = {
-    'Finalizado': ['informacion', 'medalleria', 'deportes', 'calendario-resultados', 'boletines'],
-    'En curso': ['informacion', 'calendario-resultados', 'deportes', 'medalleria', 'boletines']
+    'Finalizado': ['informacion', 'medalleria', 'deportes', 'sedes', 'delegaciones', 'deportistas', 'calendario-resultados', 'boletines'],
+    'En curso': ['informacion', 'calendario-resultados', 'deportes', 'sedes', 'delegaciones', 'deportistas', 'medalleria', 'boletines']
   };
   /* DC-043: un evento Próximo aún no tiene resultados, así que la pestaña solo dice «Calendario». */
   function etiquetaCalendario(estado) { return estado === 'Próximo' ? 'Calendario' : TABS['calendario-resultados']; }
@@ -701,15 +729,43 @@
     if (!crumb || !hd) return;
     var root = document.documentElement.style;
     function set() {
+      /* DC-218: el alto medido ya incluye el borde; sumarle 1px abría una rendija entre barras. */
       var h = hd.getBoundingClientRect().height;
-      root.setProperty('--lp-hd', (h + 1) + 'px');
-      root.setProperty('--lp-hh', (h + 1 + crumb.getBoundingClientRect().height) + 'px');
+      root.setProperty('--lp-hd', h + 'px');
+      root.setProperty('--lp-hh', (h + crumb.getBoundingClientRect().height) + 'px');
       if (nav) root.setProperty('--lp-nav-h', nav.getBoundingClientRect().height + 'px'); /* alto real de los tabs pegados */
+      window.dispatchEvent(new Event('lp-barras')); /* DC-213: la tira pegada del calendario recalcula su tope */
     }
     set();
     if (window.ResizeObserver) { crumbRO = new ResizeObserver(set); crumbRO.observe(crumb); if (nav) crumbRO.observe(nav); }
+    crumbStuck();
+    if (nav) wireTabnavCtl(nav);
   }
   window.addEventListener('resize', function () { if (document.querySelector('.lp-tabnav')) wireTabnav(); });
+  /* DC-213: las migas se compactan en cuanto la página se desplaza. */
+  function crumbStuck() { /* histéresis mayor que lo que se encoge (~28px) para que no rebote */
+    var c = document.querySelector('.lp-crumb'), y = window.scrollY; if (!c) return;
+    if (y > 32) c.classList.add('is-stuck'); else if (y <= 2) c.classList.remove('is-stuck');
+  }
+  window.addEventListener('scroll', crumbStuck, { passive: true });
+  /* DC-212: flechas de las pestañas, visibles solo si no caben. */
+  function wireTabnavCtl(nav) {
+    var strip = nav.querySelector('.lp-tabnav__strip'), bs = nav.querySelectorAll('[data-tabnav]');
+    if (!strip || !bs.length) return;
+    var upd = function () {
+      var max = strip.scrollWidth - strip.clientWidth;
+      nav.classList.toggle('has-ovf', max > 1);
+      bs[0].disabled = strip.scrollLeft <= 1; bs[1].disabled = strip.scrollLeft >= max - 1;
+      strip.classList.toggle('at-ini', bs[0].disabled); strip.classList.toggle('at-fin', bs[1].disabled); /* DC-222 */
+    };
+    if (!nav._lpCtl) {
+      nav._lpCtl = true;
+      strip.addEventListener('scroll', upd, { passive: true });
+      bs.forEach(function (b) { b.addEventListener('click', function () { strip.scrollLeft += +b.getAttribute('data-tabnav') * strip.clientWidth * 0.7; }); });
+      if (document.fonts && document.fonts.ready) document.fonts.ready.then(upd); /* Mulish llega después de la 1.ª medida */
+    }
+    upd();
+  }
 
   function detailView(r) {
     var data = OLC.datosDe(r.code);
@@ -720,9 +776,14 @@
         '<a class="lp-cta" href="#/eventos">Volver a eventos</a></div></div>' };
     }
     var ev = data.evento, estado = data.estado;
-    if (window.LPX) { window.LPX.code = ev.code; window.LPX.ver = r.params.supuestos !== '0'; } /* los nombres de las pestañas enlazan a sus fichas */
+    if (window.LPX) { window.LPX.code = ev.code; } /* los nombres de las pestañas enlazan a sus fichas */
     /* Medallería solo existe si ya hay medallas (un evento Próximo no tiene). */
-    var orden = (ORDEN_POR_ESTADO[estado] || ORDEN_TABS).filter(function (t) { return t === 'boletines' ? OLC.boletines(data).length > 0 : (t !== 'medalleria' || data.medallero().length > 0); });
+    var xi = window.OLCX && window.OLCX.de(ev.code); /* sin índice del explorador no hay listados */
+    var orden = (ORDEN_POR_ESTADO[estado] || ORDEN_TABS).filter(function (t) {
+      if (t === 'delegaciones' || t === 'deportistas') return !!(xi && window.Tabs && window.Tabs[t] && (t === 'deportistas' ? xi.deportistas().length : xi.delegaciones().length || (data.paises || []).length));
+      if (t === 'sedes') return (ev.sedes || []).length > 0;
+      return t === 'boletines' ? OLC.boletines(data).length > 0 : (t !== 'medalleria' || data.medallero().length > 0);
+    });
     var tab = orden.indexOf(r.params.tab) >= 0 ? r.params.tab : orden[0];
     var ui = uiStore[ev.code] || (uiStore[ev.code] = {});
     var nav = orden.map(function (t) {
@@ -739,19 +800,21 @@
       '<section class="lp-facts" aria-label="Datos del evento"><div class="lp-wrap"><div class="lp-facts__card"><dl class="lp-dl">' +
       fact(IC.cal, 'Fecha de inicio', OLC.fechaCorta(ev.inicio)) + fact(IC.cal, 'Fecha final', '<span class="lp-fact__row">' + OLC.fechaCorta(ev.fin) + pill(estado) + '</span>') + fact(IC.pin, 'Lugar', window.LPX ? window.LPX.ciudad(ev.lugar) : esc(ev.lugar)) +
       fact(IC.org, 'Organismo', esc(ev.organismo)) + fact(IC.globe, 'Alcance', 'Internacional · ' + data.evento.paises + ' países') +
-      (sedes.length ? '<div class="lp-fact lp-fact--full"><dt>' + IC.pin + 'Sedes <b>' + sedes.length + '</b>' + (window.LPX ? window.LPX.marcaSedes() : '') + '</dt><dd><ul class="lp-fsedes" aria-label="Sedes del evento">' +
-      (window.LPX ? window.LPX.sedes(ev.code) : sedes.map(function (x) { return '<li class="lp-chip">' + esc(x) + '</li>'; }).join('')) + '</ul></dd></div>' : '') + '</dl></div>' + explorar(ev, orden.indexOf('medalleria') >= 0) + '</div></section>';
+      (sedes.length ? '<div class="lp-fact lp-fact--full"><dt>' + IC.pin + 'Sedes <b>' + sedes.length + '</b>' + '</dt><dd><ul class="lp-fsedes" aria-label="Sedes del evento">' +
+      (window.LPX ? window.LPX.sedes(ev.code) : sedes.map(function (x) { return '<li class="lp-chip">' + esc(x) + '</li>'; }).join('')) + '</ul></dd></div>' : '') + '</dl></div></div></section>';
     var html =
       '<div class="lp-crumb"><div class="lp-wrap"><nav aria-label="Migas de pan"><ol><li><a href="#/eventos" aria-label="Volver a eventos">' + IC.prev + 'Eventos</a></li>' +
       '<li><span class="lp-crumb__sep" aria-hidden="true">/</span><span class="lp-crumb__cur" aria-current="page">' + esc(ev.nombre) + '</span></li></ol></nav></div></div>' +
       '<h1 class="lp-sr">' + esc(ev.nombre) + '</h1>' + hero +
-            '<nav class="lp-tabnav" aria-label="Secciones del evento"><div class="lp-tabnav__rel"><div class="lp-wrap lp-tabnav__row"><div class="lp-tabnav__strip">' + nav + '</div></div><span class="lp-tabnav__fade" aria-hidden="true"></span></div></nav>' +
+      '<nav class="lp-tabnav" aria-label="Secciones del evento"><div class="lp-tabnav__rel"><div class="lp-wrap lp-tabnav__row">' +
+      '<button type="button" class="lp-ibtn lp-tabnav__ctl" data-tabnav="-1" aria-label="Pestañas anteriores">' + IC.prev + '</button><div class="lp-tabnav__strip">' + nav + '</div>' +
+      '<button type="button" class="lp-ibtn lp-tabnav__ctl" data-tabnav="1" aria-label="Pestañas siguientes">' + IC.next + '</button></div></div></nav>' +
       '<div id="lp-info"' + (tab === 'informacion' ? '' : ' hidden') + '>' + info + '</div>' +
       '<div class="lp-wrap lp-panel' + (lastTab !== null && lastTab !== r.code + tab ? ' lp-panel--in' : '') + '"' + (tab === 'informacion' ? ' hidden' : '') + ' id="lp-panel"></div>';
     lastTab = r.code + tab;
 
     var ctx = {
-      audience: 'landing', data: tab === 'deportes' || tab === 'calendario-resultados' ? OLC.soloColombia(data) : data, event: ev, params: r.params, ui: ui,
+      audience: 'landing', data: tab === 'deportes' || tab === 'sedes' || tab === 'calendario-resultados' ? OLC.soloColombia(data) : data, event: ev, params: r.params, ui: ui,
       go: function (patch) {
         var h = build(r.path, merge(parseHash().params, patch));
         if (h === location.hash) render(); else location.hash = h;
@@ -795,14 +858,6 @@
       el.setAttribute('data-tab', tab);
       pintar(el);
     } };
-  }
-  /* Enlaces desde la ficha del evento a su medallería y a los listados de delegaciones y deportistas. */
-  function explorar(ev, conMed) {
-    var H = window.OLCX && window.OLCX.href; if (!H) return '';
-    var l = [];
-    if (conMed) l.push('<a class="lpx-go" href="' + build('/eventos/' + encodeURIComponent(ev.code), { tab: 'medalleria' }) + '">Medallería</a>');
-    l.push('<a class="lpx-go" href="' + H.delegaciones(ev.code) + '">Delegaciones</a>', '<a class="lpx-go" href="' + H.deportistas(ev.code) + '">Deportistas</a>');
-    return '<nav class="lpx-gos" aria-label="Explorar el evento">' + l.join('') + '</nav>';
   }
   /* Ficha de una entidad (deportista, prueba, escenario…): la pinta landing/fichas/fichas.js. */
   function fichaView(r) {

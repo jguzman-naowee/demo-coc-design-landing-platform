@@ -78,8 +78,14 @@
 
     function pintarTotales(rows) {
       var t = suma(rows), mets = {}; rows.forEach(function (r) { mets[r.met] = 1; });
+      var nm = Object.keys(mets).length, av = pct(t.hechas, t.asig), tema = av >= 80 ? 'positive' : av >= 50 ? 'informative' : 'caution';
+      var kpi = function (icono, theme, label, val, hint) { return '<nwt-stat-card class="seg__k" icon="' + icono + '" nwt-theme="' + theme + '" label="' + esc(label) + '" value="' + esc(val) + '" hint="' + esc(hint) + '"></nwt-stat-card>'; };
       q$('.seg__tot').innerHTML = rows.length
-        ? badge(plural(Object.keys(mets).length, 'metodólogo', 'metodólogos'), 'neutral', 'medium') + badge(plural(t.asig, 'asignada', 'asignadas'), 'informative', 'medium') + badge(plural(t.hechas, 'hecha', 'hechas'), 'positive', 'medium') + badge(plural(t.pend, 'pendiente', 'pendientes'), t.pend ? 'caution' : 'neutral', 'medium') + barra(pct(t.hechas, t.asig))
+        ? kpi('user', 'neutral', 'Metodólogos', nm, 'con asignaciones') +
+          kpi('view-list', 'informative', 'Asignadas', t.asig, 'evaluaciones') +
+          kpi('positive', 'positive', 'Hechas', t.hechas, 'ya registradas') +
+          kpi('history', 'caution', 'Pendientes', t.pend, 'por hacer') +
+          kpi('arrow-right-up', tema, 'Avance', av + ' %', t.hechas + ' de ' + t.asig + ' hechas')
         : '';
     }
     function pintarResumen(rows) {
@@ -109,16 +115,36 @@
       if (!orden.length) { det.innerHTML = ''; pag.hidden = true; return; }
       det.innerHTML = window.NwDatatable.html({
         className: 'seg__dt', label: 'Evaluaciones por evento, deporte y metodólogo',
-        columns: [{ title: 'Evento', size: '2.6fr' }, { title: 'Deporte', size: '1.6fr' }, { title: 'Metodólogo', size: '1.6fr' }, { title: 'Asignadas', size: '1fr', align: 'end' }, { title: 'Hechas', size: '1fr', align: 'end' }, { title: 'Pendientes', size: '1fr', align: 'end' }],
+        columns: [{ title: 'Evento', size: '3.4fr' }, { title: 'Deporte', size: '3.6fr' }, { title: 'Metodólogo', size: '1.5fr' }, { title: 'Asignadas', size: '.7fr', align: 'end' }, { title: 'Hechas', size: '.6fr', align: 'end' }, { title: 'Pendientes', size: '.8fr', align: 'end' }],
         rows: orden.slice((ui.pag - 1) * POR_PAG, ui.pag * POR_PAG).map(function (r) {
-          return { cells: ['<span class="seg__met"><span>' + esc(r.evento) + '</span>' + badge(r.estado, TEMA_EST[r.estado] || 'neutral') + '</span>', '<span class="perf-dep"><span>' + esc(r.dep) + '</span>' + (window.PlatClasif ? PlatClasif.etiquetaDeporte(r.dep) : '') + '</span>', esc(P.nombreMetodologo(r.met)), num(r.asig), num(r.hechas) + (r.app ? ' <small class="seg__mut">(' + r.app + ' desde la app)</small>' : ''), num(r.pend)] };
+          return { cells: ['<span class="seg__met"><nwt-tooltip class="seg__tip" content="' + esc(r.evento) + '"><span class="seg__ev-n">' + esc(r.evento) + '</span></nwt-tooltip>' + badge(r.estado, TEMA_EST[r.estado] || 'neutral') + '</span>', '<span class="perf-dep"><span>' + esc(r.dep) + '</span>' + (window.PlatClasif ? PlatClasif.etiquetaDeporte(r.dep) : '') + '</span>', esc(P.nombreMetodologo(r.met)), num(r.asig), num(r.hechas) + (r.app ? ' <small class="seg__mut">(' + r.app + ' desde la app)</small>' : ''), num(r.pend)] };
         })
       });
       window.NwDatatable.mount(det);
       pag.hidden = pags <= 1;
       whenDefined('nwt-pagination', function () { pag.totalPages = pags; pag.currentPage = ui.pag; pag.labelPage = 'Página'; pag.labelOf = 'de'; });
     }
-    function pintar() { var rows = filtradas(); pintarTotales(rows); pintarResumen(rows); pintarDetalle(rows); }
+    /* Al cambiar un filtro las tarjetas suben con un retardo escalonado y las cifras cuentan desde el valor anterior hasta el nuevo. */
+    var prevKpi = null;
+    function animarTotales(intento) {
+      var vs = [].slice.call(q$('.seg__tot').querySelectorAll('.nwt-stat-card__value'));
+      /* las tarjetas del SDK pintan su valor al hidratarse: se espera a que existan */
+      if (!vs.length && q$('.seg__tot').children.length && (intento || 0) < 30) { requestAnimationFrame(function () { animarTotales((intento || 0) + 1); }); return; }
+      if (!vs.length) return;
+      var nuevo = vs.map(function (v) { return parseInt(v.textContent, 10) || 0; });
+      var sufijos = vs.map(function (v) { return /%/.test(v.textContent) ? ' %' : ''; });
+      var quieto = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (prevKpi && !quieto) {
+        var t0 = performance.now(), DUR = 600, antes = prevKpi;
+        (function paso(ahora) {
+          var k = Math.min(1, (ahora - t0) / DUR), e = 1 - Math.pow(1 - k, 3);
+          vs.forEach(function (v, i) { var ini = antes[i] || 0; v.textContent = Math.round(ini + (nuevo[i] - ini) * e) + sufijos[i]; });
+          if (k < 1) requestAnimationFrame(paso);
+        })(t0);
+      }
+      prevKpi = nuevo;
+    }
+    function pintar() { var rows = filtradas(); pintarTotales(rows); animarTotales(); pintarResumen(rows); pintarDetalle(rows); }
 
     function opciones(todos, arr) { return [{ key: '', label: todos, value: '' }].concat(arr.map(function (x) { return { key: x.v, label: x.l, value: x.v }; })); }
     function syncDeporte() {

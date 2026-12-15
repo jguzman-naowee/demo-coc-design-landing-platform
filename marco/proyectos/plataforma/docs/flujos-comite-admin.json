@@ -1,0 +1,1301 @@
+{
+  "$schema": "../../../motor/schema/docs/flujos.schema.json",
+  "flujos": [
+    {
+      "id": "comite-dashboard",
+      "titulo": "Analizar el ciclo en el dashboard",
+      "hu": [
+        "HU-04",
+        "HU-05",
+        "HU-06",
+        "HU-07",
+        "HU-19",
+        "HU-20",
+        "HU-23"
+      ],
+      "carriles": [
+        {
+          "id": "comite",
+          "titulo": "Comité Olímpico",
+          "rol": "comite"
+        },
+        {
+          "id": "admin",
+          "titulo": "Admin",
+          "rol": "admin"
+        }
+      ],
+      "nodos": [
+        {
+          "id": "configurar",
+          "carril": "comite",
+          "t": "Configura tu consulta",
+          "camino": "principal",
+          "vista": "dashboard",
+          "d": "Antes de ver cifras, la persona elige el periodo y marca los eventos a comparar. Hay atajos: «Ciclo actual (2025–2028)», «Últimos 12 meses» y «Desde 2023». Solo se listan eventos internacionales ya finalizados; los que no tienen medallero completo o están fuera del ciclo lo avisan en su fila.",
+          "tec": "Ruta #/dashboards (app.js:84). renderSimple monta platform/dashboards/dashboard-general.html?embed=1 en un iframe (app.js:163-170). Atajos: QUICK (platform/dashboards/dashboard-general.html:8399). «Ver dashboard» queda apagado hasta que haya rango válido y un evento (:7480).",
+          "hu": [
+            "HU-04"
+          ]
+        },
+        {
+          "id": "sin-rango",
+          "carril": "comite",
+          "t": "Sin rango de fechas",
+          "de": "configurar",
+          "vista": "dashboard",
+          "d": "Mientras las fechas no sean válidas, la lista de eventos dice «Primero elige el rango de fechas» y «Ver dashboard» sigue apagado.",
+          "tec": "Estado vacío del selector de eventos, rama sin rango (platform/dashboards/dashboard-general.html:7844). Es un estado del mismo paso: la URL no cambia.",
+          "hu": [
+            "HU-04"
+          ]
+        },
+        {
+          "id": "rango-vacio",
+          "carril": "comite",
+          "t": "Rango sin eventos",
+          "de": "configurar",
+          "vista": "dashboard",
+          "d": "Con fechas válidas pero sin ningún evento finalizado dentro, aparece «No hay eventos en ese rango» y la sugerencia de ampliar el rango o usar un atajo.",
+          "tec": "Mismo estado vacío, rama con rango válido (platform/dashboards/dashboard-general.html:7844). Sin cambio de URL.",
+          "hu": [
+            "HU-04"
+          ]
+        },
+        {
+          "id": "resumen",
+          "carril": "comite",
+          "t": "Resumen",
+          "de": "configurar",
+          "camino": "principal",
+          "rel": "accion",
+          "et": "Ver dashboard",
+          "vista": "dashboard",
+          "d": "Tras una espera corta con aviso de carga, se abre el Resumen: indicadores, peso en el medallero por evento y deportes más constantes. Arriba queda la consulta aplicada.",
+          "tec": "La carga se simula con 1,2 s de espera (platform/dashboards/dashboard-general.html:8446). La pestaña activa se recuerda en sessionStorage, clave co-dash-tab (:8514, :8557); no viaja en la URL.",
+          "hu": [
+            "HU-05"
+          ]
+        },
+        {
+          "id": "cambiar",
+          "carril": "comite",
+          "t": "Cambiar periodo y eventos",
+          "de": "resumen",
+          "rel": "accion",
+          "et": "Cambiar periodo y eventos",
+          "d": "El botón «Cambiar periodo y eventos» devuelve al paso de configurar con la consulta conservada. Ahí se puede «Volver a buscar» o «Cancelar» y seguir con la consulta anterior. No tiene pantalla propia: es el mismo paso 1 reabierto.",
+          "tec": "Botones #qEdit y #cfgCancel (platform/dashboards/dashboard-general.html:8453, :8459). Sin cambio de URL.",
+          "hu": [
+            "HU-04"
+          ]
+        },
+        {
+          "id": "evolucion",
+          "carril": "comite",
+          "t": "Evolución",
+          "de": "resumen",
+          "camino": "aparte",
+          "rel": "accion",
+          "et": "Evolución",
+          "vista": "dashboard",
+          "d": "Cómo cambió el desempeño evento a evento. Se mide en % de las medallas del evento, puesto, medallas o deportistas, y debajo va el detalle por evento.",
+          "tec": "Pestaña interna «eventos» (:7498); selector de medida con data-metric share, rank, medals y ath (:7897).",
+          "hu": [
+            "HU-05"
+          ]
+        },
+        {
+          "id": "deportes",
+          "carril": "comite",
+          "t": "Deportes",
+          "de": "resumen",
+          "camino": "aparte",
+          "rel": "accion",
+          "et": "Deportes",
+          "vista": "dashboard",
+          "d": "Mapa de calor de medallas por deporte y evento. Se filtra por tipo de deporte (todos, olímpico, no olímpico) y por género.",
+          "tec": "Pestaña «deportes» (:7510). Los filtros comparten estado entre Deportes, Efectividad y Deportistas y género (filtAll, :7785).",
+          "hu": [
+            "HU-05"
+          ]
+        },
+        {
+          "id": "comparar",
+          "carril": "comite",
+          "t": "Comparar",
+          "de": "deportes",
+          "rel": "accion",
+          "et": "Comparar",
+          "vista": "dashboard",
+          "d": "Con el selector «Comparar» se ponen frente a frente dos eventos, dos o tres deportes, o Colombia y otros países. Si falta elegir (por ejemplo menos de dos deportes) lo dice; y los datos de muestra no traen medallero por país, así que esa comparación avisa «Aún no hay medallero por país».",
+          "tec": "Selector viewSw con state.view heat o cmp (platform/dashboards/dashboard-general.html:8219, :8278). Mensajes en :8259 y :8271.",
+          "hu": [
+            "HU-05"
+          ]
+        },
+        {
+          "id": "sin-coincidencias",
+          "carril": "comite",
+          "t": "Filtro sin coincidencias",
+          "de": "deportes",
+          "vista": "dashboard",
+          "d": "Si el filtro de tipo de deporte o de género no deja filas, el mapa dice «Ningún deporte coincide con los filtros elegidos», y «Limpiar filtros» deja todo como estaba.",
+          "tec": "Rama vacía de la tabla del mapa de calor (platform/dashboards/dashboard-general.html:7979); «Limpiar filtros» con data-f-clear (:8490).",
+          "hu": [
+            "HU-05"
+          ]
+        },
+        {
+          "id": "efectividad",
+          "carril": "comite",
+          "t": "Efectividad",
+          "de": "resumen",
+          "camino": "aparte",
+          "rel": "accion",
+          "et": "Efectividad",
+          "vista": "dashboard",
+          "d": "Qué tan bien se convierte en medalla el esfuerzo de cada deporte: deportistas enviados contra porcentaje con medalla, y los deportes que estuvieron cerca del podio.",
+          "tec": "Pestaña «potencial», renombrada Efectividad (:7500). Gráfico de dispersión con zoom por botones y teclado.",
+          "hu": [
+            "HU-06"
+          ]
+        },
+        {
+          "id": "solo-priorizados",
+          "carril": "comite",
+          "t": "Solo deportes con priorizados",
+          "de": "efectividad",
+          "vista": "dashboard",
+          "d": "Con la casilla «Solo deportes con priorizados» el gráfico deja únicamente esos deportes. Si ninguno compitió en la selección, dice «Ningún deporte con priorizados compitió en la selección».",
+          "tec": "state.prioOnly y COC_PRIO.deporteConPriorizados (platform/dashboards/dashboard-general.html:7997-7999). Sin cambio de URL.",
+          "hu": [
+            "HU-06"
+          ]
+        },
+        {
+          "id": "deportistas",
+          "carril": "comite",
+          "t": "Deportistas y género",
+          "de": "resumen",
+          "camino": "aparte",
+          "rel": "accion",
+          "et": "Deportistas y género",
+          "vista": "dashboard",
+          "d": "Quiénes ganaron medallas en el periodo, quiénes se repiten, la edad promedio por deporte y el peso de las mujeres en el equipo y en las medallas.",
+          "tec": "Pestaña «deportistas» (:7501). El nombre de un medallista enlaza a sus resultados (:8194).",
+          "hu": [
+            "HU-07"
+          ]
+        },
+        {
+          "id": "clasif",
+          "carril": "comite",
+          "t": "Filtrar por clasificación",
+          "de": "deportistas",
+          "vista": "dashboard",
+          "d": "Aparece un filtro «Clasificación» (las categorías del ciclo y «Sin clasificar») que deja solo a las personas de esa categoría. Si nadie cumple, dice «Ningún deportista coincide con los filtros elegidos». Es muestra: no pasa a producción.",
+          "tec": "VE_CLASIF = comité o admin (platform/dashboards/dashboard-general.html:7796); selector montado con PlatClasif.clasifHtml (:8493); vacío en :8293. Rol y perfil los toma del padre del iframe (platQS, :7794).",
+          "hu": [
+            "HU-19",
+            "HU-07"
+          ]
+        },
+        {
+          "id": "olimpico2028",
+          "carril": "comite",
+          "t": "Olímpico 2028",
+          "de": "resumen",
+          "camino": "aparte",
+          "rel": "accion",
+          "et": "Olímpico 2028",
+          "vista": "dashboard",
+          "d": "Solo un aviso: «Pendiente del levantamiento de requerimientos». No hay métricas todavía.",
+          "tec": "Pestaña «olimpico2028» con nwt-empty-state y nwt-alert informativo (platform/dashboards/dashboard-general.html:7532-7534).",
+          "hu": [
+            "HU-05"
+          ]
+        },
+        {
+          "id": "resultados",
+          "carril": "comite",
+          "t": "Resultados del medallista",
+          "de": "deportistas",
+          "camino": "principal",
+          "rel": "accion",
+          "et": "Nombre de un medallista",
+          "vista": "tab-calendario",
+          "d": "Al pulsar el nombre de un medallista recurrente, la plataforma abre «Calendario y resultados» de ese evento, ya filtrado por esa persona.",
+          "tec": "El enlace cambia el hash del padre (target _parent) con ?tab=calendario-resultados&deportista=<nombre> (platform/dashboards/dashboard-general.html:8194, :8531). Ruta real de destino: #/eventos/<código>.",
+          "hu": [
+            "HU-07",
+            "HU-12"
+          ]
+        },
+        {
+          "id": "dashboard-admin",
+          "carril": "admin",
+          "t": "Dashboard · Admin",
+          "camino": "principal",
+          "vista": "dashboard",
+          "query": {
+            "rol": "admin"
+          },
+          "d": "El Admin elige periodo y eventos y ve el mismo Resumen y las mismas pestañas que el Comité. No hay nada que solo él pueda hacer aquí.",
+          "tec": "Mismo #/dashboards con ?rol=admin (platform/index.html:48). El rol llega al iframe por el padre (platform/dashboards/dashboard-general.html:7794-7795).",
+          "hu": [
+            "HU-23"
+          ]
+        },
+        {
+          "id": "deportistas-admin",
+          "carril": "admin",
+          "t": "Deportistas y género · Admin",
+          "de": "dashboard-admin",
+          "camino": "aparte",
+          "rel": "accion",
+          "et": "Deportistas y género",
+          "vista": "dashboard",
+          "query": {
+            "rol": "admin"
+          },
+          "d": "Igual que para el Comité: medallistas, edad promedio y peso de las mujeres.",
+          "tec": "Misma pestaña «deportistas» con ?rol=admin.",
+          "hu": [
+            "HU-23"
+          ]
+        },
+        {
+          "id": "clasif-admin",
+          "carril": "admin",
+          "t": "Clasificación en consulta",
+          "de": "deportistas-admin",
+          "vista": "dashboard",
+          "query": {
+            "rol": "admin"
+          },
+          "d": "El Admin ve las mismas etiquetas y el mismo filtro de clasificación que el Comité, sin ninguna acción de edición.",
+          "tec": "VE_CLASIF vale true también para admin (platform/dashboards/dashboard-general.html:7796); clasificacion.js:13.",
+          "hu": [
+            "HU-20"
+          ]
+        }
+      ],
+      "cruces": [
+        {
+          "de": "comite:configurar",
+          "a": "admin:dashboard-admin",
+          "et": "El Admin lo ve igual"
+        },
+        {
+          "de": "comite:clasif",
+          "a": "admin:clasif-admin",
+          "et": "Mismo filtro, en consulta"
+        }
+      ]
+    },
+    {
+      "id": "comite-evento",
+      "titulo": "Consultar un evento de punta a punta",
+      "hu": [
+        "HU-01",
+        "HU-08",
+        "HU-09",
+        "HU-10",
+        "HU-11",
+        "HU-12",
+        "HU-13",
+        "HU-23"
+      ],
+      "carriles": [
+        {
+          "id": "comite",
+          "titulo": "Comité Olímpico",
+          "rol": "comite"
+        },
+        {
+          "id": "admin",
+          "titulo": "Admin",
+          "rol": "admin"
+        }
+      ],
+      "nodos": [
+        {
+          "id": "listado",
+          "carril": "comite",
+          "t": "Listado de eventos",
+          "camino": "principal",
+          "vista": "eventos",
+          "d": "La persona ve los eventos en tarjetas agrupadas por estado, con la cuenta de resultados y paginación de 12 en 12. Elige tarjetas, lista o calendario. Los finalizados traen el atajo «Ver medallería».",
+          "tec": "Ruta #/eventos, también la de entrada (app.js:68, renderListado :223). Pantalla compartida shared/eventos/eventos.js (montar :88). Estado en memoria del shell: sobrevive a repintar, no a recargar.",
+          "hu": [
+            "HU-08",
+            "HU-01"
+          ]
+        },
+        {
+          "id": "filtros",
+          "carril": "comite",
+          "t": "Buscar y filtrar",
+          "de": "listado",
+          "vista": "eventos",
+          "d": "Se busca por nombre, lugar u organismo y se filtra por estado y por Todos, Olímpico o No olímpico, con la regla provisional a la vista. El filtro de estado solo ofrece los estados que existen y se oculta si queda uno solo.",
+          "tec": "Filtros en shared/eventos/eventos.js:117-135; vista tarjetas, lista o calendario en :167-170. Regla Olímpico: más de la mitad de los deportes (platform/clasificacion.js:96).",
+          "hu": [
+            "HU-08",
+            "HU-19"
+          ]
+        },
+        {
+          "id": "sin-resultados",
+          "carril": "comite",
+          "t": "Sin resultados",
+          "de": "listado",
+          "vista": "eventos",
+          "d": "Si la búsqueda o los filtros no dejan nada, aparece «No hay eventos con estos criterios» con la pista de probar otro estado o borrar la búsqueda.",
+          "tec": "nwt-empty-state con heading según haya filtro (shared/eventos/eventos.js:182-185).",
+          "hu": [
+            "HU-08"
+          ]
+        },
+        {
+          "id": "perfil-comite",
+          "carril": "comite",
+          "t": "Perfil Gestor Comité",
+          "de": "listado",
+          "et": "Cambiar de perfil",
+          "vista": "eventos",
+          "query": {
+            "perfil": "comite"
+          },
+          "d": "Con el perfil Gestor Comité el listado abre en «Todos los eventos» y el menú no muestra Ciudadanía ni Organismos. Con el perfil de gestor de eventos abre en «Mis eventos».",
+          "tec": "Query ?perfil=comite (o gestor), que se guarda en localStorage coc.perfil y manda hasta que se cambie (app.js:30-36, :124, :18-27). Es una variante de la vista, no un rol.",
+          "hu": [
+            "HU-08"
+          ]
+        },
+        {
+          "id": "sin-mis-eventos",
+          "carril": "comite",
+          "t": "«Mis eventos» vacío",
+          "de": "listado",
+          "vista": "eventos",
+          "query": {
+            "perfil": "comite"
+          },
+          "d": "Con el perfil Gestor Comité, la pestaña «Mis eventos» no tiene ninguno y dice «Aún no tienes eventos asignados».",
+          "tec": "Ningún evento del fixture tiene como gestor a Paulo Restrepo (app.js:30); filtro responsable === usuario en shared/eventos/eventos.js:119 y vacío en :183. Es un estado dentro de la pantalla: la pestaña no viaja en la URL.",
+          "hu": [
+            "HU-08"
+          ]
+        },
+        {
+          "id": "sin-en-curso",
+          "carril": "comite",
+          "t": "Sin eventos en curso",
+          "de": "listado",
+          "et": "Escenario «Sin eventos en curso»",
+          "vista": "eventos-sin-en-curso",
+          "d": "Con la fecha de la demo en octubre, ningún evento está en curso: el filtro de estado solo ofrece Todos, Próximos y Finalizados.",
+          "tec": "Escenario del marco ?hoy=2026-10-05 (shared/data.js:7). El filtro oculta los estados sin eventos (shared/eventos/eventos.js:126-135).",
+          "hu": [
+            "HU-08"
+          ]
+        },
+        {
+          "id": "detalle",
+          "carril": "comite",
+          "t": "Evento finalizado: Información",
+          "de": "listado",
+          "camino": "principal",
+          "rel": "accion",
+          "et": "Abre un evento",
+          "vista": "evento-finalizado",
+          "d": "El evento abre en Información: imagen y descripción, organismo, alcance, fechas con su estado, lugar, sedes y gestor. Un evento finalizado deja Medallería en segundo lugar y la marca como pestaña clave.",
+          "tec": "Ruta #/eventos/<código> (renderDetalle app.js:286). Información es la pestaña por defecto; las demás se eligen con tab= (currentTab :373, visibleTabs :348, orden :359).",
+          "hu": [
+            "HU-01",
+            "HU-09"
+          ]
+        },
+        {
+          "id": "en-curso",
+          "carril": "comite",
+          "t": "Evento en curso",
+          "de": "detalle",
+          "vista": "evento-en-curso",
+          "d": "Aparece el contador «Día X/Y» y «Calendario y resultados» pasa al segundo lugar, marcada como la pestaña clave.",
+          "tec": "Ruta #/eventos/jja-2026. El orden de pestañas sale del estado del evento (app.js:359-366); contador en contadorHtml (:249).",
+          "hu": [
+            "HU-09"
+          ]
+        },
+        {
+          "id": "proximo",
+          "carril": "comite",
+          "t": "Evento próximo",
+          "de": "detalle",
+          "vista": "evento-proximo",
+          "d": "Un evento que aún no empieza muestra «Días que faltan» y no tiene Medallería ni Boletines. La pestaña de calendario se llama solo «Calendario» y la clave es Nominal.",
+          "tec": "Ruta #/eventos/intercolegiados-2026. Medallería se oculta si el estado es Próximo (app.js:353); etiquetaCalendario :369.",
+          "hu": [
+            "HU-09"
+          ]
+        },
+        {
+          "id": "no-encontrado",
+          "carril": "comite",
+          "t": "Evento no encontrado",
+          "de": "detalle",
+          "vista": "evento-no-encontrado",
+          "d": "Si el código no existe, la pantalla dice «No encontramos este evento», nombra el código escrito y ofrece «Volver a eventos».",
+          "tec": "Ruta #/eventos/<código inexistente>: OLC.datosDe lanza o devuelve vacío (app.js:286-292).",
+          "hu": [
+            "HU-01"
+          ]
+        },
+        {
+          "id": "medalleria",
+          "carril": "comite",
+          "t": "Medallería",
+          "de": "detalle",
+          "camino": "aparte",
+          "rel": "accion",
+          "et": "Medallería",
+          "vista": "tab-medalleria-comite",
+          "d": "Cuántas medallas ganó Colombia y en qué deportes, con su puesto en el evento y la consulta de medallas. Solo se consulta: no hay botón para registrar. El detalle está en el flujo de Medallería.",
+          "tec": "tab=medalleria (id del tab en app.js:15 y :353). Un tab=medalleria escrito a mano en un evento próximo cae en Información (currentTab :373).",
+          "hu": [
+            "HU-02"
+          ]
+        },
+        {
+          "id": "deportes",
+          "carril": "comite",
+          "t": "Deportes",
+          "de": "detalle",
+          "camino": "aparte",
+          "rel": "accion",
+          "et": "Deportes",
+          "vista": "tab-deportes",
+          "d": "Los deportes del evento donde compite Colombia, con sus pruebas y el estado de cada una. Se filtra Todos, Olímpico o No olímpico; si el filtro no deja deportes dice «Ningún deporte de este evento es olímpico» (o no olímpico). Cada deporte lleva a «Ver perfil del deporte» y a su calendario. Con la pantalla angosta, las pruebas abren en un diálogo.",
+          "tec": "tab=deportes; deporte= elige el deporte; modal=1 solo con el contenedor ≤720 px (tabs/deportes.js:195, :201, :138, :230).",
+          "hu": [
+            "HU-10",
+            "HU-19"
+          ]
+        },
+        {
+          "id": "nominal",
+          "carril": "comite",
+          "t": "Nominal",
+          "de": "detalle",
+          "camino": "aparte",
+          "rel": "accion",
+          "et": "Nominal",
+          "vista": "tab-nominal",
+          "d": "Los deportistas de Colombia en el evento con indicadores de cupos, jornadas y género, y la nómina completa con búsqueda y filtros por deporte, prueba, género, jornada, Olímpico y Clasificación. Si los filtros no dejan filas dice «Sin resultados».",
+          "tec": "tab=inscripciones (la pestaña se llama Nominal; el id quedó del nombre anterior). Tabla en tabs/inscripciones/tabla.js:23-36, vacío :79, filtros :127. Los pasos hacia deportistas y perfiles siguen en el flujo «De la nómina a los perfiles».",
+          "hu": [
+            "HU-11",
+            "HU-19"
+          ]
+        },
+        {
+          "id": "calendario",
+          "carril": "comite",
+          "t": "Calendario y resultados",
+          "de": "detalle",
+          "camino": "aparte",
+          "rel": "accion",
+          "et": "Calendario y resultados",
+          "vista": "tab-calendario",
+          "d": "Las jornadas del evento en una tira de días y, por día, las pruebas con su podio. Se filtra por deporte, prueba, género y ronda. Con el perfil Gestor de eventos y un evento ya iniciado aparece «Carga masiva» para subir competencias con un CSV; con el perfil Comité no.",
+          "tec": "tab=calendario-resultados; dia= elige la jornada. En próximos se llama «Calendario». Carga masiva: tabs/carga-masiva.js:71 (window.COC_PERFIL). «Ver resultado completo» abre un diálogo sin URL (calendario-resultados.js:258).",
+          "hu": [
+            "HU-12",
+            "HU-24"
+          ]
+        },
+        {
+          "id": "calendario-vacio",
+          "carril": "comite",
+          "t": "Día o filtro sin competencias",
+          "de": "calendario",
+          "vista": "tab-calendario",
+          "d": "Si Colombia no compite el día elegido dice «Colombia no compite este día»; si los filtros no dejan nada, «Ninguna competencia coincide con los filtros» con el botón para restablecerlos.",
+          "tec": "Vacíos en tabs/calendario-resultados.js:454 y :444; restablecer en :548 y :558.",
+          "hu": [
+            "HU-12"
+          ]
+        },
+        {
+          "id": "boletines",
+          "carril": "comite",
+          "t": "Boletines técnicos",
+          "de": "detalle",
+          "camino": "aparte",
+          "rel": "accion",
+          "et": "Boletines técnicos",
+          "vista": "tab-boletines",
+          "d": "Una fila por jornada con resultados, con «Ver PDF» para leer y «Descargar CSV» para trabajar los datos. Solo existe si el evento ya tiene jornadas con resultados.",
+          "tec": "tab=boletines. La pestaña se oculta sin boletines (app.js:352; OLC.boletines en shared/boletines.js). Archivos generados al vuelo en el navegador (tabs/boletines.js:15).",
+          "hu": [
+            "HU-13"
+          ]
+        },
+        {
+          "id": "evento-admin",
+          "carril": "admin",
+          "t": "Evento · Admin",
+          "camino": "principal",
+          "vista": "evento-finalizado",
+          "query": {
+            "rol": "admin"
+          },
+          "d": "El Admin abre el mismo listado y el mismo evento, con las mismas pestañas y el mismo orden por estado. Lo único que cambia está en Medallería.",
+          "tec": "Mismas rutas con ?rol=admin (platform/index.html:48). La única diferencia es bloqueRegistro() en tabs/medalleria.js:562.",
+          "hu": [
+            "HU-23"
+          ]
+        },
+        {
+          "id": "medalleria-admin",
+          "carril": "admin",
+          "t": "Medallería · Admin",
+          "de": "evento-admin",
+          "camino": "aparte",
+          "rel": "accion",
+          "et": "Medallería",
+          "vista": "tab-medalleria-admin",
+          "d": "Ve lo mismo que el Comité y, encima de los indicadores, el bloque «Registro de medallas». El paso a paso del registro está en el flujo de Medallería.",
+          "tec": "tab=medalleria con ?rol=admin; bloqueRegistro() pinta el botón #md-registrar (tabs/medalleria.js:562-566).",
+          "hu": [
+            "HU-03",
+            "HU-23"
+          ]
+        }
+      ],
+      "cruces": [
+        {
+          "de": "comite:detalle",
+          "a": "admin:evento-admin",
+          "et": "El Admin ve el mismo evento"
+        },
+        {
+          "de": "comite:medalleria",
+          "a": "admin:medalleria-admin",
+          "et": "Solo el Admin registra"
+        }
+      ]
+    },
+    {
+      "id": "comite-medalleria",
+      "titulo": "Medallería: consultar y registrar",
+      "hu": [
+        "HU-01",
+        "HU-02",
+        "HU-03",
+        "HU-14",
+        "HU-19",
+        "HU-20",
+        "HU-22",
+        "HU-23"
+      ],
+      "carriles": [
+        {
+          "id": "comite",
+          "titulo": "Comité Olímpico",
+          "rol": "comite"
+        },
+        {
+          "id": "admin",
+          "titulo": "Admin",
+          "rol": "admin"
+        }
+      ],
+      "nodos": [
+        {
+          "id": "listado",
+          "carril": "comite",
+          "t": "Evento finalizado en el listado",
+          "camino": "principal",
+          "vista": "eventos",
+          "d": "En el listado, los eventos finalizados traen el atajo «Ver medallería» que abre el evento directo en esa pestaña. También se llega entrando al evento y eligiendo la pestaña.",
+          "tec": "Atajo: extra de shared/eventos con ?tab=medalleria (app.js:211-220). Ruta #/eventos/<código>?tab=medalleria.",
+          "hu": [
+            "HU-01"
+          ]
+        },
+        {
+          "id": "med",
+          "carril": "comite",
+          "t": "Medallería · Comité",
+          "de": "listado",
+          "camino": "principal",
+          "rel": "accion",
+          "et": "Ver medallería",
+          "vista": "tab-medalleria-comite",
+          "d": "Indicadores de Colombia (medallas, oros, platas, bronces, puesto), medalleros por deporte y por país, medallas por género y las que estuvieron cerca. Solo se consulta: no hay botón para registrar.",
+          "tec": "tab=medalleria con ?rol=comite. bloqueRegistro() devuelve vacío si el rol no es admin (platform/tabs/medalleria.js:562-563).",
+          "hu": [
+            "HU-02"
+          ]
+        },
+        {
+          "id": "sin-medallas",
+          "carril": "comite",
+          "t": "Evento sin medallas todavía",
+          "de": "med",
+          "vista": "tab-medalleria-comite",
+          "d": "Mientras no haya medallas, la pestaña dice «Aún no hay medallas», cuántas pruebas disputa Colombia y que el medallero se arma a medida que terminan las pruebas. La consulta de medallas sigue disponible.",
+          "tec": "Rama M.gen.length vacía (platform/tabs/medalleria.js:610-616). Aplica a un evento en curso al inicio; no tiene ruta fija en la demo.",
+          "hu": [
+            "HU-02"
+          ]
+        },
+        {
+          "id": "proximo",
+          "carril": "comite",
+          "t": "Evento próximo: sin pestaña",
+          "de": "med",
+          "vista": "evento-proximo",
+          "ruta": "#/eventos/intercolegiados-2026?tab=medalleria",
+          "d": "Un evento que aún no empieza no tiene Medallería. Si se escribe tab=medalleria a mano, la plataforma cae en Información.",
+          "tec": "Medallería oculta con estado Próximo (app.js:353); currentTab devuelve la primera pestaña visible (:373).",
+          "hu": [
+            "HU-09"
+          ]
+        },
+        {
+          "id": "consulta",
+          "carril": "comite",
+          "t": "Consulta de medallas",
+          "de": "med",
+          "camino": "aparte",
+          "rel": "accion",
+          "et": "Consulta de medallas",
+          "vista": "tab-medalleria-comite",
+          "d": "Se busca una medalla por deportista, deporte, modalidad o prueba; alcance «Este evento» o «Todos los eventos»; se puede dejar solo deportes olímpicos o una clasificación. Cada medalla abre su detalle con el evento donde se ganó.",
+          "tec": "secConsulta() en platform/tabs/medalleria.js:419; filtros md-cq-* (:422-430); estado en memoria de la pestaña (ui.cq, :437).",
+          "hu": [
+            "HU-14",
+            "HU-19"
+          ]
+        },
+        {
+          "id": "consulta-vacia",
+          "carril": "comite",
+          "t": "Consulta sin medallas",
+          "de": "consulta",
+          "vista": "tab-medalleria-comite",
+          "d": "Si los criterios no dejan nada: «No hay medallas con estos criterios». Si no hay ningún criterio y no hay medallas: «Colombia aún no tiene medallas» con la pista de consultar «Todos los eventos».",
+          "tec": "nwt-empty-state con dos textos (platform/tabs/medalleria.js:515-518).",
+          "hu": [
+            "HU-14"
+          ]
+        },
+        {
+          "id": "consulta-detalle",
+          "carril": "comite",
+          "t": "Detalle de una medalla",
+          "de": "consulta",
+          "d": "Al elegir una medalla se abre su ficha con la prueba (deporte con la etiqueta Olímpico, clasificación, modalidad, rama, fase, fecha, puesto y marca), el evento donde se ganó y las otras medallas de esa persona. Es un panel de la misma pestaña, sin pantalla propia, y se cierra con «Cerrar».",
+          "tec": "Panel #md-cq-dt (platform/tabs/medalleria.js:490-506). Sin cambio de URL.",
+          "hu": [
+            "HU-14"
+          ]
+        },
+        {
+          "id": "deportes-med",
+          "carril": "comite",
+          "t": "Colombia en cada deporte",
+          "de": "med",
+          "camino": "aparte",
+          "rel": "accion",
+          "et": "Colombia en cada deporte",
+          "vista": "tab-medalleria-comite",
+          "d": "Medallas de Colombia por deporte, un buscador y el filtro Todos, Olímpico o No olímpico. Sin coincidencias dice «Sin deportes que coincidan». El nombre del deporte abre su perfil.",
+          "tec": "secDeportes() (platform/tabs/medalleria.js:199-215); búsqueda y estado vacío :675-684; enlace al perfil con Perfiles.hrefDeporte (:131).",
+          "hu": [
+            "HU-02",
+            "HU-21"
+          ]
+        },
+        {
+          "id": "pais",
+          "carril": "comite",
+          "t": "Perfil de un país",
+          "de": "med",
+          "camino": "aparte",
+          "rel": "accion",
+          "et": "Nombre de un país",
+          "vista": "perfil-delegacion",
+          "d": "Desde el Medallero completo, el nombre de un país abre su perfil: eventos, puesto, medallas, deportes y deportistas.",
+          "tec": "Enlace a #/delegaciones/<ISO-2> (Perfiles.hrefDelegacion, platform/tabs/medalleria.js:133). El Medallero completo solo se pinta si el rol puede ver países (verPaises, :636).",
+          "hu": [
+            "HU-22"
+          ]
+        },
+        {
+          "id": "pais-sin-datos",
+          "carril": "comite",
+          "t": "País sin eventos",
+          "de": "pais",
+          "vista": "perfil-delegacion",
+          "ruta": "#/delegaciones/ZZ",
+          "d": "Un país que no aparece en ningún evento muestra «Todavía no aparece en ningún evento de la plataforma» y «Aún no hay más información». Solo se llega por enlace directo.",
+          "tec": "datosDelegacion().hay === false (platform/perfiles.js:181, :188). Ruta de ejemplo con un código ISO que no existe en los eventos.",
+          "hu": [
+            "HU-22"
+          ]
+        },
+        {
+          "id": "med-admin",
+          "carril": "admin",
+          "t": "Medallería · Admin",
+          "camino": "principal",
+          "vista": "tab-medalleria-admin",
+          "d": "Ve lo mismo que el Comité y, encima de los indicadores, el bloque «Registro de medallas» con el botón «Registrar medallas». La consulta y los filtros de clasificación son idénticos.",
+          "tec": "Mismo tab=medalleria con ?rol=admin. bloqueRegistro() pinta #md-registrar (platform/tabs/medalleria.js:562-566).",
+          "hu": [
+            "HU-03",
+            "HU-20"
+          ]
+        },
+        {
+          "id": "sin-medallas-admin",
+          "carril": "admin",
+          "t": "Sin medallas: puede registrar",
+          "de": "med-admin",
+          "vista": "tab-medalleria-admin",
+          "d": "Aun sin medallas en el evento, el Admin ve «Aún no hay medallas» y, encima, el bloque para registrar. El Comité ve solo el aviso.",
+          "tec": "La rama de medallero vacío antepone bloqueRegistro() (platform/tabs/medalleria.js:611).",
+          "hu": [
+            "HU-03"
+          ]
+        },
+        {
+          "id": "registro",
+          "carril": "admin",
+          "t": "Registrar medallas",
+          "de": "med-admin",
+          "camino": "principal",
+          "rel": "accion",
+          "et": "Registrar medallas",
+          "d": "Se abre el registro: filtros de ronda y de sexo, «Individuales» o «Equipos», y un buscador. Cada fila trae un deportista que aún no tiene medalla, con Oro, Plata o Bronce a elegir. Un aviso recuerda que la medalla no depende del puesto. Es un modo de la pestaña, sin URL propia.",
+          "tec": "ui.modo = captura tras una carga de 0,5 s (platform/tabs/medalleria.js:591-603). Contenido en platform/tabs/medalleria-captura.js (filtros :35-38, aviso :98). Candidatos: puesto 6 o menos y sin medalla (:26). «Agregar, editar o eliminar país» son solo visuales (:72-76).",
+          "hu": [
+            "HU-03"
+          ]
+        },
+        {
+          "id": "registro-vacio",
+          "carril": "admin",
+          "t": "Sin candidatos o sin equipos",
+          "de": "registro",
+          "d": "Si los filtros no dejan a nadie: «No hay deportistas por asignar con estos filtros». En «Equipos», si el evento no tiene pruebas por equipos: «No hay pruebas por equipos en este evento». Sigue en el mismo modo, sin pantalla propia.",
+          "tec": "nwt-empty-state en platform/tabs/medalleria-captura.js:42-43.",
+          "hu": [
+            "HU-03"
+          ]
+        },
+        {
+          "id": "guardar",
+          "carril": "admin",
+          "t": "Guardar medallas",
+          "de": "registro",
+          "camino": "principal",
+          "rel": "accion",
+          "et": "Guardar medallas",
+          "d": "«Guardar medallas (n)» está apagado hasta elegir al menos una. Al guardar, las medallas pasan a «Medallas registradas», se pueden quitar una a una y aparece el aviso «Medallas guardadas». Sin ninguna, dice «Aún no registraste medallas».",
+          "tec": "OLC.capturar(código, items) (platform/tabs/medalleria-captura.js:158-170): vive en memoria de esa pestaña del navegador, se pierde al recargar y el Comité no lo ve en la demo. Quitar con data-del (:173); vacío :62; aviso :94.",
+          "hu": [
+            "HU-03"
+          ]
+        },
+        {
+          "id": "efecto",
+          "carril": "admin",
+          "t": "Ver el efecto en Medallería",
+          "de": "guardar",
+          "camino": "principal",
+          "rel": "accion",
+          "et": "Ver el efecto",
+          "vista": "tab-medalleria-admin",
+          "d": "De vuelta en la consulta, el medallero ya incluye lo registrado. Las medallas del resultado oficial no se editan desde la pantalla.",
+          "tec": "Botón #cap-ver con data-md-modo=consulta (platform/tabs/medalleria-captura.js:95).",
+          "hu": [
+            "HU-03"
+          ]
+        }
+      ],
+      "cruces": [
+        {
+          "de": "comite:med",
+          "a": "admin:med-admin",
+          "et": "El Admin ve lo mismo y puede registrar"
+        },
+        {
+          "de": "comite:sin-medallas",
+          "a": "admin:sin-medallas-admin",
+          "et": "El Admin puede registrar igual"
+        }
+      ]
+    },
+    {
+      "id": "comite-metodologos",
+      "titulo": "Gestionar metodólogos: asignar y seguir",
+      "hu": [
+        "HU-15",
+        "HU-16",
+        "HU-17",
+        "HU-18",
+        "HU-21"
+      ],
+      "carriles": [
+        {
+          "id": "comite",
+          "titulo": "Comité Olímpico",
+          "rol": "comite"
+        },
+        {
+          "id": "admin",
+          "titulo": "Admin",
+          "rol": "admin"
+        }
+      ],
+      "nodos": [
+        {
+          "id": "general",
+          "carril": "comite",
+          "t": "Asignaciones · General",
+          "camino": "principal",
+          "vista": "asignaciones-comite",
+          "d": "Una matriz con los deportes en filas y los metodólogos en columnas. Cada casilla marcada es un deporte que ese metodólogo acompaña. La última columna dice cuántos metodólogos tiene cada deporte, o «Sin metodólogo» si nadie lo cubre.",
+          "tec": "Ruta #/asignaciones, solo con ?rol=comite o admin (app.js:85, menú :22). renderAsignaciones :181. Es muestra: se guarda en localStorage y no pasa a producción.",
+          "hu": [
+            "HU-15"
+          ]
+        },
+        {
+          "id": "marcar",
+          "carril": "comite",
+          "t": "Marcar o quitar un deporte",
+          "de": "general",
+          "d": "La casilla guarda al instante. Cambian la cobertura del deporte, el resumen por metodólogo y el historial. Es un cambio dentro de la misma pantalla, sin pantalla propia.",
+          "tec": "Evento nwtChange sobre nwt-checkbox[data-met] (platform/asignaciones.js:30-45, :119).",
+          "hu": [
+            "HU-15"
+          ]
+        },
+        {
+          "id": "historial",
+          "carril": "comite",
+          "t": "Historial de cambios",
+          "de": "general",
+          "vista": "asignaciones-comite",
+          "d": "Cada marca queda anotada con quién, cuándo y qué. Sin cambios dice «Aún no hay cambios»; con más de 10 se ven los 10 más recientes y se aclara cuántos hay.",
+          "tec": "Clave coc:prio:asig-historial:v1, máximo 50 y se ven 10 (platform/asignaciones.js:8, :98-125).",
+          "hu": [
+            "HU-15"
+          ]
+        },
+        {
+          "id": "por-evento",
+          "carril": "comite",
+          "t": "Por evento",
+          "de": "general",
+          "camino": "aparte",
+          "rel": "accion",
+          "et": "Por evento",
+          "vista": "asignaciones-comite",
+          "d": "Con «Por evento» se elige un evento. Si no tiene asignación propia, usa la general y lo dice. Al marcar algo, se copia la general y el evento queda con la suya.",
+          "tec": "Alcance en memoria (montar.ui, platform/asignaciones.js:24). Asignación por evento en coc:prio:asig-evento:v1 (:8); aviso en pintarAviso (:76-84).",
+          "hu": [
+            "HU-15"
+          ]
+        },
+        {
+          "id": "evento-propio",
+          "carril": "comite",
+          "t": "Evento con asignación propia",
+          "de": "por-evento",
+          "vista": "asignaciones-comite",
+          "d": "Cuando el evento ya tiene su asignación, el aviso lo dice en verde y aparece «Volver a la general»: al pulsarlo, el evento deja la suya y hereda otra vez la general, y el historial lo anota.",
+          "tec": "Botón .asg__reset (platform/asignaciones.js:81-90): borra la clave del evento y escribe una entrada reset en el historial.",
+          "hu": [
+            "HU-15"
+          ]
+        },
+        {
+          "id": "perfil-dep",
+          "carril": "comite",
+          "t": "Perfil del deporte",
+          "de": "general",
+          "camino": "aparte",
+          "rel": "accion",
+          "et": "Nombre del deporte",
+          "vista": "perfil-deporte",
+          "d": "El nombre de cada deporte abre su perfil, con los eventos donde aparece, las medallas de Colombia y los metodólogos asignados.",
+          "tec": "Enlace a #/deportes/<deporte> (platform/asignaciones.js:68; platform/perfiles.js:17). El perfil lista los metodólogos desde COC_PRIO (perfiles.js:172).",
+          "hu": [
+            "HU-21"
+          ]
+        },
+        {
+          "id": "seg",
+          "carril": "comite",
+          "t": "Seguimiento de evaluaciones",
+          "de": "general",
+          "camino": "principal",
+          "rel": "accion",
+          "et": "Seguimiento (menú Metodólogos)",
+          "vista": "seguimiento",
+          "d": "Cinco tarjetas con los metodólogos, las evaluaciones asignadas, hechas y pendientes, y el avance. Debajo, una tabla por metodólogo con su cumplimiento y otra con el detalle por evento y deporte. Solo hay seguimiento en eventos en curso o finalizados. Es una vista de consulta.",
+          "tec": "Ruta #/seguimiento, solo con ?rol=comite o admin (app.js:86, :192). Cifras de muestra: función determinista sobre las asignaciones vigentes y los eventos ya iniciados (platform/seguimiento.js:33-35).",
+          "hu": [
+            "HU-17",
+            "HU-18"
+          ]
+        },
+        {
+          "id": "filtrar",
+          "carril": "comite",
+          "t": "Filtrar por evento y deporte",
+          "de": "seg",
+          "d": "Al elegir un evento o un deporte, las tarjetas cuentan hasta la cifra nueva y las dos tablas se recalculan. Los deportes que se ofrecen dependen del evento elegido.",
+          "tec": "ui.ev y ui.dep en memoria; deportesDelFiltro (platform/seguimiento.js:80-88); animación de cifras en animarTotales.",
+          "hu": [
+            "HU-17"
+          ]
+        },
+        {
+          "id": "paginar",
+          "carril": "comite",
+          "t": "Detalle paginado",
+          "de": "seg",
+          "vista": "seguimiento",
+          "d": "La tabla de detalle va de 10 en 10, con los eventos en curso primero y los finalizados después.",
+          "tec": "POR_PAG = 10 (platform/seguimiento.js:12) y orden en pintarDetalle (:111-115).",
+          "hu": [
+            "HU-17"
+          ]
+        },
+        {
+          "id": "sin-datos",
+          "carril": "comite",
+          "t": "Sin evaluaciones",
+          "de": "seg",
+          "vista": "seguimiento",
+          "d": "Si el filtro no deja filas, aparece «Sin evaluaciones con estos filtros» y la aclaración de que solo hay seguimiento en eventos en curso o finalizados.",
+          "tec": "Solo se calculan eventos con estado distinto de Próximo (platform/seguimiento.js:35); vacío :96.",
+          "hu": [
+            "HU-17"
+          ]
+        },
+        {
+          "id": "efecto-asignacion",
+          "carril": "comite",
+          "t": "Una asignación cambia el seguimiento",
+          "de": "seg",
+          "camino": "aparte",
+          "rel": "accion",
+          "et": "Cambió una asignación",
+          "vista": "seguimiento",
+          "d": "Lo que se asignó o quitó, general o por evento, es lo que cuenta el seguimiento: al volver, cambian los metodólogos y las evaluaciones asignadas de ese evento.",
+          "tec": "Seguimiento lee la vigente con Asignaciones.deEvento (platform/seguimiento.js:36; platform/asignaciones.js:142).",
+          "hu": [
+            "HU-15",
+            "HU-17"
+          ]
+        },
+        {
+          "id": "registro-app",
+          "carril": "comite",
+          "t": "Lo que registra el metodólogo",
+          "de": "efecto-asignacion",
+          "vista": "seguimiento",
+          "d": "Lo que un metodólogo registra desde su app o la web se suma a «hechas» y se anota aparte; si se registra en otra pestaña, las cifras se rehacen solas.",
+          "tec": "COC_REG de origen app o web (platform/seguimiento.js:19-31); escucha el evento storage de claves coc:reg: (:164).",
+          "hu": [
+            "HU-18"
+          ]
+        },
+        {
+          "id": "general-admin",
+          "carril": "admin",
+          "t": "Asignaciones · Admin",
+          "camino": "principal",
+          "vista": "asignaciones-admin",
+          "d": "El Admin ve la misma matriz, pero las casillas están deshabilitadas y el texto dice «Tu rol solo consulta: los cambios los hace el Comité.»",
+          "tec": "cfg.soloLectura = ROL === admin && !ADMIN_EDITA (app.js:184). ADMIN_EDITA vale false en app.js:40.",
+          "hu": [
+            "HU-16"
+          ]
+        },
+        {
+          "id": "por-evento-admin",
+          "carril": "admin",
+          "t": "Por evento (consulta)",
+          "de": "general-admin",
+          "camino": "aparte",
+          "rel": "accion",
+          "et": "Por evento",
+          "vista": "asignaciones-admin",
+          "d": "También ve la asignación de cada evento y si usa la general o una propia, pero sin el botón para volver a la general.",
+          "tec": "Mismo montar() con soloLectura: no pinta .asg__reset y las casillas llevan disabled (platform/asignaciones.js:70, :81).",
+          "hu": [
+            "HU-16"
+          ]
+        },
+        {
+          "id": "seg-admin",
+          "carril": "admin",
+          "t": "Seguimiento · Admin",
+          "de": "general-admin",
+          "camino": "principal",
+          "rel": "accion",
+          "et": "Seguimiento (menú Metodólogos)",
+          "vista": "seguimiento-admin",
+          "d": "Ve el mismo seguimiento que el Comité, con los mismos filtros y tablas. Como el seguimiento es solo de consulta, no cambia nada.",
+          "tec": "Mismo #/seguimiento con ?rol=admin; el menú lo ofrece a comité y admin (app.js:24).",
+          "hu": [
+            "HU-18"
+          ]
+        }
+      ],
+      "cruces": [
+        {
+          "de": "comite:general",
+          "a": "admin:general-admin",
+          "et": "El Admin ve lo mismo, sin editar"
+        },
+        {
+          "de": "comite:seg",
+          "a": "admin:seg-admin",
+          "et": "Igual, en consulta"
+        }
+      ]
+    },
+    {
+      "id": "comite-perfiles",
+      "titulo": "De la nómina a los perfiles",
+      "hu": [
+        "HU-10",
+        "HU-11",
+        "HU-12",
+        "HU-19",
+        "HU-20",
+        "HU-21",
+        "HU-22"
+      ],
+      "carriles": [
+        {
+          "id": "comite",
+          "titulo": "Comité Olímpico",
+          "rol": "comite"
+        },
+        {
+          "id": "admin",
+          "titulo": "Admin",
+          "rol": "admin"
+        }
+      ],
+      "nodos": [
+        {
+          "id": "nominal",
+          "carril": "comite",
+          "t": "Nómina de Colombia",
+          "camino": "principal",
+          "vista": "tab-nominal",
+          "d": "Una fila por deportista y prueba, con su deporte, categoría, fecha y resultado, y la etiqueta de clasificación del ciclo junto al nombre. Se filtra por Olímpico y por Clasificación.",
+          "tec": "tab=inscripciones del evento. Etiquetas y filtros: platform/clasificacion.js:13 y tabs/inscripciones/tabla.js:23-36, :127. Es muestra: no pasa a producción.",
+          "hu": [
+            "HU-11",
+            "HU-19"
+          ]
+        },
+        {
+          "id": "sin-filas",
+          "carril": "comite",
+          "t": "Filtros sin filas",
+          "de": "nominal",
+          "vista": "tab-nominal",
+          "d": "Si el filtro no deja ninguna participación: «Sin resultados» y «Ninguna participación coincide con la búsqueda o los filtros».",
+          "tec": "C.vacio en tabs/inscripciones/tabla.js:79.",
+          "hu": [
+            "HU-11"
+          ]
+        },
+        {
+          "id": "resultados",
+          "carril": "comite",
+          "t": "Resultados del deportista",
+          "de": "nominal",
+          "camino": "principal",
+          "rel": "accion",
+          "et": "Nombre del deportista",
+          "vista": "tab-calendario",
+          "d": "El nombre del deportista abre Calendario y resultados del mismo evento, ya filtrado a esa persona y con la jornada donde compite. Arriba sale el chip «Resultados de …» con un botón para quitar el filtro. Los equipos y relevos no tienen ficha.",
+          "tec": "Enlace con tab=calendario-resultados&deportista=<nombre>&dia=<fecha> (Perfiles.hrefEvento, platform/perfiles.js:19; tabla.js:30). Chip en tabs/calendario-resultados.js:442. La vista de ejemplo no lleva un nombre concreto.",
+          "hu": [
+            "HU-12"
+          ]
+        },
+        {
+          "id": "resultados-vacio",
+          "carril": "comite",
+          "t": "Sin competencias para esa persona",
+          "de": "resultados",
+          "vista": "tab-calendario",
+          "d": "Si la persona no compite en ninguna prueba que pase los filtros, dice «Ninguna competencia coincide con los filtros» y se pueden restablecer.",
+          "tec": "tabs/calendario-resultados.js:444 y :559 (quitar solo el filtro de deportista).",
+          "hu": [
+            "HU-12"
+          ]
+        },
+        {
+          "id": "volver-nominal",
+          "carril": "comite",
+          "t": "De vuelta a su fila",
+          "de": "resultados",
+          "rel": "accion",
+          "et": "Ver en Nominal",
+          "vista": "tab-nominal",
+          "d": "Desde el resultado, el nombre del colombiano lleva de vuelta a Nominal, a su fila, con la búsqueda ya puesta.",
+          "tec": "Enlace con tab=inscripciones&deportista=<nombre> (título «Ver en Nominal», calendario-resultados.js:159-162); tabla.js:112-114 busca el nombre una sola vez.",
+          "hu": [
+            "HU-11"
+          ]
+        },
+        {
+          "id": "perfil-dep",
+          "carril": "comite",
+          "t": "Perfil del deporte",
+          "de": "nominal",
+          "camino": "aparte",
+          "rel": "accion",
+          "et": "Deporte de la fila",
+          "vista": "perfil-deporte",
+          "d": "El deporte de cualquier fila abre su perfil: eventos donde aparece, medallas de Colombia, deportistas y clasificación del ciclo (muestra) con los metodólogos asignados.",
+          "tec": "Enlace a #/deportes/<deporte base> (app.js:88-89). El dato trae la modalidad pegada («Ciclismo Ruta»); el perfil es del deporte base (platform/perfiles.js:16, :136-175).",
+          "hu": [
+            "HU-21"
+          ]
+        },
+        {
+          "id": "perfil-dep-vacio",
+          "carril": "comite",
+          "t": "Deporte sin eventos",
+          "de": "perfil-dep",
+          "vista": "perfil-deporte",
+          "d": "Un deporte que todavía no está en ningún evento dice «Todavía no aparece en ningún evento de la plataforma» y «Aún no hay más información».",
+          "tec": "datosDeporte().hay === false (platform/perfiles.js:141, :148). Se llega con una ruta directa #/deportes/<deporte sin eventos>, o desde un deporte del COC que aún no está en ningún evento.",
+          "hu": [
+            "HU-21"
+          ]
+        },
+        {
+          "id": "evento-dep",
+          "carril": "comite",
+          "t": "Deportes del evento",
+          "de": "perfil-dep",
+          "camino": "principal",
+          "rel": "accion",
+          "et": "Evento donde aparece",
+          "vista": "tab-deportes",
+          "d": "Desde el perfil, cada evento abre su pestaña Deportes ya en ese deporte.",
+          "tec": "Enlace con tab=deportes&deporte=<código> (platform/perfiles.js:155).",
+          "hu": [
+            "HU-10"
+          ]
+        },
+        {
+          "id": "medalleria",
+          "carril": "comite",
+          "t": "Medallería del evento",
+          "de": "nominal",
+          "camino": "aparte",
+          "rel": "accion",
+          "et": "Otra pestaña: Medallería",
+          "vista": "tab-medalleria-comite",
+          "d": "Otra pestaña del mismo evento. Su Medallero completo trae el nombre de cada país como enlace.",
+          "tec": "tab=medalleria (platform/tabs/medalleria.js:355-357).",
+          "hu": [
+            "HU-02"
+          ]
+        },
+        {
+          "id": "pais",
+          "carril": "comite",
+          "t": "Perfil de la delegación",
+          "de": "medalleria",
+          "camino": "principal",
+          "rel": "accion",
+          "et": "Nombre de un país",
+          "vista": "perfil-delegacion",
+          "d": "El nombre del país abre su perfil con eventos, puesto, medallas, deportes y deportistas. En Colombia, cada deportista lleva a sus resultados; en los demás países el nombre no tiene enlace.",
+          "tec": "Enlace a #/delegaciones/<ISO-2> (platform/perfiles.js:18, :178-212). Solo Colombia tiene deportistas enlazados (:209-210).",
+          "hu": [
+            "HU-22"
+          ]
+        },
+        {
+          "id": "pais-vacio",
+          "carril": "comite",
+          "t": "País sin eventos",
+          "de": "pais",
+          "vista": "perfil-delegacion",
+          "ruta": "#/delegaciones/ZZ",
+          "d": "Un país que no aparece en ningún evento dice «Todavía no aparece en ningún evento de la plataforma» y «Aún no hay más información».",
+          "tec": "datosDelegacion().hay === false (platform/perfiles.js:181, :188). Ruta de ejemplo con un código ISO sin eventos.",
+          "hu": [
+            "HU-22"
+          ]
+        },
+        {
+          "id": "nominal-admin",
+          "carril": "admin",
+          "t": "Nómina · Admin",
+          "camino": "principal",
+          "vista": "tab-nominal",
+          "query": {
+            "rol": "admin"
+          },
+          "d": "El Admin ve la misma nómina con las mismas etiquetas de clasificación y los mismos filtros que el Comité. No hay ninguna acción para editar la clasificación.",
+          "tec": "tab=inscripciones con ?rol=admin; PlatClasif.ve incluye a admin (platform/clasificacion.js:13).",
+          "hu": [
+            "HU-20"
+          ]
+        },
+        {
+          "id": "perfil-admin",
+          "carril": "admin",
+          "t": "Perfiles · Admin",
+          "de": "nominal-admin",
+          "camino": "aparte",
+          "rel": "accion",
+          "et": "Deporte de la fila",
+          "vista": "perfil-deporte",
+          "query": {
+            "rol": "admin"
+          },
+          "d": "Los perfiles de deporte y de delegación se abren igual que para el Comité, con la clasificación del ciclo en consulta.",
+          "tec": "Mismas rutas #/deportes/<deporte> y #/delegaciones/<ISO-2> con ?rol=admin.",
+          "hu": [
+            "HU-20",
+            "HU-21"
+          ]
+        }
+      ],
+      "cruces": [
+        {
+          "de": "comite:nominal",
+          "a": "admin:nominal-admin",
+          "et": "El Admin ve lo mismo, en consulta"
+        }
+      ]
+    }
+  ]
+}

@@ -6,6 +6,13 @@ Generado desde `proyecto.json → cambios` con `npm run cambio`; no se edita a m
 
 ### Demo
 
+- `CH-018` **Arreglo**: Selectores y campos de texto sin doble borde al enfocarse · 2026-12-15
+- `CH-017` **Ajuste**: Progresión: marcas en tarjetas en la app, sin nombres cortados · 2026-12-15
+- `CH-016` **Ajuste**: Perfil del deportista: «Trayectoria deportiva» y «Evaluaciones» como secciones con línea de tiempo y botón «Ver evaluación» alineado · 2026-12-15
+- `CH-015` **Ajuste**: Detalle de evento: un solo aviso cuando no hay deportes de conjunto o asignados; estados vacíos del SDK más pequeños · 2026-12-15
+- `CH-014` **Ajuste**: Enfrentamientos: marcador con «Ganador» arriba del nombre o «Empate», sin el bloque verde · 2026-12-15
+- `CH-013` **Nuevo**: Eventos: «Nuevo chequeo» abre un pop up en la web · 2026-12-15
+- `CH-012` **Nuevo**: Perfil del deportista: botones «Editar perfil» y «Descargar perfil» (Excel) · 2026-12-15
 - `CH-011` **Nuevo**: Perfil del deportista: «Registrar resultado» en hoja inferior; la marca aparece en Progresión · 2026-12-09
 - `CH-010` **Nuevo**: Perfil del deportista: pestaña «Progresión» con gráfica, tabla, referencias y comparación · 2026-12-09
 - `CH-009` **Nuevo**: Perfil del deportista: datos generales y foto de muestra · 2026-12-09

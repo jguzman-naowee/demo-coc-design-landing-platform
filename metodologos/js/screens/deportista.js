@@ -42,7 +42,7 @@
 
   /* La foto de muestra reemplaza la inicial; si no hay (o es un equipo), se ven las iniciales */
   const avatarInterior = (d, texto) => { const f = !d.esEquipo && Data.datosGenerales ? Data.datosGenerales(d).foto : null;
-    return f ? '<img class="pf-foto" src="' + f + '" alt="" title="Foto de muestra" width="88" height="88" data-testid="perfil-foto">' : "<span>" + esc((texto || "").charAt(0).toUpperCase()) + "</span>"; };
+    return f ? '<img class="pf-foto" src="' + f + '" alt="" width="88" height="88" data-testid="perfil-foto">' : "<span>" + esc((texto || "").charAt(0).toUpperCase()) + "</span>"; };
 
   /* ── Datos generales (muestra, no pasa a prod): tarjetas separadas, solo para personas (no para el perfil del deporte) ── */
   const DOC = { ok: ["m-check", "Entregado", "ok"], pendiente: ["reloj", "Pendiente", "pend"], vencido: ["nwt-alerta-o", "Vencido", "venc"] };
@@ -53,7 +53,7 @@
     const docs = g.documentos.map((x, i) => { const e = DOC[x[1]]; return par(x[0], '<span class="dg-est ' + e[2] + '">' + Ui.icon(e[0], { size: 16, color: "currentColor" }) + "<span>" + e[1] + "</span></span>", "perfil-dg-doc-" + i); }).join("");
     const card = (id, t, cuerpo) => '<nwt-card class="co-card dg-card" data-testid="perfil-dg-' + id + '"><h3 slot="header" class="co-tit">' + t + '</h3><dl class="dg-pares">' + cuerpo + "</dl></nwt-card>";
     return '<section class="dg" data-testid="perfil-datos-generales"><div class="dg-grid">' + card("identificacion", "Identificación", txt(g.identificacion, "id")) + card("contacto", "Contacto", txt(g.contacto, "ct")) +
-      card("documentos", "Documentos", docs) + card("complementaria", "Información complementaria", txt(g.complementaria, "cp")) + '</div><p class="co-nota dg-muestra">Datos de muestra: no pasan a producción.</p></section>';
+      card("documentos", "Documentos", docs) + card("complementaria", "Información complementaria", txt(g.complementaria, "cp")) + '</div></section>';
   }
 
   function header(d) {
@@ -85,23 +85,32 @@
   const irEvaluaciones = (testid, n) => '<nwt-button nwt-variant="quiet" nwt-size="small" data-act="ir-evaluaciones" data-testid="' + testid + '">' + (n === 1 ? "Ver su evaluación" : "Ver sus " + n + " evaluaciones") + "</nwt-button>";
   function bloqueTrayectoria(d) {
     const n = completadas(d).length;
-    return '<nwt-card class="co-card" data-testid="perfil-trayectoria"><h2 slot="header" class="co-tit">Trayectoria deportiva</h2>' +
-      (d.pruebas.length ? '<p class="co-nota">Eventos del ciclo en orden cronológico, con deporte, modalidad, prueba y resultado.</p><nwt-timeline class="co-linea" data-testid="perfil-trayectoria-linea"></nwt-timeline>' +
-        (n ? '<div class="co-pie">' + irEvaluaciones("perfil-trayectoria-ir-evaluaciones", n) + "</div>" : "")
-        : '<p class="co-nota">Aún no participa en eventos del ciclo.</p>') + "</nwt-card>";
+    return '<section class="co-sec" data-testid="perfil-trayectoria">' + h2("Trayectoria deportiva") +
+      (d.pruebas.length ? gap("s") + '<p class="t-body pf-intro">Eventos del ciclo en orden cronológico, con deporte, modalidad, prueba y resultado.</p>' + gap("m") + '<nwt-card class="co-card co-card-linea"><nwt-timeline class="co-linea" data-testid="perfil-trayectoria-linea"></nwt-timeline>' +
+        (n ? '<div class="co-pie">' + irEvaluaciones("perfil-trayectoria-ir-evaluaciones", n) + "</div>" : "") + "</nwt-card>"
+        : gap("s") + '<p class="t-body pf-intro">Aún no participa en eventos del ciclo.</p>') + "</section>";
   }
   /* Evaluaciones cualitativas ya hechas, de la más reciente a la más antigua; cada una abre en solo lectura */
-  function bloqueEvaluaciones(d) {
-    const idx = completadas(d).sort((a, b) => inicioEv(Data.evento(d.pruebas[b].eventoId || "e1") || { id: "" }).localeCompare(inicioEv(Data.evento(d.pruebas[a].eventoId || "e1") || { id: "" })));
-    const fila = (i) => {
-      const p = conMeta(d, i), ev = Data.evento(p.eventoId || "e1"), op = Evaluaciones.get(d.id, i) || {};
-      return '<li class="co-ev" data-testid="perfil-evals-item-' + i + '"><p class="co-ev-tit"><b>' + esc(p.nombre) + "</b><span>" + esc(ev ? ev.nombre : "") + "</span></p>" +
-        '<p class="co-ev-meta">' + esc([p.fecha, p.evaluador].filter(Boolean).join(" · ")) + "</p>" +
-        (op.conclusions ? '<p class="co-ev-txt"><b>Conclusiones:</b> ' + esc(op.conclusions) + "</p>" : "") +
-        '<nwt-text-link href="' + esc(url(d, i, "ver")) + '" nwt-size="small" data-testid="perfil-evals-ver-' + i + '">Ver evaluación</nwt-text-link></li>';
+  const idxEvaluaciones = (d) => completadas(d).sort((a, b) => inicioEv(Data.evento(d.pruebas[b].eventoId || "e1") || { id: "" }).localeCompare(inicioEv(Data.evento(d.pruebas[a].eventoId || "e1") || { id: "" })));
+  const itemsEvaluaciones = (d) => idxEvaluaciones(d).map((i) => {
+    const p = conMeta(d, i), ev = Data.evento(p.eventoId || "e1"), op = Evaluaciones.get(d.id, i) || {};
+    return { title: p.nombre, nwtTheme: "informative", subtitle: [ev ? ev.nombre : "", p.fecha, p.evaluador].filter(Boolean).join(" · ") + (op.conclusions ? " · Conclusiones: " + op.conclusions : "") };
+  });
+  /* La línea de tiempo del SDK solo trae título y subtítulo: el botón de cada evaluación se anexa a su renglón al pintarse */
+  function anexarVerEvaluacion(linea, d) {
+    const idx = idxEvaluaciones(d), poner = (intento) => {
+      const cont = linea.querySelectorAll(".nwt-timeline__content");
+      if (cont.length < idx.length) { if (intento < 30) requestAnimationFrame(() => poner(intento + 1)); return; }
+      cont.forEach((c, k) => { if (c.querySelector(".co-pie")) return; const w = document.createElement("div"); w.className = "co-pie";
+        w.innerHTML = '<nwt-button nwt-variant="quiet" nwt-size="small" data-act="ver-eval" data-href="' + esc(url(d, idx[k], "ver")) + '" data-testid="perfil-evals-ver-' + idx[k] + '">Ver evaluación</nwt-button>'; c.appendChild(w); });
     };
-    return '<nwt-card class="co-card" data-testid="perfil-evals"><h2 slot="header" class="co-tit" tabindex="-1">Evaluaciones</h2>' +
-      (idx.length ? '<ul class="co-evs">' + idx.map(fila).join("") + "</ul>" : '<p class="co-nota">Aún no tiene evaluaciones registradas.</p>') + "</nwt-card>";
+    poner(0);
+  }
+  function bloqueEvaluaciones(d) {
+    const n = completadas(d).length;
+    return '<section class="co-sec" data-testid="perfil-evals"><h2 class="t-subtitle co-tit" style="color:var(--negro)" tabindex="-1">Evaluaciones</h2>' +
+      (n ? gap("s") + '<p class="t-body pf-intro">Evaluaciones cualitativas ya hechas, de la más reciente a la más antigua.</p>' + gap("m") + '<nwt-card class="co-card co-card-linea"><nwt-timeline class="co-linea-ev" data-testid="perfil-evals-linea"></nwt-timeline></nwt-card>'
+        : gap("s") + '<p class="t-body pf-intro">Aún no tiene evaluaciones registradas.</p>') + "</section>";
   }
 
   /* Celdas de Info. Deportiva: [etiqueta, html del valor, ¿es chip?, testid]. Las comparten la card móvil y la pestaña «Datos» web. */
@@ -221,7 +230,7 @@
       g[k].map(([l, v]) => '<nwt-text-field class="chq-f" nwt-size="large" label="' + esc(l) + '" data-l="' + esc(l) + '"></nwt-text-field>').join("") + "</div>").join("");
     Ui.openSheet({
       title: "Editar perfil",
-      body: '<div class="chq chq-modal"><p class="chq-lead">Cambia los datos de ' + esc(d.nombre) + '. Son datos de muestra: no pasan a producción.</p><form class="chq-form" novalidate data-testid="perfil-editar-form">' + campos +
+      body: '<div class="chq chq-modal"><p class="chq-lead">Cambia los datos de ' + esc(d.nombre) + '.</p><form class="chq-form" novalidate data-testid="perfil-editar-form">' + campos +
         '<div class="chq-acciones"><nwt-button nwt-variant="mute" data-act="cancelar" data-testid="perfil-editar-cancelar">Cancelar</nwt-button><nwt-button data-act="guardar" data-testid="perfil-editar-guardar">Guardar cambios</nwt-button></div></form></div>',
       onMount(el, close) {
         const vals = {};
@@ -393,8 +402,7 @@
 
   /* Panel «Calificar» según el sujeto: individual, equipo (su evaluación + la de cada integrante) o integrante (sus pruebas + aviso) */
   const panelCalificarSujeto = (d, miembro, evId) => miembro ? miembroAviso() + gap("m") + panelCalificar(d, evId) : d.esEquipo ? panelEquipo(d) : panelCalificar(d, evId);
-  const panelHistorialSujeto = (d, miembro) => (miembro ? historialMiembro(d) : d.esEquipo ? historialEquipo(d) : panelHistorial(d)) +
-    (completadas(d).length ? '<div class="co-pie">' + irEvaluaciones("perfil-historial-ir-evaluaciones", completadas(d).length) + "</div>" : "");
+  const panelHistorialSujeto = (d, miembro) => (miembro ? historialMiembro(d) : d.esEquipo ? historialEquipo(d) : panelHistorial(d));
   /* Bloques del ciclo olímpico bajo las pestañas (móvil y web) */
   const cicloOlimpico = (d) => gap("l") + bloqueTrayectoria(d) + gap("m") + bloqueEvaluaciones(d);
 
@@ -431,7 +439,7 @@
       '<div class="pfw-card pfw-comp" data-testid="perfil-dg-complementaria"><h2 class="pfw-h">Información complementaria</h2>' +
         (nums.length ? '<div class="pfw-medidas">' + nums.map((x) => '<div class="pfw-medida"><span>' + esc(x[0]) + "</span><p>" + medida(x) + "</p></div>").join("") + "</div>" : "") +
         resto.map((x) => '<div class="pfw-obs"><span>' + esc(x[0]) + "</span><p>" + esc(x[1]) + "</p></div>").join("") + "</div></div></section>" +
-      '<p class="co-nota dg-muestra">Datos de muestra: no pasan a producción.</p>';
+      '';
   }
 
   const datosWebConClasif = (d, miembro) => datosWeb(d).replace("@@CLASIF@@", clasificable(d, miembro) ? bloqueClasif(d) : "");
@@ -535,8 +543,11 @@
         });
       }
       if (linea) Ui.cuando("nwt-timeline", () => { linea.items = itemsTrayectoria(d); });
+      const lineaEv = root.querySelector(".co-linea-ev");
+      if (lineaEv) Ui.cuando("nwt-timeline", () => { lineaEv.items = itemsEvaluaciones(d); anexarVerEvaluacion(lineaEv, d); });
       const alCambiar = () => { Ui.repintarClasificacion(root); const def = root.querySelector("[data-testid=perfil-clasificacion-def]"); if (def) def.textContent = defClasif(d); };
       document.addEventListener("coc-prio-cambio", alCambiar);
+      Ui.on(root, "click", "[data-act=ver-eval]", (e, el) => { location.hash = el.dataset.href; });
       Ui.on(root, "click", "[data-act=ir-evaluaciones]", () => {
         const b = root.querySelector("[data-testid=perfil-evals]"); if (!b) return;
         b.scrollIntoView({ behavior: sinMovimiento ? "auto" : "smooth", block: "start" });

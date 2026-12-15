@@ -60,14 +60,12 @@ html.web .chq.chq-modal,.chq-modal{max-width:none;padding:0;gap:var(--naotech-si
 .enf-lista{list-style:none;margin:var(--naotech-sizing-8) 0 0;padding:0;display:grid;gap:var(--naotech-sizing-12)}
 @media (min-width:900px){html.web .enf-lista{grid-template-columns:repeat(auto-fill,minmax(22rem,1fr))}}
 .enf-item{display:flex;flex-direction:column;gap:var(--naotech-sizing-8);padding:var(--naotech-sizing-16);border:1px solid var(--naotech-app-color-300);border-radius:var(--naotech-sizing-12)}
-.enf-item.reg{border-color:var(--naotech-positive-color-300, var(--naotech-app-color-300))}
 .enf-equipos{display:flex;flex-wrap:wrap;align-items:baseline;gap:var(--naotech-sizing-4) var(--naotech-sizing-8);color:var(--naotech-app-color-900)}
 .enf-vs{font-size:var(--naotech-caption-font-size);text-transform:uppercase;color:var(--naotech-app-color-700)}
 .enf-cab{display:flex;flex-direction:column;gap:var(--naotech-sizing-2)}
 .enf-sub,.enf-res small{font-size:var(--naotech-caption-font-size);line-height:var(--naotech-caption-line-height);color:var(--naotech-app-color-700)}
 .enf-res{display:flex;flex-wrap:wrap;align-items:center;gap:var(--naotech-sizing-8)}
 .enf-marcador{font-weight:var(--naotech-font-weight-bold);font-size:var(--naotech-subtitle-font-size);color:var(--naotech-app-color-900)}
-.enf-ok{margin:0;font-size:var(--naotech-caption-font-size);color:var(--naotech-positive-color-700, var(--naotech-app-color-700))}
 .enf-btn{align-self:flex-start}
 
 /* Formulario de marcador (hoja / modal) */
@@ -75,3 +73,15 @@ html.web .chq.chq-modal,.chq-modal{max-width:none;padding:0;gap:var(--naotech-si
 .enf-form-t{margin:0;color:var(--naotech-app-color-900)}
 .enf-par{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--naotech-sizing-12)}
 .enf-acciones{display:flex;justify-content:flex-end;gap:var(--naotech-sizing-8)}
+
+/* Marcador tipo tablero: equipo | vs | equipo */
+.enf-cab-fila{display:flex;align-items:center;justify-content:space-between;gap:var(--naotech-sizing-8)}
+.enf-tablero{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:stretch;gap:var(--naotech-sizing-8);padding:var(--naotech-sizing-12);background:var(--naotech-app-color-100);border-radius:var(--naotech-sizing-12)}
+.enf-eq{display:flex;flex-direction:column;align-items:center;gap:var(--naotech-sizing-4);text-align:center;color:var(--naotech-app-color-900)}
+.enf-eq-n{flex:1 1 auto;display:flex;align-items:center;justify-content:center;font-weight:var(--naotech-font-weight-bold);font-size:var(--naotech-smalltext-font-size);line-height:var(--naotech-smalltext-line-height);overflow-wrap:anywhere}
+.enf-pts{font-size:var(--naotech-subtitle-font-size);line-height:var(--naotech-subtitle-line-height);font-variant-numeric:tabular-nums}
+.enf-tablero .enf-vs{align-self:center;padding-top:0}
+.enf-eq.pierde{color:var(--naotech-app-color-700)}
+.enf-eq.pierde .enf-eq-n{flex:1 1 auto;display:flex;align-items:center;justify-content:center;font-weight:var(--naotech-font-weight-regular)}
+.enf-empate{align-self:center;text-align:center;font-size:var(--naotech-caption-font-size);font-weight:var(--naotech-font-weight-bold);color:var(--naotech-app-color-700)}
+.enf-gano-vacio{visibility:hidden} /* mismo hueco en el otro equipo: los nombres y los puntajes quedan alineados */

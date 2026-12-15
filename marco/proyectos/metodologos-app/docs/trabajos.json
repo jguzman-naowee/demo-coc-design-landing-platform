@@ -1,0 +1,170 @@
+{
+  "$schema": "../../../motor/schema/docs/trabajos.schema.json",
+  "titulo": "Para qué existe la app del metodólogo",
+  "sub": "Los trabajos que el metodólogo viene a resolver con el celular en la mano. PROPUESTA redactada desde lo que la demo hace hoy; sin validar con producto.",
+  "fondo": {
+    "titulo": "Por qué existe",
+    "texto": "El metodólogo del Comité Olímpico sigue a los deportistas de sus deportes asignados y deja su evaluación cualitativa de cada prueba. La app le da lo que necesita para eso: **sus eventos, sus deportistas, el formulario de evaluación y los avisos**. Con el ciclo olímpico suma clasificar al deportista, ver su trayectoria y su progresión, y registrar resultados. Hoy corre con datos de muestra: lo que se guarda vive en el navegador y no pasa a producción.",
+    "fuente": "metodologos/docs/app-inventario-pantallas.md"
+  },
+  "trabajos": [
+    {
+      "id": "T-01",
+      "titulo": "Entrar y encontrar mi evento",
+      "cuando": "empieza mi jornada de evaluación",
+      "quiero": "entrar y ver los eventos que me asignaron, con su estado",
+      "para": "llegar rápido al que me toca",
+      "bien": "Eventos abre con la sesión guardada y se filtra por estado.",
+      "hu": [
+        "1.1",
+        "1.2",
+        "1.3"
+      ],
+      "vistas": [
+        "login",
+        "eventos"
+      ]
+    },
+    {
+      "id": "T-02",
+      "titulo": "Saber a quién me toca",
+      "cuando": "abro un evento",
+      "quiero": "ver mis deportes y mis deportistas, también en eventos que aún no empiezan",
+      "para": "saber el alcance de mi trabajo",
+      "bien": "«Mis deportes» arranca activo y un aviso explica cuando no hay nada.",
+      "hu": [
+        "2.1",
+        "2.2",
+        "2.3",
+        "2.4",
+        "2.5",
+        "7.2"
+      ],
+      "vistas": [
+        "evento",
+        "evento-programado"
+      ]
+    },
+    {
+      "id": "T-03",
+      "titulo": "Calificar una prueba",
+      "cuando": "termina la prueba de un deportista mío",
+      "quiero": "llenar la evaluación técnico-metodológica de un deportista, de un equipo o de un integrante",
+      "para": "dejar registrado su desempeño",
+      "bien": "El formulario valida, pide confirmar y deja la prueba calificada.",
+      "hu": [
+        "3.1",
+        "3.2",
+        "4.1",
+        "4.2",
+        "4.3",
+        "4.4"
+      ],
+      "vistas": [
+        "deportista",
+        "deporte-equipo",
+        "integrante",
+        "evaluacion",
+        "evaluacion-conjunto",
+        "evaluacion-integrante",
+        "evaluacion-lectura"
+      ]
+    },
+    {
+      "id": "T-04",
+      "titulo": "Consultar a un deportista",
+      "cuando": "voy a calificar o a revisar su historia",
+      "quiero": "ver su ficha, su trayectoria, sus evaluaciones y su historial, y bajarlo",
+      "para": "entender su recorrido antes de opinar",
+      "bien": "El perfil junta ficha, trayectoria, evaluaciones e historial con descarga.",
+      "hu": [
+        "3.3",
+        "3.4",
+        "7.4",
+        "7.6"
+      ],
+      "vistas": [
+        "deportista",
+        "integrante"
+      ]
+    },
+    {
+      "id": "T-05",
+      "titulo": "Seguir su evolución",
+      "cuando": "quiero saber si un deportista mejora",
+      "quiero": "ver su progresión de marcas y registrar resultados",
+      "para": "apoyar mi concepto con datos",
+      "bien": "Las marcas oficiales y no oficiales se ven en una misma gráfica.",
+      "hu": [
+        "7.7",
+        "7.8"
+      ],
+      "vistas": [
+        "progresion",
+        "deportista"
+      ]
+    },
+    {
+      "id": "T-06",
+      "titulo": "Clasificar al deportista",
+      "cuando": "un deportista cumple un criterio del Comité",
+      "quiero": "marcarlo como priorizado o estratégico",
+      "para": "que su categoría se vea y se pueda filtrar",
+      "bien": "La clasificación se guarda al elegirla.",
+      "hu": [
+        "7.3"
+      ],
+      "vistas": [
+        "deportista",
+        "evento"
+      ]
+    },
+    {
+      "id": "T-07",
+      "titulo": "Saber qué me asignaron",
+      "cuando": "quiero revisar mi carga",
+      "quiero": "ver mis deportes asignados y su historial",
+      "para": "no depender de que me lo digan",
+      "bien": "Una tarjeta por deporte, solo lectura.",
+      "hu": [
+        "7.1"
+      ],
+      "vistas": [
+        "asignaciones",
+        "perfil"
+      ]
+    },
+    {
+      "id": "T-08",
+      "titulo": "Registrar un marcador",
+      "cuando": "termina un enfrentamiento de un deporte de conjunto",
+      "quiero": "registrar el marcador y el ganador",
+      "para": "que quede en la plataforma COC",
+      "bien": "El cruce pasa a «Registrado» y valida el ganador.",
+      "hu": [
+        "7.12"
+      ],
+      "vistas": [
+        "evento"
+      ]
+    },
+    {
+      "id": "T-09",
+      "titulo": "Enterarme a tiempo",
+      "cuando": "un deportista mío va a competir o terminó",
+      "quiero": "recibir un aviso y abrirlo en su perfil",
+      "para": "calificar sin olvidarme",
+      "bien": "La campana cuenta lo pendiente y la bandeja lo conserva.",
+      "hu": [
+        "6.1",
+        "6.2",
+        "6.3",
+        "6.4"
+      ],
+      "vistas": [
+        "aviso-celular",
+        "notificaciones"
+      ]
+    }
+  ]
+}

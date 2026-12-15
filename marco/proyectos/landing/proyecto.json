@@ -6,7 +6,14 @@
   "etiqueta": "COC",
   "orden": 1,
   "descripcion": "Sitio público de eventos: calendario, resultados y medallería.",
-  "roles": [],
+  "roles": [
+    {
+      "id": "visitante",
+      "etiqueta": "Visitante",
+      "ini": "VI",
+      "desc": "Consulta eventos, medallería y fichas sin iniciar sesión."
+    }
+  ],
   "capacidades": [],
   "apps": [
     {
@@ -52,7 +59,45 @@
     }
   ],
   "docs": {
-    "fases": [],
+    "fases": [
+      {
+        "id": "f1",
+        "nombre": "Fase 1",
+        "actual": true,
+        "pestanas": [
+          {
+            "id": "para",
+            "etiqueta": "Para qué existe",
+            "seccion": "para",
+            "fuente": "docs/trabajos.json"
+          },
+          {
+            "id": "historias",
+            "etiqueta": "Historias",
+            "seccion": "historias"
+          },
+          {
+            "id": "superficie",
+            "etiqueta": "Superficie",
+            "seccion": "superficie"
+          },
+          {
+            "id": "flujos",
+            "etiqueta": "Flujos",
+            "seccion": "flujos",
+            "fuente": "docs/flujos.json"
+          },
+          {
+            "id": "supuestos",
+            "etiqueta": "Supuestos",
+            "seccion": "anexos",
+            "fuente": "docs/supuestos.json",
+            "final": true
+          }
+        ]
+      }
+    ],
+    "vistas": "docs/vistas.json",
     "historias": "docs/historias.json"
   },
   "cambios": {
@@ -139,6 +184,38 @@
         "tipo": "arreglo",
         "texto": "«Volver» regresa a la página de la que se venía y el scroll se restaura solo con atrás o adelante, no con un clic nuevo",
         "fecha": "2026-12-09"
+      },
+      {
+        "id": "CH-014",
+        "tipo": "ajuste",
+        "texto": "Menú lateral reorganizado: Inicio, Eventos e «Iniciar sesión» arriba, Comité, Olimpismo y Programas con sus hijos siempre visibles (tres columnas en escritorio), redes y «Reporta novedad» en el pie fijo",
+        "fecha": "2026-12-15",
+        "app": "landing"
+      },
+      {
+        "id": "CH-015",
+        "tipo": "ajuste",
+        "texto": "«Eventos» del menú lleva al listado de eventos de la propia landing, sin depender del marco, y la cabecera gana sombra al hacer scroll",
+        "fecha": "2026-12-15",
+        "app": "landing"
+      },
+      {
+        "id": "CH-016",
+        "tipo": "rompe",
+        "texto": "La pestaña Deportes pasa a ser una lista de deportes desplegable: al abrir uno se ven sus pruebas agrupadas por género en columnas, con accesos a «Calendario y resultados» y a la ficha del deporte",
+        "detalle": "Salen la tabla con estado y fecha por prueba, el filtro de género, el buscador de pruebas y el modal de móvil; el estado y las fechas viven en Calendario y resultados.",
+        "fecha": "2026-12-15",
+        "app": "landing",
+        "ver": "deportes",
+        "doc": "cambios/CH-016-la-pestana-deportes-pasa-a-ser-una.md"
+      },
+      {
+        "id": "CH-017",
+        "tipo": "ajuste",
+        "texto": "Todas las fichas comparten un encabezado nuevo: imagen según el tipo, título solo con el nombre, género, estado y «Nuestro país» como etiquetas, cifras clave en casillas y acciones a la derecha",
+        "detalle": "La ronda se titula con su fase y nombra la prueba debajo; los listados de sedes, deportistas y delegaciones muestran el total como etiqueta; las migas ya no repiten el nombre y «Volver» solo aparece en móvil.",
+        "fecha": "2026-12-15",
+        "app": "landing"
       }
     ],
     "versiones": [

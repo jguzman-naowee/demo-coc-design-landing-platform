@@ -18,6 +18,8 @@ button{background:none;border:0;padding:0;margin:0;cursor:pointer;text-align:inh
 a{color:inherit;text-decoration:none}
 :focus{outline:none}
 :focus-visible{outline:2px solid var(--orange-700);outline-offset:2px}
+/* Los campos del SDK ya dibujan su propio anillo de foco en el contenedor: sin esto el control nativo de adentro lo duplica. */
+nwt-select :focus-visible,nwt-text-field :focus-visible,nwt-searchbox :focus-visible,nwt-datepicker :focus-visible,nwt-textarea :focus-visible,nwt-select :focus,nwt-text-field input:focus,nwt-searchbox input:focus,nwt-datepicker input:focus,nwt-textarea textarea:focus{outline:none}
 [hidden]{display:none!important}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 svg.ic{display:block;flex:none}
@@ -252,9 +254,14 @@ svg.ic{display:block;flex:none}
 .evs > .searchrow .trigger{transition:width 200ms ease,margin 200ms ease,opacity 150ms ease,visibility 0s}
 .evs > .searchrow.pegada .trigger{width:0;margin-left:calc(-1 * var(--sp-s-XL));padding:0;border-width:0;opacity:0;visibility:hidden;overflow:hidden;transition:width 200ms ease,margin 200ms ease,opacity 150ms ease,visibility 0s 200ms}
 @media (prefers-reduced-motion:reduce){.evs > .searchrow .trigger,.evs > .searchrow.pegada .trigger{transition:none}}
-.evs > .list{display:flex;flex-direction:column;min-height:calc(100% - 44px)} /* la barra no se suelta al filtrar con pocos resultados */
+.evs > .list{display:flex;flex-direction:column;min-height:calc(40% - 44px)} /* poco aire bajo la última tarjeta; la barra se pega en cuanto hay scroll */
 .evs > .list > .empty{flex:none;min-height:0;justify-content:flex-start;padding-top:var(--sp-l-L)}
 
 @media (prefers-reduced-motion:reduce){.scrim,.sheet,.sidepanel{transition:none}}
 .scroll::-webkit-scrollbar,.sheet::-webkit-scrollbar,.sidepanel::-webkit-scrollbar{display:none}
 .sheet:focus,.sidepanel:focus{outline:0}
+
+/* Estados vacíos del SDK en toda la app: título y texto compactos y acción con fondo, como los botones quiet */
+nwt-empty-state .nwt-empty-state__title{font-size:var(--naotech-subtitle-font-size);line-height:var(--naotech-subtitle-line-height)}
+nwt-empty-state .nwt-empty-state__description{font-size:var(--naotech-smalltext-font-size);line-height:var(--naotech-smalltext-line-height)}
+nwt-empty-state .nwt-empty-state__action{padding:var(--naotech-sizing-10) var(--naotech-sizing-20);border:0;border-radius:var(--naotech-sizing-12);background:var(--naotech-primary-color-100);color:var(--naotech-primary-color-700);font-weight:var(--naotech-font-weight-bold)}

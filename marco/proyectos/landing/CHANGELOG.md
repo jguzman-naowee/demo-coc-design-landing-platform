@@ -6,6 +6,10 @@ Generado desde `proyecto.json → cambios` con `npm run cambio`; no se edita a m
 
 ### Demo
 
+- `CH-017` **Ajuste**: Todas las fichas comparten un encabezado nuevo: imagen según el tipo, título solo con el nombre, género, estado y «Nuestro país» como etiquetas, cifras clave en casillas y acciones a la derecha — La ronda se titula con su fase y nombra la prueba debajo; los listados de sedes, deportistas y delegaciones muestran el total como etiqueta; las migas ya no repiten el nombre y «Volver» solo aparece en móvil. _(landing)_ · 2026-12-15
+- `CH-016` **Rompe**: La pestaña Deportes pasa a ser una lista de deportes desplegable: al abrir uno se ven sus pruebas agrupadas por género en columnas, con accesos a «Calendario y resultados» y a la ficha del deporte — Salen la tabla con estado y fecha por prueba, el filtro de género, el buscador de pruebas y el modal de móvil; el estado y las fechas viven en Calendario y resultados. _(landing)_ · 2026-12-15 · [.md de contexto](cambios/CH-016-la-pestana-deportes-pasa-a-ser-una.md) · [abrir en la demo](deportes)
+- `CH-015` **Ajuste**: «Eventos» del menú lleva al listado de eventos de la propia landing, sin depender del marco, y la cabecera gana sombra al hacer scroll _(landing)_ · 2026-12-15
+- `CH-014` **Ajuste**: Menú lateral reorganizado: Inicio, Eventos e «Iniciar sesión» arriba, Comité, Olimpismo y Programas con sus hijos siempre visibles (tres columnas en escritorio), redes y «Reporta novedad» en el pie fijo _(landing)_ · 2026-12-15
 - `CH-013` **Arreglo**: «Volver» regresa a la página de la que se venía y el scroll se restaura solo con atrás o adelante, no con un clic nuevo · 2026-12-09
 - `CH-012` **Nuevo**: Las fichas de deportista, prueba y ronda enlazan a su ronda en Calendario y resultados · 2026-12-09
 - `CH-011` **Nuevo**: La ficha del evento enlaza a su medallería, delegaciones y deportistas, y la medallería y toda ficha enlazan de vuelta al evento · 2026-12-09

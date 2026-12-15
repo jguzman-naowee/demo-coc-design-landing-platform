@@ -1,0 +1,125 @@
+{
+  "$schema": "../../../motor/schema/docs/trabajos.schema.json",
+  "titulo": "Para qué existe la Landing",
+  "sub": "Qué viene a resolver el sitio público a quien lo visita, sin sesión, y cómo se sabe que lo resuelve bien. Es una propuesta redactada desde lo que la demo hace hoy (2026-12-15); no está validada con producto.",
+  "fondo": {
+    "titulo": "Por qué existe",
+    "texto": "La Landing es el sitio público de eventos del Comité Olímpico Colombiano. Reúne en un solo lugar los cronogramas, los resultados, la medallería, las sedes y las fichas de cada competencia del Ciclo Olímpico, para que cualquier persona los consulte sin iniciar sesión. Solo se consulta: no se registra nada. El evento de Santa Fe 2026 usa un modelo real de la API; los demás eventos son datos de muestra. Lo que la API aún no trae se resuelve con supuestos documentados en la pestaña Supuestos.",
+    "fuente": "SPEC.md · Supuestos y pedidos a dev"
+  },
+  "trabajos": [
+    {
+      "id": "T-01",
+      "titulo": "Aficionado: saber qué eventos hay y en qué momento están",
+      "cuando": "entro al sitio sin saber qué se juega",
+      "quiero": "ver qué está en curso, qué viene y qué ya terminó",
+      "para": "decidir cuál seguir sin buscar en otro lado",
+      "bien": "Desde la portada llega al evento en un clic. Si hoy no hay nada en juego, el sitio lo dice y ofrece los próximos o los finalizados en lugar de una página vacía.",
+      "hu": [
+        "HU-01",
+        "HU-05"
+      ],
+      "vistas": [
+        "portada",
+        "eventos",
+        "eventos-vacio",
+        "evento-en-curso"
+      ]
+    },
+    {
+      "id": "T-02",
+      "titulo": "Aficionado o prensa: seguir lo que se juega hoy",
+      "cuando": "hay una competencia en marcha o terminó hace poco",
+      "quiero": "ver las pruebas del día y cómo terminó cada una",
+      "para": "enterarme del resultado sin estar en el escenario",
+      "bien": "El calendario abre en la jornada de hoy o en la más cercana, marca lo que está en vivo y deja ver el resultado completo sin salir de la página.",
+      "hu": [
+        "HU-06"
+      ],
+      "vistas": [
+        "calendario-resultados",
+        "resultado-completo"
+      ]
+    },
+    {
+      "id": "T-03",
+      "titulo": "Aficionado: saber quién va ganando",
+      "cuando": "quiero comparar a los países",
+      "quiero": "ver las medallas por país y por deporte",
+      "para": "saber cómo va el nuestro y quién lidera",
+      "bien": "El podio, la tabla y el detalle por deporte cuadran entre sí, y Colombia se reconoce a primera vista.",
+      "hu": [
+        "HU-02"
+      ],
+      "vistas": [
+        "medalleria",
+        "ficha-delegacion"
+      ]
+    },
+    {
+      "id": "T-04",
+      "titulo": "Familiar o aficionado: seguir a una persona o a una delegación",
+      "cuando": "alguien de mi país o de mi familia compite",
+      "quiero": "encontrar su ficha y ver sus rondas y medallas",
+      "para": "seguirle la pista durante el evento",
+      "bien": "Cada nombre que aparece en un resultado o en la medallería lleva a su ficha, y desde ella se llega a su delegación y a su prueba.",
+      "hu": [
+        "HU-03",
+        "HU-08"
+      ],
+      "vistas": [
+        "deportistas",
+        "delegaciones",
+        "ficha-deportista",
+        "ficha-delegacion"
+      ]
+    },
+    {
+      "id": "T-05",
+      "titulo": "Aficionado: planear ver una prueba",
+      "cuando": "quiero ir a ver una competencia",
+      "quiero": "saber en qué escenario, sede y ciudad se juega y cuándo",
+      "para": "organizar la visita",
+      "bien": "De la ronda se llega al escenario, a su sede y a la ciudad. Lo que aún no está confirmado dice «Por confirmar» en vez de inventarse.",
+      "hu": [
+        "HU-04",
+        "HU-07"
+      ],
+      "vistas": [
+        "deportes",
+        "ficha-ronda",
+        "ficha-escenario",
+        "ficha-sede",
+        "ficha-ciudad"
+      ]
+    },
+    {
+      "id": "T-06",
+      "titulo": "Prensa o analista: llevarse los datos oficiales",
+      "cuando": "necesito los resultados de una jornada para trabajarlos",
+      "quiero": "descargar el boletín de la jornada",
+      "para": "usarlo fuera del sitio",
+      "bien": "Cada jornada trae su boletín en PDF y en CSV.",
+      "hu": [
+        "HU-09"
+      ],
+      "vistas": [
+        "boletines"
+      ]
+    },
+    {
+      "id": "T-07",
+      "titulo": "Cualquier visitante: avisar de un error",
+      "cuando": "veo un dato mal o algo no funciona",
+      "quiero": "reportarlo sin crear una cuenta",
+      "para": "que el equipo lo corrija",
+      "bien": "El formulario explica cada error junto al campo, conserva lo escrito si falla el envío y confirma con un número de caso.",
+      "hu": [
+        "HU-10"
+      ],
+      "vistas": [
+        "reportar-novedad"
+      ]
+    }
+  ]
+}

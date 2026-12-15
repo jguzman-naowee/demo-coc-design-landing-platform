@@ -4,22 +4,22 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Proyectos · Demo</title>
-<link rel="stylesheet" href="motor/vendor/foundations/styles.css?v=1.17.2">
-<link rel="stylesheet" href="motor/vendor/foundations/components.css?v=1.17.2">
-<link rel="stylesheet" href="motor/tokens.css?v=1.17.2">
-<link rel="stylesheet" href="motor/marco.css?v=1.17.2">
+<link rel="stylesheet" href="motor/vendor/foundations/styles.css?v=1.23.0">
+<link rel="stylesheet" href="motor/vendor/foundations/components.css?v=1.23.0">
+<link rel="stylesheet" href="motor/tokens.css?v=1.23.0">
+<link rel="stylesheet" href="motor/marco.css?v=1.23.0">
 </head>
 <body class="marco">
 <div id="root" style="display:contents"></div>
-<script src="proyectos/index.js?v=1.17.2"></script>
-<script src="motor/marco.js?v=1.17.2"></script>
+<script src="proyectos/index.js?v=1.23.0"></script>
+<script src="motor/marco.js?v=1.23.0"></script>
 <script>
 (() => {
   "use strict";
   const M = window.Marco, { esc } = M, P = M.PROYECTOS, qs = new URLSearchParams(location.search);
   document.title = M.DEMO.nombre + " · Proyectos";
-  /* Regla 8: con un solo proyecto no hay portada, se entra directo. */
-  if (P.length === 1 && !qs.has("todos")) { location.replace("proyecto/?p=" + encodeURIComponent(P[0].id)); return; }
+  /* Regla 8: con un solo proyecto no hay portada, se entra directo, salvo `demo.json → portada: "siempre"`. */
+  if (P.length === 1 && !qs.has("todos") && M.DEMO.portada !== "siempre") { location.replace("proyecto/?p=" + encodeURIComponent(P[0].id)); return; }
 
   const root = document.getElementById("root");
   let filtro = "todos";
@@ -31,7 +31,8 @@
     let u = "";
     try { u = new URL((movil ? a.mobile : a.web).inicio, new URL("proyectos/" + encodeURIComponent(p.id) + "/", location.href)); u.searchParams.set("marco", "1"); } catch (e) { return '<div class="ph">Vista previa</div>'; }
     const ifr = '<iframe src="' + esc(u.href) + '" title="Vista previa de ' + esc(p.nombre) + '" loading="lazy" tabindex="-1" aria-hidden="true"></iframe>';
-    return '<a class="pv' + (movil ? " pv--movil" : "") + '" href="proyecto/?p=' + encodeURIComponent(p.id) + '" aria-label="Entrar a ' + esc(p.nombre) + '">' + (movil ? telefono(ifr) : ifr) + "</a>";
+    const est = M.ESTADOS[a.estado], tag = est ? '<span class="pv-estado" aria-hidden="true"><span class="pv-estado__punto"></span>' + esc(est.etiqueta) + "</span>" : "";
+    return '<a class="pv' + (movil ? " pv--movil" : "") + (est && est.gris ? " pv--gris" : "") + '" href="proyecto/?p=' + encodeURIComponent(p.id) + '" aria-label="Entrar a ' + esc(p.nombre) + (est ? " · " + esc(est.etiqueta) : "") + '">' + (movil ? telefono(ifr) : ifr) + tag + "</a>";
   };
   /* El mismo teléfono del visor móvil (barras de Marco.TEL), a 390×844. */
   const telefono = (ifr) => '<span class="tel" aria-hidden="true"><span class="tel-pant">' + M.TEL.sup + '<span class="tel-vp">' + ifr + "</span>" + M.TEL.inf + "</span></span>";
@@ -44,10 +45,11 @@
     apps.forEach((a) => { const ids = (a.web && a.web.roles) || (a.mobile && a.mobile.roles) || rs.map((r) => r.id); rs.filter((r) => ids.includes(r.id)).forEach((r) => ops.push({ a, r })); });
     return ops.map((o) => ({ r: o.r, app: apps.length > 1 ? o.a.nombre || o.a.id : "", href: url + "&app=" + encodeURIComponent(o.a.id) + "&rol=" + encodeURIComponent(o.r.id) }));
   };
+  /* Con varios roles, «Entrar» es un solo botón que abre «Entrar como» con todos los roles; ninguno entra por defecto. */
   const entrar = (p, url, ops) => {
     if (ops.length < 2) return M.boton("Entrar", { href: ops.length ? ops[0].href : url, clase: "ent-btn", attrs: { "nwt-size": "medium" } });
     const id = "ent-" + p.id;
-    return '<div class="ent">' + M.boton("Entrar" + M.ICON.chev, { clase: "ent-btn", attrs: { "nwt-size": "medium", "aria-haspopup": "menu", "aria-expanded": "false", "aria-controls": id } }) +
+    return '<div class="ent">' + M.boton("Entrar " + M.ICON.chev, { clase: "ent-btn ent-abre", attrs: { "nwt-size": "medium", "aria-haspopup": "menu", "aria-expanded": "false", "aria-controls": id } }) +
       '<div class="ent-lista" id="' + id + '" role="menu" aria-label="Entrar a ' + esc(p.nombre) + ' como" hidden><p class="ent-t">Entrar como</p>' +
       ops.map((o) => '<a class="ent-op" role="menuitem" href="' + esc(o.href) + '"><span class="ava" aria-hidden="true">' + esc(o.r.ini || String(o.r.etiqueta || "").slice(0, 2)) + '</span><span class="ent-tx"><b>' + esc(o.r.etiqueta) + "</b>" +
         (o.app || o.r.desc ? "<small>" + esc(o.app || o.r.desc) + "</small>" : "") + "</span></a>").join("") + "</div></div>";
@@ -79,8 +81,10 @@
     if (!f.dataset.oye) { f.dataset.oye = "1"; f.addEventListener("scroll", flechas, { passive: true }); }
   };
   addEventListener("resize", flechas);
-  const cerrarMenus = (salvo) => document.querySelectorAll(".ent-lista:not([hidden])").forEach((l) => { if (l !== salvo) { l.hidden = true; l.previousElementSibling.setAttribute("aria-expanded", "false"); } });
+  const cerrarMenus = (salvo) => document.querySelectorAll(".ent-lista:not([hidden])").forEach((l) => { if (l !== salvo) { l.hidden = true; l.parentNode.querySelector(".ent-abre").setAttribute("aria-expanded", "false"); } });
   const FILTROS = [["todos", "Todos"], ["web", "Web"], ["mobile", "Móvil"]];
+  // El filtro solo tiene sentido si los proyectos cubren más de una plataforma.
+  const VARIAS = new Set(P.flatMap((p) => M.plataformas(p))).size > 1;
   const pintar = () => {
     const lista = P.filter((p) => filtro === "todos" || M.plataformas(p).includes(filtro));
     // La vista previa (1280 px) se escala al ancho real de cada tarjeta.
@@ -88,18 +92,17 @@
     document.getElementById("grid").innerHTML = lista.length ? fila(lista) :
       '<div class="vacia">' + M.vacio("Sin proyectos", "Crea uno con <code>proyecto.json</code>") + "</div>";
     const f = document.getElementById("filtro");
-    M.activarSegmento(f, (b) => b.dataset.f === filtro);
-    M.indicadores(f);
+    if (VARIAS) { M.activarSegmento(f, (b) => b.dataset.f === filtro); M.indicadores(f); }
   };
   root.innerHTML = M.header("", "") +
-    '<main class="vista"><div class="wrap portada"><h1>' + esc(M.DEMO.titulo || M.DEMO.nombre) + '</h1><div class="fila-h"><div id="filtro" class="filtro">' + M.segmento("Filtrar por plataforma", FILTROS, filtro, (o) => ({ "data-f": o[0] })) + "</div>" +
+    '<main class="vista"><div class="wrap portada"><h1>' + esc(M.DEMO.titulo || M.DEMO.nombre) + '</h1><div class="fila-h"><div id="filtro" class="filtro"' + (VARIAS ? "" : " hidden") + '>' + (VARIAS ? M.segmento("Filtrar por plataforma", FILTROS, filtro, (o) => ({ "data-f": o[0] })) : "") + "</div>" +
     '<div class="fila-fl" id="flechas" hidden>' + M.botonIcono(M.ICON.chevI, "Proyectos anteriores", { attrs: { "data-mover": "-1" } }) + M.botonIcono(M.ICON.chevD, "Proyectos siguientes", { attrs: { "data-mover": "1" } }) + "</div></div>" +
     '<div class="filas" id="grid"></div></div></main>';
   document.getElementById("filtro").addEventListener("click", (e) => { const b = e.target.closest("button[data-f]"); if (b) { filtro = b.dataset.f; pintar(); } });
   document.addEventListener("click", (e) => {
     const mv = e.target.closest("[data-mover]");
     if (mv) { const f = document.querySelector(".carril"), t = f.querySelector(".tile"); f.scrollBy({ left: Number(mv.dataset.mover) * ((t ? t.offsetWidth : 300) + 16), behavior: "smooth" }); return; }
-    const b = e.target.closest(".ent > .ent-btn"), l = b && b.nextElementSibling;
+    const b = e.target.closest(".ent-abre"), l = b && b.nextElementSibling;
     cerrarMenus(l);
     if (!l) return;
     l.hidden = !l.hidden; b.setAttribute("aria-expanded", String(!l.hidden));
@@ -109,7 +112,7 @@
     if (e.key !== "Escape") return;
     const l = e.target.closest && e.target.closest(".ent");
     cerrarMenus(null);
-    if (l) l.querySelector(".ent-btn").focus();
+    if (l && l.querySelector(".ent-abre")) l.querySelector(".ent-abre").focus();
   });
   pintar();
 })();

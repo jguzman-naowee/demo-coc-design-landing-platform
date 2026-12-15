@@ -3,7 +3,7 @@
 (function () {
   'use strict';
   var OLC = window.OLC, X = window.OLCX;
-  var LPX = window.LPX = { code: null, ver: true };
+  var LPX = window.LPX = { code: null };
   var LPT = function () { return window.LPT; };
   var PAG = 50;
 
@@ -14,14 +14,6 @@
   function plural(n, s, p) { return n + ' ' + (n === 1 ? s : p); }
   function nf(n) { return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, '.'); }
 
-  /* ── Marcas de supuesto (registro en shared/explorador/supuestos.js) ── */
-  function marca(id) {
-    if (!LPX.ver) return '';
-    var s = window.OLCX_SUPUESTO && window.OLCX_SUPUESTO(id); if (!s) return '';
-    var der = s.tipo === 'derivado', rot = der ? 'Derivado' : 'Supuesto', txt = s.texto + ' Pedido a dev n.º ' + s.pedido + '.';
-    return '<nwt-tooltip content="' + esc(txt) + '"><nwt-badge class="lpx-sup" nwt-theme="' + (der ? 'neutral' : 'caution') + '" nwt-variant="quiet" nwt-size="small" tabindex="0" role="note" aria-label="' + rot + ': ' + esc(txt) + '">' + rot + '</nwt-badge></nwt-tooltip>';
-  }
-  function marcas(ids) { return (ids || []).map(marca).join(''); }
 
   /* ── Enlaces que usan las pestañas (cada nombre pintado lleva a su ficha) ── */
   LPX.nom = function (nombre, iso, pn) {
@@ -42,6 +34,8 @@
     var x = idx(), id = LPX.pruebaId(deporte, nombre, sexo);
     return x && x.prueba(id) ? a(href('prueba', id), html == null ? esc(nombre) : html) : (html == null ? esc(nombre) : html);
   };
+  LPX.pruebaHref = function (deporte, nombre, sexo) { var x = idx(), id = LPX.pruebaId(deporte, nombre, sexo); return x && x.prueba(id) ? href('prueba', id) : ''; };
+  LPX.depHref = function (cod) { var x = idx(); return x && x.deporte(cod) ? href('deporte', cod) : ''; };
   LPX.ronda = function (rondaId, html) { var x = idx(); return x && x.ronda(rondaId) ? a(href('ronda', rondaId), html) : html; };
   /* Escenario de una ronda: solo si el índice lo conoce y no es el ilustrativo del evento real (no se muestra en las pestañas). */
   LPX.escDe = function (p) {
@@ -59,6 +53,14 @@
     var d = x.deporte(cod);
     return d && d.escenarios.length ? d.escenarios.map(function (id) { return x.escenario(id).nombre; }).join(' · ') : normal;
   };
+  /* DC-208: misma línea que escDeporte, con cada nombre enlazado a su ficha de escenario o sede. */
+  LPX.escDeporteH = function (cod, normal) {
+    var x = idx(); if (!x) return esc(normal);
+    var d = !x.real && x.deporte(cod);
+    if (d && d.escenarios.length) return d.escenarios.map(function (id) { return a(href('escenario', id), esc(x.escenario(id).nombre)); }).join(' · ');
+    var s = x.sedes().filter(function (s) { return s.nombre === normal; })[0];
+    return s ? a(href('sede', s.id), esc(normal)) : esc(normal);
+  };
   LPX.ciudad = function (lugar) {
     var c = String(lugar || '').split(',')[0].trim(), id = X.slug(c);
     return X.ciudad(id) ? a(X.href.ciudad(id), esc(lugar)) : esc(lugar);
@@ -67,7 +69,6 @@
     var x = idx(code); if (!x) return '';
     return x.sedes().map(function (s) { return '<li class="lp-chip">' + a(href('sede', s.id, code), esc(s.nombre)) + '</li>'; }).join('');
   };
-  LPX.marcaSedes = function () { return marca('sede-complejo'); };
 
   /* ── Piezas de página ── */
   var MED = { Oro: 'gold', Plata: 'silver', Bronce: 'bronze' };
@@ -79,18 +80,27 @@
   function delLink(d) { return a(href('delegacion', d.id), flagDel(d) + '<span>' + esc(d.nombre) + '</span>', 'lpx-del'); }
   function depLink(d) { return a(href('deporte', d.id), '<span class="lpx-dic">' + LPT().sportIcon(d.id) + '</span><span>' + esc(d.nombre) + '</span>', 'lpx-dep'); }
   function chips(items) { return items.length ? '<ul class="lpx-chips">' + items.map(function (h) { return '<li>' + h + '</li>'; }).join('') + '</ul>' : ''; }
-  function stats(items) {
-    return '<div class="lpx-stats">' + items.map(function (s) { return '<nwt-stat-card label="' + esc(s[0]) + '" value="' + esc(s[1]) + '"' + (s[2] ? ' hint="' + esc(s[2]) + '"' : '') + '></nwt-stat-card>'; }).join('') + '</div>';
+  /* Iconos de línea para lugares y acciones (el set de LPT no los trae). */
+  function ico(d) { return '<svg class="lp-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + d + '</svg>'; }
+  var ICO = {
+    pin: ico('<path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/>'),
+    edificio: ico('<path d="M3 21h18M5 21V8l7-4 7 4v13M9 21v-6h6v6"/>'),
+    cal: ico('<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/>'),
+    lista: ico('<path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/>')
+  };
+  function accion(h, txt, icono) { return '<a class="lpx-act" href="' + esc(h) + '">' + (icono || '') + '<span>' + esc(txt) + '</span></a>'; }
+  function chip(t) { return '<span class="lpx-chip">' + esc(t) + '</span>'; }
+  function calHref(x, q) {
+    return '#/eventos/' + encodeURIComponent(x.code) + '?tab=calendario-resultados' + Object.keys(q).filter(function (k) { return q[k]; }).map(function (k) { return '&' + k + '=' + encodeURIComponent(q[k]); }).join('');
+  }
+  function rango(fechas) {
+    var f = fechas.filter(Boolean).sort(), u = f.filter(function (v, i) { return f.indexOf(v) === i; });
+    return !u.length ? 'Por confirmar' : u.length === 1 ? OLC.fechaLarga(u[0]) : OLC.fechaCorta(u[0]) + ' – ' + OLC.fechaCorta(u[u.length - 1]);
   }
   var secN = 0;
   function sec(titulo, cuerpo, extra) {
     var id = 'lpx-s' + (++secN);
     return '<section class="lpx-sec" aria-labelledby="' + id + '"><div class="lpx-sec__h"><h2 id="' + id + '">' + esc(titulo) + '</h2>' + (extra || '') + '</div>' + cuerpo + '</section>';
-  }
-  /* Toda ficha de un evento nombra y enlaza a su evento (ida y vuelta con la ficha del evento). */
-  function evLink() {
-    var x = LPX.code && idx();
-    return x ? ' · ' + a('#/eventos/' + encodeURIComponent(x.code), esc(x.evento.nombre)) : '';
   }
   /* Enlaces al evento: medallería (solo si ya hay medallas) y calendario; `prueba` abre esa ronda. */
   function medLink(x, txt) {
@@ -102,10 +112,26 @@
     if (rondaIds && !ids.length) return '';
     return '<a class="lpx-all" href="#/eventos/' + encodeURIComponent(x.code) + '?tab=calendario-resultados' + (ids.length ? '&prueba=' + encodeURIComponent(ids[0]) : '') + '">' + esc(txt || 'Ver en Calendario y resultados') + '</a>';
   }
-  function cab(tipo, titulo, o) {
-    o = o || {};
-    return '<header class="lpx-head">' + (o.icon ? '<div class="lpx-ic">' + o.icon + '</div>' : '') + '<div class="lpx-hd"><p class="lpx-kind">' + esc(tipo) + evLink() + '</p>' +
-      '<h1 class="lpx-t" id="lpx-h" tabindex="-1">' + titulo + '</h1>' + (o.meta ? '<div class="lpx-meta">' + o.meta + '</div>' : '') + (o.marks ? '<div class="lpx-marks">' + o.marks + '</div>' : '') + '</div></header>';
+  /* Encabezado único de ficha (mockup aprobado 15-dic): imagen por familia, tipo, nombre, etiquetas, acciones y casillas. */
+  function cab(o) {
+    return '<div class="lpx-top"><header class="lpx-head">' + (o.vis ? '<div class="lpx-vis lpx-vis--' + (o.forma || 'sq') + '">' + o.vis + '</div>' : '') +
+      '<div class="lpx-hd"><p class="lpx-kind">' + esc(o.kind) + '</p><h1 class="lpx-t" id="lpx-h" tabindex="-1">' + o.titulo + '</h1>' +
+      (o.sub ? '<p class="lpx-sub">' + o.sub + '</p>' : '') + (o.tags && o.tags.length ? '<div class="lpx-tags">' + o.tags.join('') + '</div>' : '') + '</div>' +
+      (o.acts && o.acts.length ? '<div class="lpx-acts">' + o.acts.join('') + '</div>' : '') + '</header>' + datos(o.datos) + '</div>';
+  }
+  /* Casillas con rótulo: [rótulo, valor, grande, pista]; las grandes son las cifras de Protagonistas y Ciudad. */
+  function datos(xs) {
+    return xs && xs.length ? '<dl class="lpx-facts">' + xs.map(function (f) { return '<div class="lpx-fact' + (f[2] ? ' lpx-fact--big' : '') + '"><dt>' + esc(f[0]) + '</dt><dd>' + f[1] + '</dd>' + (f[3] ? '<p class="lpx-hint">' + esc(f[3]) + '</p>' : '') + '</div>'; }).join('') + '</dl>' : '';
+  }
+  /* El nombre de la ronda suele repetir prueba y sexo («Femenino Motos Carrera 1»): solo queda lo que añade. */
+  function rondaCorta(nombre, p) {
+    var r = String(nombre || '');
+    [p.nombre, p.sexoNombre].forEach(function (t) { if (t) r = r.replace(new RegExp(String(t).replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'ig'), ' '); });
+    return r.replace(/\s+/g, ' ').replace(/^[\s·\-–:]+|[\s·\-–:]+$/g, '');
+  }
+  /* Listados: sin imagen ni rótulo, el total como etiqueta; en pestaña el hero ya nombra el evento (h2). */
+  function cabLista(titulo, total, h1) {
+    return '<header class="lpx-head lpx-head--lista">' + (h1 ? '<h1 class="lpx-t" id="lpx-h" tabindex="-1">' : '<h2 class="lpx-t">') + esc(titulo) + (h1 ? '</h1>' : '</h2>') + chip(total) + '</header>';
   }
   function vacio(t, d, accion) {
     return '<nwt-empty-state heading="' + esc(t) + '"' + (d ? ' description="' + esc(d) + '"' : '') + '></nwt-empty-state>' + (accion || '');
@@ -157,8 +183,12 @@
       var rs = p.rondas.map(x.ronda), es = p.escenarios.map(function (id) { return a(href('escenario', id), esc(x.escenario(id).nombre)); }).join(' · ');
       return { cells: [a(href('prueba', p.id), esc(p.nombre)) + ' ' + LPT().sexoTag(p.sexo, p.sexoNombre), String(rs.length), estado(estadoAgregado(rs)), es], href: href('prueba', p.id) };
     });
-    var body = cab('Deporte', esc(d.nombre), { icon: LPT().sportIcon(d.id), meta: plural(pruebas.length, 'prueba', 'pruebas') + (esc2.length ? ' · ' + esc2.join(' · ') : '') }) +
-      stats([['Pruebas', String(pruebas.length)], ['Rondas', String(rondas.length), rondas.filter(function (q) { return q.estado === 'Finalizado'; }).length + ' finalizadas'], ['Delegaciones', String(d.delegaciones.length)], ['Medallas de Colombia', String(co ? co.total : 0)]]) +
+    var sexos = LPT().ordSexo, gen = pruebas.filter(function (p, i) { return pruebas.map(function (q) { return q.sexo; }).indexOf(p.sexo) === i; }).sort(function (u, v) { return sexos[u.sexo] - sexos[v.sexo]; });
+    var body = cab({ kind: 'Deporte', titulo: esc(d.nombre), forma: 'sq', vis: LPT().sportIcon(d.id),
+      tags: gen.map(function (p) { return LPT().sexoTag(p.sexo, p.sexoNombre); }),
+      acts: [accion(calHref(x, { deporte: d.id }), 'Calendario y resultados', ICO.cal)],
+      datos: [['Pruebas', String(pruebas.length), 1], ['Rondas', String(rondas.length), 1, rondas.filter(function (q) { return q.estado === 'Finalizado'; }).length + ' finalizadas'], ['Delegaciones', String(d.delegaciones.length), 1], ['Medallas de Colombia', String(co ? co.total : 0), 1]]
+        .concat(esc2.length ? [[esc2.length === 1 ? 'Escenario' : 'Escenarios', esc2.length === 1 ? esc2[0] : String(esc2.length)]] : []) }) +
       sec('Pruebas', tabla('pruebas', { label: 'Pruebas de ' + d.nombre, cols: [{ title: 'Prueba', size: '3fr' }, { title: 'Rondas', size: '1fr', align: 'end' }, { title: 'Estado', size: '1.4fr' }, { title: 'Escenario', size: '2fr' }], rows: rows, vacio: vacio('Sin pruebas', 'Este deporte aún no tiene pruebas.') }), '');
     if (med.length) {
       body += sec('Medallero del deporte', tabla('med', { label: 'Medallero de ' + d.nombre, n: 10, cols: [{ title: 'Pos.', size: '.6fr' }, { title: 'Delegación', size: '3fr' }, { title: 'Oro', size: '1fr', align: 'end' }, { title: 'Plata', size: '1fr', align: 'end' }, { title: 'Bronce', size: '1fr', align: 'end' }, { title: 'Total', size: '1fr', align: 'end' }],
@@ -167,7 +197,7 @@
     var deps = d.deportistas.map(x.deportista);
     body += sec('Deportistas', tabla('deps', { label: 'Deportistas de ' + d.nombre, n: 12, cols: [{ title: 'Deportista', size: '3fr' }, { title: 'Delegación', size: '2fr' }],
       rows: deps.map(function (p) { var dl = p.delegacion && x.delegacion(p.delegacion); return { cells: [a(href('deportista', p.id), esc(p.nombre)), dl ? delLink(dl) : '—'], href: href('deportista', p.id) }; }), vacio: vacio('Sin deportistas', '') }),
-      deps.length > 12 ? '<a class="lpx-all" href="' + esc(X.href.deportistas(x.code) + '?deporte=' + encodeURIComponent(d.id)) + '">Ver los ' + nf(deps.length) + ' deportistas</a>' : '');
+      deps.length > 12 ? '<a class="lpx-all" href="' + esc(X.href.deportistas(x.code, { deporte: d.id })) + '">Ver los ' + nf(deps.length) + ' deportistas</a>' : '');
     return { title: d.nombre, crumb: migas(x, [['Deportes', '#/eventos/' + encodeURIComponent(x.code) + '?tab=deportes'], [d.nombre]]), body: body };
   };
 
@@ -180,16 +210,20 @@
     rs.forEach(function (q) { q.participantes.forEach(function (pp) { if (pp.medalla) conMedalla.push({ q: q, pp: pp }); }); });
     var orden = { Oro: 1, Plata: 2, Bronce: 3 };
     conMedalla.sort(function (m, n) { return orden[m.pp.medalla] - orden[n.pp.medalla]; });
-    var sinHora = x.real && rs.some(function (q) { return !q.hora; });
     var rows = rs.map(function (q) {
       var e = q.escenario && x.escenario(q.escenario);
       return { cells: [a(href('ronda', q.id), esc(q.ronda)), esc(OLC.fechaCorta(q.fecha)), esc(horaTxt(q)), e ? a(href('escenario', e.id), esc(e.nombre)) : '—', estado(q.estado)], href: href('ronda', q.id) };
     });
-    var body = cab('Prueba', esc(p.nombre) + ' ' + LPT().sexoTag(p.sexo, p.sexoNombre), { meta: depLink(d) + ' · ' + plural(rs.length, 'ronda', 'rondas'), marks: marcas(p.supuestos) }) +
+    var escs = rs.map(function (q) { return q.escenario; }).filter(function (v, i, all) { return v && all.indexOf(v) === i; });
+    var body = cab({ kind: 'Prueba', titulo: esc(p.nombre), forma: 'ou', vis: LPT().sportIcon(d.id),
+      tags: [LPT().sexoTag(p.sexo, p.sexoNombre), LPT().estadoBadge(estadoAgregado(rs))],
+      acts: [accion(calHref(x, { deporte: d.id, sexo: p.sexo }), 'Calendario y resultados', ICO.cal)],
+      datos: [['Deporte', depLink(d)], ['Rondas', String(rs.length)], ['Fecha', esc(rango(rs.map(function (q) { return q.fecha; })))],
+        ['Escenario', escs.length === 1 ? a(href('escenario', escs[0]), esc(x.escenario(escs[0]).nombre)) : escs.length ? escs.length + ' escenarios' : 'Por confirmar']] }) +
       sec('Medallistas', conMedalla.length ? tabla('medallistas', { label: 'Medallistas de ' + p.nombre, cols: [{ title: 'Medalla', size: '1fr' }, { title: 'Participante', size: '3fr' }, { title: 'Marca', size: '1.4fr' }, { title: 'Ronda', size: '1.6fr' }],
         rows: conMedalla.map(function (m) { return { cells: [medalla(m.pp.medalla), refHtml(x, m.pp), esc(m.pp.marca || '—'), a(href('ronda', m.q.id), esc(m.q.ronda))] }; }) })
         : vacio(rs.every(function (q) { return q.estado !== 'Finalizado'; }) ? 'Aún no hay resultados' : 'Sin medallas en esta prueba', rs.every(function (q) { return q.estado !== 'Finalizado'; }) ? 'Se compite el ' + OLC.fechaLarga(rs[0].fecha) + '.' : 'Ninguna de las rondas disputadas entrega medalla.')) +
-      sec('Rondas', tabla('rondas', { label: 'Rondas de ' + p.nombre, cols: [{ title: 'Ronda', size: '2fr' }, { title: 'Fecha', size: '1.2fr' }, { title: 'Hora', size: '1fr' }, { title: 'Escenario', size: '2fr' }, { title: 'Estado', size: '1.4fr' }], rows: rows }), (sinHora ? marca('ronda-hora') : '') + calLink(x, p.rondas));
+      sec('Rondas', tabla('rondas', { label: 'Rondas de ' + p.nombre, cols: [{ title: 'Ronda', size: '2fr' }, { title: 'Fecha', size: '1.2fr' }, { title: 'Hora', size: '1fr' }, { title: 'Escenario', size: '2fr' }, { title: 'Estado', size: '1.4fr' }], rows: rows }), calLink(x, p.rondas));
     return { title: p.nombre + ' ' + p.sexoNombre, crumb: migas(x, [['Deportes', '#/eventos/' + encodeURIComponent(x.code) + '?tab=deportes'], [d.nombre, href('deporte', d.id)], [p.nombre + ' · ' + p.sexoNombre]]), body: body };
   };
 
@@ -207,7 +241,8 @@
     if (!q || q.prueba !== p.id) return noEncontrada('Ronda no encontrada', 'No encontramos esta ronda.', href('prueba', p.id), 'Volver a la prueba');
     var raw = null, ps = x.data.pruebas; for (var i = 0; i < ps.length; i++) if (ps[i].id === q.id) { raw = ps[i]; break; }
     var d = x.deporte(q.deporte), e = q.escenario && x.escenario(q.escenario);
-    var meta = esc(OLC.fechaLarga(q.fecha)) + (q.hora ? ' · ' + esc(q.hora) : '') + ' · ' + (e ? a(href('escenario', e.id), esc(e.nombre)) : 'Escenario por confirmar') + ' · ' + estado(q.estado);
+    var corta = rondaCorta(q.ronda, p);
+    var dat = [['Fecha', esc(OLC.fechaLarga(q.fecha))], ['Hora', q.hora ? esc(q.hora) : 'Por confirmar'], ['Escenario', e ? a(href('escenario', e.id), esc(e.nombre)) : 'Por confirmar'], ['Deporte', depLink(d)]];
     var cuerpo = '', co = function (f) { return f.pais === 'CO'; };
     if (raw && raw.tipo === 'match' && raw.match) {
       var m = raw.match;
@@ -232,14 +267,17 @@
       cuerpo = vacio(q.estado === 'Finalizado' ? 'Sin resultados disponibles' : 'Aún no hay resultados', q.estado === 'Finalizado' ? 'El servicio no devolvió resultados para esta ronda.' : 'Se compite el ' + OLC.fechaLarga(q.fecha) + '.');
     }
     var otras = p.rondas.filter(function (id) { return id !== q.id; }).map(function (id) { var o = x.ronda(id); return a(href('ronda', id), esc(o.ronda) + ' · ' + esc(OLC.fechaCorta(o.fecha))); });
-    var body = cab('Ronda', esc(p.nombre) + ' ' + LPT().sexoTag(p.sexo, p.sexoNombre) + ' · ' + esc(q.ronda), { meta: meta, marks: marcas(q.supuestos) }) +
+    /* El título es la fase; la prueba baja a subtítulo y el género y el estado a etiquetas. */
+    var body = cab({ kind: 'Ronda', titulo: esc(corta || 'Ronda del ' + OLC.fechaCorta(q.fecha)), sub: 'de ' + a(href('prueba', p.id), esc(p.nombre)), forma: 'ou', vis: LPT().sportIcon(d.id),
+      tags: [LPT().sexoTag(p.sexo, p.sexoNombre), LPT().estadoBadge(q.estado)],
+      acts: [accion(calHref(x, { dia: q.fecha, deporte: d.id, sexo: p.sexo }), 'Calendario y resultados', ICO.cal)], datos: dat }) +
       sec('Resultado', cuerpo, calLink(x, [q.id])) + (otras.length ? sec('Otras rondas de esta prueba', chips(otras)) : '');
-    return { title: p.nombre + ' · ' + q.ronda, crumb: migas(x, [['Deportes', '#/eventos/' + encodeURIComponent(x.code) + '?tab=deportes'], [d.nombre, href('deporte', d.id)], [p.nombre + ' · ' + p.sexoNombre, href('prueba', p.id)], [q.ronda]]), body: body };
+    return { title: p.nombre + (corta ? ' · ' + corta : ''), crumb: migas(x, [['Deportes', '#/eventos/' + encodeURIComponent(x.code) + '?tab=deportes'], [d.nombre, href('deporte', d.id)], [p.nombre + ' · ' + p.sexoNombre, href('prueba', p.id)], [corta || 'Ronda del ' + OLC.fechaCorta(q.fecha)]]), body: body };
   };
 
   /* Deportista */
   V.deportistas = function (x, r) {
-    if (!r.id) return listaDeportistas(x, r);
+    if (!r.id) return { redirect: X.href.deportistas(x.code, r.params) };
     var p = x.deportista(r.id);
     if (!p) return noEncontrada('Deportista no encontrado', 'No encontramos a este deportista en ' + x.evento.nombre + '.', X.href.deportistas(x.code), 'Ver todos los deportistas');
     var dl = p.delegacion && x.delegacion(p.delegacion);
@@ -252,8 +290,10 @@
     };
     var cols = [{ title: 'Fecha', size: '1fr' }, { title: 'Prueba', size: '3fr' }, { title: 'Ronda', size: '1.6fr' }, { title: 'Puesto', size: '.9fr' }, { title: 'Marca', size: '1.2fr' }, { title: 'Medalla', size: '.9fr' }];
     var ordenF = function (u, v) { return u.fecha.localeCompare(v.fecha); };
-    var body = cab('Deportista', esc(p.nombre), { icon: '<nwt-avatar nwt-size="large" nwt-color="blue">' + esc(iniciales(p.nombre)) + '</nwt-avatar>', meta: (dl ? delLink(dl) : '<span>Delegación no registrada</span>') + (deps.length ? ' · ' + deps.map(depLink).join(' · ') : ''), marks: marcas(p.supuestos) }) +
-      stats([['Rondas disputadas', String(fin.length)], ['Medallas', String(p.medallas.total), medTxt], ['Mejor puesto', p.mejorPuesto ? p.mejorPuesto + '.º' : '—'], ['Por competir', String(prog.length)]]) +
+    var body = cab({ kind: 'Deportista', titulo: esc(p.nombre), forma: 'av', vis: '<nwt-avatar nwt-size="large" nwt-color="blue">' + esc(iniciales(p.nombre)) + '</nwt-avatar>',
+      tags: p.medallas.total ? [chip('Medallista')] : [],
+      datos: [['Medallas', String(p.medallas.total), 1, p.medallas.total ? medTxt : ''], ['Mejor puesto', p.mejorPuesto ? p.mejorPuesto + '.º' : '—', 1], ['Rondas disputadas', String(fin.length), 1], ['Por competir', String(prog.length), 1],
+        ['Delegación', dl ? delLink(dl) : 'No registrada'], ['Deportes', deps.length ? deps.map(depLink).join(' ') : '—']] }) +
       sec('Resultados', fin.length ? tabla('res', { label: 'Resultados de ' + p.nombre, cols: cols, rows: fin.sort(ordenF).map(fila) }) : vacio('Aún sin resultados', 'Esta persona todavía no ha disputado rondas finalizadas.'), calLink(x)) +
       (prog.length ? sec('Por competir', tabla('prog', { label: 'Próximas rondas de ' + p.nombre, cols: cols, rows: prog.sort(ordenF).map(fila) })) : '');
     return { title: p.nombre, crumb: migas(x, [['Deportistas', X.href.deportistas(x.code)], [p.nombre]]), body: body };
@@ -268,7 +308,7 @@
       return { p: p, dl: dl, cells: [a(href('deportista', p.id), esc(p.nombre)), dl ? delLink(dl) : '—', p.deportes.map(function (c) { var d = x.deporte(c); return d ? esc(d.nombre) : ''; }).join(', ')], href: href('deportista', p.id), q: X.slug(p.nombre) };
     });
     var opt = function (lista, val, vacioTxt, f) { return '<option value="">' + vacioTxt + '</option>' + lista.map(function (o) { return '<option value="' + esc(o.id) + '"' + (o.id === val ? ' selected' : '') + '>' + esc(o.nombre) + '</option>'; }).join(''); };
-    var body = cab('Listado', 'Deportistas', { meta: nf(todos.length) + ' deportistas en ' + esc(x.evento.nombre) }) +
+    var body = cabLista('Deportistas', plural(nf(todos.length), 'deportista', 'deportistas')) +
       '<div class="lpx-filtros"><div class="lp-fld"><label for="lpx-q">Buscar deportista</label><input id="lpx-q" type="search" class="lpx-in" placeholder="Nombre o apellido" autocomplete="off"></div>' +
       '<div class="lp-fld"><label for="lpx-fd">Deporte</label><div class="lp-sel"><select id="lpx-fd">' + opt(deps, pre.dep, 'Todos los deportes') + '</select>' + LPT().svg('chev') + '</div></div>' +
       '<div class="lp-fld"><label for="lpx-fl">Delegación</label><div class="lp-sel"><select id="lpx-fl">' + opt(dels, pre.del, 'Todas las delegaciones') + '</select>' + LPT().svg('chev') + '</div></div></div>' +
@@ -290,8 +330,8 @@
   /* Delegación */
   function banderaGrande(d) {
     if (d.tipo !== 'pais') return '<span class="lpx-ini lpx-ini--l" aria-hidden="true">' + esc(d.nombre.slice(0, 2).toUpperCase()) + '</span>';
-    var b = OLC.bandera(d.pais, 40);
-    return b ? '<img class="lpx-flag" src="' + esc(b.src) + '" srcset="' + esc(b.srcset) + '" width="64" height="48" alt="" onerror="this.remove()">' : '';
+    var b = OLC.bandera(d.pais, 160);
+    return b ? '<img class="lpx-flag" src="' + esc(b.src) + '" srcset="' + esc(b.srcset) + '" width="144" height="96" alt="" onerror="this.remove()">' : '';
   }
   /* Países que el evento declara (data.paises) pero aún sin resultados: no entran al índice, tienen ficha mínima. */
   function delSinIndice(x) {
@@ -300,13 +340,14 @@
   }
   function delMinima(x, d) {
     var evs = OLC.eventos().filter(function (e) { var y = X.de(e.code); return y && (y.data.paises || []).some(function (p) { return p.pais === d.pais; }); });
-    var body = cab('Delegación · País', esc(d.nombre), { icon: banderaGrande(d), meta: 'Sin resultados todavía', marks: marca('delegacion-entidad') }) +
+    var body = cab({ kind: 'Delegación · País', titulo: esc(d.nombre), forma: 'flag', vis: banderaGrande(d), tags: [chip('Sin resultados todavía')],
+      datos: [['Puesto', '—', 1], ['Medallas', '0', 1], ['Eventos', String(evs.length), 1]] }) +
       sec('Eventos donde aparece', chips(evs.map(function (e) { return a('#/eventos/' + encodeURIComponent(e.code), esc(e.nombre)); }))) +
       sec('Información', vacio('Aún no hay más información', ''));
     return { title: d.nombre, crumb: migas(x, [['Delegaciones', X.href.delegaciones(x.code)], [d.nombre]]), body: body };
   }
   V.delegaciones = function (x, r) {
-    if (!r.id) return listaDelegaciones(x);
+    if (!r.id) return { redirect: X.href.delegaciones(x.code) };
     var d = x.delegacion(r.id);
     if (!d) {
       var sin = delSinIndice(x).filter(function (q) { return q.id === r.id; })[0];
@@ -321,25 +362,42 @@
     destacadas.sort(function (u, v) { return orden[u.q.medalla] - orden[v.q.medalla] || u.q.fecha.localeCompare(v.q.fecha); });
     var deps = d.deportistas.map(x.deportista);
     var bandera = banderaGrande(d);
-    var body = cab('Delegación · ' + TIPO[d.tipo], esc(d.nombre) + (d.pais === 'CO' ? ' <span class="lp-mtg">Nuestro país</span>' : ''), { icon: bandera, meta: d.pos ? 'Puesto ' + d.pos + ' en el medallero' : 'Sin medallas todavía', marks: marcas(d.supuestos) }) +
-      stats([['Oro', String(d.medallas.oro)], ['Plata', String(d.medallas.plata)], ['Bronce', String(d.medallas.bronce)], ['Deportistas', nf(deps.length)]]) +
+    var body = cab({ kind: 'Delegación · ' + TIPO[d.tipo], titulo: esc(d.nombre), forma: 'flag', vis: bandera,
+      tags: (d.pais === 'CO' ? ['<span class="lp-mtg">Nuestro país</span>'] : []).concat(d.pos ? [] : [chip('Sin medallas todavía')]),
+      acts: [accion(X.href.deportistas(x.code, { delegacion: d.id }), 'Deportistas', ICO.lista)],
+      datos: [['Puesto', d.pos ? d.pos + '.º' : '—', 1], ['Oro', String(d.medallas.oro), 1], ['Plata', String(d.medallas.plata), 1], ['Bronce', String(d.medallas.bronce), 1], ['Deportistas', nf(deps.length), 1]] }) +
       sec('Medallas por deporte', porDep.length ? tabla('pordep', { label: 'Medallas de ' + d.nombre + ' por deporte', cols: [{ title: 'Deporte', size: '3fr' }, { title: 'Oro', size: '1fr', align: 'end' }, { title: 'Plata', size: '1fr', align: 'end' }, { title: 'Bronce', size: '1fr', align: 'end' }, { title: 'Total', size: '1fr', align: 'end' }],
         rows: porDep.map(function (m) { var dp = x.deporte(m.deporte); return { cells: [dp ? depLink(dp) : esc(m.deporteNombre), String(m.oro), String(m.plata), String(m.bronce), String(m.total)] }; }) }) : vacio('Sin medallas por deporte', 'Esta delegación aún no tiene medallas.'), medLink(x)) +
       (destacadas.length ? sec('Resultados destacados', tabla('dest', { label: 'Medallistas de ' + d.nombre, n: 12, cols: [{ title: 'Medalla', size: '1fr' }, { title: 'Deportista', size: '2.4fr' }, { title: 'Prueba', size: '3fr' }, { title: 'Ronda', size: '1.6fr' }],
         rows: destacadas.map(function (m) { var pr = x.prueba(m.q.prueba); return { cells: [medalla(m.q.medalla), a(href('deportista', m.p.id), esc(m.p.nombre)), a(href('prueba', pr.id), esc(pr.nombre)) + ' ' + LPT().sexoTag(pr.sexo, pr.sexoNombre), a(href('ronda', m.q.ronda), esc(x.ronda(m.q.ronda).ronda))] }; }) })) : '') +
       sec('Deportistas', tabla('deps', { label: 'Deportistas de ' + d.nombre, n: 12, cols: [{ title: 'Deportista', size: '3fr' }, { title: 'Deportes', size: '3fr' }],
         rows: deps.map(function (p) { return { cells: [a(href('deportista', p.id), esc(p.nombre)), p.deportes.map(function (c) { var dp = x.deporte(c); return dp ? esc(dp.nombre) : ''; }).join(', ')], href: href('deportista', p.id) }; }), vacio: vacio('Sin deportistas', '') }),
-        deps.length > 12 ? '<a class="lpx-all" href="' + esc(X.href.deportistas(x.code) + '?delegacion=' + encodeURIComponent(d.id)) + '">Ver los ' + nf(deps.length) + ' deportistas</a>' : '');
+        deps.length > 12 ? '<a class="lpx-all" href="' + esc(X.href.deportistas(x.code, { delegacion: d.id })) + '">Ver los ' + nf(deps.length) + ' deportistas</a>' : '');
     return { title: d.nombre, crumb: migas(x, [['Delegaciones', X.href.delegaciones(x.code)], [d.nombre]]), body: body };
   };
   function listaDelegaciones(x) {
     var rows = x.delegaciones().map(function (d) {
       return { cells: [d.pos ? String(d.pos) : '—', delLink(d), String(d.medallas.oro), String(d.medallas.plata), String(d.medallas.bronce), String(d.medallas.total), nf(d.deportistas.length)], href: href('delegacion', d.id) };
     }).concat(delSinIndice(x).map(function (d) { return { cells: ['—', delLink(d), '—', '—', '—', '—', '—'], href: href('delegacion', d.id) }; }));
-    var body = cab('Listado', 'Delegaciones', { meta: plural(rows.length, 'delegación', 'delegaciones') + ' en ' + esc(x.evento.nombre), marks: marca('delegacion-entidad') + (x.real ? marca('medallero-parcial') : '') }) +
+    var body = cabLista('Delegaciones', plural(rows.length, 'delegación', 'delegaciones')) +
       tabla('dels', { label: 'Delegaciones', n: 100, cols: [{ title: 'Pos.', size: '.6fr' }, { title: 'Delegación', size: '3fr' }, { title: 'Oro', size: '1fr', align: 'end' }, { title: 'Plata', size: '1fr', align: 'end' }, { title: 'Bronce', size: '1fr', align: 'end' }, { title: 'Total', size: '1fr', align: 'end' }, { title: 'Deportistas', size: '1.4fr', align: 'end' }], rows: rows });
     return { title: 'Delegaciones', crumb: migas(x, [['Delegaciones']]), body: body };
   }
+
+  /* Pestañas «Delegaciones» y «Deportistas» del evento (DC-004): mismo listado, pintado en #lp-panel. */
+  function pestana(lista) {
+    return { render: function (el, ctx) {
+      var x = idx(ctx.event.code); if (!x) { el.innerHTML = ''; return; }
+      tablas = {}; secN = 0;
+      var v = lista(x, { params: ctx.params || {} });
+      el.innerHTML = '<div class="lp-tab lpx-tab">' + v.body + '</div>';
+      el.querySelectorAll('[data-tbl]').forEach(function (t) { pintarTabla(t, t.getAttribute('data-tbl')); });
+      if (v.after) v.after(el);
+    } };
+  }
+  window.Tabs = window.Tabs || {};
+  window.Tabs['delegaciones'] = pestana(function (x) { return listaDelegaciones(x); });
+  window.Tabs['deportistas'] = pestana(listaDeportistas);
 
   /* Escenario */
   V.escenarios = function (x, r) {
@@ -351,8 +409,8 @@
       var p = x.prueba(q.prueba);
       return { cells: [esc(OLC.fechaCorta(q.fecha)), esc(horaTxt(q)), a(href('prueba', p.id), esc(p.nombre)) + ' ' + LPT().sexoTag(p.sexo, p.sexoNombre), a(href('ronda', q.id), esc(q.ronda)), estado(q.estado)], href: href('ronda', q.id) };
     });
-    var body = cab('Escenario', esc(e.nombre), { meta: (s && s.nombre !== e.nombre ? 'Sede: ' + a(href('sede', s.id), esc(s.nombre)) + ' · ' : '') + plural(rs.length, 'ronda', 'rondas'), marks: marcas(e.supuestos) }) +
-      stats([['Rondas', nf(rs.length)], ['Días con competencia', String(e.dias.length)], ['Deportes', String(deps.length)]]) +
+    var body = cab({ kind: 'Escenario', titulo: esc(e.nombre), forma: 'pin', vis: ICO.edificio,
+      datos: (s && s.nombre !== e.nombre ? [['Sede', a(href('sede', s.id), esc(s.nombre))]] : []).concat([['Rondas', nf(rs.length)], ['Días con competencia', String(e.dias.length)], ['Deportes', String(deps.length)]]) }) +
       sec('Programa', tabla('prog', { label: 'Programa de ' + e.nombre, cols: [{ title: 'Fecha', size: '1fr' }, { title: 'Hora', size: '1fr' }, { title: 'Prueba', size: '3fr' }, { title: 'Ronda', size: '1.6fr' }, { title: 'Estado', size: '1.4fr' }], rows: rows })) +
       sec('Deportes en este escenario', chips(deps.map(function (d) { return depLink(d); })));
     return { title: e.nombre, crumb: migas(x, [['Sedes', '#/eventos/' + encodeURIComponent(x.code) + '/sedes']].concat(s && s.nombre !== e.nombre ? [[s.nombre, href('sede', s.id)]] : []).concat([[e.nombre]])), body: body };
@@ -365,15 +423,15 @@
     if (!s) return noEncontrada('Sede no encontrada', 'No encontramos esta sede en ' + x.evento.nombre + '.', '#/eventos/' + encodeURIComponent(x.code) + '/sedes', 'Ver las sedes del evento');
     var es = s.escenarios.map(x.escenario), deps = s.deportes.map(x.deporte).filter(Boolean).sort(function (u, v) { return u.nombre.localeCompare(v.nombre, 'es'); });
     var c = X.ciudad(x.ciudad);
-    var body = cab('Sede', esc(s.nombre), { meta: (c ? a(X.href.ciudad(c.id), esc(c.nombre)) + ' · ' : '') + 'Ubicación por confirmar', marks: marcas(s.supuestos) }) +
-      stats([['Escenarios', String(es.length)], ['Deportes', String(deps.length)], ['Rondas', nf(es.reduce(function (n, e) { return n + e.rondas.length; }, 0))]]) +
+    var body = cab({ kind: 'Sede', titulo: esc(s.nombre), forma: 'pin', vis: ICO.pin,
+      datos: [['Ciudad', c ? a(X.href.ciudad(c.id), esc(c.nombre)) : 'Por confirmar'], ['Escenarios', String(es.length)], ['Deportes', String(deps.length)], ['Rondas', nf(es.reduce(function (n, e) { return n + e.rondas.length; }, 0))], ['Ubicación', 'Por confirmar']] }) +
       sec('Escenarios', tabla('esc', { label: 'Escenarios de ' + s.nombre, cols: [{ title: 'Escenario', size: '3fr' }, { title: 'Rondas', size: '1fr', align: 'end' }, { title: 'Días', size: '1fr', align: 'end' }], rows: es.map(function (e) { return { cells: [a(href('escenario', e.id), esc(e.nombre)), nf(e.rondas.length), String(e.dias.length)], href: href('escenario', e.id) }; }) })) +
       sec('Deportes', chips(deps.map(depLink)));
     return { title: s.nombre, crumb: migas(x, [['Sedes', '#/eventos/' + encodeURIComponent(x.code) + '/sedes'], [s.nombre]]), body: body };
   };
   function listaSedes(x) {
     var rows = x.sedes().map(function (s) { var c = X.ciudad(x.ciudad); return { cells: [a(href('sede', s.id), esc(s.nombre)), String(s.escenarios.length), String(s.deportes.length)], href: href('sede', s.id) }; });
-    var body = cab('Listado', 'Sedes', { meta: plural(rows.length, 'sede', 'sedes') + ' en ' + esc(x.evento.nombre), marks: marca('sede-complejo') + marca('sede-ubicacion') }) +
+    var body = cabLista('Sedes', plural(rows.length, 'sede', 'sedes'), true) +
       tabla('sedes', { label: 'Sedes', cols: [{ title: 'Sede', size: '3fr' }, { title: 'Escenarios', size: '1fr', align: 'end' }, { title: 'Deportes', size: '1fr', align: 'end' }], rows: rows, vacio: vacio('Sin sedes', 'Este evento aún no tiene sedes registradas.') });
     return { title: 'Sedes', crumb: migas(x, [['Sedes']]), body: body };
   }
@@ -387,7 +445,8 @@
       var x = X.de(e.code), sedes = x.sedes().map(function (s) { return a(href('sede', s.id, e.code), esc(s.nombre)); }).join(' · ');
       return { cells: [a('#/eventos/' + encodeURIComponent(e.code), esc(e.nombre)), esc(OLC.fechaCorta(e.inicio) + ' – ' + OLC.fechaCorta(e.fin)), esc(e.estado), sedes || '—'], href: '#/eventos/' + encodeURIComponent(e.code) };
     });
-    var body = cab('Ciudad', esc(c.nombre), { meta: esc(c.pais || '') + (c.pais ? ' · ' : '') + plural(evs.length, 'evento', 'eventos'), marks: marcas(c.supuestos) }) +
+    var body = cab({ kind: 'Ciudad', titulo: esc(c.nombre), forma: 'pin', vis: ICO.pin, tags: c.pais ? [chip(c.pais)] : [],
+      datos: [['País', esc(c.pais || '—')], ['Eventos', String(evs.length), 1]] }) +
       sec('Eventos en la ciudad', tabla('evs', { label: 'Eventos en ' + c.nombre, cols: [{ title: 'Evento', size: '3fr' }, { title: 'Fechas', size: '2fr' }, { title: 'Estado', size: '1.4fr' }, { title: 'Sedes', size: '3fr' }], rows: rows }));
     return { title: c.nombre, crumb: [['Eventos', '#/eventos'], [c.nombre]], body: body };
   };
@@ -395,7 +454,7 @@
   /* ── Punto de entrada: lo llama landing/app.js ── */
   window.Fichas = {
     view: function (r) {
-      LPX.code = r.code; LPX.ver = r.params.supuestos !== '0';
+      LPX.code = r.code;
       var x = r.tipo === 'ciudades' ? null : idx(r.code);
       if (r.tipo !== 'ciudades' && !x) return { title: 'Evento no encontrado', html: wrap(noEncontrada('Evento no encontrado', 'Puede que el enlace esté incompleto o que el evento ya no esté disponible.')), after: afterFicha(noEncontrada('', '')) };
       tablas = {}; secN = 0;
@@ -413,7 +472,9 @@
   function afterFicha(v) {
     return function () {
       var app = document.getElementById('app'), bc = document.getElementById('lpx-bc');
-      var items = (v.crumb || []).map(function (c, i, all) { return i === all.length - 1 ? { label: c[0], active: true } : { label: c[0], route: c[1] }; });
+      /* La ficha ya se nombra en el h1: las migas terminan en el padre. */
+      var cr = (v.crumb || []).length > 1 ? v.crumb.slice(0, -1) : (v.crumb || []);
+      var items = cr.map(function (c) { return c[1] ? { label: c[0], route: c[1] } : { label: c[0], active: true }; });
       if (bc) customElements.whenDefined('nwt-breadcrumb').then(function () { bc.items = items; });
       app.querySelectorAll('[data-tbl]').forEach(function (el) { if (!el.getAttribute('data-listo')) { el.setAttribute('data-listo', '1'); pintarTabla(el, el.getAttribute('data-tbl')); } });
       if (v.after) v.after(app);
