@@ -8295,7 +8295,7 @@ function renderAge(A){
   const top = Math.max(5, Math.ceil(Math.max(...rows.map(r => r.avg), st.avg) / 5) * 5), pc = v => (v / top * 100).toFixed(1);
   const young = rows.filter(r => r.avg < st.avg).length;
   el.innerHTML = `<div class="age"><div class="age__top"><div class="legend-row"><span><i style="background:var(--c-main)"></i>Bajo el promedio: reserva joven</span><span><i style="background:#7f83ab"></i>En el promedio o por encima</span><span><i style="border-left:2px dashed var(--naotech-color-gray-900);border-radius:0;width:0;margin-right:var(--naotech-sizing-8)"></i>Promedio general</span></div>` +
-    `<nwt-badge class="age__muestra" nwt-theme="neutral" nwt-variant="quiet" nwt-size="small">Edades de muestra</nwt-badge></div>` +
+    `</div>` +
     `<div class="age__plot"><ul class="age__rows" aria-label="Edad promedio por deporte, del más joven al más veterano">` +
     rows.map(r => { const y = r.avg < st.avg, d = r.avg - st.avg;
       const t = `<span class="tip-title">${esc(r.name)}</span>` + tipRows([['Edad promedio', nf(r.avg, 1) + ' años'], ['Deportistas', nf(r.n)], ['Frente al promedio general', (d > 0 ? '+' : d < 0 ? '−' : '') + nf(Math.abs(d), 1) + ' años']]) + (y ? '<span class="tip-note">Reserva joven: promedio por debajo del general.</span>' : '') + '<span class="tip-note">Edad de muestra: no pasa a producción.</span>';
