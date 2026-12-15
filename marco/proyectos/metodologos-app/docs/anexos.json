@@ -1,0 +1,70 @@
+{
+  "$schema": "../../../motor/schema/docs/anexos.schema.json",
+  "titulo": "Anexos",
+  "sub": "Insumos de la demo del metodólogo. Son los de la carpeta metodologos/docs y el origen de la copia; la mayoría describe el caso de calificación individual en conjunto (PROD-65).",
+  "grupos": [
+    {
+      "id": "prd",
+      "fase": "f1",
+      "titulo": "PRD de calificación individual en conjunto",
+      "sub": "El documento de producto que llevó a la evaluación por integrante (PROD-65).",
+      "items": [
+        {
+          "titulo": "PRD · calificación individual en pruebas de conjunto",
+          "desc": "Versión para leer en el navegador.",
+          "url": "../../../metodologos/docs/web-prd-calificacion-individual-conjunto.html"
+        },
+        {
+          "titulo": "Criterios de aceptación PROD-65",
+          "url": "../../../metodologos/docs/web-criterios-aceptacion-PROD-65.md"
+        },
+        {
+          "titulo": "Criterios PROD-65 (app)",
+          "url": "../../../metodologos/docs/PROD-65-criterios.md"
+        },
+        {
+          "titulo": "Spec de diseño",
+          "url": "../../../metodologos/docs/web-spec-diseno-calificacion-individual-conjunto.md"
+        },
+        {
+          "titulo": "Spec técnica",
+          "url": "../../../metodologos/docs/web-spec-tecnica-calificacion-individual-conjunto.md"
+        },
+        {
+          "titulo": "Plan de implementación",
+          "url": "../../../metodologos/docs/web-plan-implementacion-calificacion-individual-conjunto.md"
+        }
+      ]
+    },
+    {
+      "id": "app",
+      "fase": "f1",
+      "titulo": "La app y su origen",
+      "sub": "Cómo está armada la app de la que sale esta demo.",
+      "items": [
+        {
+          "titulo": "Inventario de pantallas",
+          "desc": "Pantallas de la app con sus rutas y datos.",
+          "url": "../../../metodologos/docs/app-inventario-pantallas.md"
+        },
+        {
+          "titulo": "Jerarquía visual",
+          "url": "../../../metodologos/docs/app-jerarquia-visual.md"
+        },
+        {
+          "titulo": "Guía para mapear la app",
+          "url": "../../../metodologos/docs/guia-mapear-app-metodologos.md"
+        },
+        {
+          "titulo": "Guía para montar la demo móvil",
+          "url": "../../../metodologos/docs/guia-montar-demo-movil.md"
+        },
+        {
+          "titulo": "Origen de la copia",
+          "desc": "De qué commit viene la demo y qué se ajustó.",
+          "url": "../../../metodologos/ORIGEN.md"
+        }
+      ]
+    }
+  ]
+}

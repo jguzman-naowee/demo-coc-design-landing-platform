@@ -1,0 +1,606 @@
+{
+  "$schema": "../../../motor/schema/docs/vistas.schema.json",
+  "grupos": [
+    { "id": "inicio", "titulo": "Portada y eventos" },
+    { "id": "evento", "titulo": "Un evento" },
+    { "id": "fichas", "titulo": "Fichas" },
+    { "id": "soporte", "titulo": "Soporte y avisos" }
+  ],
+  "vistas": {
+    "portada": {
+      "grupo": "inicio",
+      "titulo": "Portada",
+      "app": "landing",
+      "plataforma": "web",
+      "pantalla": "portada",
+      "para": "Puerta de entrada del sitio: muestra qué eventos del Ciclo Olímpico se juegan ahora, cuáles vienen y cuáles ya terminaron.",
+      "contiene": [
+        "Cabecera con Inicio, Eventos, «Iniciar sesión» y el botón de menú",
+        "Carrusel con hasta 3 eventos destacados: los que están en curso y los próximos dentro de 6 meses; si no hay, los finalizados",
+        "Bloque «El punto de encuentro del deporte nacional» con fotos que rotan y tres cifras fijas (eventos, deportes, deportistas)",
+        "«Eventos del Ciclo Olímpico» con pestañas Todos, En curso y Próximamente (hasta 6 tarjetas)",
+        "«Asociados olímpicos» con pestañas Organizaciones, Programa TOP y Patrocinadores",
+        "«Eventos anteriores»: los 5 últimos finalizados con «Ver resultados»",
+        "Pie con Comité, Olimpismo, Programas, redes y «Reporta novedad»"
+      ],
+      "acciones": [
+        "Abrir un evento desde su tarjeta, el carrusel o «Ver resultados»",
+        "Cambiar de pestaña de estado o de tipo de asociado",
+        "Pausar o reanudar las fotos y recorrer los asociados con las flechas",
+        "Ir al listado completo con «Ver todos los eventos»",
+        "Abrir el menú lateral o «Reporta novedad»",
+        "Subir con el botón «Volver arriba»"
+      ],
+      "estados": [
+        "Sin eventos en curso ni próximos: aparece «Por ahora no hay eventos en curso ni próximos» con salida a los finalizados",
+        "Una pestaña sin eventos explica por qué y ofrece ir a los próximos o a los finalizados",
+        "La tarjeta de un evento próximo se ve, pero no abre nada",
+        "«Iniciar sesión» y los enlaces del pie son de muestra: no hacen nada"
+      ],
+      "hu": ["HU-01", "HU-10", "HU-11"]
+    },
+    "eventos": {
+      "grupo": "inicio",
+      "titulo": "Listado de eventos",
+      "app": "landing",
+      "plataforma": "web",
+      "ruta": "#/eventos?estado=todos",
+      "para": "Todos los eventos del ciclo en una sola página, filtrables por estado.",
+      "contiene": [
+        "Título «Eventos del Ciclo Olímpico»",
+        "Pestañas Todos, En curso, Próximamente y Finalizados, cada una con su número",
+        "Tarjetas con foto, estado, nombre, fechas y lugar"
+      ],
+      "acciones": [
+        "Cambiar de estado (queda en el enlace con ?estado=)",
+        "Abrir un evento desde su tarjeta"
+      ],
+      "estados": [
+        "Sin ?estado= válido abre el primer grupo con eventos: En curso, si no Próximamente, si no Todos",
+        "Los alias en-curso, proxima, proximo y finalizado se aceptan",
+        "Pestaña vacía: mensaje propio de cada estado"
+      ],
+      "hu": ["HU-01"]
+    },
+    "eventos-vacio": {
+      "grupo": "inicio",
+      "titulo": "Listado sin eventos en curso",
+      "app": "landing",
+      "plataforma": "web",
+      "ruta": "#/eventos?estado=en-competencia",
+      "query": { "hoy": "2026-10-05" },
+      "para": "Qué ve la persona cuando hoy no hay ningún evento en competencia.",
+      "contiene": [
+        "«Hoy no hay eventos en competencia»",
+        "Cuándo empieza el próximo evento",
+        "Botón «Ver próximos eventos» y enlace «Ver eventos finalizados»"
+      ],
+      "acciones": [
+        "Pasar a Próximamente",
+        "Ir a los eventos finalizados"
+      ],
+      "estados": [
+        "Escenario «Sin eventos en curso» del marco (?hoy=2026-10-05)"
+      ],
+      "hu": ["HU-01"]
+    },
+    "evento-no-encontrado": {
+      "grupo": "inicio",
+      "titulo": "Evento no encontrado",
+      "app": "landing",
+      "plataforma": "web",
+      "ruta": "#/eventos/no-existe",
+      "para": "Avisa que el enlace a un evento está incompleto o que el evento ya no está.",
+      "contiene": [
+        "Mensaje «No encontramos este evento»",
+        "Botón «Volver a eventos»"
+      ],
+      "acciones": ["Volver al listado de eventos"],
+      "estados": ["Es el único estado de la vista"],
+      "hu": ["HU-12"]
+    },
+    "evento-finalizado": {
+      "grupo": "evento",
+      "titulo": "Evento finalizado",
+      "app": "landing",
+      "plataforma": "web",
+      "pantalla": "evento-finalizado",
+      "para": "Ficha de un evento que ya terminó. Abre en «Información»; la Medallería es la segunda pestaña.",
+      "contiene": [
+        "Migas «Eventos / nombre del evento»",
+        "Banner con foto o degradado, «Ciclo Olímpico» y descripción",
+        "Pestañas: Información, Medallería, Deportes, Sedes, Delegaciones, Deportistas, Calendario y resultados y Boletines técnicos (solo las que tienen datos)",
+        "Datos del evento: fecha de inicio, fecha final con su estado, lugar, organismo, alcance y sedes"
+      ],
+      "acciones": [
+        "Cambiar de pestaña (queda en el enlace con ?tab=)",
+        "Abrir la ciudad o una sede desde los datos",
+        "Volver a Eventos desde las migas"
+      ],
+      "estados": [
+        "Sin contador: solo los eventos en curso y próximos lo llevan",
+        "Una pestaña sin datos no aparece",
+        "Un ?tab= que no existe abre la primera pestaña"
+      ],
+      "hu": ["HU-05", "HU-02"]
+    },
+    "evento-en-curso": {
+      "grupo": "evento",
+      "titulo": "Evento en curso",
+      "app": "landing",
+      "plataforma": "web",
+      "pantalla": "evento-en-curso",
+      "para": "Ficha de un evento que se está jugando. Abre en «Información»; Calendario y resultados es la segunda pestaña.",
+      "contiene": [
+        "Banner con contador «Día N de M»",
+        "Pestañas: Información, Calendario y resultados, Deportes, Sedes, Delegaciones, Deportistas, Medallería y Boletines técnicos",
+        "Datos del evento con su estado «En curso»"
+      ],
+      "acciones": [
+        "Cambiar de pestaña",
+        "Mover las pestañas con las flechas si no caben"
+      ],
+      "estados": [
+        "La Medallería aparece solo cuando ya hay medallas",
+        "Las pestañas quedan pegadas bajo la cabecera al hacer scroll"
+      ],
+      "hu": ["HU-05", "HU-06"]
+    },
+    "evento-proximo": {
+      "grupo": "evento",
+      "titulo": "Evento próximo",
+      "app": "landing",
+      "plataforma": "web",
+      "pantalla": "evento-proximo",
+      "para": "Ficha de un evento que aún no empieza: se puede planear, todavía sin resultados.",
+      "contiene": [
+        "Banner con contador «Días que faltan»",
+        "Pestañas: Información, Deportes, Sedes, Delegaciones, Deportistas y Calendario",
+        "Datos del evento con su estado «Próximo»"
+      ],
+      "acciones": ["Cambiar de pestaña"],
+      "estados": [
+        "No hay Medallería ni Boletines: aún no existen medallas ni jornadas cerradas",
+        "La pestaña se llama «Calendario» y no «Calendario y resultados»",
+        "Desde la portada y el listado la tarjeta de un evento próximo no abre; se llega por enlace directo o desde la ficha de una ciudad"
+      ],
+      "hu": ["HU-05"]
+    },
+    "medalleria": {
+      "grupo": "evento",
+      "titulo": "Medallería",
+      "app": "landing",
+      "plataforma": "web",
+      "ruta": "#/eventos/copa-coc-cali-2026?tab=medalleria",
+      "para": "Quién va ganando: medallas por país, en general o por deporte.",
+      "contiene": [
+        "Podio con los tres primeros países",
+        "Tabla con posición, país, oro, plata, bronce y total; Colombia lleva la etiqueta «Nuestro país»",
+        "Interruptor General | Por deporte, con el selector de deporte",
+        "Enlace de vuelta al evento"
+      ],
+      "acciones": [
+        "Cambiar entre General y Por deporte",
+        "Expandir un país para ver sus medallas por deporte (solo en General)",
+        "Abrir la ficha de un país",
+        "Volver al evento"
+      ],
+      "estados": [
+        "Con menos de dos deportes con medallas no hay corte «Por deporte»",
+        "Un país sin detalle dice que sus medallas están en el total",
+        "La pestaña no existe en eventos sin medallas"
+      ],
+      "hu": ["HU-02"]
+    },
+    "calendario-resultados": {
+      "grupo": "evento",
+      "titulo": "Calendario y resultados",
+      "app": "landing",
+      "plataforma": "web",
+      "ruta": "#/eventos/jja-2026?tab=calendario-resultados",
+      "para": "Qué se juega cada día y cómo terminó cada prueba.",
+      "contiene": [
+        "Tira de jornadas, de un mes antes a un mes después del evento; solo los días del evento se pueden elegir",
+        "Filtros: Deporte, Prueba, Género y Ronda, y «Limpiar filtros»",
+        "Título del día con su estado: Pasada, Hoy, Mañana o «Faltan N días»",
+        "Deportes del día, cada uno con su sede; dentro, las pruebas con género, ronda, escenario y estado (En vivo, Programada, Finalizada)",
+        "Al abrir una prueba: podio o mejores puestos y tres accesos"
+      ],
+      "acciones": [
+        "Elegir un día o ir al anterior o siguiente con las flechas",
+        "Filtrar por deporte, prueba, género o ronda (deporte y género quedan en el enlace)",
+        "Expandir todo o contraer todo",
+        "Abrir una prueba o un deporte",
+        "«Ver resultado completo» en una ventana",
+        "Ir a la ficha de la prueba, de la ronda, del deporte, del escenario o del deportista"
+      ],
+      "estados": [
+        "Todo carga cerrado",
+        "Prueba sin resultado: solo muestra su cabecera y «Programada»",
+        "Resultado en vivo: marca la clasificación como parcial",
+        "Día sin pruebas: «Colombia no compite este día»",
+        "Filtros sin coincidencias: «Ninguna prueba coincide con los filtros»",
+        "Solo se listan pruebas con participación de Colombia"
+      ],
+      "hu": ["HU-06", "HU-03", "HU-04"]
+    },
+    "resultado-completo": {
+      "grupo": "evento",
+      "titulo": "Resultado completo de una prueba",
+      "app": "landing",
+      "plataforma": "web",
+      "ruta": "#/eventos/jja-2026?tab=calendario-resultados&prueba=atletismo-0",
+      "para": "La tabla entera de una ronda, sobre el calendario y sin perder el lugar en la página.",
+      "contiene": [
+        "Ventana con el nombre de la prueba, género, estado, deporte, ronda y fecha",
+        "Podio y tabla de puestos, con la marca si la prueba la tiene",
+        "Botón para cerrar"
+      ],
+      "acciones": [
+        "Cerrar con el botón, la tecla Esc o un clic afuera",
+        "Abrir la ficha del deportista, la delegación, la prueba o el deporte"
+      ],
+      "estados": [
+        "Si la prueba aún no tiene resultados dice cuándo se publicarán",
+        "Con ?prueba= en el enlace la ventana abre sola, una vez"
+      ],
+      "hu": ["HU-06", "HU-03"]
+    },
+    "deportes": {
+      "grupo": "evento",
+      "titulo": "Deportes del evento",
+      "app": "landing",
+      "plataforma": "web",
+      "ruta": "#/eventos/jja-2026?tab=deportes",
+      "para": "Lista de los deportes del evento; cada uno se abre para ver sus pruebas por género.",
+      "contiene": [
+        "Buscador «Buscar deporte»",
+        "Una fila por deporte con ícono, nombre, número de pruebas y géneros",
+        "Al abrir uno: resumen (pruebas, fases, sede), accesos «Calendario y resultados» y «Ficha del deporte», y las pruebas en columnas por género"
+      ],
+      "acciones": [
+        "Abrir o cerrar un deporte (uno solo a la vez; queda en el enlace con ?deporte=)",
+        "Buscar un deporte por nombre",
+        "Ir a la ficha de una prueba, o a su día en el calendario si no tiene ficha",
+        "Ir al calendario filtrado por ese deporte"
+      ],
+      "estados": [
+        "Todo carga cerrado",
+        "Sin coincidencias: «Ningún deporte coincide»",
+        "En pantallas angostas las columnas de género se apilan",
+        "Ya no tiene estado por prueba, filtro de género ni ventana en móvil (CH-016)"
+      ],
+      "hu": ["HU-07"]
+    },
+    "sedes": {
+      "grupo": "evento",
+      "titulo": "Sedes del evento",
+      "app": "landing",
+      "plataforma": "web",
+      "ruta": "#/eventos/jja-2026?tab=sedes",
+      "para": "Dónde se juega el evento, sede por sede.",
+      "contiene": [
+        "Una tarjeta por sede con su nombre y los deportes que alberga",
+        "Espacio de foto de la sede, hoy solo un marcador"
+      ],
+      "acciones": ["Abrir la ficha de una sede desde su nombre"],
+      "estados": [
+        "Más de 4 deportes: muestra 4 y «y N más»",
+        "Sede sin deportes asignados: «Sede del evento»",
+        "La pestaña no existe en eventos sin sedes declaradas"
+      ],
+      "hu": ["HU-04"]
+    },
+    "delegaciones": {
+      "grupo": "evento",
+      "titulo": "Delegaciones del evento",
+      "app": "landing",
+      "plataforma": "web",
+      "ruta": "#/eventos/jja-2026?tab=delegaciones",
+      "para": "Las delegaciones que participan, con su lugar en el medallero.",
+      "contiene": [
+        "Título con el total de delegaciones",
+        "Tabla: posición, delegación, oro, plata, bronce, total y deportistas"
+      ],
+      "acciones": ["Abrir la ficha de una delegación"],
+      "estados": [
+        "Las delegaciones declaradas sin resultados se listan con «—»"
+      ],
+      "hu": ["HU-08"]
+    },
+    "deportistas": {
+      "grupo": "evento",
+      "titulo": "Deportistas del evento",
+      "app": "landing",
+      "plataforma": "web",
+      "ruta": "#/eventos/jja-2026?tab=deportistas",
+      "para": "Encontrar a una persona que compite en el evento.",
+      "contiene": [
+        "Título con el total de deportistas",
+        "Filtros: «Buscar deportista» por nombre, Deporte y Delegación",
+        "Tabla con deportista, delegación y deportes"
+      ],
+      "acciones": [
+        "Buscar y filtrar (deporte y delegación también vienen del enlace)",
+        "Abrir la ficha de un deportista, una delegación o un deporte"
+      ],
+      "estados": [
+        "Con filtros activos el contador dice «con estos filtros»",
+        "Sin coincidencias: «Ningún deportista coincide»"
+      ],
+      "hu": ["HU-08", "HU-03"]
+    },
+    "boletines": {
+      "grupo": "evento",
+      "titulo": "Boletines técnicos",
+      "app": "landing",
+      "plataforma": "web",
+      "ruta": "#/eventos/jja-2026?tab=boletines",
+      "para": "Resultados oficiales por jornada para leer o para llevarse.",
+      "contiene": [
+        "Un boletín por jornada con su fecha y número de pruebas",
+        "Botones «Ver PDF» y «Descargar CSV»"
+      ],
+      "acciones": [
+        "Ver el PDF de una jornada",
+        "Descargar el CSV de una jornada"
+      ],
+      "estados": [
+        "Sin boletines: «Aún no hay boletines» (la pestaña no aparece en eventos sin jornadas)",
+        "Los archivos se arman en el navegador con los datos de la demo; no hay servidor"
+      ],
+      "hu": ["HU-09"]
+    },
+    "sedes-listado": {
+      "grupo": "fichas",
+      "titulo": "Listado de sedes",
+      "app": "landing",
+      "plataforma": "web",
+      "ruta": "#/eventos/jja-2026/sedes",
+      "para": "Todas las sedes de un evento en una tabla, con sus escenarios y deportes.",
+      "contiene": [
+        "Título «Sedes» con el total",
+        "Tabla: sede, escenarios y deportes",
+        "Migas Eventos / evento / Sedes"
+      ],
+      "acciones": ["Abrir la ficha de una sede"],
+      "estados": ["Sin sedes: «Este evento aún no tiene sedes registradas»"],
+      "hu": ["HU-04"]
+    },
+    "ficha-deporte": {
+      "grupo": "fichas",
+      "titulo": "Ficha de deporte",
+      "app": "landing",
+      "plataforma": "web",
+      "ruta": "#/eventos/jja-2026/deportes/atletismo",
+      "para": "Todo un deporte en un lugar. Ejemplo: Atletismo.",
+      "contiene": [
+        "Encabezado con ícono, nombre, géneros y acción «Calendario y resultados»",
+        "Cifras: pruebas, rondas (con las finalizadas), delegaciones, medallas de Colombia y escenario",
+        "Pruebas con rondas, estado y escenario",
+        "Medallero del deporte y deportistas"
+      ],
+      "acciones": [
+        "Abrir la ficha de una prueba, un escenario, una delegación o un deportista",
+        "Ir al calendario filtrado por el deporte",
+        "Ver la medallería del evento o todos los deportistas del deporte"
+      ],
+      "estados": [
+        "Sin pruebas: «Este deporte aún no tiene pruebas»",
+        "El medallero solo sale si el deporte ya tiene medallas",
+        "Sin id (/deportes) vuelve a la pestaña Deportes"
+      ],
+      "hu": ["HU-07"]
+    },
+    "ficha-prueba": {
+      "grupo": "fichas",
+      "titulo": "Ficha de prueba",
+      "app": "landing",
+      "plataforma": "web",
+      "ruta": "#/eventos/jja-2026/pruebas/atletismo-100-m-f",
+      "para": "Una prueba con todas sus rondas y sus medallistas. Ejemplo: Atletismo, 100 m femenino.",
+      "contiene": [
+        "Encabezado con género, estado agregado y acción «Calendario y resultados»",
+        "Cifras: deporte, rondas, fecha y escenario",
+        "Medallistas con medalla, participante, marca y ronda",
+        "Rondas con fecha, hora, escenario y estado"
+      ],
+      "acciones": [
+        "Abrir la ficha de una ronda, de un deportista o de una delegación",
+        "Ir a la ronda en Calendario y resultados"
+      ],
+      "estados": [
+        "Aún sin rondas finalizadas: «Aún no hay resultados» y la fecha en que se compite",
+        "Sin medallas: «Sin medallas en esta prueba»",
+        "Hora sin dato: «Por confirmar»"
+      ],
+      "hu": ["HU-03", "HU-07"]
+    },
+    "ficha-ronda": {
+      "grupo": "fichas",
+      "titulo": "Ficha de ronda",
+      "app": "landing",
+      "plataforma": "web",
+      "ruta": "#/eventos/jja-2026/pruebas/atletismo-100-m-f/atletismo-0",
+      "para": "Una ronda concreta: cuándo y dónde se juega y cómo terminó.",
+      "contiene": [
+        "Título con la fase y, debajo, la prueba a la que pertenece",
+        "Cifras: fecha, hora, escenario y deporte",
+        "Resultado (tabla de puestos o marcador de combate) o la lista de participantes si aún no se juega",
+        "Otras rondas de la misma prueba"
+      ],
+      "acciones": [
+        "Abrir el escenario, la prueba, el deporte, un deportista o una delegación",
+        "Ir a la ronda en Calendario y resultados",
+        "Pasar a otra ronda de la prueba"
+      ],
+      "estados": [
+        "Ronda programada: «Aún no hay resultados» con la fecha",
+        "Ronda finalizada sin datos: «Sin resultados disponibles»",
+        "Hora o escenario sin dato: «Por confirmar»",
+        "Ronda que no es de la prueba: «Ronda no encontrada»"
+      ],
+      "hu": ["HU-03", "HU-04"]
+    },
+    "ficha-deportista": {
+      "grupo": "fichas",
+      "titulo": "Ficha de deportista",
+      "app": "landing",
+      "plataforma": "web",
+      "ruta": "#/eventos/jja-2026/deportistas/acosta-mateo-uy",
+      "para": "Una persona y todo lo que ha hecho en el evento.",
+      "contiene": [
+        "Avatar con iniciales, nombre y la etiqueta «Medallista» si tiene medallas",
+        "Cifras: medallas, mejor puesto, rondas disputadas, por competir, delegación y deportes",
+        "Resultados por ronda con puesto, marca y medalla",
+        "Por competir: sus próximas rondas"
+      ],
+      "acciones": [
+        "Abrir su delegación, sus deportes, sus pruebas y rondas",
+        "Ir a Calendario y resultados"
+      ],
+      "estados": [
+        "Sin rondas finalizadas: «Aún sin resultados»",
+        "Sin delegación: «No registrada»",
+        "Aún sin foto, edad ni club: el dato no existe en la API (supuesto P-01)"
+      ],
+      "hu": ["HU-03"]
+    },
+    "ficha-delegacion": {
+      "grupo": "fichas",
+      "titulo": "Ficha de delegación",
+      "app": "landing",
+      "plataforma": "web",
+      "ruta": "#/eventos/jja-2026/delegaciones/pais-co",
+      "para": "Una delegación con su puesto, sus medallas y sus deportistas. Ejemplo: Colombia.",
+      "contiene": [
+        "Bandera, nombre y «Nuestro país» para Colombia",
+        "Cifras: puesto, oro, plata, bronce y deportistas",
+        "Medallas por deporte y resultados destacados",
+        "Deportistas de la delegación"
+      ],
+      "acciones": [
+        "Abrir un deporte, un deportista, una prueba o una ronda",
+        "Ver todos los deportistas de la delegación",
+        "Ver la medallería del evento"
+      ],
+      "estados": [
+        "Sin medallas: etiqueta «Sin medallas todavía» y «Sin medallas por deporte»",
+        "Sin deportistas: «Sin deportistas»"
+      ],
+      "hu": ["HU-02", "HU-03", "HU-08"]
+    },
+    "ficha-delegacion-minima": {
+      "grupo": "fichas",
+      "titulo": "Ficha de delegación sin resultados",
+      "app": "landing",
+      "plataforma": "web",
+      "ruta": "#/eventos/intercolegiados-2026/delegaciones/pais-cl",
+      "para": "Una delegación que el evento declaró pero aún no tiene resultados. Ejemplo: Chile.",
+      "contiene": [
+        "Bandera, nombre y etiqueta «Sin resultados todavía»",
+        "Eventos donde aparece el país",
+        "Información: «Aún no hay más información»"
+      ],
+      "acciones": ["Abrir uno de los eventos donde aparece"],
+      "estados": ["Es el único estado de la vista"],
+      "hu": ["HU-08"]
+    },
+    "ficha-escenario": {
+      "grupo": "fichas",
+      "titulo": "Ficha de escenario",
+      "app": "landing",
+      "plataforma": "web",
+      "ruta": "#/eventos/jja-2026/escenarios/coliseo-humberto-perea",
+      "para": "Un escenario con su programa de rondas.",
+      "contiene": [
+        "Cifras: sede, rondas, días con competencia y deportes",
+        "Programa con fecha, hora, prueba, ronda y estado",
+        "Deportes que se juegan en el escenario"
+      ],
+      "acciones": [
+        "Abrir la sede, una prueba, una ronda o un deporte"
+      ],
+      "estados": [
+        "Escenario que no existe: «Escenario no encontrado» con salida a las sedes",
+        "La sede solo se muestra si su nombre difiere del escenario"
+      ],
+      "hu": ["HU-04"]
+    },
+    "ficha-sede": {
+      "grupo": "fichas",
+      "titulo": "Ficha de sede",
+      "app": "landing",
+      "plataforma": "web",
+      "ruta": "#/eventos/jja-2026/sedes/coliseo-humberto-perea",
+      "para": "Una sede con sus escenarios, deportes y la ciudad que la alberga.",
+      "contiene": [
+        "Cifras: ciudad, escenarios, deportes, rondas y ubicación",
+        "Escenarios con rondas y días",
+        "Deportes de la sede"
+      ],
+      "acciones": ["Abrir la ciudad, un escenario o un deporte"],
+      "estados": [
+        "Sin ciudad o sin ubicación: «Por confirmar»",
+        "Las sedes y escenarios de Santa Fe son ilustrativos (supuesto P-03)"
+      ],
+      "hu": ["HU-04"]
+    },
+    "ficha-ciudad": {
+      "grupo": "fichas",
+      "titulo": "Ficha de ciudad",
+      "app": "landing",
+      "plataforma": "web",
+      "ruta": "#/ciudades/barranquilla",
+      "para": "Los eventos y las sedes que una ciudad reúne. Ejemplo: Barranquilla.",
+      "contiene": [
+        "País y número de eventos",
+        "Tabla de eventos con fechas, estado y sedes"
+      ],
+      "acciones": ["Abrir un evento o una sede de la ciudad"],
+      "estados": [
+        "Ciudad que no existe: «Ciudad no encontrada»",
+        "La ciudad como entidad es un supuesto (P-07)"
+      ],
+      "hu": ["HU-04"]
+    },
+    "ficha-no-encontrada": {
+      "grupo": "fichas",
+      "titulo": "Ficha no encontrada",
+      "app": "landing",
+      "plataforma": "web",
+      "ruta": "#/eventos/jja-2026/deportistas/no-existe",
+      "para": "Qué ve la persona cuando el enlace a una ficha no corresponde a nada. Ejemplo: un deportista.",
+      "contiene": [
+        "Mensaje propio del tipo de ficha («Deportista no encontrado»…)",
+        "Botón que lleva al listado del tipo (todos los deportistas) o, según la ficha, a eventos, sedes, la prueba o los deportes"
+      ],
+      "acciones": ["Seguir el botón hacia el listado"],
+      "estados": ["Es el único estado de la vista"],
+      "hu": ["HU-12"]
+    },
+    "reportar-novedad": {
+      "grupo": "soporte",
+      "titulo": "Reporta una novedad",
+      "app": "landing",
+      "plataforma": "web",
+      "ruta": "#/",
+      "para": "Formulario en ventana para avisar de un error o una novedad del sitio. No tiene ruta propia: se abre desde el pie o el menú.",
+      "contiene": [
+        "Campos Nombre, Correo, «¿Qué pasó?» y captura opcional (JPG o PNG, hasta 2 MB)",
+        "Botón Enviar"
+      ],
+      "acciones": [
+        "Enviar el reporte",
+        "Cerrar la ventana"
+      ],
+      "estados": [
+        "Cada campo vacío o inválido muestra su error y lleva el foco al primero",
+        "Mensaje de menos de 10 caracteres: pide más detalle",
+        "Sin servidor (demo): el 1.º envío falla, el 2.º dice «demasiadas solicitudes» y el 3.º confirma con un número de caso; lo escrito se conserva",
+        "Éxito: «Recibimos tu reporte» con el correo y el número de caso"
+      ],
+      "hu": ["HU-10"]
+    }
+  }
+}

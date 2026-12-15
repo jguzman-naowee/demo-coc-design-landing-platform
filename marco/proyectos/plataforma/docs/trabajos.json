@@ -1,0 +1,200 @@
+{
+  "$schema": "../../../motor/schema/docs/trabajos.schema.json",
+  "titulo": "Para qué existe la Plataforma",
+  "sub": "Qué viene a resolver cada rol en la Plataforma y cómo se sabe que lo resuelve bien. Se redactó desde lo que la demo hace hoy y los cambios entregados; no está validado con el Comité.",
+  "fondo": {
+    "titulo": "Por qué existe",
+    "texto": "La Plataforma es el espacio de trabajo del Comité Olímpico dentro de Naowee Suite. Junta los eventos internacionales del ciclo, con su nómina, calendario, resultados y medallería, y el seguimiento de los metodólogos que califican a los deportistas. **Comité** consulta y asigna; **Admin** consulta y registra medallas. Asignaciones, Seguimiento y la clasificación del ciclo son **de muestra**: se guardan en el navegador o salen de una función fija y no pasan a producción.",
+    "fuente": "Cambios › CH-001 a CH-059"
+  },
+  "trabajos": [
+    {
+      "id": "T-01",
+      "grupo": "comite",
+      "titulo": "Comité: ver cómo va Colombia en el ciclo",
+      "cuando": "preparo una reunión o una decisión sobre el ciclo olímpico",
+      "quiero": "comparar los eventos del periodo que elijo: medallas, deportes, efectividad y deportistas",
+      "para": "saber en qué deportes crecemos y en cuáles se nos escapa la medalla",
+      "bien": "Elige el periodo y los eventos antes de ver cifras, y cada gráfica explica cómo se calcula. Los filtros por tipo de deporte, género y clasificación cambian lo que se ve sin salir del dashboard.",
+      "fuente": "Flujos › Consultar el ciclo en el dashboard",
+      "hu": [
+        "HU-04",
+        "HU-05",
+        "HU-06",
+        "HU-07"
+      ],
+      "vistas": [
+        "dashboard"
+      ]
+    },
+    {
+      "id": "T-02",
+      "grupo": "comite",
+      "titulo": "Comité: encontrar un evento y saber en qué momento está",
+      "cuando": "necesito abrir un evento concreto",
+      "quiero": "buscarlo, filtrarlo por estado o por olímpico y entender de un vistazo si pasó, se juega o viene",
+      "para": "ir directo a lo que importa de ese momento: medallas si terminó, calendario si se juega, nómina si falta",
+      "bien": "Cada evento marca como pestaña clave la que corresponde a su estado y oculta Medallería y Boletines cuando todavía no existen.",
+      "fuente": "Flujos › Abrir un evento y recorrer sus pestañas",
+      "hu": [
+        "HU-01",
+        "HU-08",
+        "HU-09"
+      ],
+      "vistas": [
+        "eventos",
+        "evento-finalizado",
+        "evento-en-curso",
+        "evento-proximo"
+      ]
+    },
+    {
+      "id": "T-03",
+      "grupo": "comite",
+      "titulo": "Comité: revisar lo que pasó en un evento",
+      "cuando": "quiero saber quiénes competimos, cuándo y cómo nos fue",
+      "quiero": "ver los deportes, la nómina de Colombia, el calendario con sus resultados y los boletines",
+      "para": "verificar la participación y los resultados sin pedirlos a otra área",
+      "bien": "De un nombre en la nómina se llega a sus resultados y de vuelta a su fila; del deporte, a su perfil. Todo lo que no hay se dice, no se inventa.",
+      "fuente": "Flujos › De la nómina a los resultados y a los perfiles",
+      "hu": [
+        "HU-10",
+        "HU-11",
+        "HU-12",
+        "HU-13",
+        "HU-21",
+        "HU-22"
+      ],
+      "vistas": [
+        "tab-deportes",
+        "tab-nominal",
+        "tab-calendario",
+        "tab-boletines",
+        "perfil-deporte",
+        "perfil-delegacion"
+      ]
+    },
+    {
+      "id": "T-04",
+      "grupo": "comite",
+      "titulo": "Comité: saber cuántas medallas ganó Colombia y en qué",
+      "cuando": "un evento terminó o está en curso",
+      "quiero": "ver las medallas de Colombia por deporte, género y país, y buscar una medalla concreta",
+      "para": "reportar el resultado y reconocer a quien lo logró",
+      "bien": "El puesto en el evento, los oros y las medallas que estuvieron cerca están a la vista; la consulta cruza deportista, deporte, modalidad y prueba.",
+      "fuente": "Flujos › Medallería",
+      "hu": [
+        "HU-02",
+        "HU-14"
+      ],
+      "vistas": [
+        "tab-medalleria-comite"
+      ]
+    },
+    {
+      "id": "T-05",
+      "grupo": "comite",
+      "titulo": "Comité: decidir qué metodólogo acompaña qué deporte",
+      "cuando": "cambia el ciclo o se acerca un evento",
+      "quiero": "asignar deportes a los metodólogos en general o para un evento puntual",
+      "para": "que cada deporte tenga quien lo califique",
+      "bien": "Se ve qué deportes no tienen metodólogo, cada cambio guarda quién lo hizo y cuándo, y un evento puede tener su propia asignación sin perder la general.",
+      "fuente": "Flujos › Asignar deportes a metodólogos",
+      "hu": [
+        "HU-15"
+      ],
+      "vistas": [
+        "asignaciones-comite"
+      ]
+    },
+    {
+      "id": "T-06",
+      "grupo": "comite",
+      "titulo": "Comité: saber si los metodólogos están al día",
+      "cuando": "un evento ya empezó",
+      "quiero": "ver cuántas evaluaciones tiene asignadas cada metodólogo, cuántas hizo y cuántas le faltan",
+      "para": "avisar a quien se atrasa a tiempo",
+      "bien": "Las cifras salen de las asignaciones vigentes y se pueden filtrar por evento y deporte.",
+      "fuente": "Flujos › Seguimiento de evaluaciones",
+      "hu": [
+        "HU-17"
+      ],
+      "vistas": [
+        "seguimiento"
+      ]
+    },
+    {
+      "id": "T-07",
+      "grupo": "comite",
+      "titulo": "Comité: reconocer a quién se prioriza",
+      "cuando": "reviso una nómina, un medallero o un deporte",
+      "quiero": "ver la clasificación del ciclo de cada deportista y la etiqueta del deporte, y filtrar por ellas",
+      "para": "poner la atención en los deportistas y deportes que el ciclo prioriza",
+      "bien": "La clasificación (Priorizado, Estratégico) y la etiqueta Olímpico salen en la nómina, la medallería, el dashboard y los perfiles, siempre marcadas como provisionales o de muestra.",
+      "fuente": "Historias › HU-19",
+      "hu": [
+        "HU-19",
+        "HU-20"
+      ],
+      "vistas": [
+        "tab-nominal",
+        "tab-medalleria-comite",
+        "dashboard",
+        "perfil-deporte"
+      ]
+    },
+    {
+      "id": "T-08",
+      "grupo": "admin",
+      "titulo": "Admin: completar el medallero con lo que el resultado no reparte",
+      "cuando": "hay empates o combates que definen el bronce",
+      "quiero": "registrar a mano la medalla de un competidor y quitarla si me equivoco",
+      "para": "que el medallero cuadre con lo que realmente se entregó",
+      "bien": "Los candidatos son los que aún no tienen medalla, la medalla se elige aparte del puesto, y lo registrado suma de inmediato al medallero.",
+      "fuente": "Flujos › Medallería",
+      "hu": [
+        "HU-03"
+      ],
+      "vistas": [
+        "tab-medalleria-admin"
+      ]
+    },
+    {
+      "id": "T-09",
+      "grupo": "admin",
+      "titulo": "Admin: revisar lo que decide el Comité sin cambiarlo",
+      "cuando": "audito o apoyo la operación",
+      "quiero": "ver las asignaciones, su historial y el seguimiento de evaluaciones",
+      "para": "confirmar que la operación está en orden sin tocar las decisiones del Comité",
+      "bien": "Las casillas de Asignaciones están bloqueadas y el texto lo explica; el seguimiento es igual al del Comité.",
+      "fuente": "Flujos › Asignar deportes a metodólogos",
+      "hu": [
+        "HU-16",
+        "HU-18"
+      ],
+      "vistas": [
+        "asignaciones-admin",
+        "seguimiento"
+      ]
+    },
+    {
+      "id": "T-10",
+      "grupo": "admin",
+      "titulo": "Admin: consultar el ciclo y los eventos como el Comité",
+      "cuando": "necesito el mismo panorama que el Comité",
+      "quiero": "ver el dashboard, los eventos, sus pestañas y la clasificación del ciclo en modo consulta",
+      "para": "trabajar con la misma información",
+      "bien": "Ve lo mismo que el Comité; la única diferencia en los eventos es el registro de medallas.",
+      "fuente": "Historias › HU-23",
+      "hu": [
+        "HU-20",
+        "HU-23"
+      ],
+      "vistas": [
+        "dashboard",
+        "eventos",
+        "tab-medalleria-admin"
+      ]
+    }
+  ]
+}

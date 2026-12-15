@@ -1,0 +1,185 @@
+{
+  "$schema": "../../../motor/schema/docs/flujos.schema.json",
+  "flujos": [
+    {
+      "id": "ciclo-asignar-evaluar-seguir",
+      "titulo": "Qué hace cada rol: Comité, Admin y Metodólogo",
+      "hu": [
+        "HU-15",
+        "7.1",
+        "7.2",
+        "7.8",
+        "HU-17",
+        "HU-16",
+        "HU-18"
+      ],
+      "carriles": [
+        {
+          "id": "comite",
+          "titulo": "Comité Olímpico",
+          "rol": "comite"
+        },
+        {
+          "id": "admin",
+          "titulo": "Admin",
+          "rol": "admin"
+        },
+        {
+          "id": "metodologo",
+          "titulo": "Metodólogo",
+          "rol": "metodologo"
+        }
+      ],
+      "nodos": [
+        {
+          "id": "asignar",
+          "carril": "comite",
+          "t": "Asigna deportes a un metodólogo",
+          "camino": "principal",
+          "vista": "asignaciones-comite",
+          "hu": [
+            "HU-15"
+          ],
+          "d": "El Comité marca qué deportes acompaña cada metodólogo en la asignación general. El cambio se guarda al marcar.",
+          "tec": "#/asignaciones. Alcance «General»: COC_PRIO.asignar escribe localStorage coc:prio:asignaciones:v1 (platform/asignaciones.js:34)."
+        },
+        {
+          "id": "por-evento",
+          "carril": "comite",
+          "t": "Asignación propia de un evento",
+          "de": "asignar",
+          "et": "Elige un evento",
+          "d": "También puede dar a un evento una asignación distinta de la general. Esa asignación no llega todavía a la app del metodólogo.",
+          "tec": "Clave coc:prio:asig-evento:v1 (platform/asignaciones.js:8, :36-38). La app de Metodólogos no la lee; Seguimiento sí (seguimiento.js:36)."
+        },
+        {
+          "id": "mis-asig",
+          "carril": "metodologo",
+          "t": "Ve sus deportes en «Mis asignaciones»",
+          "camino": "principal",
+          "vista": "met-asignaciones-web",
+          "hu": [
+            "7.1"
+          ],
+          "d": "El metodólogo encuentra los deportes que le asignó el Comité y un historial que avisa si la asignación cambió.",
+          "tec": "#/asignaciones de metodologos/. data-asignaciones.js:8-10 lee COC_PRIO.deportesDe con el usuario fijo de la demo (RTELLEZ)."
+        },
+        {
+          "id": "mis-dep",
+          "carril": "metodologo",
+          "t": "Filtra «Mis deportes» en un evento",
+          "de": "mis-asig",
+          "camino": "principal",
+          "rel": "accion",
+          "et": "Abre un evento",
+          "vista": "met-evento-web",
+          "hu": [
+            "7.2"
+          ],
+          "d": "Dentro del evento, el filtro «Mis deportes» deja solo los deportistas de sus deportes. En la muestra quedan Gimnasia y Tenis de mesa.",
+          "tec": "#/evento/e1. Mismo origen de datos que Mis asignaciones.",
+          "ruta": "/evento/e1"
+        },
+        {
+          "id": "registra",
+          "carril": "metodologo",
+          "t": "Registra un resultado (Laura Restrepo, Gimnasia)",
+          "de": "mis-dep",
+          "camino": "principal",
+          "rel": "accion",
+          "et": "Abre un deportista",
+          "vista": "met-deportista-web",
+          "hu": [
+            "7.8"
+          ],
+          "d": "Desde el perfil de una deportista de sus deportes registra una marca. También cuenta el marcador de un enfrentamiento. Solo suma si el deporte está asignado a ese metodólogo.",
+          "tec": "screens/registrar.js:45 y enfrentamientos.js:73 guardan en COC_REG (localStorage coc:reg:*) con origen web o app. Ejemplo que cierra el ciclo: d4 (Gimnasia, asignada a RTELLEZ), e1 → jja-2026 (en curso) por MAPA_EV.",
+          "ruta": "/deportista/d4?evento=e1"
+        },
+        {
+          "id": "seguir",
+          "carril": "comite",
+          "t": "Seguimiento suma lo registrado",
+          "camino": "principal",
+          "vista": "seguimiento",
+          "hu": [
+            "HU-17"
+          ],
+          "d": "El Comité ve por metodólogo las evaluaciones asignadas, hechas y pendientes. La marca de Laura Restrepo en Gimnasia, de los Juegos en curso, se suma a las hechas. Un deporte no asignado no suma.",
+          "tec": "seguimiento.js:27-28 suma COC_REG con origen app/web si el deporte está asignado a ese metodólogo y el evento cruza por MAPA_EV (shared/registros.js:9). Chequeos, evaluaciones y clasificación no suman."
+        },
+        {
+          "id": "calendario",
+          "carril": "comite",
+          "t": "Lo ve en Calendario y resultados",
+          "de": "seguir",
+          "et": "Abre el evento",
+          "vista": "tab-calendario",
+          "hu": [
+            "HU-12"
+          ],
+          "d": "El resultado registrado desde la app aparece también en el calendario del evento, marcado como registrado en la app.",
+          "tec": "platform/tabs/calendario-resultados.js:317-330 lee COC_REG (origen app/web, sin chequeos) y escucha el evento storage."
+        },
+        {
+          "id": "asig-admin",
+          "carril": "admin",
+          "t": "Consulta la asignación, sin editar",
+          "camino": "principal",
+          "vista": "asignaciones-admin",
+          "hu": [
+            "HU-16"
+          ],
+          "d": "El Admin ve los mismos deportes por metodólogo, con las casillas bloqueadas y sin «Volver a la asignación general».",
+          "tec": "#/asignaciones con rol admin: soloLectura (platform/app.js:184; asignaciones.js:47, :70, :80-81)."
+        },
+        {
+          "id": "seg-admin",
+          "carril": "admin",
+          "t": "Ve el mismo seguimiento",
+          "camino": "principal",
+          "vista": "seguimiento-admin",
+          "hu": [
+            "HU-18"
+          ],
+          "d": "El Admin ve las mismas cifras que el Comité, también con lo registrado por el metodólogo.",
+          "tec": "#/seguimiento: el menú lo muestra a comite y admin (platform/app.js:24); el cálculo no depende del rol."
+        },
+        {
+          "id": "med-admin",
+          "carril": "admin",
+          "t": "Registra medallas (solo Admin)",
+          "camino": "principal",
+          "vista": "tab-medalleria-admin",
+          "hu": [
+            "HU-03"
+          ],
+          "d": "Lo que solo hace el Admin: registrar las medallas del evento. El Comité y el metodólogo no lo ven.",
+          "tec": "platform/tabs/medalleria.js:563 (bloqueRegistro solo con rol admin)."
+        }
+      ],
+      "cruces": [
+        {
+          "de": "comite:asignar",
+          "a": "metodologo:mis-asig",
+          "et": "La asignación general llega a la app"
+        },
+        {
+          "de": "metodologo:registra",
+          "a": "comite:seguir",
+          "et": "La marca suma a las evaluaciones hechas"
+        },
+        {
+          "de": "comite:asignar",
+          "a": "admin:asig-admin",
+          "et": "El Admin ve lo mismo, sin editar"
+        },
+        {
+          "de": "metodologo:registra",
+          "a": "admin:seg-admin",
+          "et": "También suma en el seguimiento del Admin"
+        }
+      ]
+    }
+  ]
+}

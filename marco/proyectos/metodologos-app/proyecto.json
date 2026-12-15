@@ -86,7 +86,44 @@
     }
   ],
   "docs": {
-    "fases": [],
+    "fases": [
+      {
+        "id": "f1",
+        "nombre": "Fase 1",
+        "actual": true,
+        "pestanas": [
+          {
+            "id": "para",
+            "etiqueta": "Para qué existe",
+            "seccion": "para",
+            "fuente": "docs/trabajos.json"
+          },
+          {
+            "id": "historias",
+            "etiqueta": "Historias",
+            "seccion": "historias"
+          },
+          {
+            "id": "superficie",
+            "etiqueta": "Superficie",
+            "seccion": "superficie"
+          },
+          {
+            "id": "flujos",
+            "etiqueta": "Flujos",
+            "seccion": "flujos",
+            "fuente": "docs/flujos.json"
+          },
+          {
+            "id": "anexos",
+            "etiqueta": "Anexos",
+            "seccion": "anexos",
+            "fuente": "docs/anexos.json"
+          }
+        ]
+      }
+    ],
+    "vistas": "docs/vistas.json",
     "historias": "docs/historias.json"
   },
   "cambios": {

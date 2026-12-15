@@ -11,19 +11,51 @@
       "id": "comite",
       "etiqueta": "Comité Olímpico",
       "ini": "CO",
-      "desc": "Consulta eventos, resultados y medallería."
+      "desc": "Consulta eventos, resultados y medallería.",
+      "puede": [
+        "dashboard",
+        "eventos",
+        "perfiles",
+        "clasificacion-ver",
+        "medalleria-ver",
+        "asignaciones-ver",
+        "asignaciones-editar",
+        "seguimiento"
+      ]
     },
     {
       "id": "admin",
       "etiqueta": "Admin",
       "ini": "AD",
-      "desc": "Además registra medallas."
+      "desc": "Además registra medallas.",
+      "puede": [
+        "dashboard",
+        "eventos",
+        "perfiles",
+        "clasificacion-ver",
+        "medalleria-ver",
+        "medalleria-registrar",
+        "asignaciones-ver",
+        "seguimiento"
+      ]
     },
     {
       "id": "metodologo",
       "etiqueta": "Metodólogo",
       "ini": "ME",
-      "desc": "Califica a los deportistas de un evento."
+      "desc": "Califica a los deportistas de un evento.",
+      "puede": [
+        "clasificacion-ver",
+        "mis-asignaciones",
+        "eventos-calificar",
+        "calificar",
+        "registrar-resultado",
+        "clasificacion-marcar",
+        "trayectoria",
+        "chequeo",
+        "perfil-deportista",
+        "notificaciones"
+      ]
     }
   ],
   "apps": [
@@ -82,7 +114,8 @@
           "admin"
         ],
         "diferencias": {
-          "admin": "Registra medallas en Medallería."
+          "comite": "Asigna deportes a metodólogos; consulta medallería y seguimiento.",
+          "admin": "Registra medallas; ve Asignaciones solo en consulta."
         }
       },
       "casos": "casos/plataforma.js"
@@ -97,7 +130,7 @@
           "metodologo"
         ],
         "diferencias": {
-          "metodologo": "Ve solo eventos y deportistas para calificar."
+          "metodologo": "Otra app: no ve dashboard, medallería, asignaciones de otros ni seguimiento. Solo sus deportes, para calificar y registrar."
         }
       },
       "mobile": {
@@ -174,6 +207,46 @@
         "actual": true,
         "pestanas": [
           {
+            "id": "para",
+            "etiqueta": "Para qué existe",
+            "seccion": "para",
+            "fuente": "docs/trabajos.json"
+          },
+          {
+            "id": "historias",
+            "etiqueta": "Historias",
+            "seccion": "historias"
+          },
+          {
+            "id": "superficie",
+            "etiqueta": "Superficie",
+            "seccion": "superficie"
+          },
+          {
+            "id": "flujos",
+            "etiqueta": "Flujos · Comité y Admin",
+            "seccion": "flujos",
+            "fuente": "docs/flujos-comite-admin.json"
+          },
+          {
+            "id": "flujos-metodologo",
+            "etiqueta": "Flujos · Metodólogo",
+            "seccion": "flujos",
+            "fuente": "docs/flujos-metodologo.json"
+          },
+          {
+            "id": "flujos-roles",
+            "etiqueta": "Entre roles",
+            "seccion": "flujos",
+            "fuente": "docs/flujos-roles.json"
+          },
+          {
+            "id": "anexos",
+            "etiqueta": "Anexos",
+            "seccion": "anexos",
+            "fuente": "docs/anexos.json"
+          },
+          {
             "id": "prd-web",
             "etiqueta": "PRD web Metodólogos",
             "url": "../../../metodologos/docs/web-prd-calificacion-individual-conjunto.html"
@@ -181,6 +254,7 @@
         ]
       }
     ],
+    "vistas": "docs/vistas.json",
     "historias": "docs/historias.json"
   },
   "cambios": {
@@ -605,5 +679,97 @@
       }
     ],
     "repo": "https://github.com/jguzman-naowee/demo-coc-design-landing-platform"
-  }
+  },
+  "capacidades": [
+    {
+      "id": "dashboard",
+      "etiqueta": "Consultar el Dashboard Ciclo Olímpico",
+      "grupo": "Analítica y eventos"
+    },
+    {
+      "id": "eventos",
+      "etiqueta": "Consultar eventos con todas sus pestañas (Información, Deportes, Nominal, Calendario y resultados, Boletines)",
+      "grupo": "Analítica y eventos"
+    },
+    {
+      "id": "perfiles",
+      "etiqueta": "Abrir perfiles de deporte y de delegación",
+      "grupo": "Analítica y eventos"
+    },
+    {
+      "id": "clasificacion-ver",
+      "etiqueta": "Ver la clasificación del ciclo (Priorizado o Estratégico) en listas y filtros",
+      "grupo": "Analítica y eventos"
+    },
+    {
+      "id": "medalleria-ver",
+      "etiqueta": "Consultar la medallería del evento",
+      "grupo": "Medallería"
+    },
+    {
+      "id": "medalleria-registrar",
+      "etiqueta": "Registrar medallas",
+      "grupo": "Medallería"
+    },
+    {
+      "id": "asignaciones-ver",
+      "etiqueta": "Consultar qué deportes acompaña cada metodólogo",
+      "grupo": "Gestión de metodólogos"
+    },
+    {
+      "id": "asignaciones-editar",
+      "etiqueta": "Asignar deportes a metodólogos, en general o por evento",
+      "grupo": "Gestión de metodólogos"
+    },
+    {
+      "id": "seguimiento",
+      "etiqueta": "Ver el seguimiento de evaluaciones por metodólogo",
+      "grupo": "Gestión de metodólogos"
+    },
+    {
+      "id": "mis-asignaciones",
+      "etiqueta": "Ver sus deportes asignados («Mis asignaciones» y filtro «Mis deportes»)",
+      "grupo": "Trabajo del metodólogo"
+    },
+    {
+      "id": "eventos-calificar",
+      "etiqueta": "Ver los eventos y deportistas que le toca calificar",
+      "grupo": "Trabajo del metodólogo"
+    },
+    {
+      "id": "calificar",
+      "etiqueta": "Calificar deportistas: individual, de conjunto y por integrante",
+      "grupo": "Trabajo del metodólogo"
+    },
+    {
+      "id": "registrar-resultado",
+      "etiqueta": "Registrar resultados y marcadores de enfrentamientos",
+      "grupo": "Trabajo del metodólogo"
+    },
+    {
+      "id": "clasificacion-marcar",
+      "etiqueta": "Marcar la clasificación del ciclo de un deportista",
+      "grupo": "Trabajo del metodólogo"
+    },
+    {
+      "id": "trayectoria",
+      "etiqueta": "Ver progresión y trayectoria de los deportistas",
+      "grupo": "Trabajo del metodólogo"
+    },
+    {
+      "id": "chequeo",
+      "etiqueta": "Crear chequeos o competencias no oficiales (solo web)",
+      "grupo": "Trabajo del metodólogo"
+    },
+    {
+      "id": "perfil-deportista",
+      "etiqueta": "Editar y descargar el perfil del deportista (solo web)",
+      "grupo": "Trabajo del metodólogo"
+    },
+    {
+      "id": "notificaciones",
+      "etiqueta": "Recibir avisos de sus deportistas",
+      "grupo": "Trabajo del metodólogo"
+    }
+  ]
 }
