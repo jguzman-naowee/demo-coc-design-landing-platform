@@ -1,5 +1,5 @@
 /* Índice del explorador (window.OLCX): entidades, ids y relaciones de un evento, derivados de window.OLC.
-   Solo lectura: no modifica OLC ni el modelo real. Se carga después de shared/data.js y supuestos.js. */
+   Solo lectura: no modifica OLC ni el modelo real. Se carga después de shared/data.js; los ids de supuesto se documentan en marco/proyectos/landing/docs/supuestos/. */
 (function () {
   'use strict';
   if (window.OLCX) return;
@@ -282,9 +282,10 @@
         var x = de(code), r = x && x.ronda(rondaId);
         return r ? base(code) + '/pruebas/' + enc(r.prueba) + '/' + enc(rondaId) : base(code);
       },
-      deportistas: function (code) { return base(code) + '/deportistas'; },
+      /* Listados = pestañas del evento (DC-004); `q` lleva filtros como deporte o delegacion. */
+      deportistas: function (code, q) { return base(code) + '?tab=deportistas' + Object.keys(q || {}).filter(function (k) { return q[k]; }).map(function (k) { return '&' + k + '=' + enc(q[k]); }).join(''); },
       deportista: function (code, id) { return base(code) + '/deportistas/' + enc(id); },
-      delegaciones: function (code) { return base(code) + '/delegaciones'; },
+      delegaciones: function (code) { return base(code) + '?tab=delegaciones'; },
       delegacion: function (code, id) { return base(code) + '/delegaciones/' + enc(id); },
       escenario: function (code, id) { return base(code) + '/escenarios/' + enc(id); },
       sede: function (code, id) { return base(code) + '/sedes/' + enc(id); },

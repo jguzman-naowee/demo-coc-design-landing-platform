@@ -190,8 +190,9 @@
 
   /* Cuerpo de una fase: se arma al expandir (data-lazy) para no pintar miles de tablas en la carga. */
   function cuerpoFase(p, ctx, comentar) {
-    var h = tabla(p, false) + '<button type="button" class="lp-lk lp-lk-c" data-ver="' + esc(p.id) + '" aria-haspopup="dialog">Ver resultado completo<span class="lp-sr"> de ' + esc(p.nombre) + ' ' + esc(p.sexoNombre) + '</span></button>' +
-      (window.LPX ? ' ' + window.LPX.prueba(p.deporte, p.nombre, p.sexo, 'Ficha de la prueba<span class="lp-sr"> ' + esc(p.nombre) + ' ' + esc(p.sexoNombre) + '</span>') + ' · ' + window.LPX.ronda(p.id, 'Ficha de la ronda<span class="lp-sr"> ' + esc(p.ronda) + '</span>') : '');
+    /* DC-209: las tres acciones van en un pie de 3 celdas iguales con divisores verticales. */
+    var h = tabla(p, false) + '<div class="lp-rr-ft"><span class="lp-rr-fc"><button type="button" class="lp-lk" data-ver="' + esc(p.id) + '" aria-haspopup="dialog">Ver resultado completo<span class="lp-sr"> de ' + esc(p.nombre) + ' ' + esc(p.sexoNombre) + '</span></button></span>' +
+      (window.LPX ? '<span class="lp-rr-fc">' + window.LPX.prueba(p.deporte, p.nombre, p.sexo, 'Ficha de la prueba<span class="lp-sr"> ' + esc(p.nombre) + ' ' + esc(p.sexoNombre) + '</span>') + '</span><span class="lp-rr-fc">' + window.LPX.ronda(p.id, 'Ficha de la ronda<span class="lp-sr"> ' + esc(p.ronda) + '</span>') + '</span>' : '') + '</div>';
     if (comentar === p.id) h += '<div class="lp-cmt"><span class="lp-cmt-l">Comentario</span> ' + (p.estado === 'En vivo' ? 'Quedan intentos por disputar. La clasificación puede cambiar hasta el cierre de la prueba.' : 'Resultado homologado por el juez principal de la prueba.') + '</div>';
     return h;
   }
@@ -327,9 +328,11 @@
     var sm = ['<span class="lp-tag">' + plural(g.rows.length, 'prueba', 'pruebas') + '</span>'];
     if (cnt.Finalizado) sm.push('<span class="lp-tag lp-tag-d">' + plural(cnt.Finalizado, 'finalizada', 'finalizadas') + '</span>');
     if (cnt['En vivo']) sm.push('<span class="lp-tag lp-tag-l">' + cnt['En vivo'] + ' en vivo</span>');
-    return '<div class="lp-grp"><' + tag + ' class="lp-gh"><button type="button" class="lp-gb" data-g="' + esc(g.key) + '" aria-expanded="' + g.open + '" aria-controls="' + g.id + '">' + LPT.svg('chev', 'lp-chev') +
-      '<span class="lp-gi">' + LPT.sportIcon(g.d.codigo) + '</span><span class="lp-gn"><b>' + esc(g.d.nombre) + '</b><span class="lp-gc2">' + esc(window.LPX ? window.LPX.escDeporte(g.d.codigo, g.d.escenario) : g.d.escenario) + '</span></span>' +
-      '<span class="lp-gs">' + sm.join('') + '</span></button></' + tag + '>' +
+    /* DC-207/208: el botón cubre la fila por detrás y deporte y sede son enlaces encima (no se anidan en el botón). */
+    var X = window.LPX;
+    return '<div class="lp-grp"><' + tag + ' class="lp-gh"><button type="button" class="lp-gb" data-g="' + esc(g.key) + '" aria-expanded="' + g.open + '" aria-controls="' + g.id + '"><span class="lp-sr">' + esc(g.d.nombre) + '</span>' + LPT.svg('chev', 'lp-chev') + '</button>' +
+      '<span class="lp-gi">' + LPT.sportIcon(g.d.codigo) + '</span><span class="lp-gn"><b>' + (X ? X.dep(g.d.codigo, g.d.nombre) : esc(g.d.nombre)) + '</b><span class="lp-gc2">' + (X ? X.escDeporteH(g.d.codigo, g.d.escenario) : esc(g.d.escenario)) + '</span></span>' +
+      '<span class="lp-gs">' + sm.join('') + '</span></' + tag + '>' +
       '<div class="lp-gbody" id="' + g.id + '"' + (g.open ? '' : ' hidden') + '>' + g.rows.map(function (p) { return filaPrueba(p, ctx, ui, comentar); }).join('') + '</div></div>';
   }
 
@@ -462,7 +465,13 @@
           mini.style.setProperty('--lp-fw-l', Math.max(0, r.left) + 'px'); mini.style.setProperty('--lp-fw-r', Math.max(0, w - r.right) + 'px');
         };
         var fija = function (v) { if (mini.classList.contains('is-stuck') !== v) { mini.classList.toggle('is-stuck', v); recentra(); } };
-        var limpia = function () { if (io) io.disconnect(); io = null; if (ro) ro.disconnect(); ro = null; window.removeEventListener('resize', onRes); delete el._lpMiniOff; };
+        var limpia = function () { if (io) io.disconnect(); io = null; if (ro) ro.disconnect(); ro = null; window.removeEventListener('resize', onRes); window.removeEventListener('lp-barras', onRes); window.removeEventListener('scroll', empuje); mini.style.opacity = ''; delete el._lpMiniOff; };
+        /* DC-223: al final de la página la tira pegada sube bajo las pestañas; se desvanece en vez de verse cortada. */
+        var empuje = function () {
+          if (!el.contains(mini) || !mini.classList.contains('is-stuck')) { mini.style.opacity = ''; return; }
+          var d = parseFloat(getComputedStyle(mini).top) - mini.getBoundingClientRect().top;
+          mini.style.opacity = d > 0.5 ? Math.max(0, 1 - d / (mini.offsetHeight * 0.5)) : '';
+        };
         var arma = function () {
           if (io) io.disconnect(); io = null;
           if (!el.contains(mini)) return limpia();
@@ -474,6 +483,8 @@
         };
         onRes = function () { mide(); arma(); };
         window.addEventListener('resize', onRes);
+        window.addEventListener('lp-barras', onRes); /* las migas cambian de alto al compactarse */
+        window.addEventListener('scroll', empuje, { passive: true });
         el._lpMiniOff = limpia;
         mide(); arma();
         /* DC-052: al aparecer la barra de scroll cambia el ancho sin 'resize'; remedir evita 8px de desborde. */
