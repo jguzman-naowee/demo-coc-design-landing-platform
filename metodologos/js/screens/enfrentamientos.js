@@ -84,7 +84,7 @@
     box.dataset.k = key;
     const lista = visibles(ev), bloqueado = ev.estado === "programado";
     box.innerHTML = '<div class="enf-cab-sec"><h2 class="t-h2 enf-h2">Enfrentamientos</h2>' + Ui.chip("info", String(lista.length)) + "</div>" +
-      '<p class="enf-nota">Cruces de muestra para la demo (no pasan a producción). Lo que registres queda en la plataforma COC.</p>' +
+      '<p class="enf-nota">Lo que registres queda en la plataforma COC.</p>' +
       (bloqueado ? '<p class="enf-nota enf-bloq" data-testid="enfrentamientos-bloqueado">El evento aún no inicia: los marcadores se registran cuando empiece.</p>' : "") +
       (lista.length ? '<ul class="enf-lista" data-testid="enfrentamientos-lista" aria-live="polite">' + lista.map((e) => fila(e, bloqueado)).join("") + "</ul>"
         : Data.alcance.mis && items(ev).length

@@ -42,7 +42,7 @@
 
   /* La foto de muestra reemplaza la inicial; si no hay (o es un equipo), se ven las iniciales */
   const avatarInterior = (d, texto) => { const f = !d.esEquipo && Data.datosGenerales ? Data.datosGenerales(d).foto : null;
-    return f ? '<img class="pf-foto" src="' + f + '" alt="" title="Foto de muestra" width="88" height="88" data-testid="perfil-foto">' : "<span>" + esc((texto || "").charAt(0).toUpperCase()) + "</span>"; };
+    return f ? '<img class="pf-foto" src="' + f + '" alt="" width="88" height="88" data-testid="perfil-foto">' : "<span>" + esc((texto || "").charAt(0).toUpperCase()) + "</span>"; };
 
   /* ── Datos generales (muestra, no pasa a prod): tarjetas separadas, solo para personas (no para el perfil del deporte) ── */
   const DOC = { ok: ["m-check", "Entregado", "ok"], pendiente: ["reloj", "Pendiente", "pend"], vencido: ["nwt-alerta-o", "Vencido", "venc"] };
@@ -53,7 +53,7 @@
     const docs = g.documentos.map((x, i) => { const e = DOC[x[1]]; return par(x[0], '<span class="dg-est ' + e[2] + '">' + Ui.icon(e[0], { size: 16, color: "currentColor" }) + "<span>" + e[1] + "</span></span>", "perfil-dg-doc-" + i); }).join("");
     const card = (id, t, cuerpo) => '<nwt-card class="co-card dg-card" data-testid="perfil-dg-' + id + '"><h3 slot="header" class="co-tit">' + t + '</h3><dl class="dg-pares">' + cuerpo + "</dl></nwt-card>";
     return '<section class="dg" data-testid="perfil-datos-generales"><div class="dg-grid">' + card("identificacion", "Identificación", txt(g.identificacion, "id")) + card("contacto", "Contacto", txt(g.contacto, "ct")) +
-      card("documentos", "Documentos", docs) + card("complementaria", "Información complementaria", txt(g.complementaria, "cp")) + '</div><p class="co-nota dg-muestra">Datos de muestra: no pasan a producción.</p></section>';
+      card("documentos", "Documentos", docs) + card("complementaria", "Información complementaria", txt(g.complementaria, "cp")) + '</div></section>';
   }
 
   function header(d) {
@@ -230,7 +230,7 @@
       g[k].map(([l, v]) => '<nwt-text-field class="chq-f" nwt-size="large" label="' + esc(l) + '" data-l="' + esc(l) + '"></nwt-text-field>').join("") + "</div>").join("");
     Ui.openSheet({
       title: "Editar perfil",
-      body: '<div class="chq chq-modal"><p class="chq-lead">Cambia los datos de ' + esc(d.nombre) + '. Son datos de muestra: no pasan a producción.</p><form class="chq-form" novalidate data-testid="perfil-editar-form">' + campos +
+      body: '<div class="chq chq-modal"><p class="chq-lead">Cambia los datos de ' + esc(d.nombre) + '.</p><form class="chq-form" novalidate data-testid="perfil-editar-form">' + campos +
         '<div class="chq-acciones"><nwt-button nwt-variant="mute" data-act="cancelar" data-testid="perfil-editar-cancelar">Cancelar</nwt-button><nwt-button data-act="guardar" data-testid="perfil-editar-guardar">Guardar cambios</nwt-button></div></form></div>',
       onMount(el, close) {
         const vals = {};
@@ -439,7 +439,7 @@
       '<div class="pfw-card pfw-comp" data-testid="perfil-dg-complementaria"><h2 class="pfw-h">Información complementaria</h2>' +
         (nums.length ? '<div class="pfw-medidas">' + nums.map((x) => '<div class="pfw-medida"><span>' + esc(x[0]) + "</span><p>" + medida(x) + "</p></div>").join("") + "</div>" : "") +
         resto.map((x) => '<div class="pfw-obs"><span>' + esc(x[0]) + "</span><p>" + esc(x[1]) + "</p></div>").join("") + "</div></div></section>" +
-      '<p class="co-nota dg-muestra">Datos de muestra: no pasan a producción.</p>';
+      '';
   }
 
   const datosWebConClasif = (d, miembro) => datosWeb(d).replace("@@CLASIF@@", clasificable(d, miembro) ? bloqueClasif(d) : "");

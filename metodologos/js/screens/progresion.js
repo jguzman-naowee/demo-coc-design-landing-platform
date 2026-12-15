@@ -19,7 +19,7 @@
       '<nwt-select class="pg-otro" nwt-size="medium" data-testid="progresion-otro"></nwt-select></div>' +
       '<div class="pg-grafica" data-testid="progresion-grafica"></div>' +
       '<div class="pg-tabla" data-testid="progresion-tabla"></div>' +
-      '<p class="co-nota pg-muestra" data-testid="progresion-muestra">Marcas de muestra: no pasan a producción. Las que se registran desde «Registrar resultado» y los chequeos se suman aquí.</p>';
+      '<p class="co-nota pg-muestra" data-testid="progresion-muestra">Las que se registran desde «Registrar resultado» y los chequeos se suman aquí.</p>';
   }
 
   function montar(root, d) {

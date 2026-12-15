@@ -38,7 +38,7 @@
 
   const cab = (titulo) => '<div class="chq-cab"><a class="backlink" href="#/eventos" data-act="volver" data-testid="chequeo-volver" aria-label="Volver a eventos">' + Ui.icon("m-chevron_left", { size: 32, color: "var(--orange-700)" }) + "</a>" +
     '<h1 class="t-h1" tabindex="-1">' + esc(titulo) + "</h1></div>";
-  const avisoMuestra = () => Ui.alertaMute("informative", "Muestra, no pasa a producción. Los chequeos y competencias no oficiales no entran a medallería ni al dashboard.", "chequeo-aviso").replace('nwt-variant="mute"', 'nwt-variant="quiet"');
+  const avisoMuestra = () => Ui.alertaMute("informative", "Muestra, no pasa a producción. Los chequeos y competencias no oficiales no entran a medallería ni al dashboard.", "chequeo-aviso", "quiet");
   const volver = (root) => Ui.on(root, "click", "[data-act=volver]", (e) => { e.preventDefault(); Router.back("/eventos"); });
   const confirmarTrasNavegar = (titulo, msg) => { const mostrar = () => { window.removeEventListener("hashchange", mostrar); setTimeout(() => Ui.toast(msg, "success", 6000, titulo), 30); }; window.addEventListener("hashchange", mostrar); };
 

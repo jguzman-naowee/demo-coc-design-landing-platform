@@ -232,7 +232,7 @@
   };
 
   /* NwtAlert mute (SDK de Naowee): mensaje de una línea sin fondo, con icono y el color del tema. tema: informative|negative|… ; textoHtml ya viene escapado. */
-  const alertaMute = (tema, textoHtml, testid) => '<div class="nwt-alert nwt-alert--visible" nwt-theme="' + tema + '" nwt-variant="mute"' + (testid ? ' data-testid="' + esc(testid) + '"' : "") + '><div class="nwt-alert__content"><div class="nwt-alert__icon">' +
+  const alertaMute = (tema, textoHtml, testid, variante) => '<div class="nwt-alert nwt-alert--visible" nwt-theme="' + tema + '" nwt-variant="' + (variante || "mute") + '"' + (testid ? ' data-testid="' + esc(testid) + '"' : "") + '><div class="nwt-alert__content"><div class="nwt-alert__icon">' +
     icon(tema === "negative" ? "nwt-alerta-o" : "nwt-info-o", { size: 16, color: "currentColor" }) + '</div><span class="nwt-alert__label">' + textoHtml + "</span></div></div>";
 
   /* Componentes Stencil (<nwt-*>): las props que son solo propiedad (items, options) se asignan cuando el elemento ya existe */
