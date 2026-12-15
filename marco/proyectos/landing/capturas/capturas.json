@@ -1,0 +1,231 @@
+{
+  "fecha": "2026-12-15",
+  "escala": 0.5,
+  "items": {
+    "../landing/index.html?hoy=2026-10-05&marco=1#/ @1440x900": {
+      "img": "247ca205e15b.jpg"
+    },
+    "../landing/index.html?hoy=2026-10-05&marco=1#/eventos?estado=en-competencia @1280x800": {
+      "img": "ad46464eed55.jpg"
+    },
+    "../landing/index.html?hoy=2026-10-05&marco=1#/eventos?estado=en-competencia @1440x900": {
+      "img": "68195c43bb3f.jpg"
+    },
+    "../landing/index.html?hoy=2026-10-05&marco=1#/eventos?estado=proximos @1440x900": {
+      "img": "7af36a3cd3bd.jpg"
+    },
+    "../landing/index.html?marco=1#/ @1280x800": {
+      "img": "de29749c5877.jpg"
+    },
+    "../landing/index.html?marco=1#/ @1440x900": {
+      "img": "6f320f0b5bbc.jpg"
+    },
+    "../landing/index.html?marco=1#/ciudades/barranquilla @1280x800": {
+      "img": "7dbecf773416.jpg"
+    },
+    "../landing/index.html?marco=1#/ciudades/barranquilla @1440x900": {
+      "img": "97ae23884e94.jpg"
+    },
+    "../landing/index.html?marco=1#/eventos/copa-coc-cali-2026 @1280x800": {
+      "img": "5e9ff43d1aaf.jpg"
+    },
+    "../landing/index.html?marco=1#/eventos/copa-coc-cali-2026 @1440x900": {
+      "img": "00ace45efb7d.jpg"
+    },
+    "../landing/index.html?marco=1#/eventos/copa-coc-cali-2026/delegaciones/pais-co @1440x900": {
+      "img": "6ccc1a1f91b7.jpg"
+    },
+    "../landing/index.html?marco=1#/eventos/copa-coc-cali-2026/deportistas/ariza-camilo-co @1440x900": {
+      "img": "7818a6869690.jpg"
+    },
+    "../landing/index.html?marco=1#/eventos/copa-coc-cali-2026/pruebas/atletismo-salto-largo-m/atletismo-7 @1440x900": {
+      "img": "ce2b17afe738.jpg"
+    },
+    "../landing/index.html?marco=1#/eventos/copa-coc-cali-2026?tab=boletines @1440x900": {
+      "img": "d61a88d58fe0.jpg"
+    },
+    "../landing/index.html?marco=1#/eventos/copa-coc-cali-2026?tab=calendario-resultados @1440x900": {
+      "img": "2d7caf807f2c.jpg"
+    },
+    "../landing/index.html?marco=1#/eventos/copa-coc-cali-2026?tab=medalleria @1280x800": {
+      "img": "0ea9ecb0be79.jpg"
+    },
+    "../landing/index.html?marco=1#/eventos/copa-coc-cali-2026?tab=medalleria @1440x900": {
+      "img": "21e86d111992.jpg"
+    },
+    "../landing/index.html?marco=1#/eventos/intercolegiados-2026 @1280x800": {
+      "img": "dbc5dfb6719a.jpg"
+    },
+    "../landing/index.html?marco=1#/eventos/intercolegiados-2026 @1440x900": {
+      "img": "ba0bd1092f3f.jpg"
+    },
+    "../landing/index.html?marco=1#/eventos/intercolegiados-2026/delegaciones/pais-cl @1280x800": {
+      "img": "6f0a4ee0a0a8.jpg"
+    },
+    "../landing/index.html?marco=1#/eventos/intercolegiados-2026/delegaciones/pais-cl @1440x900": {
+      "img": "640fba6d385b.jpg"
+    },
+    "../landing/index.html?marco=1#/eventos/intercolegiados-2026/deportistas/ariza-camilo-co @1440x900": {
+      "img": "0ae7db906a5c.jpg"
+    },
+    "../landing/index.html?marco=1#/eventos/intercolegiados-2026/escenarios/estadio-metropolitano @1440x900": {
+      "img": "7c48863139e9.jpg"
+    },
+    "../landing/index.html?marco=1#/eventos/intercolegiados-2026/pruebas/atletismo-100-m-f/atletismo-0 @1440x900": {
+      "img": "50d6418c8e4b.jpg"
+    },
+    "../landing/index.html?marco=1#/eventos/intercolegiados-2026/sedes/estadio-metropolitano @1440x900": {
+      "img": "fa476bd281dc.jpg"
+    },
+    "../landing/index.html?marco=1#/eventos/intercolegiados-2026?tab=calendario-resultados @1440x900": {
+      "img": "e4fc3b317949.jpg"
+    },
+    "../landing/index.html?marco=1#/eventos/intercolegiados-2026?tab=calendario-resultados&prueba=atletismo-0 @1440x900": {
+      "img": "3ea904f91a02.jpg"
+    },
+    "../landing/index.html?marco=1#/eventos/intercolegiados-2026?tab=delegaciones @1440x900": {
+      "img": "2b73cf89db87.jpg"
+    },
+    "../landing/index.html?marco=1#/eventos/intercolegiados-2026?tab=sedes @1440x900": {
+      "img": "e4e56b973976.jpg"
+    },
+    "../landing/index.html?marco=1#/eventos/jja-2026 @1280x800": {
+      "img": "73eb1696c2dd.jpg"
+    },
+    "../landing/index.html?marco=1#/eventos/jja-2026 @1440x900": {
+      "img": "cf83b3dfe58f.jpg"
+    },
+    "../landing/index.html?marco=1#/eventos/jja-2026/delegaciones/pais-co @1280x800": {
+      "img": "f79e203ebb65.jpg"
+    },
+    "../landing/index.html?marco=1#/eventos/jja-2026/delegaciones/pais-co @1440x900": {
+      "img": "3e42515cdd7c.jpg"
+    },
+    "../landing/index.html?marco=1#/eventos/jja-2026/deportes/atletismo @1280x800": {
+      "img": "8fabe9afd2e7.jpg"
+    },
+    "../landing/index.html?marco=1#/eventos/jja-2026/deportes/atletismo @1440x900": {
+      "img": "9eed21f817ea.jpg"
+    },
+    "../landing/index.html?marco=1#/eventos/jja-2026/deportistas/acosta-mateo-uy @1280x800": {
+      "img": "8da4b8643d9c.jpg"
+    },
+    "../landing/index.html?marco=1#/eventos/jja-2026/deportistas/mosquera-daniela-co @1440x900": {
+      "img": "7100acbcca83.jpg"
+    },
+    "../landing/index.html?marco=1#/eventos/jja-2026/deportistas/no-existe @1280x800": {
+      "img": "e2504dbf8f71.jpg"
+    },
+    "../landing/index.html?marco=1#/eventos/jja-2026/deportistas/no-existe @1440x900": {
+      "img": "2b87e4e1d241.jpg"
+    },
+    "../landing/index.html?marco=1#/eventos/jja-2026/escenarios/coliseo-humberto-perea @1280x800": {
+      "img": "5cd2e097f0e2.jpg"
+    },
+    "../landing/index.html?marco=1#/eventos/jja-2026/escenarios/estadio-metropolitano @1440x900": {
+      "img": "c00ba74cc1ca.jpg"
+    },
+    "../landing/index.html?marco=1#/eventos/jja-2026/pruebas/atletismo-100-m-f @1280x800": {
+      "img": "9b703c6102ba.jpg"
+    },
+    "../landing/index.html?marco=1#/eventos/jja-2026/pruebas/atletismo-100-m-f @1440x900": {
+      "img": "c6d07dffe222.jpg"
+    },
+    "../landing/index.html?marco=1#/eventos/jja-2026/pruebas/atletismo-100-m-f/atletismo-0 @1280x800": {
+      "img": "a5a1de1e6a23.jpg"
+    },
+    "../landing/index.html?marco=1#/eventos/jja-2026/pruebas/atletismo-100-m-f/atletismo-0 @1440x900": {
+      "img": "4f1bc8dfcb96.jpg"
+    },
+    "../landing/index.html?marco=1#/eventos/jja-2026/sedes @1280x800": {
+      "img": "e0fa7bff29db.jpg"
+    },
+    "../landing/index.html?marco=1#/eventos/jja-2026/sedes @1440x900": {
+      "img": "9acdf2fe8256.jpg"
+    },
+    "../landing/index.html?marco=1#/eventos/jja-2026/sedes/coliseo-humberto-perea @1280x800": {
+      "img": "7fd621310a82.jpg"
+    },
+    "../landing/index.html?marco=1#/eventos/jja-2026?tab=boletines @1280x800": {
+      "img": "2f526b0df570.jpg"
+    },
+    "../landing/index.html?marco=1#/eventos/jja-2026?tab=calendario-resultados @1280x800": {
+      "img": "3954f9a07930.jpg"
+    },
+    "../landing/index.html?marco=1#/eventos/jja-2026?tab=calendario-resultados @1440x900": {
+      "img": "f861a75ae1dc.jpg"
+    },
+    "../landing/index.html?marco=1#/eventos/jja-2026?tab=calendario-resultados&deporte=atletismo @1440x900": {
+      "img": "d31d8d48dc11.jpg"
+    },
+    "../landing/index.html?marco=1#/eventos/jja-2026?tab=calendario-resultados&deporte=atletismo&sexo=F @1440x900": {
+      "img": "4319f82abaaa.jpg"
+    },
+    "../landing/index.html?marco=1#/eventos/jja-2026?tab=calendario-resultados&deporte=judo&dia=2026-09-14 @1440x900": {
+      "img": "e6b24947d34c.jpg"
+    },
+    "../landing/index.html?marco=1#/eventos/jja-2026?tab=calendario-resultados&dia=2026-09-10 @1440x900": {
+      "img": "6ee76a9f2afc.jpg"
+    },
+    "../landing/index.html?marco=1#/eventos/jja-2026?tab=calendario-resultados&prueba=atletismo-0 @1280x800": {
+      "img": "eb79af53383b.jpg"
+    },
+    "../landing/index.html?marco=1#/eventos/jja-2026?tab=calendario-resultados&prueba=atletismo-0 @1440x900": {
+      "img": "dfc0ed2dc8c5.jpg"
+    },
+    "../landing/index.html?marco=1#/eventos/jja-2026?tab=delegaciones @1280x800": {
+      "img": "ce8262dc3859.jpg"
+    },
+    "../landing/index.html?marco=1#/eventos/jja-2026?tab=delegaciones @1440x900": {
+      "img": "f864ba0839d7.jpg"
+    },
+    "../landing/index.html?marco=1#/eventos/jja-2026?tab=deportes @1280x800": {
+      "img": "5624a1b2a566.jpg"
+    },
+    "../landing/index.html?marco=1#/eventos/jja-2026?tab=deportes @1440x900": {
+      "img": "8158ff83e3db.jpg"
+    },
+    "../landing/index.html?marco=1#/eventos/jja-2026?tab=deportes&deporte=atletismo @1440x900": {
+      "img": "27dad5ed254c.jpg"
+    },
+    "../landing/index.html?marco=1#/eventos/jja-2026?tab=deportistas @1280x800": {
+      "img": "b47ea9057b98.jpg"
+    },
+    "../landing/index.html?marco=1#/eventos/jja-2026?tab=deportistas @1440x900": {
+      "img": "52b758b7d698.jpg"
+    },
+    "../landing/index.html?marco=1#/eventos/jja-2026?tab=deportistas&delegacion=pais-co @1440x900": {
+      "img": "296990bda641.jpg"
+    },
+    "../landing/index.html?marco=1#/eventos/jja-2026?tab=deportistas&deporte=atletismo @1440x900": {
+      "img": "78897c044014.jpg"
+    },
+    "../landing/index.html?marco=1#/eventos/jja-2026?tab=deportistas&deporte=atletismo&delegacion=pais-co @1440x900": {
+      "img": "2be036c7a310.jpg"
+    },
+    "../landing/index.html?marco=1#/eventos/jja-2026?tab=deportistas&deporte=natacion&delegacion=pais-uy @1440x900": {
+      "img": "3d8be98502ae.jpg"
+    },
+    "../landing/index.html?marco=1#/eventos/jja-2026?tab=sedes @1280x800": {
+      "img": "f3d739dcfcb6.jpg"
+    },
+    "../landing/index.html?marco=1#/eventos/no-existe @1280x800": {
+      "img": "e800bf9632f6.jpg"
+    },
+    "../landing/index.html?marco=1#/eventos/no-existe @1440x900": {
+      "img": "43037abe4187.jpg"
+    },
+    "../landing/index.html?marco=1#/eventos?estado=finalizados @1440x900": {
+      "img": "deed90e00b2a.jpg"
+    },
+    "../landing/index.html?marco=1#/eventos?estado=proximos @1440x900": {
+      "img": "ea15cd0f2001.jpg"
+    },
+    "../landing/index.html?marco=1#/eventos?estado=todos @1280x800": {
+      "img": "731868893ed0.jpg"
+    },
+    "../landing/index.html?marco=1#/eventos?estado=todos @1440x900": {
+      "img": "28ab65a49f10.jpg"
+    }
+  }
+}
