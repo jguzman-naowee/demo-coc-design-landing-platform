@@ -6,6 +6,7 @@ Generado desde `proyecto.json → cambios` con `npm run cambio`; no se edita a m
 
 ### Demo
 
+- `CH-059` **Nuevo**: La app móvil de Metodólogos sale también dentro de Plataforma, con selector Web / Móvil / Ambos, y suma la pantalla «Mis asignaciones» _(plataforma)_ · 2026-12-15
 - `CH-058` **Ajuste**: Colores y medidas sueltos pasan a tokens --naotech-* y a componentes del SDK en lo nuevo de Plataforma y Metodólogos _(plataforma)_ · 2026-12-15
 - `CH-057` **Arreglo**: Selectores y campos de texto del SDK mostraban doble borde al enfocarse, también dentro del dashboard _(plataforma)_ · 2026-12-15
 - `CH-056` **Ajuste**: Etiqueta «Olímpico» con punto del color del SDK en las listas y en el dashboard _(plataforma)_ · 2026-12-15

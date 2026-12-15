@@ -6,7 +6,14 @@
   "etiqueta": "COC",
   "orden": 3,
   "descripcion": "App móvil del metodólogo: eventos, deportistas y calificación.",
-  "roles": [],
+  "roles": [
+    {
+      "id": "metodologo",
+      "etiqueta": "Metodólogo",
+      "ini": "ME",
+      "desc": "Califica a los deportistas de un evento."
+    }
+  ],
   "capacidades": [],
   "apps": [
     {

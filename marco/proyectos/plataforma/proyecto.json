@@ -536,6 +536,13 @@
         "texto": "Colores y medidas sueltos pasan a tokens --naotech-* y a componentes del SDK en lo nuevo de Plataforma y Metodólogos",
         "fecha": "2026-12-15",
         "app": "plataforma"
+      },
+      {
+        "id": "CH-059",
+        "tipo": "nuevo",
+        "texto": "La app móvil de Metodólogos sale también dentro de Plataforma, con selector Web / Móvil / Ambos, y suma la pantalla «Mis asignaciones»",
+        "fecha": "2026-12-15",
+        "app": "plataforma"
       }
     ],
     "versiones": [
