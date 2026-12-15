@@ -241,12 +241,14 @@ h2{font-size:26px}
     <div class="crumb" id="crumb"></div>
     <div class="pager"><button id="ant" aria-label="Anterior">‹</button><span id="pos"></span><button id="sig" aria-label="Siguiente">›</button><span class="kbd" title="Flechas ← → para pasar; ↑ ↓ para abrir secciones; M oculta el panel">← →</span></div>
     <button class="rev" id="rev" aria-pressed="false" hidden title="Marca que revisaste este punto y la demo cumple (R)"><i><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 6.5l2.5 2.5 4.5-5.5"/></svg></i><span id="revT">Marcar revisado</span></button>
+    <button class="rev" id="expRev" title="Descarga tus puntos revisados y comentarios para compartirlos"><span>Exportar</span></button>
   </div>
   <main id="main"></main>
 </div>
 <div class="leer" id="leer"><div><h4 id="leerT"></h4><div id="leerB"></div></div></div>
 <div id="lb"><div class="lb-top"><button id="lbp" aria-label="Captura anterior">‹ Anterior</button><span id="lbt"></span><span id="lbn" style="flex:none;font-size:13px;color:#b9bbd3"></span><button id="lbs" aria-label="Captura siguiente">Siguiente ›</button><button id="lbz">Tamaño real</button><button id="lbx">Cerrar · Esc</button></div><div class="lb-sc" id="lbsc"><img id="lbi" alt=""></div></div>
 <script src="avance.js"></script>
+<script src="revisados.js"></script>
 <script>
 const SEED=[
 ['Plataforma · Dashboard','Pestaña «Potencial» → «Efectividad»','Le cambiamos el nombre a la pestaña: de «Potencial» a «Efectividad», porque lo que muestra es qué tan bien convertimos las finales en podios, no cuánto potencial tiene cada deporte.',1,'Es solo texto del dashboard.'],
@@ -369,6 +371,8 @@ const cuenta=k=>P.filter(p=>p.estado===k).length;
 let cur=0,filtro='todos',vista={};
 const LK='coc-presentacion-comentarios-v1',LS='coc-presentacion-panel';let COM={};try{COM=JSON.parse(localStorage.getItem(LK)||'{}')}catch(e){}
 const LR='coc-presentacion-revisados-v1';let REV={};try{REV=JSON.parse(localStorage.getItem(LR)||'{}')}catch(e){}
+const SEMILLA=window.REVISADOS||{};REV=Object.assign({},SEMILLA.rev,REV);COM=Object.assign({},SEMILLA.com,COM);
+function exportaRev(){const t='/* Revisados y comentarios compartidos: se exportan desde el botón «Exportar» de la presentación. */\nwindow.REVISADOS='+JSON.stringify({rev:REV,com:COM},null,1)+';\n',a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t],{type:'text/javascript'}));a.download='revisados.js';a.click()}
 const ICO_CHK='<svg class="chk" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="8"/><path d="M6.5 10.3l2.4 2.4 4.6-5"/></svg>';
 function revPinta(){const b=$('rev'),on=!!REV[cur];b.hidden=!cur;b.setAttribute('aria-pressed',on);$('revT').textContent=on?'Revisado · cumple':'Marcar revisado'}
 function revAlterna(){if(!cur)return;if(REV[cur])delete REV[cur];else REV[cur]=1;try{localStorage.setItem(LR,JSON.stringify(REV))}catch(e){}revPinta();lateral()}
@@ -447,7 +451,7 @@ function cierra(){$('lb').classList.remove('on')}
 $('lbx').onclick=cierra;$('lbi').onclick=()=>{const f=$('lb').classList.toggle('full');$('lbz').textContent=f?'Ajustar a la pantalla':'Tamaño real'};$('lbz').onclick=()=>$('lbi').click();
 $('lbsc').addEventListener('click',e=>{if(e.target===$('lbsc'))cierra()});
 $('cerrar').onclick=()=>panel(false);$('abrir').onclick=()=>panel(true);
-$('rev').onclick=revAlterna;$('ant').onclick=()=>show(cur-1);$('sig').onclick=()=>show(cur+1);
+$('rev').onclick=revAlterna;$('expRev').onclick=exportaRev;$('ant').onclick=()=>show(cur-1);$('sig').onclick=()=>show(cur+1);
 document.addEventListener('keydown',e=>{if(e.target.matches('textarea,input'))return;if(e.key==='Escape'){cierra();$('leer').classList.remove('on')}else if($('lb').classList.contains('on')){if(e.key==='ArrowRight')lbVer(1);else if(e.key==='ArrowLeft')lbVer(-1);return}else if(e.key==='ArrowRight'||e.key==='PageDown'||e.key===' '){e.preventDefault();show(cur+1)}else if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();show(cur-1)}else if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();const ks=[...document.querySelectorAll('.acc')].map(x=>x.dataset.k);if(ks.length){const i=ks.indexOf(abierta[cur]||'r');const b=document.querySelector('[data-acc="'+ks[(i+(e.key==='ArrowDown'?1:ks.length-1))%ks.length]+'"]');b&&b.click()}}else if(e.key==='m'||e.key==='M')panel(document.body.classList.contains('cerrado'));else if(e.key==='r'||e.key==='R')revAlterna();else if(e.key==='Home')show(0)});
 addEventListener('resize',ajusta);
 show(+(location.hash||'#0').slice(1)||0);
