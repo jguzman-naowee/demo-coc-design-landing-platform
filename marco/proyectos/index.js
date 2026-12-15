@@ -635,6 +635,83 @@ window.PROYECTOS = [
           "texto": "Dashboard general: «Medallistas recurrentes» y las tres vistas de «Comparar» pasan a nwt-datatable, y los badges de constancia a nwt-badge",
           "fecha": "2026-12-09",
           "app": "plataforma"
+        },
+        {
+          "id": "CH-048",
+          "tipo": "nuevo",
+          "texto": "Perfil del deportista: botones «Editar perfil» (datos generales guardados en el navegador) y «Descargar perfil» (Excel)",
+          "fecha": "2026-12-15",
+          "app": "metodologos"
+        },
+        {
+          "id": "CH-049",
+          "tipo": "nuevo",
+          "texto": "Eventos: «Nuevo chequeo» abre un pop up en la web, con el mismo formulario de la app",
+          "fecha": "2026-12-15",
+          "app": "metodologos"
+        },
+        {
+          "id": "CH-050",
+          "tipo": "ajuste",
+          "texto": "Enfrentamientos: el registro se ve como marcador (equipo, vs, equipo) con la marca «Ganador» arriba del nombre o «Empate», sin el bloque verde",
+          "fecha": "2026-12-15",
+          "app": "metodologos"
+        },
+        {
+          "id": "CH-051",
+          "tipo": "ajuste",
+          "texto": "Detalle de evento: sin deportes de conjunto o sin deportes asignados sale un solo aviso, sin la sección Enfrentamientos; estados vacíos del SDK más pequeños y con botón de fondo; menos alto de la lista",
+          "fecha": "2026-12-15",
+          "app": "metodologos"
+        },
+        {
+          "id": "CH-052",
+          "tipo": "ajuste",
+          "texto": "Perfil del deportista: «Trayectoria deportiva» y «Evaluaciones» van como secciones con título y subtítulo afuera de la tarjeta, ambas en línea de tiempo, y el botón «Ver evaluación» alineado al texto",
+          "fecha": "2026-12-15",
+          "app": "metodologos"
+        },
+        {
+          "id": "CH-053",
+          "tipo": "ajuste",
+          "texto": "Progresión en la app: las marcas pasan de tabla a tarjetas para que no se corten los nombres de evento; la web conserva la tabla",
+          "fecha": "2026-12-15",
+          "app": "metodologos"
+        },
+        {
+          "id": "CH-054",
+          "tipo": "ajuste",
+          "texto": "Seguimiento: totales con nwt-stat-card (cifras animadas al filtrar), nombre largo del evento con puntos suspensivos y nwt-tooltip, y columnas reorganizadas",
+          "fecha": "2026-12-15",
+          "app": "plataforma"
+        },
+        {
+          "id": "CH-055",
+          "tipo": "ajuste",
+          "texto": "Paginado alineado a la derecha en Perfiles, Seguimiento y Medallería",
+          "fecha": "2026-12-15",
+          "app": "plataforma"
+        },
+        {
+          "id": "CH-056",
+          "tipo": "ajuste",
+          "texto": "Etiqueta «Olímpico» con punto del color del SDK en las listas y en el dashboard",
+          "fecha": "2026-12-15",
+          "app": "plataforma"
+        },
+        {
+          "id": "CH-057",
+          "tipo": "arreglo",
+          "texto": "Selectores y campos de texto del SDK mostraban doble borde al enfocarse, también dentro del dashboard",
+          "fecha": "2026-12-15",
+          "app": "plataforma"
+        },
+        {
+          "id": "CH-058",
+          "tipo": "ajuste",
+          "texto": "Colores y medidas sueltos pasan a tokens --naotech-* y a componentes del SDK en lo nuevo de Plataforma y Metodólogos",
+          "fecha": "2026-12-15",
+          "app": "plataforma"
         }
       ],
       "versiones": [
@@ -826,6 +903,48 @@ window.PROYECTOS = [
           "tipo": "nuevo",
           "texto": "Perfil del deportista: «Registrar resultado» en hoja inferior; la marca aparece en Progresión",
           "fecha": "2026-12-09"
+        },
+        {
+          "id": "CH-012",
+          "tipo": "nuevo",
+          "texto": "Perfil del deportista: botones «Editar perfil» y «Descargar perfil» (Excel)",
+          "fecha": "2026-12-15"
+        },
+        {
+          "id": "CH-013",
+          "tipo": "nuevo",
+          "texto": "Eventos: «Nuevo chequeo» abre un pop up en la web",
+          "fecha": "2026-12-15"
+        },
+        {
+          "id": "CH-014",
+          "tipo": "ajuste",
+          "texto": "Enfrentamientos: marcador con «Ganador» arriba del nombre o «Empate», sin el bloque verde",
+          "fecha": "2026-12-15"
+        },
+        {
+          "id": "CH-015",
+          "tipo": "ajuste",
+          "texto": "Detalle de evento: un solo aviso cuando no hay deportes de conjunto o asignados; estados vacíos del SDK más pequeños",
+          "fecha": "2026-12-15"
+        },
+        {
+          "id": "CH-016",
+          "tipo": "ajuste",
+          "texto": "Perfil del deportista: «Trayectoria deportiva» y «Evaluaciones» como secciones con línea de tiempo y botón «Ver evaluación» alineado",
+          "fecha": "2026-12-15"
+        },
+        {
+          "id": "CH-017",
+          "tipo": "ajuste",
+          "texto": "Progresión: marcas en tarjetas en la app, sin nombres cortados",
+          "fecha": "2026-12-15"
+        },
+        {
+          "id": "CH-018",
+          "tipo": "arreglo",
+          "texto": "Selectores y campos de texto sin doble borde al enfocarse",
+          "fecha": "2026-12-15"
         }
       ],
       "versiones": [

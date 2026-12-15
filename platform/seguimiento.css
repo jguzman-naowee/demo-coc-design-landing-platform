@@ -6,7 +6,7 @@
 .seg__nota, .seg__mut { color: var(--naotech-app-color-700); font-size: var(--naotech-sizing-14); }
 .seg__ctrl { display: flex; flex-wrap: wrap; align-items: end; gap: var(--naotech-sizing-16); }
 .seg__ev, .seg__dep { display: block; flex: 1 1 16rem; max-width: 32rem; }
-.seg__tot { display: flex; flex-wrap: wrap; align-items: center; gap: var(--naotech-sizing-8); }
+.seg__tot { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--naotech-sizing-12); }
 .seg__tot:empty { display: none; }
 .seg__t { margin: 0 0 var(--naotech-sizing-12); font-size: var(--naotech-sizing-18); font-weight: 700; }
 .seg__met { display: inline-flex; flex-wrap: wrap; align-items: center; gap: var(--naotech-sizing-6); }
@@ -14,3 +14,20 @@
 .seg__cum { display: inline-flex; align-items: center; gap: var(--naotech-sizing-8); min-width: 9rem; }
 .seg__cum nwt-progress-bar { flex: 1 1 5rem; min-width: 4rem; }
 .seg__pag { display: flex; justify-content: flex-end; margin-top: var(--naotech-sizing-12); }
+.seg__det .perf-dep { flex-wrap: nowrap; gap: var(--naotech-sizing-8); white-space: nowrap; } /* nombre y etiquetas en una sola línea */
+.seg__det .perf-dep > span:first-child { font-weight: 600; }
+.seg__det .seg__met { flex-wrap: nowrap; white-space: nowrap; max-width: 100%; min-width: 0; overflow: visible; }
+.seg__det .seg__met nwt-badge { flex: none; }
+.seg__tip { display: block; flex: 0 1 auto; min-width: 0; }
+.seg__tip .nwt-tooltip__trigger { display: block; min-width: 0; }
+/* el globo del tooltip sale de la tabla: sin recorte en esta tabla */
+.seg__det nwt-datatable, .seg__det .nwt-datatable__table, .seg__det .nwt-datatable__body { overflow: visible; }
+.seg__ev-n { display: block; flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } /* nombre largo: puntos suspensivos y el completo en el tooltip */
+/* Totales: nwt-stat-card del SDK, en una fila */
+@media (max-width: 900px) { .seg__tot { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@keyframes seg-sube { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+.seg__k { animation: seg-sube .35s cubic-bezier(.2, .7, .2, 1) both; }
+.seg__k:nth-child(2) { animation-delay: .04s; } .seg__k:nth-child(3) { animation-delay: .08s; } .seg__k:nth-child(4) { animation-delay: .12s; } .seg__k:nth-child(5) { animation-delay: .16s; }
+.seg__det .seg__dt, .seg__res .seg__dt { animation: seg-sube .35s cubic-bezier(.2, .7, .2, 1) .1s both; }
+@media (prefers-reduced-motion: reduce) { .seg__k, .seg__det .seg__dt, .seg__res .seg__dt { animation: none; } }
+.seg__tot .seg__k { background: var(--naotech-color-white-alpha-100); }

@@ -6459,6 +6459,7 @@ a{color:inherit;text-decoration:none}
 button,select { font-family:inherit; }
 button,a,select { -webkit-tap-highlight-color:transparent; }
 button:focus-visible,a:focus-visible,select:focus-visible,[tabindex="0"]:focus-visible { outline:2px solid var(--naowee-color-interactive-border-active); outline-offset:3px; }
+nwt-select select:focus-visible, nwt-select :focus-visible { outline: none; } /* el SDK ya dibuja su borde en el contenedor: sin segundo borde adentro */
 [hidden] { display:none!important; }
 .num,.kpi-card,.geo-row,.prg-mini__inv,.activity-item__value { font-variant-numeric:tabular-nums; }
 .num { text-align:right!important; white-space:nowrap; }
@@ -7328,7 +7329,7 @@ html:not(.is-embed) .section-nav{top:calc(-1 * var(--page-pt,20px))}
 .co-kpi .co-kpi__body{grid-area:body;align-self:end;padding-right:0}
 /* Etiqueta del deporte (provisional), Comparar, Edad promedio y enlace a resultados */
 .co-sec[hidden],.co-fbar__f[hidden]{display:none}
-.sp-olim{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;line-height:1;white-space:nowrap;color:var(--naotech-app-color-700)}.sp-olim::before{content:"";width:8px;height:8px;border-radius:50%;background:#F2A900}
+.sp-olim{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;line-height:1;white-space:nowrap;color:var(--naotech-app-color-700)}.sp-olim::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--naotech-color-yellow-900)}
 .sp-et{display:inline-flex;gap:var(--naotech-sizing-4);vertical-align:middle;margin-left:var(--naotech-sizing-6)}
 .co-top .sp-n{display:inline-flex;flex-wrap:wrap;align-items:center;gap:4px 0;min-width:0;font-size:14px;color:inherit}
 .co-top li>span:last-child{flex:none;white-space:nowrap}

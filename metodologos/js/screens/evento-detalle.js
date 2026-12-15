@@ -220,9 +220,13 @@
         moverTab(true);
         pintarWeb(items, hay);
         /* Enfrentamientos (enfrentamientos.js): solo en la pestaña «Deportes de conjunto» */
-        const enf = root.querySelector("[data-slot=enf]"); enf.hidden = st.tab !== 1;
-        if (st.tab === 1 && window.Enfrentamientos) window.Enfrentamientos.pintar(enf, ev);
-        list.innerHTML = items.length ? items.map((d) => tile(d, ev.id)).join("") : soloPorAlcance(items) ? vacioMisDeportes() : Ui.empty(hay ? "No encontramos deportistas con esos filtros" : "Aún no hay resultados para calificar en esta categoría", { icon: "m-groups_outlined" });
+        const enf = root.querySelector("[data-slot=enf]");
+        /* Sin deportistas ni cruces en «Mis deportes»: un solo aviso arriba, sin repetirlo en Enfrentamientos */
+        const sinConjunto = st.tab === 1 && window.Enfrentamientos && window.Enfrentamientos.sinConjunto(ev);
+        const sinNada = sinConjunto || (soloPorAlcance(items) && window.Enfrentamientos && window.Enfrentamientos.vacioPorAlcance(ev));
+        enf.hidden = st.tab !== 1 || sinNada;
+        if (st.tab === 1 && !sinNada && window.Enfrentamientos) window.Enfrentamientos.pintar(enf, ev);
+        list.innerHTML = items.length ? items.map((d) => tile(d, ev.id)).join("") : sinConjunto ? Ui.empty("Este evento no tiene deportes de conjunto") : soloPorAlcance(items) ? vacioMisDeportes() : Ui.empty(hay ? "No encontramos deportistas con esos filtros" : "Aún no hay resultados para calificar en esta categoría", { icon: "m-groups_outlined" });
       };
       /* «Mis deportes | Todos»: el alcance vive en Data.alcance y se comparte entre eventos mientras dure la sesión */
       const alcance = root.querySelector(".evd-mis");

@@ -53,7 +53,17 @@
     function tabla(serie, e) {
       const cont = root.querySelector(".pg-tabla");
       const cols = [{ title: "Evento", size: "1.8fr" }, { title: "Fecha", size: "5.2rem" }, { title: "Marca", size: "4.2rem" }, { title: "Tipo", size: "4.8rem" }];
-      const filas = serie.slice().sort((a, b) => b.t - a.t).map((p) => ({ cells: [esc(p.evento), esc(Data.fechaCorta(p.fecha)), "<b>" + esc(Mk.fmt(p.valor, e)) + "</b>", p.tipo === "oficial" ? "Oficial" : "No oficial"] }));
+      const orden = serie.slice().sort((a, b) => b.t - a.t);
+      /* App: una tarjeta por marca (el nombre del evento va completo); web: la tabla */
+      if (!(document.documentElement.classList.contains("web") && matchMedia("(min-width:900px)").matches)) {
+        cont.innerHTML = orden.length
+          ? '<ul class="pg-marcas" data-testid="progresion-tabla-datos" aria-label="' + esc("Marcas de " + d.nombre + " en " + st.prueba) + '">' + orden.map((p) =>
+              '<li class="pg-marca"><div class="pg-marca-cab"><span class="pg-marca-ev">' + esc(p.evento) + '</span><b class="pg-marca-val">' + esc(Mk.fmt(p.valor, e)) + "</b></div>" +
+              '<div class="pg-marca-pie"><span class="pg-marca-fecha">' + esc(Data.fechaCorta(p.fecha)) + '</span><nwt-badge nwt-theme="' + (p.tipo === "oficial" ? "positive" : "caution") + '" nwt-variant="quiet" nwt-size="small">' + (p.tipo === "oficial" ? "Oficial" : "No oficial") + "</nwt-badge></div></li>").join("") + "</ul>"
+          : '<p class="co-nota">Aún no hay marcas en esta prueba.</p>';
+        return;
+      }
+      const filas = orden.map((p) => ({ cells: [esc(p.evento), esc(Data.fechaCorta(p.fecha)), "<b>" + esc(Mk.fmt(p.valor, e)) + "</b>", p.tipo === "oficial" ? "Oficial" : "No oficial"] }));
       cont.innerHTML = NwDatatable.html({ columns: cols, rows: filas, label: "Marcas de " + d.nombre + " en " + st.prueba, testid: "progresion-tabla-datos", empty: '<p class="co-nota">Aún no hay marcas en esta prueba.</p>' });
       NwDatatable.mount(cont);
     }
