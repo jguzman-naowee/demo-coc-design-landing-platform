@@ -6,6 +6,17 @@ Generado desde `proyecto.json → cambios` con `npm run cambio`; no se edita a m
 
 ### Demo
 
+- `CH-058` **Ajuste**: Colores y medidas sueltos pasan a tokens --naotech-* y a componentes del SDK en lo nuevo de Plataforma y Metodólogos _(plataforma)_ · 2026-12-15
+- `CH-057` **Arreglo**: Selectores y campos de texto del SDK mostraban doble borde al enfocarse, también dentro del dashboard _(plataforma)_ · 2026-12-15
+- `CH-056` **Ajuste**: Etiqueta «Olímpico» con punto del color del SDK en las listas y en el dashboard _(plataforma)_ · 2026-12-15
+- `CH-055` **Ajuste**: Paginado alineado a la derecha en Perfiles, Seguimiento y Medallería _(plataforma)_ · 2026-12-15
+- `CH-054` **Ajuste**: Seguimiento: totales con nwt-stat-card (cifras animadas al filtrar), nombre largo del evento con puntos suspensivos y nwt-tooltip, y columnas reorganizadas _(plataforma)_ · 2026-12-15
+- `CH-053` **Ajuste**: Progresión en la app: las marcas pasan de tabla a tarjetas para que no se corten los nombres de evento; la web conserva la tabla _(metodologos)_ · 2026-12-15
+- `CH-052` **Ajuste**: Perfil del deportista: «Trayectoria deportiva» y «Evaluaciones» van como secciones con título y subtítulo afuera de la tarjeta, ambas en línea de tiempo, y el botón «Ver evaluación» alineado al texto _(metodologos)_ · 2026-12-15
+- `CH-051` **Ajuste**: Detalle de evento: sin deportes de conjunto o sin deportes asignados sale un solo aviso, sin la sección Enfrentamientos; estados vacíos del SDK más pequeños y con botón de fondo; menos alto de la lista _(metodologos)_ · 2026-12-15
+- `CH-050` **Ajuste**: Enfrentamientos: el registro se ve como marcador (equipo, vs, equipo) con la marca «Ganador» arriba del nombre o «Empate», sin el bloque verde _(metodologos)_ · 2026-12-15
+- `CH-049` **Nuevo**: Eventos: «Nuevo chequeo» abre un pop up en la web, con el mismo formulario de la app _(metodologos)_ · 2026-12-15
+- `CH-048` **Nuevo**: Perfil del deportista: botones «Editar perfil» (datos generales guardados en el navegador) y «Descargar perfil» (Excel) _(metodologos)_ · 2026-12-15
 - `CH-047` **Ajuste**: Dashboard general: «Medallistas recurrentes» y las tres vistas de «Comparar» pasan a nwt-datatable, y los badges de constancia a nwt-badge _(plataforma)_ · 2026-12-09
 - `CH-046` **Ajuste**: Dashboard general: el CSS del panel de filtros, leyendas y comparador usa tokens --naotech-* en vez de colores y medidas sueltas _(plataforma)_ · 2026-12-09
 - `CH-045` **Nuevo**: Menú: «Trayectoria», tablero con filtros de evento, deporte, modalidad y prueba, tendencia del grupo y detalle por deportista _(metodologos)_ · 2026-12-09

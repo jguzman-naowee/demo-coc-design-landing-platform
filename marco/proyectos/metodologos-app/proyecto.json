@@ -125,6 +125,48 @@
         "tipo": "nuevo",
         "texto": "Perfil del deportista: «Registrar resultado» en hoja inferior; la marca aparece en Progresión",
         "fecha": "2026-12-09"
+      },
+      {
+        "id": "CH-012",
+        "tipo": "nuevo",
+        "texto": "Perfil del deportista: botones «Editar perfil» y «Descargar perfil» (Excel)",
+        "fecha": "2026-12-15"
+      },
+      {
+        "id": "CH-013",
+        "tipo": "nuevo",
+        "texto": "Eventos: «Nuevo chequeo» abre un pop up en la web",
+        "fecha": "2026-12-15"
+      },
+      {
+        "id": "CH-014",
+        "tipo": "ajuste",
+        "texto": "Enfrentamientos: marcador con «Ganador» arriba del nombre o «Empate», sin el bloque verde",
+        "fecha": "2026-12-15"
+      },
+      {
+        "id": "CH-015",
+        "tipo": "ajuste",
+        "texto": "Detalle de evento: un solo aviso cuando no hay deportes de conjunto o asignados; estados vacíos del SDK más pequeños",
+        "fecha": "2026-12-15"
+      },
+      {
+        "id": "CH-016",
+        "tipo": "ajuste",
+        "texto": "Perfil del deportista: «Trayectoria deportiva» y «Evaluaciones» como secciones con línea de tiempo y botón «Ver evaluación» alineado",
+        "fecha": "2026-12-15"
+      },
+      {
+        "id": "CH-017",
+        "tipo": "ajuste",
+        "texto": "Progresión: marcas en tarjetas en la app, sin nombres cortados",
+        "fecha": "2026-12-15"
+      },
+      {
+        "id": "CH-018",
+        "tipo": "arreglo",
+        "texto": "Selectores y campos de texto sin doble borde al enfocarse",
+        "fecha": "2026-12-15"
       }
     ],
     "versiones": [

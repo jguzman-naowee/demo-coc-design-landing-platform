@@ -288,7 +288,7 @@ button.nwtab-cal__d:hover { background: var(--nwtab-soft); }
 .nwtab-pt td.nwtab-c-pr { max-width: 0; }
 .nwtab-pi { display: flex; flex-wrap: nowrap; align-items: stretch; gap: 6px 10px; min-width: 0; }
 .nwtab-pi__t { display: block; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } /* «…» si el nombre de la prueba es largo; el completo va en el title */
-.nwtab-pi__n { display: flex; align-items: center; flex: 0 1 auto; max-width: 68%; min-width: 0; padding: 6px 12px; border-radius: 6px; background: #fff; overflow: hidden; box-shadow: inset 0 0 0 1px var(--naotech-app-color-400); } /* DC-042: blanca en todas las filas */
+.nwtab-pi__n { display: flex; align-items: center; flex: 0 1 auto; max-width: 68%; min-width: 0; padding: 6px 12px; border-radius: 6px; background: var(--naotech-color-white-alpha-100); overflow: hidden; box-shadow: inset 0 0 0 1px var(--naotech-app-color-400); } /* DC-042: blanca en todas las filas */
 .nwtab-pi__m { display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 4px; flex: 1 1 0; min-width: 0; }
 .nwtab-pi__s { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--nwtab-mut); font-size: 12px; }
 /* DC-055: caja a la izquierda y columna a la derecha siempre, sin envolver. */

@@ -13,10 +13,10 @@
 .co-tit:focus{outline:none} /* recibe el foco al saltar desde la trayectoria; no es un control */
 .co-def,.co-nota{margin:var(--naotech-sizing-8) 0 0;font-size:var(--naotech-smalltext-font-size);line-height:var(--naotech-smalltext-line-height);color:var(--naotech-app-color-700)}
 .co-select{margin-top:var(--naotech-sizing-4)}
-.co-linea{display:block;margin-top:var(--naotech-sizing-16)}
+.co-linea,.co-linea-ev{display:block;margin-top:var(--naotech-sizing-16)}
 .co-pie{display:flex;margin-top:var(--naotech-sizing-16)}
 [data-testid=perfil-evals]{scroll-margin-top:var(--naotech-sizing-64)} /* bajo la barra fija del perfil móvil */
-.co-evs{list-style:none;margin:var(--naotech-sizing-8) 0 0;padding:0}
+.co-evs{list-style:none;margin:0;padding:0}
 .co-ev{padding:var(--naotech-sizing-12) 0;border-top:1px solid var(--naotech-app-color-300)}
 .co-ev:first-child{padding-top:0;border-top:0}
 .co-ev p{margin:0}
@@ -24,7 +24,8 @@
 .co-ev-tit span,.co-ev-meta{font-size:var(--naotech-smalltext-font-size);line-height:var(--naotech-smalltext-line-height);color:var(--naotech-app-color-700)}
 .co-ev-meta{margin-top:var(--naotech-sizing-4)}
 .co-ev-txt{margin-top:var(--naotech-sizing-8);font-size:var(--naotech-smalltext-font-size);line-height:var(--naotech-smalltext-line-height);color:var(--naotech-app-color-800);overflow-wrap:anywhere}
-.co-ev .nwt-textlink{margin-top:var(--naotech-sizing-8)}
+.co-ev .co-pie{margin-top:var(--naotech-sizing-16)}
+.co-sec[data-testid=perfil-trayectoria] .co-pie{margin-top:0} /* la línea de tiempo ya deja su propio aire abajo */
 
 /* Detalle del evento: «Mis deportes | Todos» y el filtro de clasificación en web */
 .evd-alcance{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--naotech-sizing-8) var(--naotech-sizing-12);padding-bottom:var(--naotech-sizing-8)}
@@ -47,3 +48,7 @@
 
 /* Mi perfil (móvil): aire entre «Mis asignaciones» y «Cerrar sesión» */
 .mp [data-testid=perfil-mis-asignaciones]{margin-bottom:var(--naotech-sizing-16)}
+.co-sec[data-testid=perfil-trayectoria] .co-pie{margin-left:var(--naotech-sizing-24)} /* el botón alinea con el texto de la línea de tiempo, no con el punto */
+.nwt-timeline__content .co-pie{margin-top:var(--naotech-sizing-12);margin-left:0;margin-bottom:var(--naotech-sizing-8)}
+/* El renglón de la línea de tiempo pinta a sus hijos con su tema (azul): el botón conserva los tonos primary de los demás */
+.nwt-timeline__content .co-pie nwt-button .nwt-button{background:var(--naotech-primary-color-100);color:var(--naotech-primary-color-700)}

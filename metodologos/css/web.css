@@ -342,9 +342,9 @@ html.web .pfw-docs{list-style:none;margin:0;padding:0}
 html.web .pfw-doc{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 0;border-bottom:1px solid var(--gray-200);font-weight:var(--fw-medium,500)}
 html.web .pfw-doc:last-child{border-bottom:0;padding-bottom:0}
 html.web .pfw-doc .dg-est{padding:4px 12px 4px 10px;border-radius:999px;font-size:var(--fs-caption);font-weight:var(--fw-bold);white-space:nowrap}
-html.web .pfw-doc .dg-est.ok{background:var(--naotech-positive-color-100,#e3f4ea)}
+html.web .pfw-doc .dg-est.ok{background:var(--naotech-positive-color-100)}
 html.web .pfw-doc .dg-est.pend{background:var(--orange-50)}
-html.web .pfw-doc .dg-est.venc{background:var(--naotech-negative-color-100,#fdeaea)}
+html.web .pfw-doc .dg-est.venc{background:var(--naotech-negative-color-100)}
 html.web .pfw-comp{display:flex;flex-direction:column;gap:20px}
 html.web .pfw-medidas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
 html.web .pfw-medida{display:flex;flex-direction:column;gap:2px;padding:16px 20px;border-radius:16px;background:var(--gray-100)}
