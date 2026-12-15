@@ -13,7 +13,11 @@
     globe: svg('<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18"/>'),
     sliders: svg('<line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="17" x2="20" y2="17"/><circle cx="9" cy="7" r="2.2"/><circle cx="15" cy="17" r="2.2"/>'),
     out: svg('<path d="M7 17 17 7M8 7h9v9"/>'),
-    x: svg('<path d="M6 6l12 12M18 6 6 18"/>')
+    x: svg('<path d="M6 6l12 12M18 6 6 18"/>'),
+    calendario: svg('<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 10h18"/>'),
+    "calendario-reloj": svg('<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 10h18"/><circle cx="12" cy="15.5" r="2.5"/><path d="M12 14.6v1.1l.8.5"/>'),
+    "calendario-dia": svg('<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 10h18"/><circle cx="12" cy="15.5" r="1.6" fill="currentColor"/>'),
+    "calendario-check": svg('<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 10h18"/><path d="M9.5 15.5l1.8 1.8 3.4-3.6"/>')
   };
   const DEMO = Object.assign({ nombre: "Demo", cliente: "" }, window.DEMO);
   const ini = DEMO.iniciales || String(DEMO.nombre).split(/\s+/).map((w) => w[0]).join("").slice(0, 2).toUpperCase();
@@ -145,7 +149,7 @@
   const header = (raiz, medio, tabs, o) =>
     '<header class="nwt-toolbar top' + ((o && o.compacta) ? " top--compacta" : "") + '"><div class="nwt-toolbar__content"><div class="nwt-toolbar__body">' + ((o && o.antes) || "") + '<a class="brand" href="' + raiz + 'index.html?todos" aria-label="' + esc(DEMO.nombre + (DEMO.cliente ? " · " + DEMO.cliente : "")) + '">' +
     (DEMO.icono ? '<span class="brand-app"><img src="' + raiz + esc(DEMO.icono) + '" alt="" width="30" height="30"></span>'
-      : DEMO.logo ? '<img class="logo-demo" src="' + raiz + esc(DEMO.logo) + '" alt="' + esc(DEMO.cliente || DEMO.nombre) + '" height="40">'
+      : DEMO.logo ?'<img class="logo-demo" src="' + raiz + esc(DEMO.logo) + '" alt="' + esc(DEMO.cliente || DEMO.nombre) + '" height="40">'
       : '<span class="nwt-avatar" nwt-size="small" nwt-variant="loud"><span class="nwt-avatar__content"><span>' + esc(ini) + "</span></span></span>") +
     '<span class="brand-txt"><span>' + esc(DEMO.nombre) + "</span>" + (DEMO.cliente ? '<span class="cli">' + esc(DEMO.cliente) + "</span>" : "") + "</span></a>" +
     (medio ? divisor(true) + medio : "") + "</div>" +
@@ -161,30 +165,49 @@
     inf: '<span class="tel-hbar" aria-hidden="true"><span></span></span>'
   };
 
-  /* La app pide iconos claros con data-barra-estado="claro" en su <html> o <body>; por defecto, oscuros. La barra toma el fondo de la app. */
+  /* La barra de estado flota sobre la app. A la app le dice su alto con --marco-zona-superior y el color de hora e iconos sigue al fondo
+     que queda debajo (o a data-barra-estado="claro"|"oscuro" en su <html> o <body>, que manda si existe). */
   function barraEstado(fr) {
     const caja = fr.parentElement && fr.parentElement.classList.contains("tel-vp") ? fr.parentElement.parentElement : null;
-    if (!caja) return;
+    const barra = caja && caja.querySelector(".tel-sbar");
+    if (!barra) return;
     try {
       const doc = fr.contentDocument, raiz = doc.documentElement, vista = doc.defaultView;
-      const opaco = (c) => c && c !== "transparent" && !/(?:,|\/)\s*0\)$/.test(c);
+      const oscuroPorFondo = () => {
+        for (let n = doc.elementFromPoint(Math.floor(vista.innerWidth / 2), 2); n; n = n.parentElement) {
+          const c = vista.getComputedStyle(n).backgroundColor;
+          const m = c.match(/rgba?\(([^)]+)\)/) || c.match(/color\(srgb ([^)]+)\)/);
+          if (!m) continue;
+          const [r, g, b, a = 1] = m[1].split(/[\s,\/]+/).filter(Boolean).map(Number);
+          const k = c.startsWith("color(") ? 255 : 1;
+          if (a > 0.5) return (0.2126 * r + 0.7152 * g + 0.0722 * b) * k < 140;
+        }
+        return false;
+      };
       const leer = () => {
+        raiz.style.setProperty("--marco-zona-superior", barra.offsetHeight + "px");
+        const inf = caja.querySelector(".tel-hbar");
+        if (inf) raiz.style.setProperty("--marco-zona-inferior", inf.offsetHeight + "px");
         const v = raiz.getAttribute("data-barra-estado") || (doc.body && doc.body.getAttribute("data-barra-estado"));
-        caja.dataset.estado = v === "claro" ? "claro" : "oscuro";
-        const fondo = [doc.body, raiz].map((el) => el && vista.getComputedStyle(el).backgroundColor).find(opaco);
-        if (fondo) caja.style.setProperty("--tel-fondo", fondo); else caja.style.removeProperty("--tel-fondo");
+        caja.dataset.estado = v === "claro" || (v !== "oscuro" && oscuroPorFondo()) ? "claro" : "oscuro";
       };
       leer();
       const mo = new MutationObserver(leer), op = { attributes: true, attributeFilter: ["data-barra-estado", "class", "style"] };
       mo.observe(raiz, op);
       if (doc.body) mo.observe(doc.body, op);
+      vista.addEventListener("scroll", leer, { passive: true });
+      vista.addEventListener("hashchange", () => setTimeout(leer, 150));
+      new ResizeObserver(leer).observe(caja);
+      new MutationObserver(leer).observe(document.body, { attributes: true, attributeFilter: ["class"] });
     } catch (e) { /* otro origen */ }
   }
   document.addEventListener("load", (e) => { if (e.target.tagName === "IFRAME") barraEstado(e.target); }, true);
 
   const plataformas = (p) => ["web", "mobile"].filter((k) => (p.apps || []).some((a) => a[k]));
   const insigniaPlat = (k) => (k === "web" ? insignia("Web", "informative") : insignia("Móvil", "secondary"));
+  /* Estados de una app (apps[].estado): el catálogo vive aquí para que todas las demos digan lo mismo. */
+  const ESTADOS = { revision: { etiqueta: "En revisión de producto + QA", gris: true } };
   const badges = (ks) => (ks.length ? '<span class="fila">' + ks.map(insigniaPlat).join("") + "</span>" : "");
 
-  window.Marco = { esc, ICON, TEL, DEMO, PROYECTOS: window.PROYECTOS || [], header, plataformas, badges, boton, botonIcono, insignia, segmento, activarSegmento, selector, menu, pestanas, activarPestana, vacio, pendiente, tarjeta, divisor, migas, indicadores };
+  window.Marco = { esc, ESTADOS, ICON, TEL, DEMO, PROYECTOS: window.PROYECTOS || [], header, plataformas, badges, boton, botonIcono, insignia, segmento, activarSegmento, selector, menu, pestanas, activarPestana, vacio, pendiente, tarjeta, divisor, migas, indicadores };
 })();

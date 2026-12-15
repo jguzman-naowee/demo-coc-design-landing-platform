@@ -138,6 +138,12 @@
             ],
             "description": "Con qué sigue la app (regla 24): original = como viene; lo nuevo, stencil."
           },
+          "estado": {
+            "enum": [
+              "revision"
+            ],
+            "description": "Estado de la app en la portada. revision = en revisión de producto + QA: previa en grises con píldora que late."
+          },
           "rolInicial": {
             "type": "string",
             "description": "Sin él abre como Público."
@@ -145,6 +151,10 @@
           "escenarioParam": {
             "type": "string",
             "default": "hoy"
+          },
+          "escenarioInicial": {
+            "type": "string",
+            "description": "Valor del escenario con el que abre la app. Sin él (o si no está en la lista), el primero."
           },
           "escenarios": {
             "type": "array",
@@ -160,6 +170,10 @@
                 },
                 "etiqueta": {
                   "type": "string"
+                },
+                "icono": {
+                  "description": "Icono de calendario que acompaña al escenario en la lista del panel.",
+                  "enum": ["calendario", "calendario-reloj", "calendario-dia", "calendario-check"]
                 }
               },
               "additionalProperties": false

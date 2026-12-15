@@ -32,6 +32,12 @@
   const S = { v: "demo", app: "", plat: "", w: "fit", rol: "", esc: "", pant: "", f: Q.get("f") || "", d: Q.get("d") || "", caso: "", dev: Q.get("dev") === "1", modo: Q.get("modo") === "presentar" ? "presentar" : "", lentes: {} };
   if (["casos", "roles", "cambios"].includes(Q.get("v"))) { S.d = Q.get("v"); Q.set("v", "docs"); }
   const hashes = { web: "", mobile: "" };
+  const rutaDe = (v) => (v ? String(v).replace(/^#?/, "#").slice(0, 500) : "");
+  /* Dónde quedó cada app (ruta relativa al proyecto, con ? y #): F5 y recargar vuelven ahí. */
+  const rutas = { web: "", mobile: "" };
+  const olvidar = () => { hashes.web = hashes.mobile = rutas.web = rutas.mobile = ""; };
+  const leerRuta = (k) => { const v = String(Q.get("ruta-" + k) || "").slice(0, 1000);
+    if (v.charAt(0) === "#") hashes[k] = rutaDe(v); else rutas[k] = v; };
   const appActual = () => apps.find((a) => a.id === S.app) || null;
   const pantallasDe = (a) => (a && a.pantallas || []).filter((x) => !x.roles || x.roles.includes(S.rol));
   const pantallaActual = () => pantallasDe(appActual()).find((x) => x.id === S.pant) || null;
@@ -55,11 +61,12 @@
     const c = url ? (Q.has("rol") ? Q.get("rol") : ini) : (S.rol && ok(S.rol) ? S.rol : ini);
     S.rol = ok(c) ? c : ini;
     const es = a.escenarios || [], e = url ? Q.get("esc") : "";
-    S.esc = es.some((x) => x.valor === e) ? e : (es[0] ? es[0].valor : "");
+    const ini0 = es.some((x) => x.valor === a.escenarioInicial) ? a.escenarioInicial : (es[0] ? es[0].valor : "");
+    S.esc = es.some((x) => x.valor === e) ? e : ini0; // ?esc= manda; luego escenarioInicial; luego el primero
     S.caso = url ? Q.get("caso") || "" : "";
     S.pant = url ? Q.get("pant") || "" : "";
     if (!pantallaActual()) S.pant = "";
-    hashes.web = hashes.mobile = "";
+    olvidar(); if (url) { leerRuta("web"); leerRuta("mobile"); }
     sim.grupos = []; sim.visto = false;
   }
 
@@ -74,6 +81,8 @@
       if (S.esc) q.set("esc", S.esc);
       if (S.pant) q.set("pant", S.pant);
       if (S.caso) q.set("caso", S.caso);
+      /* La ruta de cada app va en la URL: recargar el navegador vuelve a la misma pantalla. */
+      if (S.v === "demo" && !S.caso) ["web", "mobile"].forEach((k) => { const v = rutas[k] || (hashes[k].length > 1 ? hashes[k] : ""); if (ver()[k] && v) q.set("ruta-" + k, v); });
     }
     if (S.f) q.set("f", S.f);
     if (S.d) q.set("d", S.d);
@@ -154,24 +163,40 @@
     o = o || {};
     const a = appActual(), c = a[k];
     let u;
-    try { u = new URL(o.rel != null ? o.rel : c.inicio, base); } catch (e) { return "about:blank"; }
+    const r = o.rel == null && rutas[k] ? rutas[k] : "";
+    try { u = new URL(o.rel != null ? o.rel : r || c.inicio, base); } catch (e) { return "about:blank"; }
+    if (r && u.origin !== base.origin) { rutas[k] = ""; return urlSup(k, o); }
     if (!/^https?:$/.test(u.protocol)) return "about:blank";
     const rp = c.rolParam || "rol", ep = c.escenarioParam || a.escenarioParam || "hoy";
     if (S.rol && rolesDe(a, k).some((r) => r.id === S.rol)) u.searchParams.set(rp, S.rol); else u.searchParams.delete(rp);
     if (S.esc) u.searchParams.set(ep, S.esc);
-    const pa = o.rel == null ? pantallaActual() : null;
+    const pa = o.rel == null && !r ? pantallaActual() : null;
     if (pa) Object.keys(pa.query || {}).forEach((x) => u.searchParams.set(x, pa.query[x]));
     if (o.rel == null && S.qx) Object.keys(S.qx).forEach((x) => u.searchParams.set(x, S.qx[x]));
     /* Con el marco, la app oculta su panel propio; «Abrir en pestaña nueva» la deja como viene. */
     if (!o.solo) u.searchParams.set(c.marcoParam || "marco", "1");
-    if (!o.sinHash && (hashes[k] || (pa && pa.hash))) u.hash = hashes[k] || pa.hash;
+    if (!o.sinHash && !r && (hashes[k] || (pa && pa.hash))) u.hash = hashes[k] || pa.hash;
     return u.href;
   }
   const frames = () => $$(".stage iframe, iframe.docframe", vista);
   const claveDe = (fr) => fr.closest("[data-surf]").dataset.surf;
   const primera = () => (ver().web ? "web" : ver().mobile ? "mobile" : "");
-  const actualizarSolo = () => { const l = $("#solo"), k = primera(); if (l && k) l.href = urlSup(k, { solo: true }); };
+  /* «Abrir en pestaña nueva» abre este mismo marco en Full page view (DC-331), con la ruta, el rol y el escenario de ahora. */
+  const actualizarSolo = () => { const l = $("#solo"); if (!l || !primera()) return; const u = new URL(location.href); u.searchParams.set("modo", "presentar"); l.href = u.href; };
 
+  /* Recarga cada app donde está; con «nueva», va a su URL del marco y fuerza la recarga aunque solo cambie el #. */
+  function recargarAqui(nueva) {
+    frames().forEach((fr) => {
+      const u = nueva ? urlSup(claveDe(fr)) : "";
+      try {
+        const w = fr.contentWindow;
+        if (!nueva) return w.location.reload();
+        if (w.location.href.split("#")[0] === u.split("#")[0] && u.indexOf("#") > -1) { w.location.replace(u); return w.location.reload(); }
+      } catch (e) { /* otro origen */ }
+      fr.src = u || urlSup(claveDe(fr));
+    });
+    actualizarSolo();
+  }
   function recargar() {
     frames().forEach((fr) => {
       const u = urlSup(claveDe(fr));
@@ -191,7 +216,7 @@
     w.title = z === 1 ? "" : "Escalado al " + Math.round(z * 100) + " %";
   }
   addEventListener("resize", escalar);
-  /* DC-205: la app móvil se maqueta a 390 px (iPhone) y se reduce al tamaño del teléfono; si no, el texto se ve grande. */
+  /* DC-205: el teléfono se achica con la ventana, pero la app se maqueta a 390 px y se escala (zoom); nunca al revés. */
   const TEL_W = 390;
   const escalarTel = (vp) => { const fr = vp.querySelector("iframe"), z = vp.clientWidth / TEL_W; if (!fr || !z) return;
     fr.style.width = TEL_W + "px"; fr.style.height = vp.clientHeight / z + "px"; fr.style.zoom = String(z); };
@@ -251,11 +276,9 @@
     const ops = opcionesRol(), cur = S.app + "|" + S.rol;
     const menu = ops.length > 1 ? '<button type="button" class="viendo-chev" id="viendoBtn" aria-haspopup="menu" aria-expanded="false" aria-label="Cambiar de rol">' + M.ICON.chev + "</button>" +
       '<div class="nwt-button-dropdown__menu viendo-menu" id="viendoMenu" role="menu" hidden>' +
-      ops.map((o) => '<button type="button" class="nwt-button-dropdown__option" role="menuitemradio" aria-checked="' + (o.v === cur) + '" data-viendo="' + esc(o.v) + '">' + avaRol(o.v) + "<span>" + esc(o.t) + "</span></button>").join("") + "</div>" : "";
+      ops.map((o) => '<button type="button" class="nwt-button-dropdown__option" role="menuitemradio" aria-checked="' + (o.v === cur) + '" data-viendo="' + esc(o.v) + '">' + esc(o.t) + "</button>").join("") + "</div>" : "";
     return '<span class="viendo"><span aria-live="polite">Viendo como <b>' + esc(r.etiqueta) + "</b></span>" + menu + "</span>";
   };
-  // DC-191: el mismo avatar de texto que la portada (iniciales del rol).
-  const avaRol = (v) => { const r = roles.find((x) => x.id === v.split("|")[1]) || {}; return '<span class="ava" aria-hidden="true">' + esc(r.ini || String(r.etiqueta || "").slice(0, 2)) + "</span>"; };
   const viendoAbrir = (on) => {
     const b = document.getElementById("viendoBtn"), m = document.getElementById("viendoMenu");
     if (!b || !m) return;
@@ -282,6 +305,7 @@
     if (e.target.closest("#plegar")) { tool.classList.add("plegada"); $("#desplegar").focus(); return; }
     if (e.target.closest("#desplegar")) { tool.classList.remove("plegada"); $("#plegar").focus(); return; }
     if (e.target.closest("#presentar")) return presentar(true);
+    if (e.target.closest("#solo")) { actualizarSolo(); return; }
     if (e.target.closest("#comparar")) { S.w = S.w === "cmp" ? "fit" : "cmp"; pintarBarra(); escena(); sync(); return; }
     const b = e.target.closest("button[data-k]");
     if (b) {
@@ -327,7 +351,7 @@
     const caja = (ss) => ss.map((s) => '<div data-secc="' + s + '"></div>').join("");
     pnl.innerHTML = '<div class="ctx"><div class="h"><span class="ttl">Configuraciones<span class="ttl-2">Demo</span></span><div class="acts">' +
       M.botonIcono(IC_INICIO, "Ir al inicio de la app", { attrs: { id: "inicio", title: "Ir al inicio de la app" } }) +
-      M.botonIcono(IC_RESET, "Reiniciar la demo: borra los datos guardados", { attrs: { id: "reset", title: "Reiniciar la demo: borra los datos guardados" } }) + modoBtn() +
+      M.botonIcono(IC_RESET, "Recargar la app donde está", { attrs: { id: "reset", title: "Recargar la app donde está (Mayús + clic: borra también los datos guardados)" } }) + modoBtn() +
       M.botonIcono(M.ICON.x, "Cerrar", { attrs: { id: "cerrar", title: "Cerrar" } }) + '</div></div><span class="ok-reset mu" id="okReset" role="status" aria-live="polite"></span>' +
       caja(["perfil", "vercomo"]) + "</div>" + caja(["tabs"]) +
       ["sim", "hist", "pant"].map((t) => '<div class="tabp" role="tabpanel" id="tp-' + t + '" aria-labelledby="tb-' + t + '"' + (S.tab === t ? "" : " hidden") + ">" +
@@ -365,6 +389,8 @@
     const ops = opcionesRol(), cur = ops.find((o) => o.v === S.app + "|" + S.rol) || ops[0];
     if (!ops.length) return "";
     const curTx = cur;
+    // Con un solo rol no hay nada que elegir: etiqueta fija, sin chevron ni menú (DC-259).
+    if (ops.length === 1) return sinTitulo("perfil", '<div class="rol-fijo" id="rolFijo" role="group" aria-label="Rol">' + filaRol(curTx) + "</div>");
     return sinTitulo("perfil", '<div class="nwt-dropdown rol-dd" nwt-size="large"><div class="nwt-input-box"><div class="nwt-input-box__content"><div class="nwt-input-box__control">' +
       '<button type="button" class="nwt-dropdown__content rol-btn" id="rolBtn" aria-haspopup="listbox" aria-expanded="false" aria-controls="rolLista" aria-label="Rol: ' + esc(curTx.t) + '" data-foco="rol">' + filaRol(curTx) +
       '<span class="rol-chev" aria-hidden="true">' + M.ICON.chev + "</span></button></div></div></div>" +
@@ -384,7 +410,7 @@
 
   function seccTabs() {
     const np = pantallasDe(appActual()).length, nh = hayHist() ? (hist && !hist.cargando && !hist.error ? histRol().length : "") : null;
-    const ts = [["sim", "Simular", null], nh !== null && ["hist", "Historias", nh], np && ["pant", "Pantallas", np]].filter(Boolean);
+    const ts = [["sim", "Simular", null], nh !== null && ["hist", "Historias", nh], np && ["pant", "Vistas", np]].filter(Boolean);
     if (!ts.some((t) => t[0] === S.tab)) S.tab = "sim";
     return '<div class="ptabs" role="tablist" aria-label="Contenido del panel">' + ts.map((t) => '<button type="button" role="tab" id="tb-' + t[0] + '" aria-controls="tp-' + t[0] + '" aria-selected="' + (S.tab === t[0]) + '" tabindex="' + (S.tab === t[0] ? 0 : -1) + '" data-tab="' + t[0] + '" data-foco="tab:' + t[0] + '">' + t[1] +
       (t[2] !== null && t[2] !== "" ? '<span class="cnt">' + t[2] + "</span>" : "") + "</button>").join("") + "</div>";
@@ -397,7 +423,7 @@
   function seccPant() {
     const ps = pantallasDe(appActual());
     if (!ps.length) return "";
-    return sinTitulo("pant", '<ul class="lista">' + ps.map((x) => '<li><button type="button" class="item" data-pant="' + esc(x.id) + '" aria-pressed="' + (x.id === S.pant) + '">' +
+    return sinTitulo("pant", '<ul class="lista">' + ps.map((x, i) => '<li><button type="button" class="item" data-pant="' + esc(x.id) + '" aria-pressed="' + (x.id === S.pant) + '"><span class="n" aria-hidden="true">' + (i + 1) + "</span>" +
       (x.codigo ? M.insignia(esc(x.codigo), x.id === S.pant ? "primary" : "neutral", { variante: "loud", clase: "num" }) : "") + "<span>" + esc(x.titulo) + "</span></button></li>").join("") + "</ul>");
   }
   /* Los casos se reproducen desde su historia: mismo id, o la historia en «hu» del caso (una sola forma de animar). */
@@ -465,10 +491,8 @@
     const g = sim.grupos.find((x) => x.id === "perfil"); if (g) g.valor = v;
     aFrames({ type: "demo-sim-set", id: "perfil", valor: v }); repintar("vercomo"); $("#vcBtn") && $("#vcBtn").focus();
   }
-  function seccMapa() {
-    const f = ((P.docs && P.docs.fases) || []).find((x) => (x.pestanas || []).some((t) => t.id === "flujos"));
-    return S.v === "demo" && f ? sinTitulo("mapa", '<button type="button" class="ir-mapa" id="verMapa" data-fase="' + esc(f.id) + '">' + IC_MAPA + "<span>Mapa de flujos del rol</span>" + M.ICON.chev + "</button>") : "";
-  }
+  /* El botón «Mapa de flujos del rol» ya no sale en el panel (DC-333 de Juegos Nacionales); el mapa sigue en Documentación › Flujos. */
+  function seccMapa() { return ""; }
   /* Opciones con detalle van como tarjetas; sin detalle, segmento; más de tres, lista. */
   const bloque = (id, titulo, cuerpo) => '<section class="b" id="p-' + id + '" aria-label="' + esc(titulo) + '"><h3>' + esc(titulo) + "</h3>" + cuerpo + "</section>";
   function opcionesSim(g) {
@@ -488,6 +512,11 @@
   function seccEsc() {
     const es = appActual().escenarios || [];
     if (!es.length) return "";
+    if (es.length > 3) {
+      // Radiogroup con tabindex rotativo (solo el elegido entra con Tab; las flechas mueven, ver abajo).
+      const on = (x) => String(S.esc) === String(x.valor), cur = Math.max(0, es.findIndex(on));
+      return bloque("esc", "Escenario", '<div class="opts" role="radiogroup" aria-label="Escenario">' + es.map((x, i) => '<button type="button" class="opt opt--fila" role="radio" aria-checked="' + on(x) + '" tabindex="' + (i === cur ? 0 : -1) + '" data-esc="' + esc(x.valor) + '" data-foco="esc:' + esc(x.valor) + '"><span class="dot" aria-hidden="true"></span>' + (M.ICON[x.icono] ? '<span class="ico">' + M.ICON[x.icono] + "</span>" : "") + '<span class="ot"><b>' + esc(x.etiqueta) + "</b></span></button>").join("") + "</div>");
+    }
     return bloque("esc", "Escenario", M.segmento("Escenario", es.map((x) => [x.valor, esc(x.etiqueta)]), S.esc, (o) => ({ "data-esc": o[0], "data-foco": "esc:" + o[0] })));
   }
 
@@ -502,7 +531,7 @@
     S.qx = null;
     if (ap !== S.app) { S.app = ap; ajustarApp(false); S.pant = id; pintarDemo(); abrir(true); sync(); return; }
     S.pant = S.pant === id ? "" : id;
-    hashes.web = hashes.mobile = "";
+    olvidar();
     reiniciarCaso(); repintar("pant"); recargar(); sync();
   }
 
@@ -523,6 +552,13 @@
     else if (e.key === "ArrowDown" || e.key === "ArrowUp") { e.preventDefault(); ops[(i + (e.key === "ArrowDown" ? 1 : -1) + ops.length) % ops.length].focus(); }
     else if ((e.key === "Enter" || e.key === "Spacebar" || e.code === "Space") && i > -1) { e.preventDefault(); cerrar(false); esRol ? elegirRol(ops[i].dataset.rolv) : elegirVc(ops[i].dataset.vcv); }
   }, true);
+  /* Flechas en el radiogroup de escenarios: mueven el foco y eligen, como un radio nativo. */
+  pnl.addEventListener("keydown", (e) => {
+    const r = e.target.closest('[role="radio"][data-esc]'), d = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key];
+    if (!r || !d) return;
+    const rs = $$('[role="radio"][data-esc]', pnl), n = rs[(rs.indexOf(r) + d + rs.length) % rs.length];
+    e.preventDefault(); n.focus(); n.click();
+  });
   /* Flechas entre pestañas, como pide el patrón ARIA de tablist. */
   pnl.addEventListener("keydown", (e) => {
     const t = e.target.closest('[role="tab"]');
@@ -557,13 +593,15 @@
       if (on) b.removeAttribute("nwt-variant"); else b.setAttribute("nwt-variant", "quiet"); R.picker(on); if (on) R.arm(); }
     else if (b.id === "recarga") recargar();
     else if (b.id === "verMapa") { S.f = b.dataset.fase; S.d = "flujos"; S.fxC = S.rol; S.docHash = S.rol; mostrar("docs"); }
-    else if (b.id === "inicio") { S.qx = null; S.pant = ""; hashes.web = hashes.mobile = ""; reiniciarCaso(); repintar("pant"); recargar(); sync(); }
+    else if (b.id === "inicio") { S.qx = null; S.pant = ""; olvidar(); reiniciarCaso(); repintar("pant"); recargarAqui(true); sync(); }
     else if (b.dataset.esc) { S.esc = b.dataset.esc; reiniciarCaso(); repintar("esc"); recargar(); sync(); }
+    else if (b.id === "reset" && !e.shiftKey) { $("#okReset").textContent = ""; recargarAqui(false); }
     else if (b.id === "reset") {
       frames().forEach((fr) => { try { restablecer(fr); } catch (x) { /* otro origen */ } });
-      hashes.web = hashes.mobile = "";
+      olvidar();
       reiniciarCaso();
       recargar();
+      sync();
       $("#okReset").textContent = "Datos de la demo reiniciados";
     }
   });
@@ -662,6 +700,26 @@
     }
   }
   document.addEventListener("keydown", atajo);
+  /* Las apps del mismo origen no avisan su ruta: se lee de su hash al cargar y al cambiar. */
+  vista.addEventListener("load", (e) => {
+    const fr = e.target, s = fr.tagName === "IFRAME" && fr.closest("[data-surf]");
+    if (!s || s.hasAttribute("data-sec") || !s.dataset.surf) return;
+    try {
+      const w = fr.contentWindow, k = s.dataset.surf;
+      if (w.location.href === "about:blank") return;
+      const a = appActual(), c = a && a[k];
+      const quitar = c ? [c.rolParam || "rol", c.escenarioParam || a.escenarioParam || "hoy", c.marcoParam || "marco"] : [];
+      const leer = () => {
+        const u = new URL(w.location.href);
+        if (u.href.indexOf(base.href) !== 0) return;
+        quitar.forEach((x) => u.searchParams.delete(x));
+        rutas[k] = u.href.slice(base.href.length); hashes[k] = ""; actualizarSolo(); sync();
+      };
+      ["pushState", "replaceState"].forEach((m) => { const f = w.history[m];
+        w.history[m] = function () { const v = f.apply(this, arguments); leer(); return v; }; });
+      leer(); w.addEventListener("hashchange", leer); w.addEventListener("popstate", leer);
+    } catch (x) { /* otro origen: avisa con demo-ruta */ }
+  }, true);
   window.addEventListener("message", (e) => {
     const fr = frames().find((f) => f.contentWindow === e.source);
     if (!fr || !e.data) return;
@@ -689,7 +747,7 @@
   }
   function goto(st) {
     const T = target(), k = T.wrap.dataset.surf;
-    hashes[k] = "";
+    hashes[k] = rutas[k] = "";
     return new Promise((ok) => { T.frame.addEventListener("load", () => ok(), { once: true }); T.frame.src = urlSup(k, { rel: st.url, sinHash: true }); });
   }
   /* Desde about:blank el goto siempre es una navegación completa, nunca solo de #ancla. */
@@ -736,7 +794,7 @@
     document.body.classList.add("con-caso");
     S.pant = ""; S.huAb = S.huAb || id; R.state.caso = c; repintar("pant", "hist");
     const T = superficieDe(c);
-    hashes[T.dataset.surf] = "";
+    hashes[T.dataset.surf] = rutas[T.dataset.surf] = "";
     await blanquear($("iframe", T));
     if (S.caso !== id || !R) return;
     R.pick(c);
@@ -829,7 +887,7 @@
       /* Las filas siguen el orden de capacidades[] para que cada grupo quede junto. */
       if (caps.some((c) => c.grupo)) ids.sort((a, b) => caps.indexOf(cap(a)) - caps.indexOf(cap(b)));
       const et = (id) => cap(id).etiqueta || id;
-      h += M.tarjeta('<div class="tw"><table><thead><tr><th scope="col">Capacidad</th>' + roles.map((r) => '<th scope="col">' + esc(r.etiqueta) + "</th>").join("") + "</tr></thead><tbody>" +
+      h += M.tarjeta('<div class="tw"><table><thead><tr><th scope="col">Capacidad</th>' + roles.map((r) => '<th scope="col"><span class="cap-rol"><span class="nwt-avatar rol-av" nwt-size="small"><span class="nwt-avatar__content">' + IC_PERSONA + "</span></span>" + esc(r.etiqueta) + "</span></th>").join("") + "</tr></thead><tbody>" +
         (ids.length ? ids.map((id, i) => (cap(id).grupo && cap(id).grupo !== (cap(ids[i - 1]) || {}).grupo ? '<tr class="sub"><th scope="rowgroup" colspan="' + (roles.length + 1) + '">' + esc(cap(id).grupo) + "</th></tr>" : "") + '<tr><th scope="row">' + esc(et(id)) + "</th>" + roles.map((r) => ((r.puede || []).includes(id) ? "<td><b>Sí</b></td>" : '<td class="mu">No</td>')).join("") + "</tr>").join("") : '<tr><td colspan="' + (roles.length + 1) + '" class="mu">Sin capacidades</td></tr>') +
         "</tbody></table></div>", { tag: "section", cabeza: "<h2>Capacidades</h2>" });
     }
@@ -920,7 +978,7 @@
     if (o.plataforma && platsApp(appActual()).includes(o.plataforma)) S.plat = o.plataforma;
     if (o.rol && rolesApp(appActual()).some((r) => r.id === o.rol)) S.rol = o.rol;
     S.pant = o.pantalla && pantallasDe(appActual()).some((x) => x.id === o.pantalla) ? o.pantalla : "";
-    hashes.web = hashes.mobile = o.ruta ? String(o.ruta).replace(/^#?/, "#") : "";
+    olvidar(); hashes.web = hashes.mobile = o.ruta ? String(o.ruta).replace(/^#?/, "#") : "";
     /* La variante (query propia del nodo o la vista) acompaña a la pantalla hasta que se cambie de pantalla. */
     S.qx = o.query && Object.keys(o.query).length ? o.query : null;
     mostrar("demo"); sync();
@@ -1128,6 +1186,10 @@
 
   /* Superficie: el catálogo de vistas, agrupado, con miniatura de cada una. */
   const MINI = { ancho: 1280, alto: 800 };
+  /* Una vista móvil se previsualiza a tamaño de teléfono, el ancho del marco (TEL_W). */
+  const TEL_PREV = { ancho: TEL_W, alto: 844 };
+  const esMovil = (v) => !!v && v.plataforma === "mobile";
+  const tamMini = (v) => (esMovil(v) ? TEL_PREV : MINI);
   /* Un color de insignia por rol para que se distinga de quién es cada vista (DC-155). */
   const TEMAS_ROL = ["informative", "positive", "secondary", "caution", "primary", "warning"];
   function secSuperficie(d, dst) {
@@ -1137,7 +1199,8 @@
     const card = (id) => { const v = vs[id], a = apps.find((x) => x.id === v.app), p = v.pantalla && a && (a.pantallas || []).find((x) => x.id === v.pantalla);
       const ri = roles.findIndex((r) => r.id === v.rol), rb = v.rol ? '<span class="sup-rol">' + M.insignia(esc(nomRol(v.rol)), TEMAS_ROL[ri % TEMAS_ROL.length] || "neutral", { variante: "loud" }) + "</span>" : "";
       const meta = [nomApp(v.app) !== (v.rol && nomRol(v.rol)) ? nomApp(v.app) : "", v.plataforma].filter(Boolean);
-      return '<article class="sup-v" id="v-' + esc(id) + '"><div class="sup-mini" data-src="' + esc(srcVista(v, d.previewQuery)) + '" data-w="' + MINI.ancho + '" data-h="' + MINI.alto + '">' + rb + '</div><div class="sup-tx"><header>' +
+      const tm = tamMini(v);
+      return '<article class="sup-v' + (esMovil(v) ? " sup-v--movil" : "") + '" id="v-' + esc(id) + '"><div class="sup-mini" data-src="' + esc(srcVista(v, d.previewQuery)) + '" data-w="' + tm.ancho + '" data-h="' + tm.alto + '">' + rb + '</div><div class="sup-tx"><header>' +
         (p && p.codigo ? M.insignia(esc(p.codigo), "neutral", { variante: "loud", clase: "num" }) : "") + "<h3>" + esc(v.titulo || id) + "</h3></header>" +
         (meta.length ? '<p class="mu">' + meta.map(esc).join(" · ") + "</p>" : "") +
         (v.para ? "<p>" + esc(v.para) + "</p>" : "") + lista("Contiene", v.contiene) + lista("Acciones", v.acciones) + lista("Estados", v.estados) +
@@ -1146,27 +1209,33 @@
     const orden = gs.map((g) => g.id).concat([...new Set(ids.map((i) => vs[i].grupo || ""))].filter((g) => !gs.some((x) => x.id === g)));
     dst.innerHTML = '<div class="wrap sec-doc"><div class="sec-cab"><h1 class="titulo">Superficie</h1><p class="mu">' + ids.length + " vistas. Cada miniatura muestra la app tal como se ve en la demo.</p></div>" +
       orden.map((g) => { const xs = ids.filter((i) => (vs[i].grupo || "") === g); if (!xs.length) return "";
-        return '<section class="sup-g"><h2>' + esc((gs.find((x) => x.id === g) || {}).titulo || g || "Sin grupo") + ' <span class="mu">· ' + xs.length + '</span></h2><div class="sup-grid">' + xs.map(card).join("") + "</div></section>"; }).join("") + "</div>";
+        return '<section class="sup-g"><h2>' + esc((gs.find((x) => x.id === g) || {}).titulo || g || "Sin grupo") + ' <span class="mu">· ' + xs.length + '</span></h2><div class="sup-grid' + (xs.every((i) => esMovil(vs[i])) ? " sup-grid--movil" : "") + '">' + xs.map(card).join("") + "</div></section>"; }).join("") + "</div>";
     M.indicadores(dst);
     dst.onclick = (e) => { const b = e.target.closest("button[data-vista]"); if (b) abrirEnDemo(vs[b.dataset.vista]); };
     miniaturas(dst);
   }
   function miniaturas(dst) {
     const cajas = $$(".sup-mini", dst);
-    const escala = (m) => m.style.setProperty("--k", String(m.clientWidth / MINI.ancho));
-    previasLista(dst, cajas, (m) => { escala(m); const fr = document.createElement("iframe"); fr.title = "Miniatura"; fr.width = MINI.ancho; fr.height = MINI.alto; return fr; });
+    const escala = (m) => m.style.setProperty("--k", String(m.clientWidth / +m.dataset.w));
+    previasLista(dst, cajas, (m) => { escala(m); const fr = document.createElement("iframe"); fr.title = "Miniatura"; fr.width = m.dataset.w; fr.height = m.dataset.h; return fr; });
     const rs = new ResizeObserver(() => cajas.forEach(escala));
     cajas.forEach((m) => rs.observe(m));
   }
 
   /* Flujos: lienzo con las vistas (miniaturas), ramas y cruces entre carriles (PLAN-DOCUMENTACION, fase 1). */
-  const FX = { W: 340, SHOT: 212.5, ANCHO: 1440, ALTO: 900 };
-  FX.H = 38 + 22 + FX.SHOT + 96; FX.SX = FX.W + 130; FX.SY = FX.H + 80; FX.MIDY = 38 + 22 + FX.SHOT / 2;
+/* Un flujo de solo vistas móviles usa nodos verticales a tamaño de teléfono. */
+  function geoFx(movil) {
+    const g = movil ? { W: 220, SHOT: 476, ANCHO: TEL_PREV.ancho, ALTO: TEL_PREV.alto } : { W: 340, SHOT: 212.5, ANCHO: 1440, ALTO: 900 };
+    g.H = 38 + 22 + g.SHOT + 96; g.SX = g.W + 130; g.SY = g.H + 80; g.MIDY = 38 + 22 + g.SHOT / 2;
+    return g;
+  }
+  /* Un nodo sin plataforma (solo ruta) sigue al resto del flujo. */
+  const flujoMovil = (f, vs) => { const ps = (f.nodos || []).map((n) => vistaNodo(vs, n).plataforma); return ps.includes("mobile") && !ps.includes("web"); };
   function secFlujos(d, dst, cat) {
     const fl = d.flujos || [], vs = (cat && cat.vistas) || {};
     if (!fl.length) { dst.innerHTML = M.vacio("Sin flujos"); return; }
     if (!fl.some((f) => f.id === S.fxF)) S.fxF = fl[0].id;
-    const f = fl.find((x) => x.id === S.fxF), cs = f.carriles || [];
+    const f = fl.find((x) => x.id === S.fxF), cs = f.carriles || [], movil = flujoMovil(f, (cat && cat.vistas) || {}), FX = geoFx(movil);
     if (S.fxC !== "todos" && !cs.some((c) => c.id === S.fxC)) S.fxC = cs.length > 1 ? "todos" : (cs[0] || {}).id;
     if (S.fxL !== "tecnica") S.fxL = "producto";
     const barra = '<div class="fx-barra">' + (fl.length > 1 ? M.menu("fxFlujo", "Flujo", fl.map((x) => [x.id, x.titulo || x.id]), f.id, "fxf") : "") +
@@ -1174,7 +1243,7 @@
       /* Lente y zoom juntos a la derecha: son controles del lienzo (DC-186). */
       '<div class="fx-der">' + M.segmento("Lente", [["producto", "Producto"], ["tecnica", "Técnica"]], S.fxL, (x) => ({ "data-fxl": x[0] })) +
       '<div class="fx-zoom" role="group" aria-label="Zoom"><button type="button" data-z="-1" aria-label="Alejar">−</button><output>100%</output><button type="button" data-z="1" aria-label="Acercar">+</button><button type="button" class="fx-fit" data-z="0">Ajustar</button></div></div></div>';
-    dst.innerHTML = '<div class="fx-sec">' + barra + '<div class="fx-vp" tabindex="-1" aria-label="Lienzo del flujo"><div class="fx-world"></div></div>' +
+    dst.innerHTML = '<div class="fx-sec' + (movil ? " fx-sec--movil" : "") + '">' + barra + '<div class="fx-vp" tabindex="-1" aria-label="Lienzo del flujo"><div class="fx-world"></div></div>' +
       '<p class="fx-st mu" role="status"></p><p class="fx-ayuda mu">Arrastra para moverte · ⌘/Ctrl + rueda para zoom · clic en una vista para abrirla en la demo</p></div>';
     M.indicadores(dst);
     const vp = $(".fx-vp", dst), world = $(".fx-world", dst), st = $(".fx-st", dst), zv = $(".fx-zoom output", dst);
@@ -1591,9 +1660,9 @@
       for (const t of ts) {
         const ruta = ["flujos", "responsive", "superficie"].includes(t.seccion) && fuenteDe(t), d = ruta && (await cargarJSON(ruta).catch(() => null));
         if (!d) continue;
-        if (t.seccion === "flujos") (d.flujos || []).forEach((f) => (f.nodos || []).forEach((n) => add(srcVista(vistaNodo(vs, n), d.previewQuery), FX.ANCHO, FX.ALTO)));
+        if (t.seccion === "flujos") (d.flujos || []).forEach((f) => { const g = geoFx(flujoMovil(f, vs)); (f.nodos || []).forEach((n) => add(srcVista(vistaNodo(vs, n), d.previewQuery), g.ANCHO, g.ALTO)); });
         else if (t.seccion === "responsive") { if (d.previas !== false) Object.keys(d.vistas || {}).forEach((id) => (d.anchos || RSP.anchos).forEach((w) => add(srcVista(vs[id], d.previewQuery), w, RSP.h))); }
-        else Object.values(d.vistas || {}).forEach((v) => add(srcVista(v, d.previewQuery), MINI.ancho, MINI.alto));
+        else Object.values(d.vistas || {}).forEach((v) => { const tm = tamMini(v); add(srcVista(v, d.previewQuery), tm.ancho, tm.alto); });
       }
       return [...out.values()];
     }

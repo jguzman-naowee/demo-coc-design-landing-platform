@@ -2,6 +2,92 @@
 
 Versión en `motor/motor.json`. Patch: arreglo · minor: función nueva · major: cambia el contrato de `proyecto.json` (con migración en `registrar`).
 
+## 1.23.0 · sin publicar
+
+- Portada: las apps pueden declarar `estado` en `proyecto.json` (catálogo en `Marco.ESTADOS`). El primero es `revision`: la previa de la tarjeta pasa a grises y lleva la píldora «En revisión de producto + QA», que late (quieta con reducir movimiento). DC-340 de Juegos Nacionales.
+
+## 1.22.2 · sin publicar
+
+- Panel: se quita el botón «Mapa de flujos del rol» (DC-333 de Juegos Nacionales). El mapa sigue en Documentación › Flujos.
+
+## 1.22.1 · sin publicar
+
+- Flujos: un nodo sin plataforma (solo ruta) sigue al resto del flujo y ya no lo devuelve a escritorio; el flujo es móvil si tiene vistas móviles y ninguna web.
+
+## 1.22.0 · sin publicar
+
+- Documentación: una vista con `plataforma: "mobile"` se previsualiza a tamaño de teléfono (390 × 844, el ancho del marco) en Superficie y en Flujos, y no estirada a 1280 × 800 o 1440 × 900. Superficie la muestra en tarjeta vertical; un flujo de solo vistas móviles usa nodos verticales de 220 px. `npm run capturas` toma esos mismos tamaños: una copia hace `update-motor` y vuelve a correr las capturas.
+
+## 1.21.4 · sin publicar
+
+- Demo: «Abrir en pestaña nueva» abre el marco en Full page view (`?modo=presentar`), con la ruta, el rol y el escenario del momento, y ya no la app suelta (DC-331 de Juegos Nacionales). La app suelta sigue en los enlaces de Anexos.
+
+## 1.21.3 · sin publicar
+
+- dev.mjs: una ruta interna de una app (`/web|mobile/apps/<app>/…`, sin extensión y que no existe) sirve el `index.html` de la app, como el `404.html` de Pages. Recargar el iframe en una ruta profunda ya no da 404. Lo traía una copia (Acreditaciones, `bd27c70`) y `update-motor` lo pisó.
+
+## 1.21.2 · sin publicar
+
+- Roles: cada columna de la matriz de capacidades lleva el avatar del rol, el mismo del panel, sobre su nombre (DC-021).
+
+## 1.21.1 · sin publicar
+
+- Panel: el de Configuraciones mide 480 px (antes 360), en una sola variable `--pnl-w` que usan el panel y el corrimiento de la demo (DC-016 de Acreditaciones).
+- Panel: «Ver como» muestra todos los roles al expandirse, sin el tope de alto de foundations ni scroll interno (DC-018).
+- Portada: la lista «Entrar como» es alta, sin scroll interno (DC-020).
+- Portada: el filtro por plataforma solo sale si los proyectos cubren más de una. Una copia solo necesita `update-motor`.
+
+## 1.21.0 · sin publicar
+
+- Portada: `demo.json → portada: "siempre"` muestra la portada de proyectos al entrar por la raíz aunque haya un solo proyecto visible; sin el campo sigue la regla 8 (entrar directo). Una copia hace `update-motor`, agrega el campo y corre `registrar`.
+
+## 1.20.4 · sin publicar
+
+- Panel: el botón de recarga ahora recarga la app donde está, sin moverla de pantalla; con Mayús + clic además borra los datos guardados, como hacía antes.
+- Panel: «Inicio» lleva la app a su inicio con recarga completa, aunque solo cambie el `#`.
+- Demo: dónde quedó cada app (ruta, `?` y `#`, sin los parámetros del marco) va en la URL del marco (`ruta-web`, `ruta-mobile`), así que recargar el navegador vuelve a la misma pantalla, en web y en móvil, naveguen por `#` o por rutas (`pushState`). Cambiar de rol o escenario también conserva la pantalla. Para apps del mismo origen el marco la lee solo; las de otro origen siguen avisando con `demo-ruta`. Una copia solo necesita `update-motor`.
+
+## 1.20.3 · sin publicar
+
+- Panel: «Escenario» con más de tres opciones es una lista de botones de radio (`role="radiogroup"`, flechas para moverse y elegir) y conserva el icono; antes era una lista de botones con `aria-pressed` (DC-256, DC-258 de Juegos Nacionales).
+- Panel: con un solo rol, el perfil es una etiqueta fija (sin chevron, sin menú) en vez de un desplegable; con varios queda igual (DC-259).
+- Portada: el teléfono de la previa móvil usa los mismos radios y color de chasis que el del visor, con variables compartidas `--tel-r` y `--tel-r-pant` (DC-257). Una copia solo necesita `update-motor`.
+- Panel: con un solo rol, el perfil es un banner de texto fijo, sin borde, fondo ni sombra (DC-001 de Juegos Nacionales).
+- Esquema y panel: `apps[].escenarioInicial` (opcional) fija el escenario con el que abre la app; `?esc=` sigue mandando y, sin el campo, abre el primero. Así la lista del panel puede ir en orden cronológico sin cambiar el escenario de arranque (DC-002).
+
+## 1.20.2 · sin publicar
+
+- Portada: con varios roles, «Entrar» vuelve a ser un solo botón que abre «Entrar como» con todos los roles; ya no entra por defecto con el primero (el botón dividido de 1.18.0 hacía que Admin fuera el rol por defecto). Con un solo rol sigue el botón normal. Una copia solo necesita `update-motor`.
+
+## 1.20.1 · sin publicar
+
+- Demo: con la ventana baja el teléfono se dibujaba más chico y la app móvil se maquetaba a ~300 px en vez de 390, así que splash, login y todo se veían ~20 % más grandes que la app sola. Ahora la app se maqueta siempre a 390 px y se escala al tamaño del teléfono (DC-205 de demo-coc). Regla 26 y `npm run check-telefono`, que mide `innerWidth` del iframe móvil en ventana baja y alta.
+- Cabecera: `demo.json → icono` pinta la marca como icono tipo app con bisel (DC-196), y dentro de un proyecto la cabecera deja solo el icono (DC-201). Vienen de demo-coc; sin `icono` todo queda como antes.
+- Qué tiene que hacer una copia: solo `update-motor`.
+
+## 1.20.0 · sin publicar
+
+- Panel: la pestaña «Pantallas» se llama «Vistas» y sus elementos van numerados (DC-230, DC-231 de Juegos Nacionales).
+- Demo: Full page view ya no llena el ancho de la ventana con el celular ni con un ancho fijo: conservan el del dispositivo elegido (celular: 390 px), centrados. Solo «Ajustar» ocupa toda la ventana (DC-232).
+
+## 1.19.2 · sin publicar
+
+- Demo: el indicador de inicio del teléfono flota sobre la app en vez de ocupar su propia franja blanca. Le dice a la app su alto con `--marco-zona-inferior` y la barra de pestañas de la app se extiende bajo él, con su mismo fondo (DC-186 de Juegos Nacionales).
+
+## 1.19.1 · sin publicar
+
+- Demo: una línea clara de 1 px aparecía a la derecha de la app dentro del teléfono cuando el ancho no era entero; el iframe ahora desborda 1 px bajo el recorte del chasis (DC-143).
+
+## 1.19.0 · sin publicar
+
+- Demo: la barra de estado del teléfono flota transparente sobre la app en vez de ocupar su propia franja. Le dice a la app su alto con `--marco-zona-superior` (la app ya lo recoge) y el color de la hora y los iconos sigue al fondo que queda debajo; `data-barra-estado="claro"|"oscuro"` en el `<html>` o `<body>` de la app manda si existe. Reemplaza el `--tel-fondo` de 1.16.3 (DC-105 de Juegos Nacionales).
+
+## 1.18.0 · sin publicar
+
+- Demo: junto a «Viendo como <rol>» hay un chevrón que abre un menú para cambiar de rol sin ir al panel (solo si hay más de una opción; Esc, clic afuera o elegir lo cierran; las flechas mueven el foco) (DC-187).
+- Demo: en Full page view un Esc suelto ya no sale; hacen falta tres seguidos con menos de 800 ms entre cada uno. Si la app usó el Esc, no cuenta (DC-188).
+- Portada: con más de un rol, «Entrar» pasa a botón dividido: el cuerpo entra con el primer rol y el chevrón abre «Otros roles» con los demás. Con un solo rol sigue el botón normal (DC-172). Viene de una copia; la plantilla lo lleva sin el rol en el texto del botón. Una copia solo necesita `update-motor`.
+
 ## 1.17.2 · sin publicar
 
 - Demo: con la ventana más baja el teléfono se dibuja más chico, pero las barras tenían medidas fijas y la isla tapaba la hora y los iconos. Ahora la barra de estado, la isla y el indicador de inicio miden en proporción al ancho del teléfono (unidades de contenedor sobre 390 px). Una copia solo necesita `update-motor`.
