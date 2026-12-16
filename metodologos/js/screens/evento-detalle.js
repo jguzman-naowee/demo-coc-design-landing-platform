@@ -86,7 +86,7 @@
     const body =
       '<div class="fs-scroll"><div class="fs-sec"><p class="fs-label">DEPORTE</p><div class="fs-gap8"></div><div data-slot="deporte"></div></div><div class="fs-div"></div>' +
       '<div class="fs-sec chips"><p class="fs-label">ESTADO DE CALIFICACIÓN</p><div class="fs-wrap" data-slot="estados" data-testid="filtro-estados"></div></div><div class="fs-div"></div>' +
-      '<div class="fs-sec chips"><p class="fs-label">GÉNERO</p><div class="fs-wrap" data-slot="generos" data-testid="filtro-generos"></div></div><div class="fs-div"></div>' +
+      '<div class="fs-sec chips"><p class="fs-label">SEXO</p><div class="fs-wrap" data-slot="generos" data-testid="filtro-generos"></div></div><div class="fs-div"></div>' +
       '<div class="fs-sec chips"><p class="fs-label">CLASIFICACIÓN</p><div class="fs-wrap" data-slot="clasif" data-testid="filtro-clasificacion"></div></div></div>' +
       '<div class="fs-div"></div><div class="fs-foot">' + Ui.button({ title: "Limpiar", variant: "tertiary", testid: "filtro-limpiar", act: "limpiar" }) + Ui.button({ title: "Aplicar", variant: "primary", testid: "filtro-aplicar", act: "aplicar" }) + "</div>";
     Ui.openSheet({
@@ -132,7 +132,7 @@
     { t: ["Deportista", "Equipo"], f: "2 1 0", v: (d) => celdaNombre(d), nombre: true },
     { t: ["Deporte", "Colegio"], f: "1.4 1 0", v: (d) => (d.tipo === "Conjunto" ? d.colegio : d.deporte) },
     { t: ["Categoría", "Categoría"], f: "1 1 0", v: (d) => d.categoria || "—" },
-    { t: ["Género", "Género"], f: ".8 1 0", v: (d) => d.sexo || "—" },
+    { t: ["Sexo", "Sexo"], f: ".8 1 0", v: (d) => d.sexo || "—" },
     { t: ["Estado", "Estado"], f: "0 0 9.5rem", estado: true },
     { t: ["", ""], f: "0 0 1.5rem" },
   ];

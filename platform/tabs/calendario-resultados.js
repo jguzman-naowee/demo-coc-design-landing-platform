@@ -88,7 +88,7 @@
   N.sexBar = function (params, extra) {
     var cur = params.sexo || '';
     var opts = [['', 'Todos', ''], ['F', 'Femenino', 'F'], ['M', 'Masculino', 'M'], ['X', 'Mixto', 'X']];
-    return '<div class="nwtab-sxbar__seg" role="group" aria-label="Filtrar por género"><span class="nwtab-lbl" aria-hidden="true">Género</span><div class="nwtab-seg">' +
+    return '<div class="nwtab-sxbar__seg" role="group" aria-label="Filtrar por sexo"><span class="nwtab-lbl" aria-hidden="true">Sexo</span><div class="nwtab-seg">' +
       opts.map(function (o) {
         return '<button type="button" class="nwtab-seg__b" data-k="sx-' + (o[0] || 'T') + '" data-sx="' + o[0] + '" aria-pressed="' + (cur === o[0]) + '">' + (o[2] ? N.sexIco(o[2]) : '') + o[1] + '</button>';
       }).join('') + '</div></div>' + (extra || '');
@@ -432,7 +432,7 @@
 
     var ctrl = colSwitch(pr, data) + (deps.length > 1 ? selectHtml('f-dep', 'Deporte', pr.deporte || '', [['', 'Todos los deportes']].concat(deps.map(function (d) { return [d.codigo, d.nombre]; }))) : '') +
       (nombres.length > 1 ? selectHtml('f-pru', 'Prueba', ui.prueba, [['', 'Todas las pruebas']].concat(nombres.map(function (n) { return [n, n]; }))) : '') +
-      (sexos.length > 1 ? selectHtml('f-sex', 'Género', pr.sexo || '', [['', 'Todos']].concat(sexos.map(function (s) { return [s, SEXOS[s]]; }))) : '') +
+      (sexos.length > 1 ? selectHtml('f-sex', 'Sexo', pr.sexo || '', [['', 'Todos']].concat(sexos.map(function (s) { return [s, SEXOS[s]]; }))) : '') +
       (rondas.length > 1 ? selectHtml('f-ron', 'Ronda', ui.ronda, [['', 'Todas las rondas']].concat(rondas.map(function (r) { return [r, r]; }))) : '');
     var hayFiltro = !!(pr.sexo || pr.deporte || pr.deportista || ui.prueba || ui.ronda), colOn = N.colOn(pr, data);
     /* DC-101: siempre pintado (deshabilitado sin filtros) para que el panel no cambie de alto. */

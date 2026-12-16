@@ -120,7 +120,7 @@
     const cells = [
       ["Deporte", '<div class="pf-sportchip" data-testid="perfil-deporte-chip">' + Ui.icon(Data.deporteIcono(d.deporte), { size: 16, color: "var(--orange-600)" }) + '<span class="t-tag">' + esc(d.deporte) + "</span></div>", true, "perfil-info-deporte"],
       ["Tipo de deporte", val(d.tipo), false, "perfil-info-tipo"],
-      [d.esEquipo ? "Género" : "Sexo", val(!d.sexo || !d.sexo.trim() ? "No registrado" : d.sexo), false, "perfil-info-sexo"],
+      ["Sexo", val(!d.sexo || !d.sexo.trim() ? "No registrado" : d.sexo), false, "perfil-info-sexo"],
     ];
     if (!miembro && tieneClasif) cells.push(["Clasificación funcional", val(d.clasificacionFuncional), false, "perfil-info-clasificacion"]);
     cells.push(["Estado", '<span data-testid="perfil-estado">' + Ui.chip(estadoEfectivo(d)) + "</span>", true, "perfil-info-estado"]);

@@ -19,7 +19,7 @@
 
   OLC.boletinCsv = function (data, b) {
     var q = function (v) { v = limpio(v); return /[",\n;]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; };
-    var rows = [['Deporte', 'Prueba', 'Género', 'Fase', 'Puesto', 'Deportista', 'País', 'Marca']];
+    var rows = [['Deporte', 'Prueba', 'Sexo', 'Fase', 'Puesto', 'Deportista', 'País', 'Marca']];
     b.pruebas.forEach(function (p) { p.filas.forEach(function (f) { rows.push([p.deporteNombre, p.nombre, p.sexoNombre, p.fase, f.puesto, f.deportista, f.paisNombre || f.pais, f.marca]); }); });
     return '\ufeff' + rows.map(function (r) { return r.map(q).join(';'); }).join('\r\n');
   };

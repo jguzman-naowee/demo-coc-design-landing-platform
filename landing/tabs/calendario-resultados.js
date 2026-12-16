@@ -74,7 +74,7 @@
   LPT.segSexo = function (ctx) {
     var ex = LPT.sexosDe(ctx.data), sx = ex.indexOf(ctx.params.sexo) >= 0 ? ctx.params.sexo : '';
     if (ex.length < 2) return '';
-    var h = '<div class="lp-seg" role="group" aria-label="Género de la prueba">';
+    var h = '<div class="lp-seg" role="group" aria-label="Sexo de la prueba">';
     LPT.SEXOS.filter(function (o) { return o[0] === '' || ex.indexOf(o[0]) >= 0; }).forEach(function (o) {
       h += '<button type="button" data-sexo="' + o[0] + '" aria-pressed="' + (sx === o[0]) + '">' + LPT.sexoIcon(o[0]) + '<span>' + o[1] + '</span></button>';
     });
@@ -383,7 +383,7 @@
       var sw = ''; /* sin interruptor «Solo pruebas con Colombianos»: solo se registran pruebas con Colombia */
       var fl = sw + selectField('lp-f-dep', 'Deporte', depSel, data.deportes.map(function (d) { return [d.codigo, d.nombre]; }), 'Todos los deportes') +
         selectField('lp-f-pru', 'Prueba', ui.prueba, nombres.map(function (n) { return [n, n]; }), 'Todas las pruebas') +
-        selectField('lp-f-sex', 'Género', sexo, sexosOp.map(function (k) { return [k, LPT.SEXOS.filter(function (o) { return o[0] === k; })[0][1]]; }), 'Todos') +
+        selectField('lp-f-sex', 'Sexo', sexo, sexosOp.map(function (k) { return [k, LPT.SEXOS.filter(function (o) { return o[0] === k; })[0][1]]; }), 'Todos') +
         selectField('lp-f-ron', 'Ronda', ui.ronda, rondas.map(function (n) { return [n, n]; }), 'Todas las rondas');
       /* DC-101: deshabilitado (no oculto) sin filtros, para que la tarjeta no cambie de alto. */
       var hayFiltro = !!(pr.deporte || pr.sexo || depSel || sexo || ui.prueba || ui.ronda);
