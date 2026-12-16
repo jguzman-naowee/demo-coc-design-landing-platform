@@ -11,10 +11,72 @@
       "id": "visitante",
       "etiqueta": "Visitante",
       "ini": "VI",
-      "desc": "Consulta eventos, medallería y fichas sin iniciar sesión."
+      "desc": "Consulta eventos, medallería y fichas sin iniciar sesión.",
+      "puede": [
+        "eventos",
+        "calendario",
+        "resultados",
+        "medalleria",
+        "fichas",
+        "deportistas",
+        "delegaciones",
+        "datos",
+        "reportar"
+      ]
     }
   ],
-  "capacidades": [],
+  "capacidades": [
+    {
+      "id": "eventos",
+      "etiqueta": "Ver los eventos del ciclo y en qué momento están",
+      "grupo": "Eventos y calendario"
+    },
+    {
+      "id": "calendario",
+      "etiqueta": "Seguir el calendario y lo que se juega hoy",
+      "grupo": "Eventos y calendario"
+    },
+    {
+      "id": "resultados",
+      "etiqueta": "Ver el resultado completo de una prueba",
+      "grupo": "Eventos y calendario"
+    },
+    {
+      "id": "medalleria",
+      "etiqueta": "Ver la medallería por país, por deporte y por delegación",
+      "grupo": "Medallería"
+    },
+    {
+      "id": "fichas",
+      "etiqueta": "Abrir fichas de deporte, prueba, ronda, escenario, sede y ciudad",
+      "grupo": "Fichas y personas"
+    },
+    {
+      "id": "deportistas",
+      "etiqueta": "Buscar deportistas y ver su ficha",
+      "grupo": "Fichas y personas"
+    },
+    {
+      "id": "delegaciones",
+      "etiqueta": "Ver las delegaciones y sus resultados",
+      "grupo": "Fichas y personas"
+    },
+    {
+      "id": "datos",
+      "etiqueta": "Descargar boletines y datos oficiales",
+      "grupo": "Datos y soporte"
+    },
+    {
+      "id": "reportar",
+      "etiqueta": "Reportar una novedad",
+      "grupo": "Datos y soporte"
+    },
+    {
+      "id": "internos",
+      "etiqueta": "Ver priorización, asignaciones o evaluaciones del Comité",
+      "grupo": "Datos y soporte"
+    }
+  ],
   "apps": [
     {
       "id": "landing",
@@ -53,7 +115,10 @@
         }
       ],
       "web": {
-        "inicio": "../../../landing/index.html#/"
+        "inicio": "../../../landing/index.html#/",
+        "diferencias": {
+          "visitante": "Sitio público, sin sesión: consulta lo publicado y no ve la priorización, las asignaciones ni las evaluaciones del Comité, que viven en Plataforma."
+        }
       },
       "casos": "casos/landing.js"
     }
@@ -219,6 +284,18 @@
         "id": "CH-019",
         "tipo": "ajuste",
         "texto": "Documentación: 13 historias nuevas (calendario, fichas de ronda, prueba, sede y ciudad, búsqueda, estados vacíos y reintento del reporte), ligadas a flujos y trabajos",
+        "fecha": "2026-12-16"
+      },
+      {
+        "id": "CH-020",
+        "tipo": "ajuste",
+        "texto": "Roles: la matriz muestra qué puede el Visitante y qué no, y la tabla de apps explica en qué se diferencia del resto",
+        "fecha": "2026-12-16"
+      },
+      {
+        "id": "CH-021",
+        "tipo": "arreglo",
+        "texto": "Los supuestos de Anexos abren su documento; antes daban error",
         "fecha": "2026-12-16"
       }
     ],

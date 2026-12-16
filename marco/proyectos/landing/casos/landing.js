@@ -78,7 +78,7 @@ window.CASOS = [
       { t: "click", sel: "#lp-events-box .ec__go[href=\"#/eventos/jja-2026\"]", body: "Abrimos un evento en curso." },
       { t: "click", sel: ".lp-tabnav__strip a[href*=\"tab=calendario-resultados\"]", body: "Pasamos a Calendario y resultados: abre en la jornada de hoy." },
       { t: "note", sel: ".lp-mini", body: "La tira de jornadas marca cada día como Pasada, Hoy o los días que faltan." },
-      { t: "note", sel: ".lp-fl", body: "Los filtros Deporte, Prueba, Género y Ronda se ajustan a lo que existe." },
+      { t: "note", sel: ".lp-fl", body: "Los filtros Deporte, Prueba, Sexo y Ronda se ajustan a lo que existe." },
       { t: "click", sel: "[data-dia=\"2026-09-10\"]", body: "Elegimos el 10 de septiembre, una jornada ya jugada." },
       { t: "click", sel: "[data-g=\"2026-09-10|atletismo\"]", body: "Abrimos el deporte Atletismo." },
       { t: "click", sel: "[data-p=\"atletismo-0\"]", body: "Abrimos la prueba: muestra su podio." },

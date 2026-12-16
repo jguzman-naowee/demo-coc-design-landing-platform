@@ -81,13 +81,13 @@
         {
           "id": "filtro",
           "carril": "visitante",
-          "t": "Filtrar por deporte y género",
+          "t": "Filtrar por deporte y sexo",
           "de": "calendario",
-          "et": "Elige deporte y género",
+          "et": "Elige deporte y sexo",
           "vista": "calendario-resultados",
           "ruta": "#/eventos/jja-2026?tab=calendario-resultados&deporte=atletismo&sexo=F",
           "hu": ["HU-06", "HU-13"],
-          "d": "Con Deporte «Atletismo» y Género «Femenino» el calendario salta a la jornada más cercana a hoy que tenga esa prueba. Los filtros Prueba y Ronda también existen, pero no quedan en el enlace. No hay interruptor de Colombia: los datos ya traen solo pruebas con colombianos.",
+          "d": "Con Deporte «Atletismo» y Sexo «Femenino» el calendario salta a la jornada más cercana a hoy que tenga esa prueba. Los filtros Prueba y Ronda también existen, pero no quedan en el enlace. No hay interruptor de Colombia: los datos ya traen solo pruebas con colombianos.",
           "tec": "Ruta ?tab=calendario-resultados&deporte=atletismo&sexo=F. Solo deporte y sexo van en la URL; prueba y ronda viven en memoria (calendario-resultados.js:344-358). El interruptor está apagado (sw='', :383)."
         },
         {

@@ -1,7 +1,6 @@
 {
   "$schema": "../../../motor/schema/docs/trabajos.schema.json",
   "titulo": "Para qué existe la Landing",
-  "sub": "Qué viene a resolver el sitio público a quien lo visita, sin sesión, y cómo se sabe que lo resuelve bien. Es una propuesta redactada desde lo que la demo hace hoy (2026-12-15); no está validada con producto.",
   "fondo": {
     "titulo": "Por qué existe",
     "texto": "La Landing es el sitio público de eventos del Comité Olímpico Colombiano. Reúne en un solo lugar los cronogramas, los resultados, la medallería, las sedes y las fichas de cada competencia del Ciclo Olímpico, para que cualquier persona los consulte sin iniciar sesión. Solo se consulta: no se registra nada. El evento de Santa Fe 2026 usa un modelo real de la API; los demás eventos son datos de muestra. Lo que la API aún no trae se resuelve con supuestos documentados en la pestaña Supuestos.",

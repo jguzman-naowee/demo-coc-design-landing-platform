@@ -209,7 +209,7 @@
           "et": "En el celular",
           "vista": "met-evento-movil",
           "ruta": "/evento/e1",
-          "d": "La pantalla cambia: el celular abre una hoja «Filtrar» con etiquetas para estado, género y clasificación (se pueden marcar varias) y un selector de deporte. «Limpiar» deja todo como estaba y «Aplicar» cierra la hoja. El botón de filtros muestra cuántos filtros hay activos.",
+          "d": "La pantalla cambia: el celular abre una hoja «Filtrar» con etiquetas para estado, sexo y clasificación (se pueden marcar varias) y un selector de deporte. «Limpiar» deja todo como estaba y «Aplicar» cierra la hoja. El botón de filtros muestra cuántos filtros hay activos.",
           "tec": "evento-detalle.js:78-125 (abrirFiltro), :200 (conteo de filtros activos). «Limpiar» vuelve a los filtros vacíos.",
           "hu": [
             "2.1",

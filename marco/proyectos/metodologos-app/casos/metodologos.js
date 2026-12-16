@@ -141,7 +141,7 @@ window.CASOS = [
       {
         "t": "click",
         "sel": "[data-testid=\"filtro-genero-mujer\"]",
-        "body": "Y el género «Mujer»."
+        "body": "Y el sexo «Mujer»."
       },
       {
         "t": "click",
@@ -163,7 +163,7 @@ window.CASOS = [
     "hu": [
       "2.1"
     ],
-    "resumen": "Abrir un evento y filtrar a sus deportistas por deporte, estado, género o clasificación.",
+    "resumen": "Abrir un evento y filtrar a sus deportistas por deporte, estado, sexo o clasificación.",
     "flujo": "mi-dia"
   },
   {
@@ -190,7 +190,7 @@ window.CASOS = [
       {
         "t": "click",
         "sel": "[data-testid=\"filtro-genero-hombre\"]",
-        "body": "Elegimos el género «Hombre»."
+        "body": "Elegimos el sexo «Hombre»."
       },
       {
         "t": "click",

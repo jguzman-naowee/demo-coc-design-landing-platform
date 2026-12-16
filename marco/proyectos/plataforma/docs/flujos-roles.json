@@ -50,7 +50,8 @@
           "de": "asignar",
           "et": "Elige un evento",
           "d": "También puede dar a un evento una asignación distinta de la general. Esa asignación no llega todavía a la app del metodólogo.",
-          "tec": "Clave coc:prio:asig-evento:v1 (platform/asignaciones.js:8, :36-38). La app de Metodólogos no la lee; Seguimiento sí (seguimiento.js:36)."
+          "tec": "Clave coc:prio:asig-evento:v1 (platform/asignaciones.js:8, :36-38). La app de Metodólogos no la lee; Seguimiento sí (seguimiento.js:36).",
+          "vista": "asignaciones-comite"
         },
         {
           "id": "mis-asig",

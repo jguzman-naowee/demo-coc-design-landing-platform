@@ -180,8 +180,8 @@ Es lo que la demo ya consume (`OLC.datosDe`, `OLC.capturadas`); si la API real d
 
 ## Decisiones abiertas (pendientes de Jorge)
 1. **Medallería real solo-Colombia.** La web real muestra solo las medallas de Colombia por deporte (`OLC_REAL.medallasColombiaPorDeporte`, totales oficiales 69 oro / 61 plata / 62 bronce), no un ranking de países. Hoy los prototipos pintan el medallero por país (parcial: 8 de 14 jornadas) con Colombia fijada. `datosDe().colombia.porDeporte` ya existe, sin uso en la UI. Resuelta (nov 2026, PROD-63): la Medallería muestra Colombia por deporte, deportista y género, y conserva el medallero de países como resumen y tabla completa; el % del total y el puesto se mantienen para el Comité.
-2. **Titular de portada «deporte colombiano».** El landing dice «El punto de encuentro del deporte colombiano» (`landing/app.js`), mientras los eventos son internacionales; falta confirmar el copy.
-3. **Vocabulario «Género» vs «Sexo».** El parámetro y el campo son `sexo` (`F`/`M`/`X`, «Femenino/Masculino/Mixto»); falta decidir si la UI rotula el filtro «Sexo» o «Género».
+2. **Titular de portada «deporte colombiano».** El landing dice «El punto de encuentro del deporte colombiano» (`landing/app.js`), aunque los eventos son internacionales. Resuelta (16-dic-2026, Jorge): el titular se queda como está.
+3. **Vocabulario «Género» vs «Sexo».** El parámetro y el campo son `sexo` (`F`/`M`/`X`, «Femenino/Masculino/Mixto»). Resuelta (16-dic-2026, Jorge): la UI rotula «Sexo» en filtros, columnas y fichas de Landing, Plataforma y Metodólogos. Los análisis del dashboard y de Medallería («Medallas por género», «Deportistas y género») conservan su título.
 
 ## Cómo regenerar datos y probar
 - Regenerar el evento real: `cd design-landing-platform && node shared/real/build-model.cjs` (reescribe `shared/real/model.js` y reporta fases, truncados y medallero).
@@ -193,10 +193,10 @@ Es lo que la demo ya consume (`OLC.datosDe`, `OLC.capturadas`); si la API real d
 - Instalado con `new-demo --sobre` del `design-demo-framework`; no edita la app y apunta a `platform/` y `landing/` con `inicio`.
 - Dos proyectos (`plataforma`, `landing`, etiqueta COC). Roles `comite` (por defecto) y `admin` por `?rol=`; escenario `?hoy=`.
 - Ganchos en la app: `shared/embed.js` manda `demo-ruta` y define `window.DEMO.restablecer()`; `roles-panel.js` se oculta con `?marco=1`.
-- Correr: `cd marco && RAIZ=.. npm run dev`. Historial en la vista Cambios (v0.1.0).
+- Correr: `cd marco && RAIZ=.. npm run dev`. Historial en la vista Cambios de cada proyecto.
 - **Metodólogos** (`metodologos/`, copia de `design-demo-metodologos@4db7df9`): app estática con versión móvil (`index.html`) y web (`web.html`) que comparten pantallas y datos.
-  En el marco: rol **Metodólogo** del proyecto Plataforma (segunda app `metodologos`, solo web) y proyecto «Metodólogos · App» (móvil, sin roles). Home: Landing, Metodólogos · App, Plataforma.
+  En el marco: rol **Metodólogo** del proyecto Plataforma (segunda app `metodologos`, con selector Web / Móvil / Ambos) y proyecto «Metodólogos · App» (móvil). Home: Landing, Metodólogos · App, Plataforma.
 - Ganchos de la app copiada (`js/demo-hooks.js`): `demo-ruta`, `demo-sim` (estados de la web), `DEMO.restablecer()`, `?marco=1` (sin panel de casos propio) y `?aviso=` (notificación al cargar, casos web 6.x).
-  La sesión de mentira se conserva en `localStorage` hasta cerrar sesión; `?sesion=0` parte sin ella y `?sesion=1` entra directo.
+  La web entra sin login, directo a Eventos, como Plataforma y Landing; cerrar sesión vuelve a Eventos. En el móvil la sesión de mentira se conserva en `localStorage` hasta cerrar sesión; `?sesion=0` parte sin ella y `?sesion=1` entra directo.
 - Límite: la Plataforma y Metodólogos son **dos bases de código** (shells, routers y datos distintos). El rol cambia de app en el marco; unificarlas en una sola plataforma es una segunda fase.
-- Casos de Metodólogos: se generan con `node metodologos/scripts/generar-casos-marco.cjs` (fusiona `casos.js` + `casos-web.js` y reescribe las URL al marco).
+- Casos de Metodólogos: se generan con `node metodologos/scripts/generar-casos-marco.cjs` (fusiona `casos.js` + `casos-web.js` + `casos-ciclo.js` y reescribe las URL al marco). `casos-ciclo.js` trae los casos del ciclo olímpico (1.4 y 7.x) solo para el marco. Cada caso toma rol, historia, resumen y flujo de la documentación. Las historias solo se reescriben con `--historias`, que borra las redactadas a mano.

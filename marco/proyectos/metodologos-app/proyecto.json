@@ -11,17 +11,95 @@
       "id": "metodologo",
       "etiqueta": "Metodólogo",
       "ini": "ME",
-      "desc": "Ve sus deportes asignados, califica a sus deportistas, registra resultados y enfrentamientos y marca la clasificación del ciclo."
+      "desc": "Ve sus deportes asignados, califica a sus deportistas, registra resultados y enfrentamientos y marca la clasificación del ciclo.",
+      "puede": [
+        "mis-asignaciones",
+        "eventos",
+        "calificar",
+        "enfrentamientos",
+        "notificaciones",
+        "perfil-deportista",
+        "progresion",
+        "registrar-resultado",
+        "clasificacion-marcar"
+      ]
     }
   ],
-  "capacidades": [],
+  "capacidades": [
+    {
+      "id": "mis-asignaciones",
+      "etiqueta": "Ver mis deportes asignados",
+      "grupo": "Mi trabajo"
+    },
+    {
+      "id": "eventos",
+      "etiqueta": "Ver mis eventos y sus deportes",
+      "grupo": "Mi trabajo"
+    },
+    {
+      "id": "calificar",
+      "etiqueta": "Calificar a deportistas y equipos",
+      "grupo": "Mi trabajo"
+    },
+    {
+      "id": "enfrentamientos",
+      "etiqueta": "Registrar el marcador de un enfrentamiento",
+      "grupo": "Mi trabajo"
+    },
+    {
+      "id": "notificaciones",
+      "etiqueta": "Recibir avisos de mis deportistas",
+      "grupo": "Mi trabajo"
+    },
+    {
+      "id": "perfil-deportista",
+      "etiqueta": "Consultar perfil, trayectoria y evaluaciones",
+      "grupo": "El deportista"
+    },
+    {
+      "id": "progresion",
+      "etiqueta": "Ver la progresión de marcas",
+      "grupo": "El deportista"
+    },
+    {
+      "id": "registrar-resultado",
+      "etiqueta": "Registrar un resultado",
+      "grupo": "El deportista"
+    },
+    {
+      "id": "clasificacion-marcar",
+      "etiqueta": "Marcar la clasificación del ciclo",
+      "grupo": "El deportista"
+    },
+    {
+      "id": "chequeo",
+      "etiqueta": "Registrar chequeos y sus resultados no oficiales",
+      "grupo": "Solo en la web",
+      "aplica": []
+    },
+    {
+      "id": "perfil-editar",
+      "etiqueta": "Editar y descargar el perfil del deportista",
+      "grupo": "Solo en la web",
+      "aplica": []
+    },
+    {
+      "id": "trayectoria-grupo",
+      "etiqueta": "Abrir «Trayectoria» del grupo desde el menú",
+      "grupo": "Solo en la web",
+      "aplica": []
+    }
+  ],
   "apps": [
     {
       "id": "metodologos",
       "nombre": "Metodólogos",
       "sdk": "stencil",
       "mobile": {
-        "inicio": "../../../metodologos/index.html"
+        "inicio": "../../../metodologos/index.html",
+        "diferencias": {
+          "metodologo": "Celular: entra con inicio de sesión. No trae chequeos ni editar o descargar el perfil, y «Trayectoria» no tiene enlace; eso está en la web, dentro de Plataforma."
+        }
       },
       "almacen": "naowee.",
       "pantallas": [
@@ -224,6 +302,12 @@
         "texto": "14 casos guiados nuevos: actualización obligatoria, ciclo olímpico (asignaciones, clasificación, datos generales, trayectoria del grupo y evaluaciones, progresión, registrar resultado y enfrentamientos) y lo que solo existe en la web",
         "fecha": "2026-12-16",
         "app": "metodologos"
+      },
+      {
+        "id": "CH-022",
+        "tipo": "ajuste",
+        "texto": "Roles: la matriz muestra qué hace el Metodólogo en el celular y, en gris, lo que solo está en la web",
+        "fecha": "2026-12-16"
       }
     ],
     "versiones": [

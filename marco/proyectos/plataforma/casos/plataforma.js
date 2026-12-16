@@ -292,7 +292,7 @@ window.CASOS = [
       { t: "goto", url: "../../../platform/index.html#/eventos/jja-2026?tab=calendario-resultados&deportista=Nadie", body: "Ahora un filtro que no deja ninguna prueba." },
       { t: "note", sel: ".nwtab-emptyb", body: "Dice «Ninguna competencia coincide con los filtros»." },
       { t: "click", sel: ".nwtab-emptyb [data-clr]", body: "El botón restablece los filtros." }
-    ], falta: "«Ningún deporte de este evento es olímpico» no se alcanza: todos los eventos de la muestra traen deportes olímpicos y no olímpicos. Los filtros de Deporte, Prueba, Género y Ronda son listas desplegables que el recorrido no maneja; por eso los vacíos se provocan con la dirección." },
+    ], falta: "«Ningún deporte de este evento es olímpico» no se alcanza: todos los eventos de la muestra traen deportes olímpicos y no olímpicos. Los filtros de Deporte, Prueba, Sexo y Ronda son listas desplegables que el recorrido no maneja; por eso los vacíos se provocan con la dirección." },
   { id: "24", rol: "admin", grupo: "comite-admin", flujo: "comite-medalleria", hu: ["HU-43", "HU-44", "HU-45"], plataforma: "web",
     titulo: "Abrir el registro de medallas y buscar candidatos",
     resumen: "El Admin abre el registro, lee la regla de la medalla y ve a quién falta asignarle una.",

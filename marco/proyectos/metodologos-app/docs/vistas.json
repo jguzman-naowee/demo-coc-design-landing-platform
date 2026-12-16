@@ -131,7 +131,7 @@
       ],
       "acciones": [
         "Buscar por nombre, deporte o colegio",
-        "Filtrar en una hoja inferior: deporte, estado de calificación, género y clasificación del ciclo (varias a la vez), con «Limpiar» y «Aplicar»",
+        "Filtrar en una hoja inferior: deporte, estado de calificación, sexo y clasificación del ciclo (varias a la vez), con «Limpiar» y «Aplicar»",
         "Cambiar de pestaña",
         "Alternar «Mis deportes» y «Todos»",
         "Abrir un deportista o un equipo",
@@ -274,7 +274,7 @@
       "para": "Ver un equipo y calificar su evaluación y la de cada integrante.",
       "contiene": [
         "Título «Perfil del deporte», con el icono del deporte, el nombre del deporte y el colegio",
-        "Información deportiva: deporte, tipo, género y estado",
+        "Información deportiva: deporte, tipo, sexo y estado",
         "Pestaña «Calificar»: «Evaluación del equipo» (una sola para todo el equipo) y «Evaluaciones individuales» con cada integrante, su estado y su acción",
         "Pestaña «Historial» del equipo",
         "«Trayectoria deportiva» y «Evaluaciones» del equipo"

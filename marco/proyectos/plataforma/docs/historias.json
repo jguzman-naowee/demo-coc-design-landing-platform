@@ -2,8 +2,8 @@
   "$schema": "../../../motor/schema/docs/historias.schema.json",
   "origen": {
     "fuente": "manual",
-    "detalle": "Redactadas desde el código de la demo y el changelog CH-001…059, 2026-12-15; sin validar con producto. Las del Metodólogo (1.1…7.13) también, desde el código de metodologos/ y el changelog.",
-    "sincronizado": "2026-12-15"
+    "detalle": "Redactadas desde el código de la demo y el changelog CH-001…059, 2026-12-15. Las del Metodólogo (1.1…7.13) también, desde el código de metodologos/ y el changelog. Validadas por Jorge Guzmán (diseño) el 2026-12-16.",
+    "sincronizado": "2026-12-16"
   },
   "historias": [
     {
@@ -266,7 +266,7 @@
       "quiero": "elegir un día y ver las pruebas con Colombia y su podio",
       "para": "seguir la competencia",
       "criterios": [
-        "Los filtros Deporte, Prueba, Género y Ronda se encadenan y se limpian de una vez.",
+        "Los filtros Deporte, Prueba, Sexo y Ronda se encadenan y se limpian de una vez.",
         [
           "Dado que Colombia no compite el día elegido",
           "Cuando lo abro",
@@ -643,7 +643,7 @@
       "rol": "metodologo",
       "titulo": "Abrir un evento y filtrar deportistas",
       "como": "metodólogo del Comité Olímpico",
-      "quiero": "abrir un evento y filtrar a sus deportistas por deporte, estado, género o clasificación",
+      "quiero": "abrir un evento y filtrar a sus deportistas por deporte, estado, sexo o clasificación",
       "para": "encontrar a quién me toca calificar",
       "criterios": [
         [
@@ -653,7 +653,7 @@
         ],
         [
           "que abro el filtro",
-          "elijo estado y género y aplico",
+          "elijo estado y sexo y aplico",
           "la lista queda con los que cumplen ambos y el botón cuenta los filtros activos"
         ],
         "El filtro por deporte (lista desplegable) no se recorre en los casos guiados."

@@ -21,10 +21,72 @@ window.PROYECTOS = [
         "id": "visitante",
         "etiqueta": "Visitante",
         "ini": "VI",
-        "desc": "Consulta eventos, medallería y fichas sin iniciar sesión."
+        "desc": "Consulta eventos, medallería y fichas sin iniciar sesión.",
+        "puede": [
+          "eventos",
+          "calendario",
+          "resultados",
+          "medalleria",
+          "fichas",
+          "deportistas",
+          "delegaciones",
+          "datos",
+          "reportar"
+        ]
       }
     ],
-    "capacidades": [],
+    "capacidades": [
+      {
+        "id": "eventos",
+        "etiqueta": "Ver los eventos del ciclo y en qué momento están",
+        "grupo": "Eventos y calendario"
+      },
+      {
+        "id": "calendario",
+        "etiqueta": "Seguir el calendario y lo que se juega hoy",
+        "grupo": "Eventos y calendario"
+      },
+      {
+        "id": "resultados",
+        "etiqueta": "Ver el resultado completo de una prueba",
+        "grupo": "Eventos y calendario"
+      },
+      {
+        "id": "medalleria",
+        "etiqueta": "Ver la medallería por país, por deporte y por delegación",
+        "grupo": "Medallería"
+      },
+      {
+        "id": "fichas",
+        "etiqueta": "Abrir fichas de deporte, prueba, ronda, escenario, sede y ciudad",
+        "grupo": "Fichas y personas"
+      },
+      {
+        "id": "deportistas",
+        "etiqueta": "Buscar deportistas y ver su ficha",
+        "grupo": "Fichas y personas"
+      },
+      {
+        "id": "delegaciones",
+        "etiqueta": "Ver las delegaciones y sus resultados",
+        "grupo": "Fichas y personas"
+      },
+      {
+        "id": "datos",
+        "etiqueta": "Descargar boletines y datos oficiales",
+        "grupo": "Datos y soporte"
+      },
+      {
+        "id": "reportar",
+        "etiqueta": "Reportar una novedad",
+        "grupo": "Datos y soporte"
+      },
+      {
+        "id": "internos",
+        "etiqueta": "Ver priorización, asignaciones o evaluaciones del Comité",
+        "grupo": "Datos y soporte"
+      }
+    ],
     "apps": [
       {
         "id": "landing",
@@ -63,7 +125,10 @@ window.PROYECTOS = [
           }
         ],
         "web": {
-          "inicio": "../../../landing/index.html#/"
+          "inicio": "../../../landing/index.html#/",
+          "diferencias": {
+            "visitante": "Sitio público, sin sesión: consulta lo publicado y no ve la priorización, las asignaciones ni las evaluaciones del Comité, que viven en Plataforma."
+          }
         },
         "casos": "casos/landing.js"
       }
@@ -230,6 +295,18 @@ window.PROYECTOS = [
           "tipo": "ajuste",
           "texto": "Documentación: 13 historias nuevas (calendario, fichas de ronda, prueba, sede y ciudad, búsqueda, estados vacíos y reintento del reporte), ligadas a flujos y trabajos",
           "fecha": "2026-12-16"
+        },
+        {
+          "id": "CH-020",
+          "tipo": "ajuste",
+          "texto": "Roles: la matriz muestra qué puede el Visitante y qué no, y la tabla de apps explica en qué se diferencia del resto",
+          "fecha": "2026-12-16"
+        },
+        {
+          "id": "CH-021",
+          "tipo": "arreglo",
+          "texto": "Los supuestos de Anexos abren su documento; antes daban error",
+          "fecha": "2026-12-16"
         }
       ],
       "versiones": [
@@ -391,7 +468,10 @@ window.PROYECTOS = [
           }
         },
         "mobile": {
-          "inicio": "../../../metodologos/index.html?sesion=1#/eventos"
+          "inicio": "../../../metodologos/index.html?sesion=1#/eventos",
+          "diferencias": {
+            "metodologo": "Celular: entra con inicio de sesión y trae lo mismo que la web, salvo chequeos y editar o descargar el perfil."
+          }
         },
         "rolInicial": "metodologo",
         "almacen": "naowee.",
@@ -493,7 +573,7 @@ window.PROYECTOS = [
             },
             {
               "id": "flujos-roles",
-              "etiqueta": "Entre roles",
+              "etiqueta": "Flujos · Entre roles",
               "seccion": "flujos",
               "fuente": "docs/flujos-roles.json"
             },
@@ -889,6 +969,12 @@ window.PROYECTOS = [
           "texto": "27 casos guiados nuevos de Comité y Admin (30 en total): dashboard, eventos, medallería, registro de medallas, asignaciones por evento e historial y recorridos entre roles, con rol, historias, flujo y resumen",
           "fecha": "2026-12-16",
           "app": "plataforma"
+        },
+        {
+          "id": "CH-064",
+          "tipo": "ajuste",
+          "texto": "Roles: lo que el Comité y el Admin no hacen del trabajo del Metodólogo sale como «No aplica», y los pasos de flujo que ocurren dentro de una pantalla también se pueden abrir",
+          "fecha": "2026-12-16"
         }
       ],
       "versiones": [
@@ -1001,47 +1087,74 @@ window.PROYECTOS = [
       {
         "id": "mis-asignaciones",
         "etiqueta": "Ver sus deportes asignados («Mis asignaciones» y filtro «Mis deportes»)",
-        "grupo": "Trabajo del metodólogo"
+        "grupo": "Trabajo del metodólogo",
+        "aplica": [
+          "metodologo"
+        ]
       },
       {
         "id": "eventos-calificar",
         "etiqueta": "Ver los eventos y deportistas que le toca calificar",
-        "grupo": "Trabajo del metodólogo"
+        "grupo": "Trabajo del metodólogo",
+        "aplica": [
+          "metodologo"
+        ]
       },
       {
         "id": "calificar",
         "etiqueta": "Calificar deportistas: individual, de conjunto y por integrante",
-        "grupo": "Trabajo del metodólogo"
+        "grupo": "Trabajo del metodólogo",
+        "aplica": [
+          "metodologo"
+        ]
       },
       {
         "id": "registrar-resultado",
         "etiqueta": "Registrar resultados y marcadores de enfrentamientos",
-        "grupo": "Trabajo del metodólogo"
+        "grupo": "Trabajo del metodólogo",
+        "aplica": [
+          "metodologo"
+        ]
       },
       {
         "id": "clasificacion-marcar",
         "etiqueta": "Marcar la clasificación del ciclo de un deportista",
-        "grupo": "Trabajo del metodólogo"
+        "grupo": "Trabajo del metodólogo",
+        "aplica": [
+          "metodologo"
+        ]
       },
       {
         "id": "trayectoria",
         "etiqueta": "Ver progresión y trayectoria de los deportistas",
-        "grupo": "Trabajo del metodólogo"
+        "grupo": "Trabajo del metodólogo",
+        "aplica": [
+          "metodologo"
+        ]
       },
       {
         "id": "chequeo",
         "etiqueta": "Crear chequeos o competencias no oficiales (solo web)",
-        "grupo": "Trabajo del metodólogo"
+        "grupo": "Trabajo del metodólogo",
+        "aplica": [
+          "metodologo"
+        ]
       },
       {
         "id": "perfil-deportista",
         "etiqueta": "Editar y descargar el perfil del deportista (solo web)",
-        "grupo": "Trabajo del metodólogo"
+        "grupo": "Trabajo del metodólogo",
+        "aplica": [
+          "metodologo"
+        ]
       },
       {
         "id": "notificaciones",
         "etiqueta": "Recibir avisos de sus deportistas",
-        "grupo": "Trabajo del metodólogo"
+        "grupo": "Trabajo del metodólogo",
+        "aplica": [
+          "metodologo"
+        ]
       }
     ]
   },
@@ -1058,17 +1171,95 @@ window.PROYECTOS = [
         "id": "metodologo",
         "etiqueta": "Metodólogo",
         "ini": "ME",
-        "desc": "Ve sus deportes asignados, califica a sus deportistas, registra resultados y enfrentamientos y marca la clasificación del ciclo."
+        "desc": "Ve sus deportes asignados, califica a sus deportistas, registra resultados y enfrentamientos y marca la clasificación del ciclo.",
+        "puede": [
+          "mis-asignaciones",
+          "eventos",
+          "calificar",
+          "enfrentamientos",
+          "notificaciones",
+          "perfil-deportista",
+          "progresion",
+          "registrar-resultado",
+          "clasificacion-marcar"
+        ]
       }
     ],
-    "capacidades": [],
+    "capacidades": [
+      {
+        "id": "mis-asignaciones",
+        "etiqueta": "Ver mis deportes asignados",
+        "grupo": "Mi trabajo"
+      },
+      {
+        "id": "eventos",
+        "etiqueta": "Ver mis eventos y sus deportes",
+        "grupo": "Mi trabajo"
+      },
+      {
+        "id": "calificar",
+        "etiqueta": "Calificar a deportistas y equipos",
+        "grupo": "Mi trabajo"
+      },
+      {
+        "id": "enfrentamientos",
+        "etiqueta": "Registrar el marcador de un enfrentamiento",
+        "grupo": "Mi trabajo"
+      },
+      {
+        "id": "notificaciones",
+        "etiqueta": "Recibir avisos de mis deportistas",
+        "grupo": "Mi trabajo"
+      },
+      {
+        "id": "perfil-deportista",
+        "etiqueta": "Consultar perfil, trayectoria y evaluaciones",
+        "grupo": "El deportista"
+      },
+      {
+        "id": "progresion",
+        "etiqueta": "Ver la progresión de marcas",
+        "grupo": "El deportista"
+      },
+      {
+        "id": "registrar-resultado",
+        "etiqueta": "Registrar un resultado",
+        "grupo": "El deportista"
+      },
+      {
+        "id": "clasificacion-marcar",
+        "etiqueta": "Marcar la clasificación del ciclo",
+        "grupo": "El deportista"
+      },
+      {
+        "id": "chequeo",
+        "etiqueta": "Registrar chequeos y sus resultados no oficiales",
+        "grupo": "Solo en la web",
+        "aplica": []
+      },
+      {
+        "id": "perfil-editar",
+        "etiqueta": "Editar y descargar el perfil del deportista",
+        "grupo": "Solo en la web",
+        "aplica": []
+      },
+      {
+        "id": "trayectoria-grupo",
+        "etiqueta": "Abrir «Trayectoria» del grupo desde el menú",
+        "grupo": "Solo en la web",
+        "aplica": []
+      }
+    ],
     "apps": [
       {
         "id": "metodologos",
         "nombre": "Metodólogos",
         "sdk": "stencil",
         "mobile": {
-          "inicio": "../../../metodologos/index.html"
+          "inicio": "../../../metodologos/index.html",
+          "diferencias": {
+            "metodologo": "Celular: entra con inicio de sesión. No trae chequeos ni editar o descargar el perfil, y «Trayectoria» no tiene enlace; eso está en la web, dentro de Plataforma."
+          }
         },
         "almacen": "naowee.",
         "pantallas": [
@@ -1271,6 +1462,12 @@ window.PROYECTOS = [
           "texto": "14 casos guiados nuevos: actualización obligatoria, ciclo olímpico (asignaciones, clasificación, datos generales, trayectoria del grupo y evaluaciones, progresión, registrar resultado y enfrentamientos) y lo que solo existe en la web",
           "fecha": "2026-12-16",
           "app": "metodologos"
+        },
+        {
+          "id": "CH-022",
+          "tipo": "ajuste",
+          "texto": "Roles: la matriz muestra qué hace el Metodólogo en el celular y, en gris, lo que solo está en la web",
+          "fecha": "2026-12-16"
         }
       ],
       "versiones": [

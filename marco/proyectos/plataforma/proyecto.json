@@ -134,7 +134,10 @@
         }
       },
       "mobile": {
-        "inicio": "../../../metodologos/index.html?sesion=1#/eventos"
+        "inicio": "../../../metodologos/index.html?sesion=1#/eventos",
+        "diferencias": {
+          "metodologo": "Celular: entra con inicio de sesión y trae lo mismo que la web, salvo chequeos y editar o descargar el perfil."
+        }
       },
       "rolInicial": "metodologo",
       "almacen": "naowee.",
@@ -236,7 +239,7 @@
           },
           {
             "id": "flujos-roles",
-            "etiqueta": "Entre roles",
+            "etiqueta": "Flujos · Entre roles",
             "seccion": "flujos",
             "fuente": "docs/flujos-roles.json"
           },
@@ -632,6 +635,12 @@
         "texto": "27 casos guiados nuevos de Comité y Admin (30 en total): dashboard, eventos, medallería, registro de medallas, asignaciones por evento e historial y recorridos entre roles, con rol, historias, flujo y resumen",
         "fecha": "2026-12-16",
         "app": "plataforma"
+      },
+      {
+        "id": "CH-064",
+        "tipo": "ajuste",
+        "texto": "Roles: lo que el Comité y el Admin no hacen del trabajo del Metodólogo sale como «No aplica», y los pasos de flujo que ocurren dentro de una pantalla también se pueden abrir",
+        "fecha": "2026-12-16"
       }
     ],
     "versiones": [
@@ -744,47 +753,74 @@
     {
       "id": "mis-asignaciones",
       "etiqueta": "Ver sus deportes asignados («Mis asignaciones» y filtro «Mis deportes»)",
-      "grupo": "Trabajo del metodólogo"
+      "grupo": "Trabajo del metodólogo",
+      "aplica": [
+        "metodologo"
+      ]
     },
     {
       "id": "eventos-calificar",
       "etiqueta": "Ver los eventos y deportistas que le toca calificar",
-      "grupo": "Trabajo del metodólogo"
+      "grupo": "Trabajo del metodólogo",
+      "aplica": [
+        "metodologo"
+      ]
     },
     {
       "id": "calificar",
       "etiqueta": "Calificar deportistas: individual, de conjunto y por integrante",
-      "grupo": "Trabajo del metodólogo"
+      "grupo": "Trabajo del metodólogo",
+      "aplica": [
+        "metodologo"
+      ]
     },
     {
       "id": "registrar-resultado",
       "etiqueta": "Registrar resultados y marcadores de enfrentamientos",
-      "grupo": "Trabajo del metodólogo"
+      "grupo": "Trabajo del metodólogo",
+      "aplica": [
+        "metodologo"
+      ]
     },
     {
       "id": "clasificacion-marcar",
       "etiqueta": "Marcar la clasificación del ciclo de un deportista",
-      "grupo": "Trabajo del metodólogo"
+      "grupo": "Trabajo del metodólogo",
+      "aplica": [
+        "metodologo"
+      ]
     },
     {
       "id": "trayectoria",
       "etiqueta": "Ver progresión y trayectoria de los deportistas",
-      "grupo": "Trabajo del metodólogo"
+      "grupo": "Trabajo del metodólogo",
+      "aplica": [
+        "metodologo"
+      ]
     },
     {
       "id": "chequeo",
       "etiqueta": "Crear chequeos o competencias no oficiales (solo web)",
-      "grupo": "Trabajo del metodólogo"
+      "grupo": "Trabajo del metodólogo",
+      "aplica": [
+        "metodologo"
+      ]
     },
     {
       "id": "perfil-deportista",
       "etiqueta": "Editar y descargar el perfil del deportista (solo web)",
-      "grupo": "Trabajo del metodólogo"
+      "grupo": "Trabajo del metodólogo",
+      "aplica": [
+        "metodologo"
+      ]
     },
     {
       "id": "notificaciones",
       "etiqueta": "Recibir avisos de sus deportistas",
-      "grupo": "Trabajo del metodólogo"
+      "grupo": "Trabajo del metodólogo",
+      "aplica": [
+        "metodologo"
+      ]
     }
   ]
 }

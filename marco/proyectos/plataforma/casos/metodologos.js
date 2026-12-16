@@ -114,7 +114,7 @@ window.CASOS = [
     "hu": [
       "2.1"
     ],
-    "resumen": "Abrir un evento y filtrar a sus deportistas por deporte, estado, género o clasificación.",
+    "resumen": "Abrir un evento y filtrar a sus deportistas por deporte, estado, sexo o clasificación.",
     "flujo": "metodologo-mi-dia"
   },
   {

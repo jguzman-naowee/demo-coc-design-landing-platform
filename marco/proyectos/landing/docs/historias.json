@@ -2,8 +2,8 @@
   "$schema": "../../../motor/schema/docs/historias.schema.json",
   "origen": {
     "fuente": "manual",
-    "detalle": "Redactadas desde el código de la demo y el changelog, 2026-12-15; sin validar con producto",
-    "sincronizado": "2026-12-15"
+    "detalle": "Redactadas desde el código de la demo y el changelog, 2026-12-15. Validadas por Jorge Guzmán (diseño) el 2026-12-16.",
+    "sincronizado": "2026-12-16"
   },
   "grupos": [
     {
@@ -206,7 +206,7 @@
           "Entonces veo la jornada de hoy o, si no hay pruebas, la más cercana, con su estado: Pasada, Hoy o los días que faltan"
         ],
         "La tira de jornadas permite elegir un día del evento o pasar al anterior y al siguiente.",
-        "Los filtros Deporte, Prueba, Género y Ronda se ajustan a lo que existe; «Limpiar filtros» los quita.",
+        "Los filtros Deporte, Prueba, Sexo y Ronda se ajustan a lo que existe; «Limpiar filtros» los quita.",
         [
           "Dado que una prueba tiene resultado",
           "Cuando la abro",
@@ -385,7 +385,7 @@
     {
       "id": "HU-13",
       "grupo": "evento",
-      "titulo": "Filtrar el calendario por deporte, prueba, género y ronda",
+      "titulo": "Filtrar el calendario por deporte, prueba, sexo y ronda",
       "como": "aficionado o prensa",
       "quiero": "reducir el calendario a lo que me interesa",
       "para": "no recorrer todas las pruebas de la jornada",
@@ -393,16 +393,16 @@
         [
           "Dado que estoy en Calendario y resultados",
           "Cuando miro la columna de filtros",
-          "Entonces veo Deporte, Prueba, Género y Ronda, y cada lista solo trae opciones que existen"
+          "Entonces veo Deporte, Prueba, Sexo y Ronda, y cada lista solo trae opciones que existen"
         ],
         "Un filtro con menos de dos opciones no se muestra.",
-        "Al elegir un deporte, las listas de Prueba, Género y Ronda se ajustan a él; lo que ya no existe se limpia solo.",
+        "Al elegir un deporte, las listas de Prueba, Sexo y Ronda se ajustan a él; lo que ya no existe se limpia solo.",
         [
-          "Dado que elijo un deporte o un género",
+          "Dado que elijo un deporte o un sexo",
           "Cuando el calendario se actualiza",
           "Entonces salta a la jornada más cercana a hoy que tenga esas pruebas"
         ],
-        "Deporte y género quedan en el enlace (?deporte= y ?sexo=); Prueba y Ronda no.",
+        "Deporte y sexo quedan en el enlace (?deporte= y ?sexo=); Prueba y Ronda no.",
         "«Limpiar filtros» está deshabilitado mientras no haya filtros y los quita todos al pulsarlo.",
         [
           "Dado que ninguna prueba coincide",

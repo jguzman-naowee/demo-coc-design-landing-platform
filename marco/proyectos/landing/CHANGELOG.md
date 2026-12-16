@@ -6,6 +6,8 @@ Generado desde `proyecto.json → cambios` con `npm run cambio`; no se edita a m
 
 ### Demo
 
+- `CH-021` **Arreglo**: Los supuestos de Anexos abren su documento; antes daban error · 2026-12-16
+- `CH-020` **Ajuste**: Roles: la matriz muestra qué puede el Visitante y qué no, y la tabla de apps explica en qué se diferencia del resto · 2026-12-16
 - `CH-019` **Ajuste**: Documentación: 13 historias nuevas (calendario, fichas de ronda, prueba, sede y ciudad, búsqueda, estados vacíos y reintento del reporte), ligadas a flujos y trabajos · 2026-12-16
 - `CH-018` **Nuevo**: 15 casos guiados que recorren los seis flujos del visitante con clics reales, cada uno con sus historias, su flujo y un resumen _(landing)_ · 2026-12-16
 - `CH-017` **Ajuste**: Todas las fichas comparten un encabezado nuevo: imagen según el tipo, título solo con el nombre, género, estado y «Nuestro país» como etiquetas, cifras clave en casillas y acciones a la derecha — La ronda se titula con su fase y nombra la prueba debajo; los listados de sedes, deportistas y delegaciones muestran el total como etiqueta; las migas ya no repiten el nombre y «Volver» solo aparece en móvil. _(landing)_ · 2026-12-15

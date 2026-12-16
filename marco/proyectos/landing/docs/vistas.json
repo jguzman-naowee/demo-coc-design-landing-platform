@@ -201,14 +201,14 @@
       "para": "Qué se juega cada día y cómo terminó cada prueba.",
       "contiene": [
         "Tira de jornadas, de un mes antes a un mes después del evento; solo los días del evento se pueden elegir",
-        "Filtros: Deporte, Prueba, Género y Ronda, y «Limpiar filtros»",
+        "Filtros: Deporte, Prueba, Sexo y Ronda, y «Limpiar filtros»",
         "Título del día con su estado: Pasada, Hoy, Mañana o «Faltan N días»",
         "Deportes del día, cada uno con su sede; dentro, las pruebas con género, ronda, escenario y estado (En vivo, Programada, Finalizada)",
         "Al abrir una prueba: podio o mejores puestos y tres accesos"
       ],
       "acciones": [
         "Elegir un día o ir al anterior o siguiente con las flechas",
-        "Filtrar por deporte, prueba, género o ronda (deporte y género quedan en el enlace)",
+        "Filtrar por deporte, prueba, sexo o ronda (deporte y sexo quedan en el enlace)",
         "Expandir todo o contraer todo",
         "Abrir una prueba o un deporte",
         "«Ver resultado completo» en una ventana",
@@ -268,7 +268,7 @@
         "Todo carga cerrado",
         "Sin coincidencias: «Ningún deporte coincide»",
         "En pantallas angostas las columnas de género se apilan",
-        "Ya no tiene estado por prueba, filtro de género ni ventana en móvil (CH-016)"
+        "Ya no tiene estado por prueba, filtro de sexo ni ventana en móvil (CH-016)"
       ],
       "hu": ["HU-07"]
     },

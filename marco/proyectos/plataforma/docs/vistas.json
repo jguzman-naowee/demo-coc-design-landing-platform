@@ -67,7 +67,7 @@
         "Elegir un atajo o fechas y marcar eventos (Elegir todos, Quitar todos)",
         "Pulsar «Ver dashboard»; «Cambiar periodo y eventos» vuelve al paso anterior y «Cancelar» lo cierra",
         "Cambiar de pestaña, de medida o de vista",
-        "Filtrar por tipo, género, priorizados y clasificación; «Limpiar filtros»",
+        "Filtrar por tipo, sexo, priorizados y clasificación; «Limpiar filtros»",
         "Pulsar el nombre de un medallista recurrente: lleva a sus resultados en el evento"
       ],
       "estados": [
@@ -288,13 +288,13 @@
         "Selector Todos, Olímpico, No olímpico y buscador «Buscar deporte»",
         "Lista de deportes con ícono, nombre, etiquetas Olímpico y de prioridad (provisional) y cantidad de pruebas",
         "Panel del deporte elegido con «Ver perfil del deporte» y «Ver en Calendario y resultados»",
-        "Filtro de género (Todos, Femenino, Masculino, Mixto) y buscador de pruebas (solo con más de 8 pruebas)",
+        "Filtro de sexo (Todos, Femenino, Masculino, Mixto) y buscador de pruebas (solo con más de 8 pruebas)",
         "Tabla: Prueba, Próxima competencia, Estado e Inscritos; paginación de 10 en 10",
         "Solo lo de Colombia: no se listan pruebas sin colombianos"
       ],
       "acciones": [
         "Elegir otro deporte (queda en ?deporte=)",
-        "Filtrar por género y buscar prueba",
+        "Filtrar por sexo y buscar prueba",
         "Abrir el perfil del deporte",
         "Saltar al calendario del deporte"
       ],
@@ -326,7 +326,7 @@
         "Texto de contexto y cuatro indicadores: Deportistas, Deportes, Pruebas, Participaciones",
         "Tarjetas de cupos usados, participaciones por jornada, participaciones según deportes (individual o conjunto), género y género por deporte; los títulos cambian según el evento haya pasado, esté en curso o falte",
         "Tarjeta de deportes con sus deportistas",
-        "Tabla «Nómina de Colombia» con buscador «Deportista o prueba», filtros por deporte, prueba, categoría (género), jornada, Olímpico y Clasificación, orden por columna, filtro rápido y paginación de 10 en 10",
+        "Tabla «Nómina de Colombia» con buscador «Deportista o prueba», filtros por deporte, prueba, categoría (sexo), jornada, Olímpico y Clasificación, orden por columna, filtro rápido y paginación de 10 en 10",
         "Etiqueta de clasificación (Priorizado, Estratégico) junto al nombre del deportista, y etiqueta del deporte"
       ],
       "acciones": [
@@ -360,7 +360,7 @@
       "para": "Seguir las jornadas del evento y los resultados de cada prueba donde compite Colombia. Ejemplo: Juegos Juveniles de las Américas 2026.",
       "contiene": [
         "Tira de jornadas por mes, con flechas «Día anterior» y «Día siguiente»",
-        "Filtros en cascada Deporte, Prueba, Género y Ronda (cada uno aparece solo si hay más de una opción) y «Limpiar filtros»",
+        "Filtros en cascada Deporte, Prueba, Sexo y Ronda (cada uno aparece solo si hay más de una opción) y «Limpiar filtros»",
         "Encabezado del día con la fecha, una etiqueta Pasada, Hoy o Próxima, y «Faltan N días» si viene",
         "Grupos por deporte y pruebas plegables, con «Expandir todo» y «Contraer todo»; todo carga colapsado",
         "Cada prueba muestra el podio y «ver completo» si tiene más de cinco filas; abre un modal con ?prueba=",
@@ -814,7 +814,7 @@
       "contiene": [
         "Encabezado del evento con flecha para volver y la fila «n deportes por calificar», que abre un modal con los deportes separados en individuales y de conjunto",
         "Barra con búsqueda, desplegables «Estado» y «Deporte» y selector «Clasificación» (un solo valor)",
-        "Tabla de deportistas o equipos (nombre, deporte, categoría, género, estado), de 4 en 4, con paginación y «Mostrando x–y de n»",
+        "Tabla de deportistas o equipos (nombre, deporte, categoría, sexo, estado), de 4 en 4, con paginación y «Mostrando x–y de n»",
         "Selector «Mis deportes | Todos», enlace «Mis deportes asignados» y pestañas individuales y de conjunto",
         "Sección «Enfrentamientos» en «Deportes de conjunto»",
         "Migas «Eventos › nombre del evento»"
@@ -863,7 +863,7 @@
       ],
       "acciones": [
         "Buscar por nombre, deporte o colegio",
-        "Filtrar en una hoja inferior: deporte, estado de calificación, género y clasificación del ciclo (varias a la vez), con «Limpiar» y «Aplicar»",
+        "Filtrar en una hoja inferior: deporte, estado de calificación, sexo y clasificación del ciclo (varias a la vez), con «Limpiar» y «Aplicar»",
         "Cambiar de pestaña",
         "Alternar «Mis deportes» y «Todos»",
         "Abrir un deportista o un equipo",
@@ -1194,7 +1194,7 @@
       "para": "Ver un equipo y calificar su evaluación y la de cada integrante.",
       "contiene": [
         "Título «Perfil del deporte», con el icono del deporte, el nombre del deporte y el colegio",
-        "Información deportiva: deporte, tipo, género y estado",
+        "Información deportiva: deporte, tipo, sexo y estado",
         "Pestaña «Calificar»: «Evaluación del equipo» (una sola para todo el equipo) y «Evaluaciones individuales» con cada integrante, su estado y su acción",
         "Pestaña «Historial» del equipo",
         "«Trayectoria deportiva» y «Evaluaciones» del equipo"

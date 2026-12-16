@@ -8,37 +8,37 @@
       "items": [
         {
           "titulo": "P-01 · Deportista",
-          "url": "supuestos/P-01_Deportista.md",
+          "url": "docs/supuestos/P-01_Deportista.md",
           "desc": "Identificador estable de deportista en resultados y servicio de ficha (foto, nacimiento, club, disciplina)."
         },
         {
           "titulo": "P-02 · Delegación",
-          "url": "supuestos/P-02_Delegacion.md",
+          "url": "docs/supuestos/P-02_Delegacion.md",
           "desc": "Renombrar «delegation» (hoy trae el nombre del deportista) a «athlete_name» y agregar la delegación como entidad: id, nombre, tipo (país, municipio, independiente) y país opcional."
         },
         {
           "titulo": "P-03 · Sedes y escenarios",
-          "url": "supuestos/P-03_Sedes-y-escenarios.md",
+          "url": "docs/supuestos/P-03_Sedes-y-escenarios.md",
           "desc": "Escenario por ronda y catálogo de sedes con sus escenarios, dirección y coordenadas."
         },
         {
           "titulo": "P-04 · Prueba madre",
-          "url": "supuestos/P-04_Prueba-madre.md",
+          "url": "docs/supuestos/P-04_Prueba-madre.md",
           "desc": "Prueba madre explícita que agrupe series, semifinales y final."
         },
         {
           "titulo": "P-05 · Hora de ronda",
-          "url": "supuestos/P-05_Hora-de-ronda.md",
+          "url": "docs/supuestos/P-05_Hora-de-ronda.md",
           "desc": "Hora en todas las rondas."
         },
         {
           "titulo": "P-06 · Medallero oficial",
-          "url": "supuestos/P-06_Medallero-oficial.md",
+          "url": "docs/supuestos/P-06_Medallero-oficial.md",
           "desc": "Medallero oficial por servicio, contado solo en las rondas que entregan medalla."
         },
         {
           "titulo": "P-07 · Ciudad",
-          "url": "supuestos/P-07_Ciudad.md",
+          "url": "docs/supuestos/P-07_Ciudad.md",
           "desc": "Ciudad como entidad, con su país anfitrión."
         }
       ]

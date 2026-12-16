@@ -9,7 +9,7 @@ python3 -m http.server 4300
 # Landing:    http://localhost:4300/landing/
 ```
 
-Con el marco de demos (`marco/`: portada, «Ver como» Comité/Admin, escenarios, casos y cambios):
+Con el marco de demos (`marco/`: portada, «Ver como» Comité/Admin/Metodólogo, escenarios, documentación, casos y cambios):
 
 ```
 cd marco && RAIZ=.. npm run dev      # http://localhost:8770/  (también /marco/; otro puerto: PORT=8771)
@@ -19,7 +19,7 @@ Cada prototipo sigue abriéndose solo en las URLs de arriba. El panel propio (`d
 
 **Metodólogos** (`metodologos/`): la app del metodólogo del Comité Olímpico, copiada de `design-demo-metodologos` (ver `metodologos/ORIGEN.md`). Su versión web
 es el rol **Metodólogo** del proyecto Plataforma del marco; la móvil es el proyecto «Metodólogos · App». Abiertas solas: `/metodologos/web.html` y
-`/metodologos/index.html` (la sesión de mentira se conserva hasta cerrar sesión; `?sesion=0` parte sin ella).
+`/metodologos/index.html`. La web entra sin login; en el móvil la sesión de mentira se conserva hasta cerrar sesión (`?sesion=0` parte sin ella).
 
 Datos compartidos en `shared/data.js` (fecha simulada: 18 sep 2026, `OLC.HOY`). Incluye el evento real `suramericanos-sante-fe-2026` (15 países), cuyo modelo está en `shared/real/model.js`: se carga antes de `data.js` y se regenera con `node shared/real/build-model.cjs`. Los demás eventos son sintéticos. Las banderas vienen de flagcdn.com (hotlink). Las delegaciones son una entidad propia (hoy siempre un país); ver «Explorador de fichas» en `SPEC.md`.
 

@@ -6,6 +6,7 @@ Generado desde `proyecto.json → cambios` con `npm run cambio`; no se edita a m
 
 ### Demo
 
+- `CH-022` **Ajuste**: Roles: la matriz muestra qué hace el Metodólogo en el celular y, en gris, lo que solo está en la web · 2026-12-16
 - `CH-021` **Nuevo**: 14 casos guiados nuevos: actualización obligatoria, ciclo olímpico (asignaciones, clasificación, datos generales, trayectoria del grupo y evaluaciones, progresión, registrar resultado y enfrentamientos) y lo que solo existe en la web _(metodologos)_ · 2026-12-16
 - `CH-020` **Ajuste**: Documentación: historia de la actualización obligatoria; la trayectoria del grupo y las funciones solo web quedan ligadas a sus pantallas y trabajos · 2026-12-16
 - `CH-018` **Arreglo**: Selectores y campos de texto sin doble borde al enfocarse · 2026-12-15

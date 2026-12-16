@@ -99,7 +99,8 @@
           "hu": [
             "HU-04",
             "HU-26"
-          ]
+          ],
+          "vista": "dashboard"
         },
         {
           "id": "evolucion",
@@ -522,7 +523,7 @@
           "rel": "accion",
           "et": "Nominal",
           "vista": "tab-nominal",
-          "d": "Los deportistas de Colombia en el evento con indicadores de cupos, jornadas y género, y la nómina completa con búsqueda y filtros por deporte, prueba, género, jornada, Olímpico y Clasificación. Si los filtros no dejan filas dice «Sin resultados».",
+          "d": "Los deportistas de Colombia en el evento con indicadores de cupos, jornadas y género, y la nómina completa con búsqueda y filtros por deporte, prueba, sexo, jornada, Olímpico y Clasificación. Si los filtros no dejan filas dice «Sin resultados».",
           "tec": "tab=inscripciones (la pestaña se llama Nominal; el id quedó del nombre anterior). Tabla en tabs/inscripciones/tabla.js:23-36, vacío :79, filtros :127. Los pasos hacia deportistas y perfiles siguen en el flujo «De la nómina a los perfiles».",
           "hu": [
             "HU-11",
@@ -538,7 +539,7 @@
           "rel": "accion",
           "et": "Calendario y resultados",
           "vista": "tab-calendario",
-          "d": "Las jornadas del evento en una tira de días y, por día, las pruebas con su podio. Se filtra por deporte, prueba, género y ronda. Con el perfil Gestor de eventos y un evento ya iniciado aparece «Carga masiva» para subir competencias con un CSV; con el perfil Comité no.",
+          "d": "Las jornadas del evento en una tira de días y, por día, las pruebas con su podio. Se filtra por deporte, prueba, sexo y ronda. Con el perfil Gestor de eventos y un evento ya iniciado aparece «Carga masiva» para subir competencias con un CSV; con el perfil Comité no.",
           "tec": "tab=calendario-resultados; dia= elige la jornada. En próximos se llama «Calendario». Carga masiva: tabs/carga-masiva.js:71 (window.COC_PERFIL). «Ver resultado completo» abre un diálogo sin URL (calendario-resultados.js:258).",
           "hu": [
             "HU-12",
@@ -743,7 +744,8 @@
           "hu": [
             "HU-14",
             "HU-39"
-          ]
+          ],
+          "vista": "tab-medalleria-comite"
         },
         {
           "id": "deportes-med",
@@ -830,7 +832,8 @@
             "HU-43",
             "HU-44",
             "HU-49"
-          ]
+          ],
+          "vista": "tab-medalleria-admin"
         },
         {
           "id": "registro-vacio",
@@ -842,7 +845,8 @@
           "hu": [
             "HU-03",
             "HU-45"
-          ]
+          ],
+          "vista": "tab-medalleria-admin"
         },
         {
           "id": "guardar",
@@ -858,7 +862,8 @@
             "HU-03",
             "HU-46",
             "HU-47"
-          ]
+          ],
+          "vista": "tab-medalleria-admin"
         },
         {
           "id": "efecto",
@@ -939,7 +944,8 @@
           "tec": "Evento nwtChange sobre nwt-checkbox[data-met] (platform/asignaciones.js:30-45, :119).",
           "hu": [
             "HU-15"
-          ]
+          ],
+          "vista": "asignaciones-comite"
         },
         {
           "id": "historial",
@@ -1022,7 +1028,8 @@
           "tec": "ui.ev y ui.dep en memoria; deportesDelFiltro (platform/seguimiento.js:80-88); animación de cifras en animarTotales.",
           "hu": [
             "HU-17"
-          ]
+          ],
+          "vista": "seguimiento"
         },
         {
           "id": "paginar",
