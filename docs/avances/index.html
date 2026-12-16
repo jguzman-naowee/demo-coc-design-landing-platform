@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Avances · Demo Comité Olímpico · 16 dic 2026</title>
+<style>
+:root{
+  --ink:#151a2d;--mut:#5b6478;--line:#e6e8f0;--bg:#f6f7fb;--card:#fff;
+  --violeta:#6d4aff;--indigo:#3c4cf0;--cielo:#1aa0e6;--menta:#12b886;--ambar:#f59f00;--coral:#f0506e;--naranja:#fd7e14;
+  --ok:#0f9d6b;--ok-bg:#e3f8ef;--pe:#b26b00;--pe-bg:#fff4dc;--na:#5b6478;--na-bg:#eef0f5;
+  --r:16px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font:15px/1.55 "Inter",system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:var(--bg)}
+a{color:var(--indigo)}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+
+/* Portada */
+.hero{position:relative;overflow:hidden;color:#fff;padding:56px 0 120px;
+  background:radial-gradient(1200px 500px at 85% -10%,#ff7ab6 0,transparent 55%),radial-gradient(900px 500px at 0% 120%,#1ad0c5 0,transparent 55%),linear-gradient(120deg,#3c2bd9,#6d4aff 45%,#b24bf3)}
+.hero::after{content:"";position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40'%3E%3Ccircle cx='2' cy='2' r='1.2' fill='%23ffffff' opacity='.18'/%3E%3C/svg%3E");pointer-events:none}
+.eyebrow{display:inline-flex;gap:8px;align-items:center;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.3);padding:6px 12px;border-radius:999px;font-size:13px;font-weight:600;letter-spacing:.02em}
+.hero h1{font-size:44px;line-height:1.1;margin:18px 0 10px;letter-spacing:-.02em}
+.hero p.lead{font-size:18px;max-width:760px;opacity:.92;margin:0}
+.aros{position:absolute;right:-60px;top:40px;width:420px;opacity:.18}
+.kpis{display:grid;grid-template-columns:repeat(5,1fr);gap:16px;margin-top:-84px;position:relative;z-index:2}
+.kpi{background:var(--card);border-radius:var(--r);padding:20px 22px;box-shadow:0 10px 30px rgba(40,30,120,.12);border-top:5px solid var(--c)}
+.kpi b{display:block;font-size:40px;line-height:1;letter-spacing:-.02em;color:var(--c)}
+.kpi span{color:var(--mut);font-size:14px}
+.kpi.anillo{display:flex;align-items:center;gap:16px}
+.kpi.anillo svg{flex:0 0 76px}
+
+/* Secciones */
+section{margin:48px 0}
+h2{font-size:26px;letter-spacing:-.01em;margin:0 0 6px;display:flex;align-items:center;gap:12px}
+h2 .num{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:10px;color:#fff;font-size:16px;background:var(--c,var(--violeta))}
+.sub{color:var(--mut);margin:0 0 20px;max-width:820px}
+
+/* Enlaces */
+.links{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.link{display:block;text-decoration:none;color:inherit;background:var(--card);border-radius:var(--r);padding:16px 18px;border:1px solid var(--line);transition:transform .15s,box-shadow .15s;position:relative;overflow:hidden}
+.link::before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:var(--c)}
+.link:hover{transform:translateY(-3px);box-shadow:0 12px 24px rgba(40,30,120,.12)}
+.link b{display:block;font-size:15px}
+.link small{color:var(--mut);display:block;margin-top:2px;font-size:13px}
+.link .url{font-size:11.5px;color:var(--c);margin-top:8px;word-break:break-all;font-family:ui-monospace,Menlo,monospace}
+
+/* Decisiones */
+.decis{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.deci{background:var(--card);border-radius:var(--r);padding:18px;border:1px solid var(--line)}
+.deci .tag{display:inline-block;font-size:12px;font-weight:700;color:#fff;background:var(--c);padding:3px 10px;border-radius:999px;margin-bottom:8px}
+.deci p{margin:0;color:var(--mut);font-size:14px}
+.deci b{color:var(--ink)}
+
+/* Barra de progreso por fuente */
+.fuentes{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:22px}
+.fuente{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px}
+.fuente b{font-size:14px}.fuente small{display:block;color:var(--mut);font-size:12.5px}
+.barra{height:8px;border-radius:99px;background:var(--na-bg);overflow:hidden;margin-top:10px;display:flex}
+.barra i{display:block;height:100%}
+
+/* Filtros */
+.filtros{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:18px;position:sticky;top:0;z-index:5;background:var(--bg);padding:10px 0}
+.chip{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:7px 14px;font:inherit;font-size:13.5px;cursor:pointer;display:inline-flex;gap:6px;align-items:center}
+.chip[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.chip .n{font-size:12px;opacity:.7}
+.buscar{margin-left:auto;border:1px solid var(--line);border-radius:999px;padding:8px 14px;font:inherit;font-size:14px;min-width:240px;background:var(--card)}
+
+/* Puntos */
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.pt{background:var(--card);border-radius:var(--r);border:1px solid var(--line);overflow:hidden;display:flex;flex-direction:column;animation:entra .35s ease both}
+@keyframes entra{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.pt .img{display:block;aspect-ratio:16/10;background:#eef0f7 center top/cover no-repeat;border:0;width:100%;cursor:zoom-in;position:relative;padding:0}
+.pt .img .id{position:absolute;left:12px;top:12px;background:rgba(21,26,45,.85);color:#fff;font-weight:700;font-size:13px;border-radius:8px;padding:3px 9px}
+.pt .cuerpo{padding:14px 16px 16px;display:flex;flex-direction:column;gap:8px;flex:1}
+.pt .capa{font-size:12px;font-weight:600;color:var(--c);text-transform:uppercase;letter-spacing:.04em}
+.pt h3{margin:0;font-size:16px;line-height:1.3}
+.estado{align-self:flex-start;font-size:12px;font-weight:700;border-radius:999px;padding:3px 10px}
+.estado.ok{background:var(--ok-bg);color:var(--ok)}
+.estado.pe{background:var(--pe-bg);color:var(--pe)}
+.estado.na{background:var(--na-bg);color:var(--na)}
+.pt .nota{font-size:13.5px;color:#39405a;margin:0}
+.pt details{font-size:13px;color:var(--mut);border-top:1px dashed var(--line);padding-top:8px}
+.pt summary{cursor:pointer;font-weight:600;color:var(--ink)}
+.pt .pie{margin-top:auto;display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:12.5px}
+.pt .pie a{font-weight:600;text-decoration:none}
+.pt .fu{color:var(--mut)}
+.vacio{grid-column:1/-1;text-align:center;color:var(--mut);padding:40px}
+
+/* Pendientes */
+.pend{background:linear-gradient(120deg,#fff7e3,#fff0f3);border:1px solid #f6d9a6;border-radius:var(--r);padding:20px 22px}
+.pend ul{margin:8px 0 0;padding:0;list-style:none;display:grid;gap:8px}
+.pend li{display:flex;gap:10px;align-items:baseline;font-size:14px}
+.pend li b{flex:0 0 38px;color:var(--pe)}
+.pend .quien{margin-left:auto;font-size:12px;font-weight:700;color:var(--pe);white-space:nowrap}
+
+/* Lo nuevo */
+.pestanas{display:flex;gap:8px;margin-bottom:16px;flex-wrap:wrap}
+.pest{border:0;border-radius:12px;padding:12px 16px;font:inherit;cursor:pointer;background:var(--card);border:1px solid var(--line);text-align:left}
+.pest b{display:block}
+.pest small{color:var(--mut)}
+.pest[aria-selected="true"]{background:linear-gradient(120deg,var(--indigo),var(--violeta));color:#fff;border-color:transparent}
+.pest[aria-selected="true"] small{color:#e5e0ff}
+.proy{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:20px 22px}
+.proy h3{margin:0 0 4px;font-size:20px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.ver{font-size:13px;font-weight:700;border-radius:999px;padding:3px 10px;background:#ece8ff;color:var(--violeta)}
+.mix{display:flex;height:12px;border-radius:99px;overflow:hidden;margin:14px 0 8px}
+.mix i{display:block;height:100%}
+.leyenda{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--mut);margin-bottom:12px}
+.leyenda span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:3px;background:var(--c);margin-right:6px;vertical-align:-1px}
+.cambios{list-style:none;margin:0;padding:0}
+.cambios li{display:grid;grid-template-columns:76px 1fr auto;gap:12px;padding:10px 0;border-top:1px solid var(--line);font-size:14px;align-items:baseline}
+.tipo{font-size:11.5px;font-weight:700;border-radius:6px;padding:2px 8px;color:#fff;background:var(--c);text-align:center}
+.cambios .meta{font-size:12px;color:var(--mut);white-space:nowrap}
+.cambios .meta a{font-family:ui-monospace,Menlo,monospace}
+.mas{margin-top:12px}
+.oculto{display:none}
+
+/* Línea de tiempo */
+.tl{position:relative;display:grid;gap:14px;padding-left:28px}
+.tl::before{content:"";position:absolute;left:9px;top:6px;bottom:6px;width:3px;border-radius:3px;background:linear-gradient(var(--violeta),var(--cielo),var(--menta),var(--naranja))}
+.hito{position:relative;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px 18px;break-inside:avoid}
+.hito::before{content:"";position:absolute;left:-26px;top:18px;width:15px;height:15px;border-radius:50%;background:var(--c);box-shadow:0 0 0 4px var(--bg)}
+.hito .cu{font-size:12px;font-weight:700;color:var(--c);text-transform:uppercase;letter-spacing:.04em}
+.hito h3{margin:2px 0 6px;font-size:17px}
+.hito p{margin:0;color:#39405a;font-size:14px}
+.hito .quien{display:inline-block;margin-top:8px;font-size:12px;color:var(--mut)}
+.act{display:flex;align-items:flex-end;gap:10px;height:120px;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px 18px 10px;margin-bottom:18px}
+.act .d{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;height:100%;justify-content:flex-end;font-size:12px;color:var(--mut)}
+.act .b{width:100%;max-width:56px;border-radius:8px 8px 3px 3px;background:linear-gradient(var(--violeta),var(--indigo));color:#fff;font-weight:700;font-size:12px;display:grid;place-items:start center;padding-top:4px;transform-origin:bottom;animation:crece .6s ease both}
+@keyframes crece{from{transform:scaleY(0)}to{transform:none}}
+.act .tot{align-self:center;flex:0 0 150px;font-size:13px;color:var(--mut);border-left:1px solid var(--line);padding-left:16px}
+.act .tot b{display:block;font-size:28px;color:var(--ink)}
+/* Proyectos */
+.pj{background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;margin-bottom:18px}
+.pj .cab{padding:20px 22px;color:#fff;background:linear-gradient(120deg,var(--c),var(--c2));display:flex;justify-content:space-between;gap:16px;align-items:flex-end;flex-wrap:wrap}
+.pj .cab h3{margin:0;font-size:24px}
+.pj .cab p{margin:4px 0 0;opacity:.92}
+.pj .cab a{color:#fff;font-weight:700;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.35);padding:8px 14px;border-radius:999px;text-decoration:none;white-space:nowrap}
+.cifras{display:grid;grid-template-columns:repeat(6,1fr);border-bottom:1px solid var(--line)}
+.cifras div{padding:14px 10px;text-align:center;border-right:1px solid var(--line)}
+.cifras div:last-child{border-right:0}
+.cifras b{display:block;font-size:24px;color:var(--c)}
+.cifras span{font-size:12px;color:var(--mut)}
+.pj .cols{display:grid;grid-template-columns:1fr 1fr;gap:22px;padding:18px 22px 22px}
+.pj h4{margin:0 0 8px;font-size:13px;text-transform:uppercase;letter-spacing:.05em;color:var(--mut)}
+.roles{display:grid;gap:8px;margin-bottom:16px}
+.rol{display:flex;gap:10px;font-size:14px}
+.rol b{flex:0 0 auto;background:var(--bg);border-radius:8px;padding:2px 8px;color:var(--c);height:max-content}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px}
+.chips span{font-size:12.5px;background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:3px 10px}
+.hecho{margin:0;padding-left:18px;font-size:14px;display:grid;gap:5px}
+.hecho li::marker{color:var(--c)}
+footer{color:var(--mut);font-size:13px;padding:32px 0 48px;border-top:1px solid var(--line);margin-top:56px}
+
+/* Imagen ampliada */
+.zoom{position:fixed;inset:0;background:rgba(12,14,28,.86);display:none;place-items:center;z-index:20;padding:24px;cursor:zoom-out}
+.zoom.on{display:grid}
+.zoom img{max-width:100%;max-height:100%;border-radius:10px;box-shadow:0 20px 60px rgba(0,0,0,.5)}
+
+.solo-pdf{display:none}
+@media (max-width:900px){.cifras{grid-template-columns:repeat(3,1fr)}.pj .cols{grid-template-columns:1fr}.kpis,.links,.grid,.decis,.fuentes{grid-template-columns:1fr 1fr}.hero h1{font-size:32px}}
+@media (max-width:560px){.kpis,.links,.grid,.decis,.fuentes{grid-template-columns:1fr}}
+
+@page{size:A4;margin:12mm}
+@media print{
+  body{background:#fff;font-size:11.5px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .wrap{padding:0;max-width:none}
+  .hero{padding:28px 24px 96px;border-radius:14px}
+  .hero h1{font-size:30px}.hero p.lead{font-size:14px}
+  .kpis{margin:-70px 16px 0}.kpi b{font-size:30px}
+  .filtros,.zoom,.mas,.pestanas,.sin-pdf{display:none!important}
+  .solo-pdf{display:block}
+  section{margin:26px 0}
+  h2{font-size:20px}
+  .grid{grid-template-columns:repeat(3,1fr);gap:10px}
+  .pt,.link,.deci,.kpi,.proy li,.pend li{break-inside:avoid}
+  .pt{animation:none}
+  .pt .img{aspect-ratio:16/9}
+  .pt details{display:none}
+  .oculto{display:block}
+  .cambios li.oculto{display:grid}
+  .proy{margin-bottom:14px;break-inside:auto}
+  .proy.oculto{display:block}
+  .salto{break-before:page}
+  .pj{break-inside:avoid-page}.pj .hecho li.oculto{display:list-item}
+  .act .b{animation:none}
+  .link:hover{transform:none}
+}
+</style>
+</head>
+<body>
+<header class="hero">
+  <svg class="aros" viewBox="0 0 300 140" fill="none" stroke="#fff" stroke-width="10" aria-hidden="true">
+    <circle cx="55" cy="50" r="40"/><circle cx="150" cy="50" r="40"/><circle cx="245" cy="50" r="40"/><circle cx="102" cy="92" r="40"/><circle cx="198" cy="92" r="40"/>
+  </svg>
+  <div class="wrap">
+    <span class="eyebrow">Informe interno · Naowee · 16 dic 2026</span>
+    <h1>Demo Comité Olímpico:<br>avances y cambios</h1>
+    <p class="lead">Lo trabajado del 4 al 16 de diciembre en Plataforma, Landing y la app de Metodólogos: qué se construyó, en qué orden, cómo van los 45 puntos que pidió el Comité y qué falta por decidir.</p>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="kpis" id="kpis"></div>
+
+  <section>
+    <h2><span class="num" style="--c:var(--cielo)">↗</span>Enlaces</h2>
+    <p class="sub">Todo está publicado en GitHub Pages. La demo no pide login; el selector «Ver como» cambia de rol.</p>
+    <div class="links" id="links"></div>
+  </section>
+
+  <section>
+    <h2><span class="num" style="--c:var(--violeta)">◷</span>Resumen</h2>
+    <p class="sub" id="resumen"></p>
+    <div class="act" id="act"></div>
+    <div class="tl" id="tl"></div>
+  </section>
+
+  <section class="salto">
+    <h2><span class="num" style="--c:var(--indigo)">▦</span>Proyecto por proyecto</h2>
+    <p class="sub">Qué es cada proyecto, para quién, qué resuelve y qué se construyó en este esfuerzo. Las cifras cuentan lo que hoy está en la demo y en su documentación.</p>
+    <div id="pjs"></div>
+  </section>
+
+  <section>
+    <h2><span class="num" style="--c:var(--coral)">!</span>Decisiones de esta semana</h2>
+    <div class="decis">
+      <div class="deci" style="--c:var(--violeta)"><span class="tag">Vocabulario</span><p><b>La UI dice «Sexo», no «Género»</b>, en filtros, columnas, fichas y el CSV de boletines. Los títulos de análisis («Medallas por género», «Deportistas y género») se quedan.</p></div>
+      <div class="deci" style="--c:var(--menta)"><span class="tag">Landing</span><p><b>El titular de la portada se queda como está.</b> La pestaña Deportes se rehízo como lista desplegable: por eso Landing sube a v1.0.0.</p></div>
+      <div class="deci" style="--c:var(--naranja)"><span class="tag">Documentación</span><p><b>Las 148 historias de usuario quedan validadas por diseño</b> (Jorge Guzmán, 16-dic). Cada historia tiene caso guiado, pantalla y trabajo asociado.</p></div>
+    </div>
+  </section>
+
+  <section class="salto">
+    <h2><span class="num" style="--c:var(--violeta)">45</span>Los puntos que pidió el Comité</h2>
+    <p class="sub">Cada tarjeta trae el pedido original, qué se hizo y la captura de cómo quedó. Clic en la imagen para ampliarla; «Abrir» lleva a esa pantalla en la demo.</p>
+    <div class="fuentes" id="fuentes"></div>
+    <div class="pend" id="pend"></div>
+    <div class="filtros" id="filtros" style="margin-top:20px"></div>
+    <div class="grid" id="grid"></div>
+  </section>
+
+  <section class="salto">
+    <h2><span class="num" style="--c:var(--menta)">Δ</span>Registro de cambios</h2>
+    <p class="sub">Cada cambio visible de este esfuerzo, con su tipo y su fecha. Las versiones se cortaron el 16-dic; la vista «Cambios» de cada proyecto en la demo tiene el mismo registro.</p>
+    <div class="pestanas" role="tablist" id="pestanas"></div>
+    <div id="proyectos"></div>
+  </section>
+
+  <footer>
+    Generado el <span id="gen"></span> desde <code>docs/ciclo-olimpico/</code> y <code>marco/proyectos/*/proyecto.json</code> con <code>node docs/avances/generar.mjs</code>.
+    <span class="solo-pdf">Versión web: <span id="urlWeb"></span></span>
+  </footer>
+</main>
+
+<div class="zoom" id="zoom" role="dialog" aria-label="Captura ampliada"><img alt=""></div>
+
+<script src="datos.js"></script>
+<script>
+const D = window.AVANCES;
+const BASE = "https://jguzman-naowee.github.io/demo-coc-design-landing-platform/";
+const esc = (s) => String(s == null ? "" : s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const $ = (id) => document.getElementById(id);
+const P = D.puntos.map((p) => Object.assign(p, { clase: /^No aplica/.test(p.nom) ? "na" : p.estado }));
+const cuenta = (f) => P.filter(f).length;
+const total = P.length, ok = cuenta((p) => p.clase === "ok"), na = cuenta((p) => p.clase === "na"), pe = cuenta((p) => p.clase === "pe");
+const nCambios = D.proyectos.reduce((a, p) => a + p.cambios.length, 0);
+const COLOR_CAPA = (c) => /^Landing/.test(c) ? "var(--menta)" : /Metod/.test(c) ? "var(--naranja)" : /Dashboard/.test(c) ? "var(--violeta)" : /^Plataforma/.test(c) ? "var(--indigo)" : "var(--coral)";
+const TIPOS = { nuevo: ["Nuevo", "var(--menta)"], ajuste: ["Ajuste", "var(--cielo)"], arreglo: ["Arreglo", "var(--naranja)"], rompe: ["Rompe", "var(--coral)"] };
+
+// Cifras de la portada: suben al cargar; en PDF quedan en su valor final.
+function contar(el, fin) {
+  if (matchMedia("print").matches || !("requestAnimationFrame" in window)) { el.textContent = fin; return; }
+  const t0 = performance.now();
+  (function paso(t) { const k = Math.min(1, (t - t0) / 900); el.textContent = Math.round(fin * (1 - Math.pow(1 - k, 3))); if (k < 1) requestAnimationFrame(paso); })(t0);
+}
+const DIAS = Object.keys(D.actividad).length;
+const pct = Math.round(((ok + na) / total) * 100);
+const R = 30, C = 2 * Math.PI * R;
+$("kpis").innerHTML =
+  '<div class="kpi anillo" style="--c:var(--ok)"><svg viewBox="0 0 76 76"><circle cx="38" cy="38" r="' + R + '" stroke="#e3f8ef" stroke-width="10" fill="none"/><circle cx="38" cy="38" r="' + R + '" stroke="#12b886" stroke-width="10" fill="none" stroke-linecap="round" stroke-dasharray="' + C + '" stroke-dashoffset="' + C * (1 - pct / 100) + '" transform="rotate(-90 38 38)"/></svg><div><b><span data-n="' + pct + '">0</span>%</b><span>de los puntos cerrados</span></div></div>' +
+  '<div class="kpi" style="--c:var(--violeta)"><b data-n="' + total + '">0</b><span>puntos pedidos por correo y en reuniones</span></div>' +
+  '<div class="kpi" style="--c:var(--ambar)"><b data-n="' + pe + '">0</b><span>esperan validación de negocio o del cliente</span></div>' +
+  '<div class="kpi" style="--c:var(--cielo)"><b data-n="' + nCambios + '">0</b><span>cambios visibles en 3 proyectos</span></div>' +
+  '<div class="kpi" style="--c:var(--coral)"><b data-n="' + D.commits + '">0</b><span>entregas de código del 4 al 16 de diciembre</span></div>';
+document.querySelectorAll("[data-n]").forEach((el) => contar(el, +el.dataset.n));
+
+const LINKS = [
+  ["Demo pública", "Portada del marco con los 3 proyectos", "marco/index.html", "var(--violeta)"],
+  ["Plataforma", "Comité, Admin y Metodólogo (web y móvil)", "marco/proyecto/index.html?p=plataforma", "var(--indigo)"],
+  ["Landing", "Sitio público del Comité", "marco/proyecto/index.html?p=landing", "var(--menta)"],
+  ["Metodólogos · App", "App móvil del metodólogo", "marco/proyecto/index.html?p=metodologos-app", "var(--naranja)"],
+  ["Presentación de los 45 puntos", "Antes y después, punto por punto", "docs/ciclo-olimpico/presentacion.html", "var(--coral)"],
+  ["Este informe", "Versión web, con filtros", "docs/avances/index.html", "var(--cielo)"],
+  ["Repositorio", "Código, commits y changelogs", null, "var(--ink)"],
+  ["Landing sola", "Sin el marco alrededor", "landing/index.html", "var(--menta)"],
+];
+$("links").innerHTML = LINKS.map(([t, d, r, c]) => {
+  const u = r ? BASE + r : D.proyectos[0].repo;
+  return '<a class="link" style="--c:' + c + '" href="' + esc(u) + '" target="_blank" rel="noopener"><b>' + esc(t) + "</b><small>" + esc(d) + '</small><div class="url">' + esc(u.replace(/^https:\/\//, "")) + "</div></a>";
+}).join("");
+
+// Avance por fuente del pedido.
+const FUENTES = [["Correo de Vanessa Angulo", /^Correo/], ["Levantamiento con el COC", /^Levantamiento/], ["Comité de Ejecución y acuerdos", /^(?!Correo|Levantamiento)/]];
+$("fuentes").innerHTML = FUENTES.map(([n, re]) => {
+  const L = P.filter((p) => re.test(p.fuente || "")), a = L.filter((p) => p.clase === "ok").length, b = L.filter((p) => p.clase === "na").length, c = L.filter((p) => p.clase === "pe").length;
+  const w = (x) => (L.length ? (x / L.length) * 100 : 0) + "%";
+  return '<div class="fuente"><b>' + esc(n) + "</b><small>" + L.length + " puntos · " + a + " resueltos" + (b ? " · " + b + " no aplican" : "") + (c ? " · " + c + " pendientes" : "") + '</small><div class="barra"><i style="width:' + w(a) + ';background:var(--menta)"></i><i style="width:' + w(b) + ';background:#b8bfd0"></i><i style="width:' + w(c) + ';background:var(--ambar)"></i></div></div>';
+}).join("");
+
+$("pend").innerHTML = "<b>Lo que falta y de quién depende</b><ul>" + P.filter((p) => p.clase === "pe").map((p) =>
+  "<li><b>#" + p.id + "</b><span>" + esc(p.titulo) + '</span><span class="quien">' + esc(p.nom.replace("Pendiente de validación ", "")) + "</span></li>").join("") + "</ul>";
+
+// Filtros de los puntos.
+const capas = [...new Set(P.map((p) => p.capa.split(" · ")[0]))];
+let fEstado = "todos", fCapa = "todas", fTexto = "";
+const ESTADOS = [["todos", "Todos", total], ["ok", "Resueltos", ok], ["pe", "Pendientes", pe], ["na", "No aplican", na]];
+function pintarFiltros() {
+  $("filtros").innerHTML =
+    ESTADOS.map(([k, t, n]) => '<button class="chip" data-e="' + k + '" aria-pressed="' + (fEstado === k) + '">' + t + ' <span class="n">' + n + "</span></button>").join("") +
+    '<span style="width:12px"></span>' +
+    ["todas"].concat(capas).map((c) => '<button class="chip" data-c="' + esc(c) + '" aria-pressed="' + (fCapa === c) + '">' + (c === "todas" ? "Todas las áreas" : esc(c)) + "</button>").join("") +
+    '<input class="buscar" type="search" placeholder="Buscar en los puntos…" aria-label="Buscar en los puntos" value="' + esc(fTexto) + '">';
+}
+function pintarPuntos() {
+  const t = fTexto.trim().toLowerCase();
+  const L = P.filter((p) => (fEstado === "todos" || p.clase === fEstado) && (fCapa === "todas" || p.capa.startsWith(fCapa)) &&
+    (!t || (p.titulo + " " + p.nota + " " + p.pedido + " " + p.capa).toLowerCase().includes(t)));
+  $("grid").innerHTML = L.length ? L.map((p, i) => {
+    const est = { ok: "Resuelto", pe: p.nom.replace("Pendiente de validación", "Pendiente"), na: "No aplica" }[p.clase];
+    return '<article class="pt" style="--c:' + COLOR_CAPA(p.capa) + ";animation-delay:" + Math.min(i, 12) * 30 + 'ms">' +
+      (p.captura ? '<button class="img" data-img="' + esc(p.captura) + '" style="background-image:url(\'' + esc(p.captura) + '\')" aria-label="Ampliar captura del punto ' + p.id + '"><span class="id">#' + p.id + "</span></button>" : "") +
+      '<div class="cuerpo"><span class="capa">' + esc(p.capa) + "</span><h3>" + esc(p.titulo) + '</h3><span class="estado ' + p.clase + '">' + esc(est) + "</span>" +
+      '<p class="nota">' + esc(p.nota || p.hacer) + "</p>" +
+      "<details><summary>Pedido original</summary><p>" + esc(p.pedido) + "</p></details>" +
+      '<div class="pie"><span class="fu">' + esc((p.fuente || "").split(" · ")[0]) + '</span><a href="' + esc(BASE + p.url) + '" target="_blank" rel="noopener">Abrir ↗</a></div></div></article>';
+  }).join("") : '<p class="vacio">Ningún punto coincide con el filtro.</p>';
+}
+$("filtros").addEventListener("click", (e) => {
+  const b = e.target.closest(".chip"); if (!b) return;
+  if (b.dataset.e) fEstado = b.dataset.e; if (b.dataset.c) fCapa = b.dataset.c;
+  pintarFiltros(); pintarPuntos();
+});
+$("filtros").addEventListener("input", (e) => { if (e.target.matches(".buscar")) { fTexto = e.target.value; pintarPuntos(); } });
+pintarFiltros(); pintarPuntos();
+
+// Imagen ampliada.
+$("grid").addEventListener("click", (e) => { const b = e.target.closest("[data-img]"); if (!b) return; $("zoom").querySelector("img").src = b.dataset.img; $("zoom").classList.add("on"); });
+$("zoom").addEventListener("click", () => $("zoom").classList.remove("on"));
+addEventListener("keydown", (e) => { if (e.key === "Escape") $("zoom").classList.remove("on"); });
+
+// Lo nuevo por proyecto.
+const VISIBLES = 10;
+$("pestanas").innerHTML = D.proyectos.map((p, i) => '<button class="pest" role="tab" data-i="' + i + '" aria-selected="' + (i === 0) + '"><b>' + esc(p.nombre) + "</b><small>v" + esc(p.anterior || "–") + " → v" + esc(p.version) + " · " + p.cambios.length + " cambios</small></button>").join("");
+$("proyectos").innerHTML = D.proyectos.map((p, i) => {
+  const n = (t) => p.cambios.filter((c) => c.tipo === t).length;
+  const mix = Object.keys(TIPOS).filter(n).map((t) => '<i style="width:' + (n(t) / p.cambios.length) * 100 + "%;background:" + TIPOS[t][1] + '"></i>').join("");
+  const ley = Object.keys(TIPOS).filter(n).map((t) => '<span style="--c:' + TIPOS[t][1] + '">' + TIPOS[t][0] + " · " + n(t) + "</span>").join("");
+  const items = p.cambios.map((c, k) => '<li class="' + (k >= VISIBLES ? "oculto extra" : "") + '"><span class="tipo" style="--c:' + TIPOS[c.tipo][1] + '">' + TIPOS[c.tipo][0] + "</span><span>" + esc(c.texto) + '</span><span class="meta">' + esc(c.fecha.slice(5).split("-").reverse().join("/")) + " · " +
+    c.commits.map((h) => '<a href="' + esc(p.repo + "/commit/" + h) + '" target="_blank" rel="noopener">' + esc(h) + "</a>").join(", ") + "</span></li>").join("");
+  return '<div class="proy' + (i ? " oculto" : "") + '" data-i="' + i + '"><h3>' + esc(p.nombre) + ' <span class="ver">v' + esc(p.anterior || "–") + " → v" + esc(p.version) + '</span></h3><div class="mix">' + mix + '</div><div class="leyenda">' + ley + '</div><ul class="cambios">' + items + "</ul>" +
+    (p.cambios.length > VISIBLES ? '<button class="chip mas" data-mas>Ver los ' + p.cambios.length + " cambios</button>" : "") + "</div>";
+}).join("");
+$("pestanas").addEventListener("click", (e) => {
+  const b = e.target.closest(".pest"); if (!b) return;
+  document.querySelectorAll(".pest").forEach((x) => x.setAttribute("aria-selected", x === b));
+  document.querySelectorAll(".proy").forEach((x) => x.classList.toggle("oculto", x.dataset.i !== b.dataset.i));
+});
+$("proyectos").addEventListener("click", (e) => {
+  const b = e.target.closest("[data-mas]"); if (!b) return;
+  b.closest(".proy").querySelectorAll(".extra").forEach((x) => x.classList.remove("oculto")); b.remove();
+});
+
+// Resumen y línea de tiempo.
+const cif = (k) => D.proyectos.reduce((a, p) => a + p.meta.cifras[k], 0);
+$("resumen").innerHTML = "Entre el 4 y el 16 de diciembre la demo pasó de dos proyectos sueltos a <b>tres proyectos recorribles en un solo lugar</b>, con <b>" + cif("vistas") + " pantallas documentadas, " + cif("historias") + " historias de usuario y " + cif("casos") + " casos guiados</b> que se ejecutan clic a clic. De los " + total + " puntos que pidió el Comité, <b>" + (ok + na) + " están cerrados</b> y " + pe + " esperan una decisión de negocio o del cliente.";
+const fd = (d) => { const [, m, dd] = d.split("-"); return +dd + " " + ["", "ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic"][+m]; };
+const dias = Object.keys(D.actividad).sort(), max = Math.max(...Object.values(D.actividad));
+$("act").innerHTML = dias.map((d, i) => '<div class="d"><span class="b" style="height:' + (D.actividad[d] / max) * 70 + "%;animation-delay:" + i * 80 + 'ms">' + D.actividad[d] + "</span>" + fd(d) + "</div>").join("") +
+  '<div class="tot"><b>' + D.commits + "</b>entregas de código · " + Object.entries(D.autores).map(([n, c]) => n + " " + c).join(" · ") + "</div>";
+const HITOS = [
+  ["4 dic", "var(--violeta)", "La demo se monta en un solo lugar", "Plataforma y Landing pasan a recorrerse desde una portada común, con selector de rol y casos guiados. Llega la app de Metodólogos: como proyecto propio (móvil) y como tercer rol dentro de Plataforma.", "Jorge"],
+  ["6–7 dic", "var(--indigo)", "Base común y fichas de la Landing", "Las tres apps comparten eventos, cabecera y tablas, así un cambio se ve igual en todas. La Landing suma fichas de deporte, prueba, ronda, deportista, delegación, escenario, sede y ciudad, enlazadas entre sí.", "Jorge"],
+  ["9–14 dic", "var(--cielo)", "Ciclo olímpico: los 45 puntos del Comité", "Plataforma gana asignaciones de metodólogos, seguimiento, clasificación del ciclo, perfiles y un dashboard ampliado. Metodólogos suma progresión, trayectoria, chequeos, registro de resultados y enfrentamientos. Se arma la presentación punto por punto con antes y después.", "Jorge e Isa"],
+  ["14–15 dic", "var(--menta)", "Ajustes de la revisión", "Etiqueta Olímpico, perfil con editar y descargar, pop up de chequeo, Seguimiento reorganizado, marcador de enfrentamientos y progresión en tarjetas. La Landing rediseña su menú, la pestaña Deportes y las sedes, y marca como «Supuesto» lo que la API aún no trae.", "Isa y Jorge"],
+  ["15–16 dic", "var(--naranja)", "Documentación completa y versiones", "Cada proyecto queda con «Para qué existe», historias de usuario, pantallas con captura, flujos, casos guiados y matriz de roles. Se aplica «Sexo» en la UI, se validan las historias y se cortan las versiones: Plataforma v0.3.0, Landing v1.0.0 y App v0.2.0.", "Jorge"],
+];
+$("tl").innerHTML = HITOS.map(([c, col, t, d, q]) => '<div class="hito" style="--c:' + col + '"><span class="cu">' + c + "</span><h3>" + t + "</h3><p>" + d + '</p><span class="quien">' + q + "</span></div>").join("");
+
+// Proyecto por proyecto.
+const COLP = { plataforma: ["var(--indigo)", "#7b5cff", "marco/proyecto/index.html?p=plataforma"], landing: ["#0ca678", "#1aa0e6", "marco/proyecto/index.html?p=landing"], "metodologos-app": ["#f76707", "#f0506e", "marco/proyecto/index.html?p=metodologos-app"] };
+const VIS = 8;
+$("pjs").innerHTML = D.proyectos.map((p) => {
+  const m = p.meta, [c, c2, r] = COLP[p.id], k = m.cifras;
+  const cif = [["pantallas", k.vistas], ["historias", k.historias], ["casos guiados", k.casos], ["flujos", k.flujos], ["capturas", k.capturas], ["cambios", k.cambios]];
+  return '<article class="pj" style="--c:' + c + ";--c2:" + c2 + '"><div class="cab"><div><h3>' + esc(p.nombre) + " <small style=\"font-size:14px;opacity:.85\">v" + esc(p.version) + "</small></h3><p>" + esc(m.descripcion) + '</p></div><a href="' + esc(BASE + r) + '" target="_blank" rel="noopener">Abrir en la demo ↗</a></div>' +
+    '<div class="cifras">' + cif.map(([t, n]) => "<div><b>" + n + "</b><span>" + t + "</span></div>").join("") + "</div>" +
+    '<div class="cols"><div><h4>Para quién</h4><div class="roles">' + m.roles.map((x) => "<div class=\"rol\"><b>" + esc(x.nombre) + "</b><span>" + esc(x.desc) + "</span></div>").join("") + "</div>" +
+    '<h4>Para qué existe</h4><div class="chips">' + m.trabajos.map((t) => "<span>" + esc(t) + "</span>").join("") + "</div>" +
+    '<h4>Flujos de punta a punta</h4><div class="chips">' + m.flujos.map((t) => "<span>" + esc(t) + "</span>").join("") + "</div></div>" +
+    '<div><h4>Lo que se construyó (' + m.nuevos.length + ')</h4><ul class="hecho">' + m.nuevos.map((t, i) => '<li class="' + (i >= VIS ? "oculto extra" : "") + '">' + esc(t) + "</li>").join("") + "</ul>" +
+    (m.nuevos.length > VIS ? '<button class="chip mas" data-mas style="margin-top:10px">Ver los ' + m.nuevos.length + "</button>" : "") + "</div></div></article>";
+}).join("");
+$("pjs").addEventListener("click", (e) => {
+  const b = e.target.closest("[data-mas]"); if (!b) return;
+  b.closest(".pj").querySelectorAll(".extra").forEach((x) => x.classList.remove("oculto")); b.remove();
+});
+
+$("gen").textContent = D.generado.split("-").reverse().join("/");
+$("urlWeb").textContent = BASE + "docs/avances/";
+</script>
+</body>
+</html>
