@@ -11,7 +11,15 @@
         "HU-07",
         "HU-19",
         "HU-20",
-        "HU-23"
+        "HU-23",
+        "HU-25",
+        "HU-26",
+        "HU-27",
+        "HU-28",
+        "HU-29",
+        "HU-30",
+        "HU-31",
+        "HU-32"
       ],
       "carriles": [
         {
@@ -47,7 +55,8 @@
           "d": "Mientras las fechas no sean válidas, la lista de eventos dice «Primero elige el rango de fechas» y «Ver dashboard» sigue apagado.",
           "tec": "Estado vacío del selector de eventos, rama sin rango (platform/dashboards/dashboard-general.html:7844). Es un estado del mismo paso: la URL no cambia.",
           "hu": [
-            "HU-04"
+            "HU-04",
+            "HU-25"
           ]
         },
         {
@@ -59,7 +68,8 @@
           "d": "Con fechas válidas pero sin ningún evento finalizado dentro, aparece «No hay eventos en ese rango» y la sugerencia de ampliar el rango o usar un atajo.",
           "tec": "Mismo estado vacío, rama con rango válido (platform/dashboards/dashboard-general.html:7844). Sin cambio de URL.",
           "hu": [
-            "HU-04"
+            "HU-04",
+            "HU-25"
           ]
         },
         {
@@ -87,7 +97,8 @@
           "d": "El botón «Cambiar periodo y eventos» devuelve al paso de configurar con la consulta conservada. Ahí se puede «Volver a buscar» o «Cancelar» y seguir con la consulta anterior. No tiene pantalla propia: es el mismo paso 1 reabierto.",
           "tec": "Botones #qEdit y #cfgCancel (platform/dashboards/dashboard-general.html:8453, :8459). Sin cambio de URL.",
           "hu": [
-            "HU-04"
+            "HU-04",
+            "HU-26"
           ]
         },
         {
@@ -131,7 +142,8 @@
           "d": "Con el selector «Comparar» se ponen frente a frente dos eventos, dos o tres deportes, o Colombia y otros países. Si falta elegir (por ejemplo menos de dos deportes) lo dice; y los datos de muestra no traen medallero por país, así que esa comparación avisa «Aún no hay medallero por país».",
           "tec": "Selector viewSw con state.view heat o cmp (platform/dashboards/dashboard-general.html:8219, :8278). Mensajes en :8259 y :8271.",
           "hu": [
-            "HU-05"
+            "HU-05",
+            "HU-27"
           ]
         },
         {
@@ -143,7 +155,8 @@
           "d": "Si el filtro de tipo de deporte o de género no deja filas, el mapa dice «Ningún deporte coincide con los filtros elegidos», y «Limpiar filtros» deja todo como estaba.",
           "tec": "Rama vacía de la tabla del mapa de calor (platform/dashboards/dashboard-general.html:7979); «Limpiar filtros» con data-f-clear (:8490).",
           "hu": [
-            "HU-05"
+            "HU-05",
+            "HU-28"
           ]
         },
         {
@@ -170,7 +183,8 @@
           "d": "Con la casilla «Solo deportes con priorizados» el gráfico deja únicamente esos deportes. Si ninguno compitió en la selección, dice «Ningún deporte con priorizados compitió en la selección».",
           "tec": "state.prioOnly y COC_PRIO.deporteConPriorizados (platform/dashboards/dashboard-general.html:7997-7999). Sin cambio de URL.",
           "hu": [
-            "HU-06"
+            "HU-06",
+            "HU-29"
           ]
         },
         {
@@ -198,7 +212,8 @@
           "tec": "VE_CLASIF = comité o admin (platform/dashboards/dashboard-general.html:7796); selector montado con PlatClasif.clasifHtml (:8493); vacío en :8293. Rol y perfil los toma del padre del iframe (platQS, :7794).",
           "hu": [
             "HU-19",
-            "HU-07"
+            "HU-07",
+            "HU-30"
           ]
         },
         {
@@ -213,7 +228,8 @@
           "d": "Solo un aviso: «Pendiente del levantamiento de requerimientos». No hay métricas todavía.",
           "tec": "Pestaña «olimpico2028» con nwt-empty-state y nwt-alert informativo (platform/dashboards/dashboard-general.html:7532-7534).",
           "hu": [
-            "HU-05"
+            "HU-05",
+            "HU-31"
           ]
         },
         {
@@ -229,7 +245,8 @@
           "tec": "El enlace cambia el hash del padre (target _parent) con ?tab=calendario-resultados&deportista=<nombre> (platform/dashboards/dashboard-general.html:8194, :8531). Ruta real de destino: #/eventos/<código>.",
           "hu": [
             "HU-07",
-            "HU-12"
+            "HU-12",
+            "HU-32"
           ]
         },
         {
@@ -305,7 +322,13 @@
         "HU-11",
         "HU-12",
         "HU-13",
-        "HU-23"
+        "HU-23",
+        "HU-33",
+        "HU-34",
+        "HU-35",
+        "HU-36",
+        "HU-37",
+        "HU-38"
       ],
       "carriles": [
         {
@@ -371,7 +394,8 @@
           "d": "Con el perfil Gestor Comité el listado abre en «Todos los eventos» y el menú no muestra Ciudadanía ni Organismos. Con el perfil de gestor de eventos abre en «Mis eventos».",
           "tec": "Query ?perfil=comite (o gestor), que se guarda en localStorage coc.perfil y manda hasta que se cambie (app.js:30-36, :124, :18-27). Es una variante de la vista, no un rol.",
           "hu": [
-            "HU-08"
+            "HU-08",
+            "HU-33"
           ]
         },
         {
@@ -386,7 +410,8 @@
           "d": "Con el perfil Gestor Comité, la pestaña «Mis eventos» no tiene ninguno y dice «Aún no tienes eventos asignados».",
           "tec": "Ningún evento del fixture tiene como gestor a Paulo Restrepo (app.js:30); filtro responsable === usuario en shared/eventos/eventos.js:119 y vacío en :183. Es un estado dentro de la pantalla: la pestaña no viaja en la URL.",
           "hu": [
-            "HU-08"
+            "HU-08",
+            "HU-34"
           ]
         },
         {
@@ -399,7 +424,8 @@
           "d": "Con la fecha de la demo en octubre, ningún evento está en curso: el filtro de estado solo ofrece Todos, Próximos y Finalizados.",
           "tec": "Escenario del marco ?hoy=2026-10-05 (shared/data.js:7). El filtro oculta los estados sin eventos (shared/eventos/eventos.js:126-135).",
           "hu": [
-            "HU-08"
+            "HU-08",
+            "HU-35"
           ]
         },
         {
@@ -451,7 +477,8 @@
           "d": "Si el código no existe, la pantalla dice «No encontramos este evento», nombra el código escrito y ofrece «Volver a eventos».",
           "tec": "Ruta #/eventos/<código inexistente>: OLC.datosDe lanza o devuelve vacío (app.js:286-292).",
           "hu": [
-            "HU-01"
+            "HU-01",
+            "HU-36"
           ]
         },
         {
@@ -482,7 +509,8 @@
           "tec": "tab=deportes; deporte= elige el deporte; modal=1 solo con el contenedor ≤720 px (tabs/deportes.js:195, :201, :138, :230).",
           "hu": [
             "HU-10",
-            "HU-19"
+            "HU-19",
+            "HU-37"
           ]
         },
         {
@@ -526,7 +554,8 @@
           "d": "Si Colombia no compite el día elegido dice «Colombia no compite este día»; si los filtros no dejan nada, «Ninguna competencia coincide con los filtros» con el botón para restablecerlos.",
           "tec": "Vacíos en tabs/calendario-resultados.js:454 y :444; restablecer en :548 y :558.",
           "hu": [
-            "HU-12"
+            "HU-12",
+            "HU-38"
           ]
         },
         {
@@ -600,7 +629,16 @@
         "HU-19",
         "HU-20",
         "HU-22",
-        "HU-23"
+        "HU-23",
+        "HU-39",
+        "HU-42",
+        "HU-43",
+        "HU-44",
+        "HU-45",
+        "HU-46",
+        "HU-47",
+        "HU-48",
+        "HU-49"
       ],
       "carriles": [
         {
@@ -703,7 +741,8 @@
           "d": "Al elegir una medalla se abre su ficha con la prueba (deporte con la etiqueta Olímpico, clasificación, modalidad, rama, fase, fecha, puesto y marca), el evento donde se ganó y las otras medallas de esa persona. Es un panel de la misma pestaña, sin pantalla propia, y se cierra con «Cerrar».",
           "tec": "Panel #md-cq-dt (platform/tabs/medalleria.js:490-506). Sin cambio de URL.",
           "hu": [
-            "HU-14"
+            "HU-14",
+            "HU-39"
           ]
         },
         {
@@ -772,7 +811,8 @@
           "d": "Aun sin medallas en el evento, el Admin ve «Aún no hay medallas» y, encima, el bloque para registrar. El Comité ve solo el aviso.",
           "tec": "La rama de medallero vacío antepone bloqueRegistro() (platform/tabs/medalleria.js:611).",
           "hu": [
-            "HU-03"
+            "HU-03",
+            "HU-42"
           ]
         },
         {
@@ -786,7 +826,10 @@
           "d": "Se abre el registro: filtros de ronda y de sexo, «Individuales» o «Equipos», y un buscador. Cada fila trae un deportista que aún no tiene medalla, con Oro, Plata o Bronce a elegir. Un aviso recuerda que la medalla no depende del puesto. Es un modo de la pestaña, sin URL propia.",
           "tec": "ui.modo = captura tras una carga de 0,5 s (platform/tabs/medalleria.js:591-603). Contenido en platform/tabs/medalleria-captura.js (filtros :35-38, aviso :98). Candidatos: puesto 6 o menos y sin medalla (:26). «Agregar, editar o eliminar país» son solo visuales (:72-76).",
           "hu": [
-            "HU-03"
+            "HU-03",
+            "HU-43",
+            "HU-44",
+            "HU-49"
           ]
         },
         {
@@ -797,7 +840,8 @@
           "d": "Si los filtros no dejan a nadie: «No hay deportistas por asignar con estos filtros». En «Equipos», si el evento no tiene pruebas por equipos: «No hay pruebas por equipos en este evento». Sigue en el mismo modo, sin pantalla propia.",
           "tec": "nwt-empty-state en platform/tabs/medalleria-captura.js:42-43.",
           "hu": [
-            "HU-03"
+            "HU-03",
+            "HU-45"
           ]
         },
         {
@@ -811,7 +855,9 @@
           "d": "«Guardar medallas (n)» está apagado hasta elegir al menos una. Al guardar, las medallas pasan a «Medallas registradas», se pueden quitar una a una y aparece el aviso «Medallas guardadas». Sin ninguna, dice «Aún no registraste medallas».",
           "tec": "OLC.capturar(código, items) (platform/tabs/medalleria-captura.js:158-170): vive en memoria de esa pestaña del navegador, se pierde al recargar y el Comité no lo ve en la demo. Quitar con data-del (:173); vacío :62; aviso :94.",
           "hu": [
-            "HU-03"
+            "HU-03",
+            "HU-46",
+            "HU-47"
           ]
         },
         {
@@ -826,7 +872,8 @@
           "d": "De vuelta en la consulta, el medallero ya incluye lo registrado. Las medallas del resultado oficial no se editan desde la pantalla.",
           "tec": "Botón #cap-ver con data-md-modo=consulta (platform/tabs/medalleria-captura.js:95).",
           "hu": [
-            "HU-03"
+            "HU-03",
+            "HU-48"
           ]
         }
       ],
@@ -851,7 +898,12 @@
         "HU-16",
         "HU-17",
         "HU-18",
-        "HU-21"
+        "HU-21",
+        "HU-40",
+        "HU-41",
+        "HU-50",
+        "HU-51",
+        "HU-52"
       ],
       "carriles": [
         {
@@ -913,7 +965,8 @@
           "d": "Con «Por evento» se elige un evento. Si no tiene asignación propia, usa la general y lo dice. Al marcar algo, se copia la general y el evento queda con la suya.",
           "tec": "Alcance en memoria (montar.ui, platform/asignaciones.js:24). Asignación por evento en coc:prio:asig-evento:v1 (:8); aviso en pintarAviso (:76-84).",
           "hu": [
-            "HU-15"
+            "HU-15",
+            "HU-40"
           ]
         },
         {
@@ -925,7 +978,8 @@
           "d": "Cuando el evento ya tiene su asignación, el aviso lo dice en verde y aparece «Volver a la general»: al pulsarlo, el evento deja la suya y hereda otra vez la general, y el historial lo anota.",
           "tec": "Botón .asg__reset (platform/asignaciones.js:81-90): borra la clave del evento y escribe una entrada reset en el historial.",
           "hu": [
-            "HU-15"
+            "HU-15",
+            "HU-40"
           ]
         },
         {
@@ -1007,7 +1061,8 @@
           "tec": "Seguimiento lee la vigente con Asignaciones.deEvento (platform/seguimiento.js:36; platform/asignaciones.js:142).",
           "hu": [
             "HU-15",
-            "HU-17"
+            "HU-17",
+            "HU-41"
           ]
         },
         {
@@ -1031,7 +1086,9 @@
           "d": "El Admin ve la misma matriz, pero las casillas están deshabilitadas y el texto dice «Tu rol solo consulta: los cambios los hace el Comité.»",
           "tec": "cfg.soloLectura = ROL === admin && !ADMIN_EDITA (app.js:184). ADMIN_EDITA vale false en app.js:40.",
           "hu": [
-            "HU-16"
+            "HU-16",
+            "HU-51",
+            "HU-52"
           ]
         },
         {
@@ -1046,7 +1103,8 @@
           "d": "También ve la asignación de cada evento y si usa la general o una propia, pero sin el botón para volver a la general.",
           "tec": "Mismo montar() con soloLectura: no pinta .asg__reset y las casillas llevan disabled (platform/asignaciones.js:70, :81).",
           "hu": [
-            "HU-16"
+            "HU-16",
+            "HU-50"
           ]
         },
         {
@@ -1061,7 +1119,8 @@
           "d": "Ve el mismo seguimiento que el Comité, con los mismos filtros y tablas. Como el seguimiento es solo de consulta, no cambia nada.",
           "tec": "Mismo #/seguimiento con ?rol=admin; el menú lo ofrece a comité y admin (app.js:24).",
           "hu": [
-            "HU-18"
+            "HU-18",
+            "HU-52"
           ]
         }
       ],
@@ -1088,7 +1147,9 @@
         "HU-19",
         "HU-20",
         "HU-21",
-        "HU-22"
+        "HU-22",
+        "HU-38",
+        "HU-53"
       ],
       "carriles": [
         {
@@ -1152,7 +1213,8 @@
           "d": "Si la persona no compite en ninguna prueba que pase los filtros, dice «Ninguna competencia coincide con los filtros» y se pueden restablecer.",
           "tec": "tabs/calendario-resultados.js:444 y :559 (quitar solo el filtro de deportista).",
           "hu": [
-            "HU-12"
+            "HU-12",
+            "HU-38"
           ]
         },
         {
@@ -1285,7 +1347,8 @@
           "tec": "Mismas rutas #/deportes/<deporte> y #/delegaciones/<ISO-2> con ?rol=admin.",
           "hu": [
             "HU-20",
-            "HU-21"
+            "HU-21",
+            "HU-53"
           ]
         }
       ],

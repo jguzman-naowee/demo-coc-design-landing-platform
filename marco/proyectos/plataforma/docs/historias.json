@@ -515,7 +515,8 @@
       ],
       "vistas": [
         "tab-calendario"
-      ]
+      ],
+      "rol": "comite"
     },
     {
       "id": "1.1",
@@ -541,10 +542,10 @@
           "vuelvo a abrir la app",
           "entro directo a Eventos hasta que cierre sesión"
         ],
+        "Solo en el celular: la web no tiene splash ni inicio de sesión, como Plataforma, y entra directo a Eventos.",
         "Pendiente: el inicio real pasa por Keycloak y valida los datos; «Recuperar», la política y los términos solo avisan que no están disponibles."
       ],
       "vistas": [
-        "met-login-web",
         "met-login-movil"
       ]
     },
@@ -603,6 +604,37 @@
       "vistas": [
         "met-eventos-web",
         "met-eventos-movil"
+      ]
+    },
+    {
+      "id": "1.4",
+      "grupo": "met-mejoras",
+      "rol": "metodologo",
+      "titulo": "Ver el aviso de actualización obligatoria",
+      "como": "metodólogo del Comité Olímpico",
+      "quiero": "saber que hay una versión nueva de la app y que debo actualizarla",
+      "para": "no seguir trabajando con una versión vieja",
+      "criterios": [
+        [
+          "que la app real detecta una versión obligatoria",
+          "abro la app",
+          "veo «Nueva versión disponible» sin barra superior ni forma de seguir"
+        ],
+        [
+          "que hay enlace a la tienda (?tienda=1 en la demo)",
+          "toco «Actualizar»",
+          "la demo avisa que en la app real se abre la tienda"
+        ],
+        [
+          "que todavía no hay enlace a la tienda",
+          "veo la pantalla",
+          "no sale el botón «Actualizar»"
+        ],
+        "Pendiente: en la demo nada lleva a esta pantalla; solo se abre por enlace directo a #/actualizar."
+      ],
+      "vistas": [
+        "met-actualizar-web",
+        "met-actualizar-movil"
       ]
     },
     {
@@ -983,7 +1015,7 @@
           "termina",
           "vuelvo al inicio de sesión, ya sin animación"
         ],
-        "En la web el cierre de sesión está en el menú lateral, no en la página."
+        "En la web «Cerrar sesión» está en el menú lateral y vuelve a Eventos: como en Plataforma, la web no tiene pantalla de inicio de sesión."
       ],
       "vistas": [
         "met-perfil-web",
@@ -1389,7 +1421,8 @@
       ],
       "recorrido": false,
       "vistas": [
-        "met-trayectoria-web"
+        "met-trayectoria-web",
+        "met-trayectoria-movil"
       ]
     },
     {
@@ -1520,6 +1553,583 @@
         "met-deportista-web",
         "met-perfil-web"
       ]
+    },
+    {
+      "id": "HU-25",
+      "grupo": "analitica",
+      "titulo": "Saber por qué el dashboard aún no muestra eventos",
+      "como": "integrante del Comité Olímpico",
+      "quiero": "que el selector de eventos me diga qué falta cuando no hay rango o no hay eventos",
+      "para": "corregir la consulta sin quedarme mirando una lista vacía",
+      "criterios": [
+        "Mientras las fechas no sean válidas, la lista dice «Primero elige el rango de fechas» y «Ver dashboard» sigue apagado.",
+        [
+          "Dado que el rango es válido pero no hay eventos finalizados dentro",
+          "Cuando miro la lista de eventos",
+          "Entonces veo «No hay eventos en ese rango» y la sugerencia de ampliarlo o usar un atajo"
+        ],
+        "Es un estado del mismo paso: no cambia de pantalla."
+      ],
+      "vistas": [
+        "dashboard"
+      ],
+      "rol": "comite"
+    },
+    {
+      "id": "HU-26",
+      "grupo": "analitica",
+      "titulo": "Cambiar el periodo y los eventos sin perder la consulta",
+      "como": "integrante del Comité Olímpico",
+      "quiero": "reabrir el paso «Configura tu consulta» desde el dashboard con mi búsqueda cargada",
+      "para": "ajustar el periodo o los eventos sin empezar de cero",
+      "criterios": [
+        "El botón «Cambiar periodo y eventos» vuelve al paso de configurar con el rango y los eventos que ya tenía.",
+        "Un texto recuerda la búsqueda más reciente: rango y número de eventos.",
+        [
+          "Dado que reabrí la configuración",
+          "Cuando pulso «Cancelar»",
+          "Entonces sigo con la consulta anterior"
+        ],
+        "Con «Volver a buscar» se aplica lo que elegí."
+      ],
+      "vistas": [
+        "dashboard"
+      ],
+      "rol": "comite"
+    },
+    {
+      "id": "HU-27",
+      "grupo": "analitica",
+      "titulo": "Comparar eventos, deportes o Colombia con otros países",
+      "como": "integrante del Comité Olímpico",
+      "quiero": "cambiar el mapa de calor a la vista «Comparar» y poner frente a frente lo que elijo",
+      "para": "ver diferencias sin armar la comparación a mano",
+      "criterios": [
+        "El selector «Comparar» se ofrece junto al mapa de calor de Deportes.",
+        [
+          "Dado que elijo menos de dos deportes",
+          "Cuando miro la comparación",
+          "Entonces veo «Elige 2 o 3 deportes para compararlos»"
+        ],
+        "Se pueden comparar hasta tres deportes.",
+        [
+          "Dado que comparo Colombia con otros países",
+          "Cuando abro esa comparación",
+          "Entonces veo «Aún no hay medallero por país», porque los datos de muestra solo traen las medallas de Colombia"
+        ],
+        "En ese caso la tabla muestra lo que sí hay de Colombia: % de medallas entregadas, puesto y medallas por evento."
+      ],
+      "vistas": [
+        "dashboard"
+      ],
+      "rol": "comite"
+    },
+    {
+      "id": "HU-28",
+      "grupo": "analitica",
+      "titulo": "Limpiar filtros que dejan el mapa de calor vacío",
+      "como": "integrante del Comité Olímpico",
+      "quiero": "filtrar Deportes por tipo de deporte y por género, y volver atrás si no queda nada",
+      "para": "no perderme en una tabla vacía",
+      "criterios": [
+        "Los filtros de tipo (Todos, Olímpico, No olímpico) y de género comparten estado entre Deportes, Efectividad y Deportistas y género.",
+        [
+          "Dado que los filtros no dejan ningún deporte",
+          "Cuando miro el mapa",
+          "Entonces veo «Ningún deporte coincide con los filtros elegidos.»"
+        ],
+        "«Limpiar filtros» deja todo como estaba."
+      ],
+      "vistas": [
+        "dashboard"
+      ],
+      "rol": "comite"
+    },
+    {
+      "id": "HU-29",
+      "grupo": "analitica",
+      "titulo": "Ver solo los deportes con deportistas priorizados en Efectividad",
+      "como": "integrante del Comité Olímpico",
+      "quiero": "marcar «Solo deportes con priorizados» en el gráfico de efectividad",
+      "para": "revisar el esfuerzo en los deportes que el Comité prioriza",
+      "criterios": [
+        "Con la casilla marcada, el gráfico deja únicamente los deportes con priorizados.",
+        [
+          "Dado que ningún deporte con priorizados compitió en la selección",
+          "Cuando marco la casilla",
+          "Entonces veo «Ningún deporte con priorizados compitió en la selección»"
+        ],
+        "Desmarcarla devuelve todos los deportes.",
+        "Los priorizados son de muestra y no pasan a producción."
+      ],
+      "vistas": [
+        "dashboard"
+      ],
+      "rol": "comite"
+    },
+    {
+      "id": "HU-30",
+      "grupo": "clasificacion",
+      "titulo": "Filtrar a los deportistas del dashboard por clasificación",
+      "como": "integrante del Comité Olímpico",
+      "quiero": "usar el filtro «Clasificación» en la pestaña Deportistas y género",
+      "para": "ver solo a quienes están en una categoría del ciclo",
+      "criterios": [
+        "El filtro ofrece las categorías del ciclo y «Sin clasificar».",
+        [
+          "Dado que nadie cumple el filtro",
+          "Cuando miro la lista",
+          "Entonces veo «Ningún deportista coincide con los filtros elegidos.»"
+        ],
+        "El filtro solo aparece con el rol Comité o Admin.",
+        "La clasificación es de muestra y no pasa a producción."
+      ],
+      "vistas": [
+        "dashboard"
+      ],
+      "rol": "comite"
+    },
+    {
+      "id": "HU-31",
+      "grupo": "analitica",
+      "titulo": "Saber que Olímpico 2028 aún no tiene métricas",
+      "como": "integrante del Comité Olímpico",
+      "quiero": "abrir la pestaña «Olímpico 2028» y que me diga en qué está",
+      "para": "no esperar cifras que todavía no existen",
+      "criterios": [
+        "La pestaña muestra un aviso: «Pendiente del levantamiento de requerimientos.»",
+        "No hay indicadores ni gráficas en esa pestaña."
+      ],
+      "vistas": [
+        "dashboard"
+      ],
+      "rol": "comite"
+    },
+    {
+      "id": "HU-32",
+      "grupo": "analitica",
+      "titulo": "Pasar de un medallista recurrente a sus resultados",
+      "como": "integrante del Comité Olímpico",
+      "quiero": "pulsar el nombre de un medallista recurrente en el dashboard",
+      "para": "ver sus competencias sin buscarlas en el evento",
+      "criterios": [
+        [
+          "Dado que pulso el nombre de un medallista recurrente",
+          "Cuando se abre la plataforma",
+          "Entonces veo «Calendario y resultados» de ese evento filtrado por esa persona"
+        ],
+        "Arriba aparece el chip «Resultados de …» y puedo quitar el filtro."
+      ],
+      "vistas": [
+        "dashboard",
+        "tab-calendario"
+      ],
+      "rol": "comite"
+    },
+    {
+      "id": "HU-33",
+      "grupo": "eventos",
+      "titulo": "Abrir el listado en «Todos los eventos» con el perfil Gestor Comité",
+      "como": "integrante del Comité Olímpico",
+      "quiero": "entrar con el perfil Gestor Comité y ver todos los eventos de entrada",
+      "para": "consultar el ciclo completo sin pasar por «Mis eventos»",
+      "criterios": [
+        "El listado abre en «Todos los eventos»; con el perfil de gestor de eventos abre en «Mis eventos».",
+        "El menú no muestra Ciudadanía ni Organismos con el perfil Gestor Comité.",
+        "El perfil se recuerda en el navegador hasta que se cambie."
+      ],
+      "vistas": [
+        "eventos"
+      ],
+      "rol": "comite"
+    },
+    {
+      "id": "HU-34",
+      "grupo": "eventos",
+      "titulo": "Saber que «Mis eventos» está vacío",
+      "como": "integrante del Comité Olímpico",
+      "quiero": "que «Mis eventos» me diga que no tengo eventos asignados",
+      "para": "entender que debo ir a «Todos los eventos»",
+      "criterios": [
+        [
+          "Dado que no gestiono ningún evento",
+          "Cuando abro la pestaña «Mis eventos»",
+          "Entonces veo «Aún no tienes eventos asignados.»"
+        ],
+        "Con un filtro o una búsqueda activos el mensaje cambia a «No hay eventos con estos criterios»."
+      ],
+      "vistas": [
+        "eventos"
+      ],
+      "rol": "comite"
+    },
+    {
+      "id": "HU-35",
+      "grupo": "eventos",
+      "titulo": "Entender un listado sin eventos en curso",
+      "como": "integrante del Comité Olímpico",
+      "quiero": "que el filtro de estado solo ofrezca los estados que existen",
+      "para": "no elegir un estado vacío",
+      "criterios": [
+        "Con la fecha de la demo en octubre ningún evento está en curso.",
+        "El filtro de estado ofrece solo Todos, Próximos y Finalizados.",
+        "Es un escenario del marco de la demo: se elige con la fecha de hoy."
+      ],
+      "vistas": [
+        "eventos-sin-en-curso"
+      ],
+      "rol": "comite"
+    },
+    {
+      "id": "HU-36",
+      "grupo": "eventos",
+      "titulo": "Saber que el evento que busco no existe",
+      "como": "integrante del Comité Olímpico",
+      "quiero": "que la plataforma me avise cuando abro un código de evento inexistente",
+      "para": "volver al listado sin quedarme en una pantalla en blanco",
+      "criterios": [
+        [
+          "Dado que el código del evento no existe",
+          "Cuando lo abro",
+          "Entonces veo «No encontramos este evento» y el código que escribí"
+        ],
+        "El botón «Volver a eventos» me lleva al listado."
+      ],
+      "vistas": [
+        "evento-no-encontrado"
+      ],
+      "rol": "comite"
+    },
+    {
+      "id": "HU-37",
+      "grupo": "evento",
+      "titulo": "Filtrar los deportes de un evento por Olímpico",
+      "como": "integrante del Comité Olímpico",
+      "quiero": "elegir Todos, Olímpico o No olímpico en la pestaña Deportes",
+      "para": "ver solo los deportes que me interesan en ese evento",
+      "criterios": [
+        [
+          "Dado que ningún deporte del evento es olímpico",
+          "Cuando elijo «Olímpico»",
+          "Entonces veo «Ningún deporte de este evento es olímpico.»"
+        ],
+        "El mensaje sugiere elegir «Todos» para ver la lista completa."
+      ],
+      "vistas": [
+        "tab-deportes"
+      ],
+      "rol": "comite"
+    },
+    {
+      "id": "HU-38",
+      "grupo": "evento",
+      "titulo": "Entender un día o un filtro sin competencias",
+      "como": "integrante del Comité Olímpico",
+      "quiero": "que Calendario y resultados me diga por qué no hay pruebas",
+      "para": "cambiar el día o los filtros sin dudar",
+      "criterios": [
+        [
+          "Dado que Colombia no compite el día elegido",
+          "Cuando lo abro",
+          "Entonces veo «Colombia no compite este día.»"
+        ],
+        [
+          "Dado que los filtros no dejan ninguna prueba",
+          "Cuando miro la lista",
+          "Entonces veo «Ninguna competencia coincide con los filtros» y un botón para restablecerlos"
+        ]
+      ],
+      "vistas": [
+        "tab-calendario"
+      ],
+      "rol": "comite"
+    },
+    {
+      "id": "HU-39",
+      "grupo": "medalleria",
+      "titulo": "Ver la ficha de una medalla",
+      "como": "integrante del Comité Olímpico",
+      "quiero": "abrir una medalla de la consulta",
+      "para": "saber en qué prueba y evento se ganó y qué más ganó esa persona",
+      "criterios": [
+        "La ficha muestra deporte con su etiqueta Olímpico, clasificación, modalidad, rama, fase, fecha, puesto y marca.",
+        "También trae el evento donde se ganó y las otras medallas de esa persona.",
+        "Es un panel de la misma pestaña: no cambia de pantalla."
+      ],
+      "vistas": [
+        "tab-medalleria-comite"
+      ],
+      "rol": "comite"
+    },
+    {
+      "id": "HU-40",
+      "grupo": "metodologos",
+      "titulo": "Asignar un deporte solo para un evento",
+      "como": "integrante del Comité Olímpico",
+      "quiero": "elegir «Por evento» y marcar deportes para un evento concreto",
+      "para": "dar a ese evento una asignación distinta de la general",
+      "criterios": [
+        "Si el evento no tiene asignación propia, el aviso dice que usa la general.",
+        [
+          "Dado que el evento usa la asignación general",
+          "Cuando marco o desmarco una casilla",
+          "Entonces se copia la general y el evento queda con una propia"
+        ],
+        [
+          "Dado que el evento tiene asignación propia",
+          "Cuando pulso «Volver a la asignación general»",
+          "Entonces el evento hereda otra vez la general y el historial lo anota"
+        ],
+        "Se guarda en el navegador y no pasa a producción."
+      ],
+      "vistas": [
+        "asignaciones-comite"
+      ],
+      "rol": "comite"
+    },
+    {
+      "id": "HU-41",
+      "grupo": "metodologos",
+      "titulo": "Ver cómo una asignación cambia el seguimiento",
+      "como": "integrante del Comité Olímpico",
+      "quiero": "que el seguimiento cuente lo que asigné, en general o por evento",
+      "para": "confiar en que las cifras reflejan mi asignación vigente",
+      "criterios": [
+        "Al volver al seguimiento, cambian los metodólogos y las evaluaciones asignadas del evento que modifiqué.",
+        "Solo cuentan los eventos en curso o finalizados.",
+        "Las cifras son de muestra."
+      ],
+      "vistas": [
+        "asignaciones-comite",
+        "seguimiento"
+      ],
+      "rol": "comite"
+    },
+    {
+      "id": "HU-42",
+      "grupo": "registro-medallas",
+      "titulo": "Poder registrar medallas aunque el evento aún no tenga",
+      "como": "persona con rol Admin",
+      "quiero": "ver el bloque de registro cuando el evento no tiene medallas",
+      "para": "empezar a completar el medallero sin esperar a la primera medalla oficial",
+      "criterios": [
+        "La pestaña dice «Aún no hay medallas» y cuántas pruebas disputa Colombia.",
+        "Encima del aviso aparece el bloque «Registro de medallas» con «Registrar medallas».",
+        "El Comité ve solo el aviso."
+      ],
+      "vistas": [
+        "tab-medalleria-admin"
+      ],
+      "rol": "admin"
+    },
+    {
+      "id": "HU-43",
+      "grupo": "registro-medallas",
+      "titulo": "Abrir el registro y entender la regla de la medalla",
+      "como": "persona con rol Admin",
+      "quiero": "pulsar «Registrar medallas» y ver la pantalla de registro",
+      "para": "asignar la medalla con la regla clara",
+      "criterios": [
+        "La pantalla de registro carga unos instantes y trae el botón «Volver a Medallería».",
+        "Un aviso explica que la medalla no depende del puesto: un enfrentamiento puede definir el bronce y los empates pueden dar dos medallas.",
+        "En eventos internacionales la lista incluye rivales extranjeros, que se identifican por su bandera y no tienen documento."
+      ],
+      "vistas": [
+        "tab-medalleria-admin"
+      ],
+      "rol": "admin"
+    },
+    {
+      "id": "HU-44",
+      "grupo": "registro-medallas",
+      "titulo": "Buscar candidatos por ronda, sexo, tipo y nombre",
+      "como": "persona con rol Admin",
+      "quiero": "filtrar la lista de deportistas del registro",
+      "para": "llegar rápido a quien debo medallar",
+      "criterios": [
+        "Los filtros son Ronda, Sexo de la prueba, Individuales o Equipos y un buscador por nombre.",
+        "Solo salen participantes de pruebas ya disputadas que aún no tienen medalla.",
+        "Las filas van agrupadas por prueba, tres grupos por página, y un contador dice cuántas quedan «por asignar»."
+      ],
+      "vistas": [
+        "tab-medalleria-admin"
+      ],
+      "rol": "admin"
+    },
+    {
+      "id": "HU-45",
+      "grupo": "registro-medallas",
+      "titulo": "Ver qué pasa cuando el registro no tiene a quién asignar",
+      "como": "persona con rol Admin",
+      "quiero": "que el registro me explique por qué la lista está vacía",
+      "para": "ajustar los filtros sin dudar",
+      "criterios": [
+        [
+          "Dado que los filtros no dejan a nadie",
+          "Cuando miro la lista",
+          "Entonces veo «No hay deportistas por asignar con estos filtros»"
+        ],
+        [
+          "Dado que elijo «Equipos» y el evento no tiene pruebas por equipos",
+          "Cuando miro la lista",
+          "Entonces veo «No hay pruebas por equipos en este evento»"
+        ],
+        "Sigo en el mismo modo: no hay pantalla aparte."
+      ],
+      "vistas": [
+        "tab-medalleria-admin"
+      ],
+      "rol": "admin"
+    },
+    {
+      "id": "HU-46",
+      "grupo": "registro-medallas",
+      "titulo": "Guardar medallas solo cuando hay una elegida",
+      "como": "persona con rol Admin",
+      "quiero": "que «Guardar medallas» se active al elegir una medalla y me confirme al guardar",
+      "para": "no guardar en vacío y saber que quedó registrado",
+      "criterios": [
+        "«Guardar medallas» está apagado hasta elegir Oro, Plata o Bronce para al menos un deportista; el botón muestra cuántas llevo.",
+        [
+          "Dado que elegí medallas y pulso «Guardar medallas»",
+          "Cuando termina",
+          "Entonces veo «Medallas guardadas» con cuántas nuevas se registraron"
+        ],
+        "Lo guardado vive en memoria: se pierde al recargar."
+      ],
+      "vistas": [
+        "tab-medalleria-admin"
+      ],
+      "rol": "admin"
+    },
+    {
+      "id": "HU-47",
+      "grupo": "registro-medallas",
+      "titulo": "Revisar y quitar lo que registré, aparte de lo oficial",
+      "como": "persona con rol Admin",
+      "quiero": "ver una lista de «Medallas registradas» separada del resultado oficial",
+      "para": "corregir una medalla registrada sin tocar el resultado oficial",
+      "criterios": [
+        "«Medallas registradas» cuenta lo registrado en la sesión y trae un botón «Quitar» por fila.",
+        "Un texto dice cuántas medallas del resultado oficial ya están en el medallero y que no se editan desde esta pantalla.",
+        [
+          "Dado que no he registrado ninguna",
+          "Cuando miro la lista",
+          "Entonces veo «Aún no registraste medallas»"
+        ]
+      ],
+      "vistas": [
+        "tab-medalleria-admin"
+      ],
+      "rol": "admin"
+    },
+    {
+      "id": "HU-48",
+      "grupo": "registro-medallas",
+      "titulo": "Ver el efecto de lo registrado en la Medallería",
+      "como": "persona con rol Admin",
+      "quiero": "volver a la consulta con un atajo después de guardar",
+      "para": "comprobar que el medallero ya suma lo registrado",
+      "criterios": [
+        "Tras guardar aparece el botón «Ver el efecto en Medallería».",
+        "De vuelta en la consulta, el medallero incluye lo registrado.",
+        "Las medallas del resultado oficial no cambian."
+      ],
+      "vistas": [
+        "tab-medalleria-admin"
+      ],
+      "rol": "admin"
+    },
+    {
+      "id": "HU-49",
+      "grupo": "registro-medallas",
+      "titulo": "Ver el medallero general con el origen de cada dato",
+      "como": "persona con rol Admin",
+      "quiero": "ver en el registro la tabla del medallero general con una columna de origen",
+      "para": "distinguir lo calculado de lo cargado a mano",
+      "criterios": [
+        "Colombia sale como «Automático»: se calcula con lo registrado. Los demás países salen como «Manual».",
+        "Se muestran los primeros ocho países y cuántos hay en total.",
+        "«Agregar país», «Editar país» y «Eliminar» son solo visuales: avisan que la acción es de prototipo."
+      ],
+      "vistas": [
+        "tab-medalleria-admin"
+      ],
+      "rol": "admin"
+    },
+    {
+      "id": "HU-50",
+      "grupo": "metodologos",
+      "titulo": "Ver la asignación de un evento sin poder cambiarla",
+      "como": "persona con rol Admin",
+      "quiero": "elegir «Por evento» y ver qué deportes acompaña cada metodólogo en ese evento",
+      "para": "saber si el evento usa la general o una propia",
+      "criterios": [
+        "El aviso dice si el evento usa la asignación general o tiene una propia.",
+        "Las casillas están deshabilitadas y no aparece «Volver a la asignación general».",
+        "El resumen por metodólogo y la cobertura por deporte se ven igual que para el Comité."
+      ],
+      "vistas": [
+        "asignaciones-admin"
+      ],
+      "rol": "admin"
+    },
+    {
+      "id": "HU-51",
+      "grupo": "metodologos",
+      "titulo": "Leer el historial de cambios de asignación",
+      "como": "persona con rol Admin",
+      "quiero": "ver quién cambió qué y cuándo en las asignaciones",
+      "para": "seguir lo que decide el Comité",
+      "criterios": [
+        "El historial muestra cuándo, quién, qué cambio y qué alcance (general o evento).",
+        [
+          "Dado que no hay cambios",
+          "Cuando miro el historial",
+          "Entonces veo «Aún no hay cambios»"
+        ],
+        "Con más de 10 se ven los 10 más recientes y se aclara cuántos hay.",
+        "No hay ninguna acción para editarlo."
+      ],
+      "vistas": [
+        "asignaciones-admin"
+      ],
+      "rol": "admin"
+    },
+    {
+      "id": "HU-52",
+      "grupo": "metodologos",
+      "titulo": "Ver Asignaciones y Seguimiento en el menú",
+      "como": "persona con rol Admin",
+      "quiero": "tener en el menú las secciones de metodólogos",
+      "para": "llegar a la consulta de asignaciones y de seguimiento",
+      "criterios": [
+        "La sección METODÓLOGOS del menú ofrece Asignaciones y Seguimiento al Admin, igual que al Comité.",
+        "Son rutas de consulta: el Admin no cambia nada en ellas."
+      ],
+      "vistas": [
+        "asignaciones-admin",
+        "seguimiento-admin"
+      ],
+      "rol": "admin"
+    },
+    {
+      "id": "HU-53",
+      "grupo": "clasificacion",
+      "titulo": "Abrir perfiles de deporte y de delegación como Admin",
+      "como": "persona con rol Admin",
+      "quiero": "abrir el perfil de un deporte o de un país desde las listas",
+      "para": "ver su información, con la clasificación del ciclo en consulta",
+      "criterios": [
+        "Los perfiles se abren igual que para el Comité.",
+        "La clasificación del ciclo se ve, sin ninguna acción para editarla.",
+        "Es de muestra y no pasa a producción."
+      ],
+      "vistas": [
+        "perfil-deporte",
+        "perfil-delegacion"
+      ],
+      "rol": "admin"
     }
   ],
   "grupos": [
@@ -1558,6 +2168,10 @@
     {
       "id": "met-ciclo",
       "titulo": "Ciclo olímpico y registros (Metodólogos)"
+    },
+    {
+      "id": "registro-medallas",
+      "titulo": "Registro de medallas (Admin)"
     }
   ]
 }

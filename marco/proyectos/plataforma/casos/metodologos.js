@@ -1,34 +1,6 @@
 /* Generado por metodologos/scripts/generar-casos-marco.cjs (casos.js + casos-web.js); los pasos «aviso» pasan a ?aviso= en el goto. */
 window.CASOS = [
   {
-    "id": "1.1",
-    "plataforma": "web",
-    "titulo": "Iniciar sesión",
-    "falta": "El inicio de sesión real pasa por Keycloak y valida correo y contraseña; aquí «Iniciar sesión» entra con un usuario fijo sin pedir datos. «Recuperar» y los textos legales solo avisan.",
-    "steps": [
-      {
-        "t": "goto",
-        "body": "La plataforma abre directo en el inicio de sesión (en web no hay splash).",
-        "url": "../../../metodologos/web.html?sesion=0"
-      },
-      {
-        "t": "note",
-        "sel": "[data-testid=\"login-form\"]",
-        "body": "Correo y contraseña de la cuenta del Comité Olímpico Colombiano; en la demo no hace falta escribir nada."
-      },
-      {
-        "t": "click",
-        "sel": "[data-testid=\"login-ingresar\"]",
-        "body": "Pulsamos «Iniciar sesión»: entra con la sesión de mentira."
-      },
-      {
-        "t": "note",
-        "sel": "[data-testid=\"eventos-lista\"]",
-        "body": "Llegamos a los eventos asignados."
-      }
-    ]
-  },
-  {
     "id": "1.2",
     "plataforma": "web",
     "titulo": "Filtrar eventos por estado",
@@ -40,9 +12,9 @@ window.CASOS = [
         "body": "Empezamos en el inicio, con la sesión ya iniciada."
       },
       {
-        "t": "click",
+        "t": "note",
         "sel": "[data-testid=\"eventos-filtro-estado\"]",
-        "body": "Abrimos el filtro «Estado»."
+        "body": "El filtro «Estado» está a la vista, junto al buscador."
       },
       {
         "t": "click",
@@ -54,7 +26,13 @@ window.CASOS = [
         "sel": "[data-testid=\"eventos-lista\"]",
         "body": "Solo quedan los eventos finalizados, con su aviso de plazo de edición."
       }
-    ]
+    ],
+    "rol": "metodologo",
+    "hu": [
+      "1.2"
+    ],
+    "resumen": "Buscar mis eventos por nombre y filtrarlos por estado.",
+    "flujo": "metodologo-mi-dia"
   },
   {
     "id": "1.3",
@@ -77,7 +55,13 @@ window.CASOS = [
         "sel": "[data-testid=\"conoce-mas-visitanos\"]",
         "body": "El panel «Conoce más» entra por la derecha."
       }
-    ]
+    ],
+    "rol": "metodologo",
+    "hu": [
+      "1.3"
+    ],
+    "resumen": "Abrir el menú «Conoce más» de la barra superior.",
+    "flujo": "metodologo-mi-dia"
   },
   {
     "id": "2.1",
@@ -125,7 +109,13 @@ window.CASOS = [
         "sel": "[data-testid=\"evento-tabla\"]",
         "body": "Solo quedan los deportistas ya calificados."
       }
-    ]
+    ],
+    "rol": "metodologo",
+    "hu": [
+      "2.1"
+    ],
+    "resumen": "Abrir un evento y filtrar a sus deportistas por deporte, estado, género o clasificación.",
+    "flujo": "metodologo-mi-dia"
   },
   {
     "id": "2.2",
@@ -173,7 +163,13 @@ window.CASOS = [
         "sel": "[data-testid=\"evento-tabla\"]",
         "body": "La tabla vuelve a mostrar todos los deportistas."
       }
-    ]
+    ],
+    "rol": "metodologo",
+    "hu": [
+      "2.2"
+    ],
+    "resumen": "Quitar todos los filtros de una vez.",
+    "flujo": "metodologo-mi-dia"
   },
   {
     "id": "2.3",
@@ -221,7 +217,13 @@ window.CASOS = [
         "sel": "[data-testid=\"evento-tabla\"]",
         "body": "Se listan de nuevo los deportistas."
       }
-    ]
+    ],
+    "rol": "metodologo",
+    "hu": [
+      "2.3"
+    ],
+    "resumen": "Ver por separado los deportes individuales y los de conjunto.",
+    "flujo": "metodologo-mi-dia"
   },
   {
     "id": "2.4",
@@ -249,7 +251,13 @@ window.CASOS = [
         "sel": "[data-testid=\"deportes-sheet-lista\"]",
         "body": "Se abre la ventana con todos los deportes asignados."
       }
-    ]
+    ],
+    "rol": "metodologo",
+    "hu": [
+      "2.4"
+    ],
+    "resumen": "Ver cuáles deportes tengo para calificar en un evento.",
+    "flujo": "metodologo-mi-dia"
   },
   {
     "id": "2.5",
@@ -332,7 +340,13 @@ window.CASOS = [
         "sel": "[data-testid=\"perfil-bloqueado-equipo\"]",
         "body": "El equipo tampoco se puede calificar todavía: en vez de «Calificar en conjunto» dice «El evento aún no inicia»."
       }
-    ]
+    ],
+    "rol": "metodologo",
+    "hu": [
+      "2.5"
+    ],
+    "resumen": "Ver a mis atletas y equipos en un evento que aún no empieza.",
+    "flujo": "metodologo-mi-dia"
   },
   {
     "id": "3.1",
@@ -385,7 +399,13 @@ window.CASOS = [
         "sel": "[data-testid=\"evento-tabla\"]",
         "body": "De vuelta en la lista de deportistas."
       }
-    ]
+    ],
+    "rol": "metodologo",
+    "hu": [
+      "3.1"
+    ],
+    "resumen": "Abrir el perfil de un deportista.",
+    "flujo": "metodologo-calificar-deportista"
   },
   {
     "id": "3.2",
@@ -448,7 +468,13 @@ window.CASOS = [
         "sel": "[data-testid=\"perfil-aviso-miembro\"]",
         "body": "Tiene dos evaluaciones en la prueba, la suya y la del equipo, y son independientes."
       }
-    ]
+    ],
+    "rol": "metodologo",
+    "hu": [
+      "3.2"
+    ],
+    "resumen": "Abrir un equipo y a cada uno de sus integrantes.",
+    "flujo": "metodologo-calificar-equipo"
   },
   {
     "id": "3.3",
@@ -506,7 +532,13 @@ window.CASOS = [
         "sel": "[data-testid=\"evaluacion-aviso-plazo\"]",
         "body": "El formulario queda en solo lectura y lo explica: el plazo de edición terminó."
       }
-    ]
+    ],
+    "rol": "metodologo",
+    "hu": [
+      "3.3"
+    ],
+    "resumen": "Ver y descargar todas las evaluaciones cualitativas que se le han hecho a un deportista.",
+    "flujo": "metodologo-calificar-deportista"
   },
   {
     "id": "3.4",
@@ -599,7 +631,13 @@ window.CASOS = [
         "sel": "[data-testid=\"perfil-descargar-historial\"]",
         "body": "«Descargar historial» baja el Excel de la integrante, con sus evaluaciones y la del equipo como fila aparte. El equipo no tiene descarga propia."
       }
-    ]
+    ],
+    "rol": "metodologo",
+    "hu": [
+      "3.4"
+    ],
+    "resumen": "Descargar el historial de un integrante de un equipo.",
+    "flujo": "metodologo-calificar-equipo"
   },
   {
     "id": "4.1",
@@ -657,7 +695,13 @@ window.CASOS = [
         "sel": "[data-testid=\"snackbar\"]",
         "body": "Y aparece el aviso para revisar los campos."
       }
-    ]
+    ],
+    "rol": "metodologo",
+    "hu": [
+      "4.1"
+    ],
+    "resumen": "Calificar una prueba individual con la evaluación técnico-metodológica.",
+    "flujo": "metodologo-calificar-deportista"
   },
   {
     "id": "4.2",
@@ -710,7 +754,13 @@ window.CASOS = [
         "sel": "[data-testid=\"snackbar\"]",
         "body": "Los mismos campos obligatorios marcan error."
       }
-    ]
+    ],
+    "rol": "metodologo",
+    "hu": [
+      "4.2"
+    ],
+    "resumen": "Calificar a un equipo en una sola evaluación.",
+    "flujo": "metodologo-calificar-equipo"
   },
   {
     "id": "4.4",
@@ -768,7 +818,13 @@ window.CASOS = [
         "sel": "[data-testid=\"snackbar\"]",
         "body": "Los mismos campos obligatorios marcan error."
       }
-    ]
+    ],
+    "rol": "metodologo",
+    "hu": [
+      "4.4"
+    ],
+    "resumen": "Calificar a cada integrante aparte de la evaluación del equipo.",
+    "flujo": "metodologo-calificar-equipo"
   },
   {
     "id": "4.3",
@@ -831,13 +887,19 @@ window.CASOS = [
         "sel": "[data-testid=\"perfil-tabs\"]",
         "body": "De vuelta en el perfil del deportista."
       }
-    ]
+    ],
+    "rol": "metodologo",
+    "hu": [
+      "4.3"
+    ],
+    "resumen": "Abrir una evaluación ya enviada.",
+    "flujo": "metodologo-calificar-deportista"
   },
   {
     "id": "5.1",
     "plataforma": "web",
     "titulo": "Mi perfil y cerrar sesión",
-    "falta": "Cerrar sesión aquí solo limpia la sesión en memoria; el login real pasa por Keycloak.",
+    "falta": "En web no hay pantalla de inicio de sesión: cerrar sesión solo devuelve al inicio.",
     "steps": [
       {
         "t": "goto",
@@ -866,10 +928,16 @@ window.CASOS = [
       },
       {
         "t": "note",
-        "sel": "[data-testid=\"login-form\"]",
-        "body": "Volvemos al inicio de sesión, ya sin splash."
+        "sel": "[data-testid=\"eventos-lista\"]",
+        "body": "Como en Plataforma, cerrar sesión vuelve al inicio: el listado de eventos."
       }
-    ]
+    ],
+    "rol": "metodologo",
+    "hu": [
+      "5.1"
+    ],
+    "resumen": "Ver mis datos y cerrar sesión.",
+    "flujo": "metodologo-mi-dia"
   },
   {
     "id": "6.1",
@@ -917,7 +985,13 @@ window.CASOS = [
         "sel": "[data-testid=\"perfil-prueba-0\"]",
         "body": "Ahí está su prueba, lista para calificar cuando termine."
       }
-    ]
+    ],
+    "rol": "metodologo",
+    "hu": [
+      "6.1"
+    ],
+    "resumen": "Recibir un aviso 30 minutos antes de que compita un deportista mío.",
+    "flujo": "metodologo-avisos"
   },
   {
     "id": "6.2",
@@ -965,7 +1039,13 @@ window.CASOS = [
         "sel": "[data-testid=\"perfil-iniciar-0\"]",
         "body": "Desde ahí inicia el formulario de la prueba que terminó."
       }
-    ]
+    ],
+    "rol": "metodologo",
+    "hu": [
+      "6.2"
+    ],
+    "resumen": "Recibir un aviso cuando termina la prueba de un deportista mío sin calificar.",
+    "flujo": "metodologo-avisos"
   },
   {
     "id": "6.3",
@@ -1008,7 +1088,13 @@ window.CASOS = [
         "sel": "[data-testid=\"snackbar\"]",
         "body": "En la demo solo avisa que ese paso se hace en la plataforma web."
       }
-    ]
+    ],
+    "rol": "metodologo",
+    "hu": [
+      "6.3"
+    ],
+    "resumen": "Que el gestor del comité reciba un aviso cuando registro una evaluación.",
+    "flujo": "metodologo-avisos"
   },
   {
     "id": "6.4",
@@ -1066,6 +1152,787 @@ window.CASOS = [
         "sel": "[data-testid=\"web-campana-insignia\"]",
         "body": "Y el aviso quedó leído: la campana cuenta uno menos."
       }
-    ]
+    ],
+    "rol": "metodologo",
+    "hu": [
+      "6.4"
+    ],
+    "resumen": "Ver en la app los avisos que ya me llegaron.",
+    "flujo": "metodologo-avisos"
+  },
+  {
+    "id": "1.4",
+    "plataforma": "web",
+    "titulo": "Aviso de actualización obligatoria",
+    "falta": "Sin ?tienda=1 no sale el botón «Actualizar» y ese caso no se recorre aquí; en la demo nada enlaza a la pantalla, solo se abre por enlace directo.",
+    "steps": [
+      {
+        "t": "goto",
+        "url": "../../../metodologos/web.html?sesion=1#/actualizar?tienda=1",
+        "body": "La web abre la pantalla de actualización a sangre, sin menú lateral."
+      },
+      {
+        "t": "note",
+        "sel": "[data-testid=\"actualizar-titulo\"]",
+        "body": "«Nueva versión disponible»."
+      },
+      {
+        "t": "note",
+        "sel": "[data-testid=\"actualizar-texto\"]",
+        "body": "Pide actualizar la aplicación."
+      },
+      {
+        "t": "click",
+        "sel": "[data-testid=\"actualizar-boton\"]",
+        "body": "Con enlace a la tienda aparece «Actualizar»."
+      },
+      {
+        "t": "note",
+        "sel": "[data-testid=\"snackbar\"]",
+        "body": "La demo avisa que en la app real se abre la tienda."
+      }
+    ],
+    "rol": "metodologo",
+    "hu": [
+      "1.4"
+    ],
+    "resumen": "Saber que hay una versión nueva de la app y que debo actualizarla.",
+    "flujo": "metodologo-mi-dia"
+  },
+  {
+    "id": "7.1",
+    "plataforma": "web",
+    "titulo": "Mis asignaciones",
+    "falta": "Solo lectura: asignar es del Comité, desde Plataforma. No se recorre el estado «Aún no tienes deportes asignados».",
+    "steps": [
+      {
+        "t": "goto",
+        "url": "../../../metodologos/web.html?sesion=1#/eventos",
+        "body": "Empezamos en el inicio, con la sesión ya iniciada."
+      },
+      {
+        "t": "click",
+        "sel": "[data-testid=\"web-nav-asignaciones\"]",
+        "body": "En la web «Mis asignaciones» está en el menú lateral."
+      },
+      {
+        "t": "note",
+        "sel": "[data-testid=\"asignaciones-lista\"]",
+        "body": "Una tarjeta por deporte asignado, con Priorizados, Estratégicos e «Inscritos en tus eventos»."
+      },
+      {
+        "t": "note",
+        "sel": "[data-testid=\"asignacion-gimnasia\"]",
+        "body": "Cada tarjeta trae los conteos del consolidado de priorización del Comité."
+      },
+      {
+        "t": "click",
+        "sel": "[data-testid=\"asignaciones-vista-historial\"]",
+        "body": "Pasamos al «Historial»."
+      },
+      {
+        "t": "note",
+        "sel": "[data-testid=\"asignaciones-historial\"]",
+        "body": "El consolidado del 4 dic. 2026 y, si cambió, «Asignación actualizada por el Comité» sin inventar la fecha."
+      }
+    ],
+    "rol": "metodologo",
+    "hu": [
+      "7.1"
+    ],
+    "resumen": "Ver los deportes del ciclo olímpico que el Comité me asignó.",
+    "flujo": "metodologo-mi-dia"
+  },
+  {
+    "id": "7.2",
+    "plataforma": "web",
+    "titulo": "Mis deportes dentro de un evento",
+    "falta": "Solo se recorre el evento en curso, donde ningún deporte de conjunto es del metodólogo; el aviso de «ninguno de mis deportes tiene deportistas» en la lista individual no se muestra.",
+    "steps": [
+      {
+        "t": "goto",
+        "url": "../../../metodologos/web.html?sesion=1#/eventos",
+        "body": "Empezamos en el inicio, con la sesión ya iniciada."
+      },
+      {
+        "t": "click",
+        "sel": "[data-testid=\"evento-card-e1\"]",
+        "body": "Abrimos el evento en curso."
+      },
+      {
+        "t": "note",
+        "sel": "[data-testid=\"evento-alcance\"]",
+        "body": "Sobre la lista hay dos opciones: «Mis deportes» y «Todos»."
+      },
+      {
+        "t": "click",
+        "sel": "[data-testid=\"evento-alcance-mis\"]",
+        "body": "Elegimos «Mis deportes»."
+      },
+      {
+        "t": "note",
+        "sel": "[data-testid=\"evento-tabla\"]",
+        "body": "Quedan solo los deportistas de los deportes que el Comité asignó al metodólogo."
+      },
+      {
+        "t": "click",
+        "sel": "[data-testid=\"evento-tab-conjunto\"]",
+        "body": "Pasamos a «Deportes de conjunto»."
+      },
+      {
+        "t": "note",
+        "sel": "[data-testid=\"evento-mis-vacio\"]",
+        "body": "Ninguno de sus deportes tiene equipos aquí: un solo aviso lo explica y ofrece «Ver todos»; Enfrentamientos no lo repite."
+      },
+      {
+        "t": "click",
+        "sel": "[data-testid=\"evento-alcance-todos\"]",
+        "body": "Volvemos a «Todos»."
+      },
+      {
+        "t": "click",
+        "sel": "[data-testid=\"evento-ver-asignaciones\"]",
+        "body": "El enlace «Mis deportes asignados» lleva a Mis asignaciones."
+      },
+      {
+        "t": "note",
+        "sel": "[data-testid=\"pantalla-asignaciones\"]",
+        "body": "Llegamos a Mis asignaciones."
+      }
+    ],
+    "rol": "metodologo",
+    "hu": [
+      "7.2"
+    ],
+    "resumen": "Alternar entre «Mis deportes» y «Todos» en el detalle de un evento.",
+    "flujo": "metodologo-mi-dia"
+  },
+  {
+    "id": "7.3",
+    "plataforma": "web",
+    "titulo": "Clasificar al deportista en el ciclo",
+    "falta": "El caso no puede escribir ni elegir en listas; la categoría se elige en la lista del perfil y la etiqueta resultante no se muestra aquí. Los equipos no se clasifican; sí sus integrantes.",
+    "steps": [
+      {
+        "t": "goto",
+        "url": "../../../metodologos/web.html?sesion=1#/eventos",
+        "body": "Empezamos en el inicio, con la sesión ya iniciada."
+      },
+      {
+        "t": "click",
+        "sel": "[data-testid=\"evento-card-e1\"]",
+        "body": "Abrimos el evento en curso."
+      },
+      {
+        "t": "click",
+        "sel": "[data-testid=\"deportista-fila-d4\"]",
+        "body": "Abrimos a Laura Restrepo."
+      },
+      {
+        "t": "note",
+        "sel": "[data-testid=\"perfil-clasificacion\"]",
+        "body": "Bloque «Clasificación del ciclo olímpico»: aquí se marca al deportista como priorizado o estratégico."
+      },
+      {
+        "t": "note",
+        "sel": "[data-testid=\"perfil-clasificacion-select\"]",
+        "body": "Al elegir una categoría se guarda al instante y avisa «Clasificación guardada»."
+      },
+      {
+        "t": "note",
+        "sel": "[data-testid=\"perfil-clasificacion-def\"]",
+        "body": "Debajo sale la definición de la categoría, o «Sin clasificar» con la invitación a elegir."
+      },
+      {
+        "t": "click",
+        "sel": "[data-testid=\"perfil-volver\"]",
+        "body": "Volvemos al evento."
+      },
+      {
+        "t": "note",
+        "sel": "[data-testid=\"evento-tabla-clasificacion\"]",
+        "body": "En la tabla, el desplegable «Clasificación» filtra por categoría."
+      },
+      {
+        "t": "note",
+        "sel": "[data-testid=\"evento-tabla\"]",
+        "body": "La etiqueta de clasificación (y «Olímpico» si el deporte lo es) aparece junto al nombre en la lista."
+      }
+    ],
+    "rol": "metodologo",
+    "hu": [
+      "7.3"
+    ],
+    "resumen": "Marcar al deportista como priorizado o estratégico según los criterios del Comité.",
+    "flujo": "metodologo-seguir-deportista"
+  },
+  {
+    "id": "7.4",
+    "plataforma": "web",
+    "titulo": "Datos generales del deportista",
+    "falta": "Datos y foto de muestra, no pasan a producción. Los perfiles de equipo no los traen; salud y consentimientos quedan fuera (pendiente de PMO).",
+    "steps": [
+      {
+        "t": "goto",
+        "url": "../../../metodologos/web.html?sesion=1#/eventos",
+        "body": "Empezamos en el inicio, con la sesión ya iniciada."
+      },
+      {
+        "t": "click",
+        "sel": "[data-testid=\"evento-card-e1\"]",
+        "body": "Abrimos el evento en curso."
+      },
+      {
+        "t": "click",
+        "sel": "[data-testid=\"deportista-fila-d4\"]",
+        "body": "Abrimos a Laura Restrepo."
+      },
+      {
+        "t": "note",
+        "sel": "[data-testid=\"perfil-datos-generales\"]",
+        "body": "Los datos generales: Identificación, Contacto, Documentos e Información complementaria."
+      },
+      {
+        "t": "note",
+        "sel": "[data-testid=\"perfil-dg-documentos\"]",
+        "body": "Cada documento tiene su estado: Entregado, Pendiente o Vencido."
+      }
+    ],
+    "rol": "metodologo",
+    "hu": [
+      "7.4"
+    ],
+    "resumen": "Ver la identificación, el contacto, los documentos y la información complementaria de un deportista.",
+    "flujo": "metodologo-seguir-deportista"
+  },
+  {
+    "id": "7.5",
+    "plataforma": "web",
+    "titulo": "Editar y descargar el perfil",
+    "falta": "El caso no puede escribir ni elegir en listas; «Guardar» conserva los valores de siempre. La app móvil no muestra estos botones.",
+    "steps": [
+      {
+        "t": "goto",
+        "url": "../../../metodologos/web.html?sesion=1#/eventos",
+        "body": "Empezamos en el inicio, con la sesión ya iniciada."
+      },
+      {
+        "t": "click",
+        "sel": "[data-testid=\"evento-card-e1\"]",
+        "body": "Abrimos el evento en curso."
+      },
+      {
+        "t": "click",
+        "sel": "[data-testid=\"deportista-fila-d4\"]",
+        "body": "Abrimos a Laura Restrepo."
+      },
+      {
+        "t": "click",
+        "sel": "[data-testid=\"perfil-editar\"]",
+        "body": "Pulsamos «Editar»."
+      },
+      {
+        "t": "note",
+        "sel": "[data-testid=\"perfil-editar-form\"]",
+        "body": "Un pop up con identificación, contacto e información complementaria."
+      },
+      {
+        "t": "click",
+        "sel": "[data-testid=\"perfil-editar-guardar\"]",
+        "body": "Guardamos."
+      },
+      {
+        "t": "note",
+        "sel": "[data-testid=\"snackbar\"]",
+        "body": "Avisa «Perfil actualizado» y el perfil muestra los datos."
+      },
+      {
+        "t": "click",
+        "sel": "[data-testid=\"perfil-descargar\"]",
+        "body": "Pulsamos «Descargar perfil»."
+      },
+      {
+        "t": "note",
+        "sel": "[data-testid=\"snackbar\"]",
+        "body": "Se baja un Excel con identificación, contacto, documentos e información complementaria."
+      }
+    ],
+    "rol": "metodologo",
+    "hu": [
+      "7.5"
+    ],
+    "resumen": "Corregir los datos generales de un deportista y bajar su ficha en Excel.",
+    "flujo": "metodologo-seguir-deportista"
+  },
+  {
+    "id": "7.6",
+    "plataforma": "web",
+    "titulo": "Trayectoria y evaluaciones del deportista",
+    "falta": "No se recorren los textos vacíos «Aún no participa en eventos del ciclo.» ni «Aún no tiene evaluaciones registradas.».",
+    "steps": [
+      {
+        "t": "goto",
+        "url": "../../../metodologos/web.html?sesion=1#/eventos",
+        "body": "Empezamos en el inicio, con la sesión ya iniciada."
+      },
+      {
+        "t": "click",
+        "sel": "[data-testid=\"evento-card-e1\"]",
+        "body": "Abrimos el evento en curso."
+      },
+      {
+        "t": "click",
+        "sel": "[data-testid=\"deportista-fila-d1\"]",
+        "body": "Abrimos a Javier Manríquez."
+      },
+      {
+        "t": "note",
+        "sel": "[data-testid=\"perfil-trayectoria\"]",
+        "body": "«Trayectoria deportiva»: los eventos del ciclo en línea de tiempo, del más antiguo al más reciente."
+      },
+      {
+        "t": "note",
+        "sel": "[data-testid=\"perfil-trayectoria-linea\"]",
+        "body": "Cada punto trae deporte, modalidad, prueba y «Sin resultado registrado»: la trayectoria no inventa resultados."
+      },
+      {
+        "t": "click",
+        "sel": "[data-testid=\"perfil-trayectoria-ir-evaluaciones\"]",
+        "body": "El botón baja hasta las evaluaciones."
+      },
+      {
+        "t": "note",
+        "sel": "[data-testid=\"perfil-evals-linea\"]",
+        "body": "«Evaluaciones»: de la más reciente a la más antigua."
+      },
+      {
+        "t": "click",
+        "sel": "[data-testid^=\"perfil-evals-ver-\"]",
+        "body": "«Ver evaluación» abre la primera en solo lectura."
+      },
+      {
+        "t": "note",
+        "sel": "[data-testid=\"pantalla-evaluacion\"]",
+        "body": "La evaluación se abre sin poder editarse."
+      }
+    ],
+    "rol": "metodologo",
+    "hu": [
+      "7.6"
+    ],
+    "resumen": "Ver en el perfil el recorrido del deportista por los eventos del ciclo y sus evaluaciones.",
+    "flujo": "metodologo-seguir-deportista"
+  },
+  {
+    "id": "7.7",
+    "plataforma": "web",
+    "titulo": "Progresión de marcas del deportista",
+    "falta": "El caso no puede escribir ni elegir en listas; la prueba, las referencias y la comparación con otro deportista se cambian a mano. La pestaña no existe para equipos ni integrantes.",
+    "steps": [
+      {
+        "t": "goto",
+        "url": "../../../metodologos/web.html?sesion=1#/eventos",
+        "body": "Empezamos en el inicio, con la sesión ya iniciada."
+      },
+      {
+        "t": "click",
+        "sel": "[data-testid=\"evento-card-e1\"]",
+        "body": "Abrimos el evento en curso."
+      },
+      {
+        "t": "click",
+        "sel": "[data-testid=\"deportista-fila-d1\"]",
+        "body": "Abrimos a Javier Manríquez."
+      },
+      {
+        "t": "click",
+        "sel": "[data-testid=\"perfil-tab-progresion\"]",
+        "body": "Abrimos la pestaña «Progresión»."
+      },
+      {
+        "t": "note",
+        "sel": "[data-testid=\"progresion-prueba\"]",
+        "body": "Se elige la prueba de la que se quiere ver la evolución."
+      },
+      {
+        "t": "note",
+        "sel": "[data-testid=\"progresion-grafica\"]",
+        "body": "Gráfica de línea: las marcas oficiales en trazo sólido y las no oficiales punteadas."
+      },
+      {
+        "t": "note",
+        "sel": "[data-testid=\"progresion-referencias\"]",
+        "body": "Las líneas de referencia (su mejor marca, el promedio) y la comparación con otro deportista redibujan la gráfica."
+      },
+      {
+        "t": "note",
+        "sel": "[data-testid=\"progresion-tabla-datos\"]",
+        "body": "El listado de marcas con evento, fecha, valor y tipo."
+      },
+      {
+        "t": "goto",
+        "url": "../../../metodologos/web.html?sesion=1#/deportista/d5?evento=e1",
+        "body": "Ahora, el perfil de Mariana López, de tenis de mesa."
+      },
+      {
+        "t": "click",
+        "sel": "[data-testid=\"perfil-tab-progresion\"]",
+        "body": "Abrimos su pestaña «Progresión»."
+      },
+      {
+        "t": "note",
+        "sel": "[data-testid=\"progresion-vacio\"]",
+        "body": "Un deporte sin marca numérica dice «Sin progresión por marca»."
+      }
+    ],
+    "rol": "metodologo",
+    "hu": [
+      "7.7"
+    ],
+    "resumen": "Ver cómo evolucionan las marcas de un deportista en una prueba, contra su mejor marca, el promedio o otro deportista.",
+    "flujo": "metodologo-seguir-deportista"
+  },
+  {
+    "id": "7.8",
+    "plataforma": "web",
+    "titulo": "Registrar un resultado",
+    "falta": "El caso no puede escribir ni elegir en listas; no se guarda una marca válida ni se ve en Progresión. Primera versión de muestra: la real la define el módulo de digitación.",
+    "steps": [
+      {
+        "t": "goto",
+        "url": "../../../metodologos/web.html?sesion=1#/eventos",
+        "body": "Empezamos en el inicio, con la sesión ya iniciada."
+      },
+      {
+        "t": "click",
+        "sel": "[data-testid=\"evento-card-e1\"]",
+        "body": "Abrimos el evento en curso."
+      },
+      {
+        "t": "click",
+        "sel": "[data-testid=\"deportista-fila-d1\"]",
+        "body": "Abrimos a Javier Manríquez."
+      },
+      {
+        "t": "click",
+        "sel": "[data-testid=\"perfil-registrar-resultado\"]",
+        "body": "Pulsamos «Registrar resultado»."
+      },
+      {
+        "t": "note",
+        "sel": "[data-testid=\"registrar-form\"]",
+        "body": "Se abre el formulario con la prueba, la marca, el tipo de resultado, la posición y una nota."
+      },
+      {
+        "t": "click",
+        "sel": "[data-testid=\"registrar-guardar\"]",
+        "body": "Guardamos con la marca vacía."
+      },
+      {
+        "t": "note",
+        "sel": "[data-testid=\"registrar-error\"]",
+        "body": "El campo marca se pone en error y explica en qué unidad escribirla."
+      },
+      {
+        "t": "click",
+        "sel": "[data-testid=\"registrar-cancelar\"]",
+        "body": "Cancelamos."
+      }
+    ],
+    "rol": "metodologo",
+    "hu": [
+      "7.8"
+    ],
+    "resumen": "Registrar la marca de un deportista en una prueba.",
+    "flujo": "metodologo-seguir-deportista"
+  },
+  {
+    "id": "7.9",
+    "plataforma": "web",
+    "titulo": "Trayectoria de mi grupo de deportistas",
+    "falta": "El caso no puede escribir ni elegir en listas; los filtros de evento, deporte, modalidad y prueba no se recorren. Solo web: en el móvil la ruta existe pero nada la enlaza.",
+    "steps": [
+      {
+        "t": "goto",
+        "url": "../../../metodologos/web.html?sesion=1#/eventos",
+        "body": "Empezamos en el inicio, con la sesión ya iniciada."
+      },
+      {
+        "t": "click",
+        "sel": "[data-testid=\"web-nav-trayectoria\"]",
+        "body": "«Trayectoria» está en el menú lateral."
+      },
+      {
+        "t": "note",
+        "sel": "[data-testid=\"trayectoria-alcance\"]",
+        "body": "El grupo se elige entre «Mis deportes» y «Todos»."
+      },
+      {
+        "t": "note",
+        "sel": "[data-testid=\"trayectoria-filtros\"]",
+        "body": "Evento, deporte, modalidad y prueba: cada filtro se recalcula con lo que dejan los anteriores."
+      },
+      {
+        "t": "note",
+        "sel": "[data-testid=\"trayectoria-grafica\"]",
+        "body": "La tendencia del grupo: promedio y mejor marca."
+      },
+      {
+        "t": "note",
+        "sel": "[data-testid=\"trayectoria-tabla-datos\"]",
+        "body": "Por deportista: última marca, mejor marca y variación («Mejora» o «Baja»)."
+      },
+      {
+        "t": "click",
+        "sel": "[data-testid^=\"trayectoria-ir-\"]",
+        "body": "Abrimos el perfil del primer deportista de la tabla."
+      },
+      {
+        "t": "note",
+        "sel": "[data-testid=\"perfil-nombre\"]",
+        "body": "Llegamos a su perfil."
+      }
+    ],
+    "rol": "metodologo",
+    "hu": [
+      "7.9"
+    ],
+    "resumen": "Ver la tendencia de marcas de mi grupo por evento, deporte, modalidad y prueba.",
+    "flujo": "metodologo-seguir-deportista"
+  },
+  {
+    "id": "7.10",
+    "plataforma": "web",
+    "titulo": "Registrar un chequeo no oficial",
+    "falta": "El caso no puede escribir ni elegir en listas; no se guarda un chequeo completo ni se ve su etiqueta «No oficial». Solo web: la app móvil no carga esta función.",
+    "steps": [
+      {
+        "t": "goto",
+        "url": "../../../metodologos/web.html?sesion=1#/eventos",
+        "body": "Empezamos en el inicio, con la sesión ya iniciada."
+      },
+      {
+        "t": "click",
+        "sel": "[data-testid=\"eventos-nuevo-chequeo\"]",
+        "body": "Pulsamos «Nuevo chequeo»."
+      },
+      {
+        "t": "note",
+        "sel": "[data-testid=\"chequeo-form\"]",
+        "body": "Un pop up con tipo, nombre, fecha, deporte, lugar, deportistas y observaciones."
+      },
+      {
+        "t": "click",
+        "sel": "[data-testid=\"chequeo-guardar\"]",
+        "body": "Guardamos sin llenar nada."
+      },
+      {
+        "t": "note",
+        "sel": "[data-testid=\"chequeo-error\"]",
+        "body": "Los campos obligatorios marcan error y aparece «Revisa los campos obligatorios»."
+      },
+      {
+        "t": "click",
+        "sel": "[data-testid=\"chequeo-cancelar\"]",
+        "body": "Cancelamos."
+      }
+    ],
+    "rol": "metodologo",
+    "hu": [
+      "7.10"
+    ],
+    "resumen": "Registrar un chequeo o una competencia no oficial con mis deportistas.",
+    "flujo": "metodologo-fuera-calendario"
+  },
+  {
+    "id": "7.11",
+    "plataforma": "web",
+    "titulo": "Resultados no oficiales en un chequeo",
+    "falta": "El caso no puede escribir ni elegir en listas; hace falta un chequeo ya creado (7.10 no puede crearlo aquí); sin él el primer clic no encuentra la tarjeta. Solo web.",
+    "steps": [
+      {
+        "t": "goto",
+        "url": "../../../metodologos/web.html?sesion=1#/eventos",
+        "body": "Empezamos en el inicio, con la sesión ya iniciada."
+      },
+      {
+        "t": "click",
+        "sel": "a[href^=\"#/chequeo/\"]",
+        "body": "Abrimos un chequeo del listado."
+      },
+      {
+        "t": "note",
+        "sel": "[data-testid=\"chequeo-datos\"]",
+        "body": "Sus datos: fecha, deporte y lugar."
+      },
+      {
+        "t": "note",
+        "sel": "[data-testid=\"chequeo-deportistas\"]",
+        "body": "Los deportistas del chequeo."
+      },
+      {
+        "t": "note",
+        "sel": "[data-testid=\"chequeo-registrar\"]",
+        "body": "«Registrar resultado»: deportista, prueba, marca, unidad y nota."
+      },
+      {
+        "t": "click",
+        "sel": "[data-testid=\"chequeo-res-guardar\"]",
+        "body": "Registramos con la marca vacía."
+      },
+      {
+        "t": "note",
+        "sel": "[data-testid=\"chequeo-res-marca\"]",
+        "body": "La marca marca error: «Escribe la marca.»"
+      },
+      {
+        "t": "note",
+        "sel": "[data-testid=\"chequeo-resultados\"]",
+        "body": "Lo que se registra queda como resultado no oficial y alimenta la progresión, punteado."
+      }
+    ],
+    "rol": "metodologo",
+    "hu": [
+      "7.11"
+    ],
+    "resumen": "Registrar la marca de un deportista dentro de un chequeo.",
+    "flujo": "metodologo-fuera-calendario"
+  },
+  {
+    "id": "7.12",
+    "plataforma": "web",
+    "titulo": "Marcador de un enfrentamiento",
+    "falta": "El caso no puede escribir ni elegir en listas; no se ve un cruce ya registrado con su «Ganador» ni «Empate». Los cruces son de muestra.",
+    "steps": [
+      {
+        "t": "goto",
+        "url": "../../../metodologos/web.html?sesion=1#/eventos",
+        "body": "Empezamos en el inicio, con la sesión ya iniciada."
+      },
+      {
+        "t": "click",
+        "sel": "[data-testid=\"evento-card-e1\"]",
+        "body": "Abrimos el evento en curso."
+      },
+      {
+        "t": "click",
+        "sel": "[data-testid=\"evento-tab-conjunto\"]",
+        "body": "Pasamos a «Deportes de conjunto»."
+      },
+      {
+        "t": "note",
+        "sel": "[data-testid=\"evento-enfrentamientos\"]",
+        "body": "La sección Enfrentamientos muestra cada cruce como «equipo vs equipo», pendiente o registrado."
+      },
+      {
+        "t": "click",
+        "sel": "[data-testid=\"enfrentamiento-abrir-enf-e1-c1\"]",
+        "body": "Pulsamos «Registrar marcador» del primer cruce."
+      },
+      {
+        "t": "note",
+        "sel": "[data-testid=\"enfrentamiento-form\"]",
+        "body": "Dos marcadores y el ganador (o empate); el ganador sugerido sale del marcador."
+      },
+      {
+        "t": "click",
+        "sel": "[data-testid=\"enfrentamiento-guardar\"]",
+        "body": "Guardamos sin llenar nada."
+      },
+      {
+        "t": "note",
+        "sel": "[data-testid=\"enfrentamiento-error\"]",
+        "body": "Pide los dos marcadores y el ganador; con un ganador que no coincide con el marcador también se rechaza."
+      },
+      {
+        "t": "click",
+        "sel": "[data-testid=\"enfrentamiento-cancelar\"]",
+        "body": "Cancelamos."
+      },
+      {
+        "t": "goto",
+        "url": "../../../metodologos/web.html?sesion=1#/evento/e5",
+        "body": "Ahora, el evento programado de Dakar."
+      },
+      {
+        "t": "click",
+        "sel": "[data-testid=\"evento-tab-conjunto\"]",
+        "body": "Pasamos a «Deportes de conjunto»."
+      },
+      {
+        "t": "note",
+        "sel": "[data-testid=\"enfrentamientos-bloqueado\"]",
+        "body": "Mientras el evento no inicia, el registro queda bloqueado y el botón del cruce está inactivo."
+      }
+    ],
+    "rol": "metodologo",
+    "hu": [
+      "7.12"
+    ],
+    "resumen": "Registrar el marcador y el ganador de un enfrentamiento de un deporte de conjunto.",
+    "flujo": "metodologo-fuera-calendario"
+  },
+  {
+    "id": "7.13",
+    "plataforma": "web",
+    "titulo": "Estados de la web: cargando, error y vacío",
+    "falta": "Los modos Cargando, Error, Sin conexión y Vacío los elige el selector de estados del marco; un caso no puede cambiarlos. Aquí solo se ve el esqueleto breve de la carga normal.",
+    "steps": [
+      {
+        "t": "goto",
+        "url": "../../../metodologos/web.html?sesion=1#/eventos",
+        "body": "Cada pantalla de la web muestra un esqueleto de carga antes de los datos. Empezamos en el inicio, con la sesión ya iniciada."
+      },
+      {
+        "t": "note",
+        "sel": "[data-testid=\"eventos-lista\"]",
+        "body": "Pasado el esqueleto, los eventos."
+      },
+      {
+        "t": "click",
+        "sel": "[data-testid=\"evento-card-e1\"]",
+        "body": "Abrimos el evento: también pasa por su esqueleto."
+      },
+      {
+        "t": "note",
+        "sel": "[data-testid=\"evento-nombre\"]",
+        "body": "En Error o Sin conexión el mensaje trae «Reintentar»; en Vacío, el aviso de que aún no hay datos."
+      }
+    ],
+    "rol": "metodologo",
+    "hu": [
+      "7.13"
+    ],
+    "resumen": "Ver cómo responde la web cuando carga, falla, no hay conexión o no hay datos.",
+    "flujo": "metodologo-mi-dia"
+  },
+  {
+    "id": "1.1",
+    "plataforma": "web",
+    "titulo": "La web entra sin iniciar sesión",
+    "falta": "El inicio de sesión con correo y contraseña solo existe en el celular; se recorre en el proyecto Metodólogos · App.",
+    "steps": [
+      {
+        "t": "goto",
+        "url": "../../../metodologos/web.html#/eventos",
+        "body": "Abrimos la web del metodólogo."
+      },
+      {
+        "t": "note",
+        "sel": "[data-testid=\"eventos-scroll\"]",
+        "body": "Entra directo a Eventos, sin splash ni inicio de sesión, igual que Plataforma y Landing."
+      },
+      {
+        "t": "note",
+        "sel": "[data-testid=\"web-cerrar-sesion\"]",
+        "body": "«Cerrar sesión» vuelve a Eventos: en la web no hay pantalla de login a la cual volver."
+      }
+    ],
+    "rol": "metodologo",
+    "hu": [
+      "1.1"
+    ],
+    "resumen": "Entrar a la app con mi cuenta.",
+    "flujo": "metodologo-mi-dia"
   }
 ];

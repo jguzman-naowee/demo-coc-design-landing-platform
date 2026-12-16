@@ -123,15 +123,6 @@
         ]
       },
       {
-        "id": "CH-005",
-        "tipo": "nuevo",
-        "texto": "Tres casos guiados: del medallero al deportista, dónde se juega y supuestos a la vista",
-        "fecha": "2026-12-07",
-        "commits": [
-          "f35df87"
-        ]
-      },
-      {
         "id": "CH-006",
         "tipo": "nuevo",
         "texto": "Cada deporte, prueba, ronda, deportista, delegación, escenario, sede y ciudad tiene su ficha, con migas de pan y listados",
@@ -206,7 +197,7 @@
         "detalle": "Salen la tabla con estado y fecha por prueba, el filtro de género, el buscador de pruebas y el modal de móvil; el estado y las fechas viven en Calendario y resultados.",
         "fecha": "2026-12-15",
         "app": "landing",
-        "ver": "deportes",
+        "ver": "../../../landing/index.html#/eventos/suramericanos-sante-fe-2026?tab=deportes",
         "doc": "cambios/CH-016-la-pestana-deportes-pasa-a-ser-una.md"
       },
       {
@@ -216,6 +207,19 @@
         "detalle": "La ronda se titula con su fase y nombra la prueba debajo; los listados de sedes, deportistas y delegaciones muestran el total como etiqueta; las migas ya no repiten el nombre y «Volver» solo aparece en móvil.",
         "fecha": "2026-12-15",
         "app": "landing"
+      },
+      {
+        "id": "CH-018",
+        "tipo": "nuevo",
+        "texto": "15 casos guiados que recorren los seis flujos del visitante con clics reales, cada uno con sus historias, su flujo y un resumen",
+        "fecha": "2026-12-16",
+        "app": "landing"
+      },
+      {
+        "id": "CH-019",
+        "tipo": "ajuste",
+        "texto": "Documentación: 13 historias nuevas (calendario, fichas de ronda, prueba, sede y ciudad, búsqueda, estados vacíos y reintento del reporte), ligadas a flujos y trabajos",
+        "fecha": "2026-12-16"
       }
     ],
     "versiones": [

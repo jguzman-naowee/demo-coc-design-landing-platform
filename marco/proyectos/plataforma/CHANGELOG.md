@@ -6,6 +6,9 @@ Generado desde `proyecto.json → cambios` con `npm run cambio`; no se edita a m
 
 ### Demo
 
+- `CH-063` **Nuevo**: 27 casos guiados nuevos de Comité y Admin (30 en total): dashboard, eventos, medallería, registro de medallas, asignaciones por evento e historial y recorridos entre roles, con rol, historias, flujo y resumen _(plataforma)_ · 2026-12-16
+- `CH-062` **Ajuste**: Documentación: «Para qué existe» suma los trabajos del Metodólogo, las historias de Comité y Admin pasan de 23 a 53 y la descripción de cada rol dice todo lo que hace · 2026-12-16
+- `CH-061` **Nuevo**: 15 casos guiados del Metodólogo en la web para el ciclo olímpico (asignaciones, clasificación, perfil, progresión, trayectoria, chequeos y enfrentamientos), la actualización obligatoria y el ingreso sin login _(metodologos)_ · 2026-12-16
 - `CH-059` **Nuevo**: La app móvil de Metodólogos sale también dentro de Plataforma, con selector Web / Móvil / Ambos, y suma la pantalla «Mis asignaciones» _(plataforma)_ · 2026-12-15
 - `CH-058` **Ajuste**: Colores y medidas sueltos pasan a tokens --naotech-* y a componentes del SDK en lo nuevo de Plataforma y Metodólogos _(plataforma)_ · 2026-12-15
 - `CH-057` **Arreglo**: Selectores y campos de texto del SDK mostraban doble borde al enfocarse, también dentro del dashboard _(plataforma)_ · 2026-12-15

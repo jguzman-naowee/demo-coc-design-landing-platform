@@ -105,6 +105,36 @@
       ]
     },
     {
+      "id": "1.4",
+      "grupo": "mejoras",
+      "rol": "metodologo",
+      "titulo": "Ver el aviso de actualización obligatoria",
+      "como": "metodólogo del Comité Olímpico",
+      "quiero": "saber que hay una versión nueva de la app y que debo actualizarla",
+      "para": "no seguir trabajando con una versión vieja",
+      "criterios": [
+        [
+          "que la app real detecta una versión obligatoria",
+          "abro la app",
+          "veo «Nueva versión disponible» sin barra superior ni forma de seguir"
+        ],
+        [
+          "que hay enlace a la tienda (?tienda=1 en la demo)",
+          "toco «Actualizar»",
+          "la demo avisa que en la app real se abre la tienda"
+        ],
+        [
+          "que todavía no hay enlace a la tienda",
+          "veo la pantalla",
+          "no sale el botón «Actualizar»"
+        ],
+        "Pendiente: en la demo nada lleva a esta pantalla; solo se abre por enlace directo a #/actualizar."
+      ],
+      "vistas": [
+        "actualizar"
+      ]
+    },
+    {
       "id": "2.1",
       "grupo": "mejoras",
       "rol": "metodologo",
@@ -468,7 +498,7 @@
           "termina",
           "vuelvo al inicio de sesión, ya sin animación"
         ],
-        "En la web el cierre de sesión está en el menú lateral, no en la página."
+        "En la web «Cerrar sesión» está en el menú lateral y vuelve a Eventos: como en Plataforma, la web no tiene pantalla de inicio de sesión."
       ],
       "vistas": [
         "perfil"
@@ -731,7 +761,9 @@
         "Solo web: la app móvil no muestra estos botones (el changelog de la app los lista; falta confirmar si deben ir). Los cambios se guardan en el navegador (muestra)."
       ],
       "recorrido": false,
-      "vistas": []
+      "vistas": [
+        "deportista"
+      ]
     },
     {
       "id": "7.6",
@@ -859,7 +891,9 @@
         "Solo web: la ruta existe en la app móvil, pero nada la enlaza. Cuentan solo las marcas oficiales."
       ],
       "recorrido": false,
-      "vistas": []
+      "vistas": [
+        "trayectoria"
+      ]
     },
     {
       "id": "7.10",
@@ -888,7 +922,9 @@
         "Solo web: el código de la app móvil no carga esta función. Es de muestra y se guarda en el navegador."
       ],
       "recorrido": false,
-      "vistas": []
+      "vistas": [
+        "eventos"
+      ]
     },
     {
       "id": "7.11",
@@ -917,7 +953,9 @@
         "Solo web. Los resultados de chequeo no se suman al Seguimiento de la plataforma."
       ],
       "recorrido": false,
-      "vistas": []
+      "vistas": [
+        "eventos"
+      ]
     },
     {
       "id": "7.12",
@@ -977,7 +1015,9 @@
         "Propuesta solo web (no existe en la app). Con Error o Sin conexión, enviar una evaluación también falla y avisa que los datos siguen ahí."
       ],
       "recorrido": false,
-      "vistas": []
+      "vistas": [
+        "eventos"
+      ]
     }
   ]
 }

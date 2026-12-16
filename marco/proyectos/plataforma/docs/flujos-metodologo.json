@@ -10,7 +10,9 @@
         "2.5",
         "5.1",
         "7.1",
-        "7.2"
+        "7.2",
+        "1.4",
+        "1.3"
       ],
       "carriles": [
         {
@@ -23,11 +25,11 @@
         {
           "id": "login",
           "carril": "metodologo",
-          "t": "Inicio de sesión",
+          "t": "Inicio de sesión (celular)",
           "camino": "principal",
-          "vista": "met-login-web",
-          "d": "Llego al inicio de sesión. La primera vez hay una animación de 3 segundos con el logo. «Iniciar sesión» entra sin validar el correo ni la contraseña. «Recuperar», «Política» y «Términos» solo avisan «Próximamente». Si ya tenía la sesión abierta, esta pantalla se salta y voy directo a Eventos.",
-          "tec": "#/login. login.js:20 (ruta), :54 (animación una vez), :65 (avisos «Próximamente»), :66 (entrar). La sesión queda en localStorage (session.js) y main.js:6-10 salta el login si ya existe.",
+          "vista": "met-login-movil",
+          "d": "Llego al inicio de sesión. La primera vez hay una animación de 3 segundos con el logo. «Iniciar sesión» entra sin validar el correo ni la contraseña. «Recuperar», «Política» y «Términos» solo avisan «Próximamente». Si ya tenía la sesión abierta, esta pantalla se salta y voy directo a Eventos. En web no hay splash ni inicio de sesión, como en Plataforma: entro directo a Eventos.",
+          "tec": "#/login. login.js:20 (ruta), :54 (animación una vez), :65 (avisos «Próximamente»), :66 (entrar). La sesión queda en localStorage (session.js) y main.js salta el login si ya existe; en web (html.web) siempre entra con sesión.",
           "hu": [
             "1.1"
           ]
@@ -43,7 +45,7 @@
           "d": "Caso aparte: si la versión de la app está vencida solo veo «Nueva versión disponible», sin menú ni salida. El botón «Actualizar» aparece solo si la app tiene enlace a la tienda (en el celular con ese enlace se ve; en la demo avisa que aquí no hay tienda). Ningún botón de la demo lleva a esta pantalla: se abre por enlace.",
           "tec": "#/actualizar (y #/actualizar?tienda=1 con botón). actualizar.js:4. Sin menú: web.js:7 la lista en SIN_MENU. No es una actualización de datos: es el aviso de versión de la app.",
           "hu": [
-            "1.1"
+            "1.4"
           ]
         },
         {
@@ -73,7 +75,8 @@
           "tec": "#/eventos (index.html). eventos.js:44 (tarjeta), :98-122 (búsqueda y hoja de estado). Barra inferior y campana: ui.js:105-113.",
           "hu": [
             "1.1",
-            "1.2"
+            "1.2",
+            "1.3"
           ]
         },
         {
@@ -309,10 +312,10 @@
           "camino": "principal",
           "rel": "accion",
           "et": "Cerrar sesión",
-          "vista": "met-login-web",
+          "vista": "met-login-movil",
           "ruta": "/login",
-          "d": "Cierro la sesión y vuelvo al inicio de sesión, ya sin animación. En la web el botón está en el menú lateral y en el menú del usuario; en el celular, al final de Mi perfil. Una vez cerrada, cualquier otra dirección me devuelve al login.",
-          "tec": "web.js:51 (onLogout) y perfil.js:36 (móvil): Session.logout() y Router.go('/login'). Guard: main.js:8.",
+          "d": "En el celular cierro la sesión al final de Mi perfil y vuelvo al inicio de sesión, ya sin animación; cualquier otra dirección me devuelve al login. En la web «Cerrar sesión» está en el menú lateral y, como en Plataforma, solo me devuelve a Eventos.",
+          "tec": "perfil.js:36 (móvil): Session.logout() y Router.go('/login'); guard en main.js. Web: web.js (onLogout) va a /eventos.",
           "hu": [
             "5.1"
           ]

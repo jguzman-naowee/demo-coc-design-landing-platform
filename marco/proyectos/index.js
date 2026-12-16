@@ -133,15 +133,6 @@ window.PROYECTOS = [
           ]
         },
         {
-          "id": "CH-005",
-          "tipo": "nuevo",
-          "texto": "Tres casos guiados: del medallero al deportista, dónde se juega y supuestos a la vista",
-          "fecha": "2026-12-07",
-          "commits": [
-            "f35df87"
-          ]
-        },
-        {
           "id": "CH-006",
           "tipo": "nuevo",
           "texto": "Cada deporte, prueba, ronda, deportista, delegación, escenario, sede y ciudad tiene su ficha, con migas de pan y listados",
@@ -216,7 +207,7 @@ window.PROYECTOS = [
           "detalle": "Salen la tabla con estado y fecha por prueba, el filtro de género, el buscador de pruebas y el modal de móvil; el estado y las fechas viven en Calendario y resultados.",
           "fecha": "2026-12-15",
           "app": "landing",
-          "ver": "deportes",
+          "ver": "../../../landing/index.html#/eventos/suramericanos-sante-fe-2026?tab=deportes",
           "doc": "cambios/CH-016-la-pestana-deportes-pasa-a-ser-una.md"
         },
         {
@@ -226,6 +217,19 @@ window.PROYECTOS = [
           "detalle": "La ronda se titula con su fase y nombra la prueba debajo; los listados de sedes, deportistas y delegaciones muestran el total como etiqueta; las migas ya no repiten el nombre y «Volver» solo aparece en móvil.",
           "fecha": "2026-12-15",
           "app": "landing"
+        },
+        {
+          "id": "CH-018",
+          "tipo": "nuevo",
+          "texto": "15 casos guiados que recorren los seis flujos del visitante con clics reales, cada uno con sus historias, su flujo y un resumen",
+          "fecha": "2026-12-16",
+          "app": "landing"
+        },
+        {
+          "id": "CH-019",
+          "tipo": "ajuste",
+          "texto": "Documentación: 13 historias nuevas (calendario, fichas de ronda, prueba, sede y ciudad, búsqueda, estados vacíos y reintento del reporte), ligadas a flujos y trabajos",
+          "fecha": "2026-12-16"
         }
       ],
       "versiones": [
@@ -264,7 +268,7 @@ window.PROYECTOS = [
         "id": "comite",
         "etiqueta": "Comité Olímpico",
         "ini": "CO",
-        "desc": "Consulta eventos, resultados y medallería.",
+        "desc": "Consulta analítica, eventos, perfiles y medallería; asigna deportes a los metodólogos y sigue su avance.",
         "puede": [
           "dashboard",
           "eventos",
@@ -280,7 +284,7 @@ window.PROYECTOS = [
         "id": "admin",
         "etiqueta": "Admin",
         "ini": "AD",
-        "desc": "Además registra medallas.",
+        "desc": "Ve lo mismo que el Comité, registra medallas y consulta Asignaciones sin poder editarlas.",
         "puede": [
           "dashboard",
           "eventos",
@@ -296,7 +300,7 @@ window.PROYECTOS = [
         "id": "metodologo",
         "etiqueta": "Metodólogo",
         "ini": "ME",
-        "desc": "Califica a los deportistas de un evento.",
+        "desc": "Trabaja en su propia app: ve sus deportes asignados, califica, registra resultados y chequeos y marca la clasificación del ciclo.",
         "puede": [
           "clasificacion-ver",
           "mis-asignaciones",
@@ -498,11 +502,6 @@ window.PROYECTOS = [
               "etiqueta": "Anexos",
               "seccion": "anexos",
               "fuente": "docs/anexos.json"
-            },
-            {
-              "id": "prd-web",
-              "etiqueta": "PRD web Metodólogos",
-              "url": "../../../metodologos/docs/web-prd-calificacion-individual-conjunto.html"
             }
           ]
         }
@@ -870,6 +869,26 @@ window.PROYECTOS = [
           "texto": "La app móvil de Metodólogos sale también dentro de Plataforma, con selector Web / Móvil / Ambos, y suma la pantalla «Mis asignaciones»",
           "fecha": "2026-12-15",
           "app": "plataforma"
+        },
+        {
+          "id": "CH-061",
+          "tipo": "nuevo",
+          "texto": "15 casos guiados del Metodólogo en la web para el ciclo olímpico (asignaciones, clasificación, perfil, progresión, trayectoria, chequeos y enfrentamientos), la actualización obligatoria y el ingreso sin login",
+          "fecha": "2026-12-16",
+          "app": "metodologos"
+        },
+        {
+          "id": "CH-062",
+          "tipo": "ajuste",
+          "texto": "Documentación: «Para qué existe» suma los trabajos del Metodólogo, las historias de Comité y Admin pasan de 23 a 53 y la descripción de cada rol dice todo lo que hace",
+          "fecha": "2026-12-16"
+        },
+        {
+          "id": "CH-063",
+          "tipo": "nuevo",
+          "texto": "27 casos guiados nuevos de Comité y Admin (30 en total): dashboard, eventos, medallería, registro de medallas, asignaciones por evento e historial y recorridos entre roles, con rol, historias, flujo y resumen",
+          "fecha": "2026-12-16",
+          "app": "plataforma"
         }
       ],
       "versiones": [
@@ -1039,7 +1058,7 @@ window.PROYECTOS = [
         "id": "metodologo",
         "etiqueta": "Metodólogo",
         "ini": "ME",
-        "desc": "Califica a los deportistas de un evento."
+        "desc": "Ve sus deportes asignados, califica a sus deportistas, registra resultados y enfrentamientos y marca la clasificación del ciclo."
       }
     ],
     "capacidades": [],
@@ -1239,6 +1258,19 @@ window.PROYECTOS = [
           "tipo": "arreglo",
           "texto": "Selectores y campos de texto sin doble borde al enfocarse",
           "fecha": "2026-12-15"
+        },
+        {
+          "id": "CH-020",
+          "tipo": "ajuste",
+          "texto": "Documentación: historia de la actualización obligatoria; la trayectoria del grupo y las funciones solo web quedan ligadas a sus pantallas y trabajos",
+          "fecha": "2026-12-16"
+        },
+        {
+          "id": "CH-021",
+          "tipo": "nuevo",
+          "texto": "14 casos guiados nuevos: actualización obligatoria, ciclo olímpico (asignaciones, clasificación, datos generales, trayectoria del grupo y evaluaciones, progresión, registrar resultado y enfrentamientos) y lo que solo existe en la web",
+          "fecha": "2026-12-16",
+          "app": "metodologos"
         }
       ],
       "versiones": [

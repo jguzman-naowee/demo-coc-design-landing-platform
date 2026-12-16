@@ -654,32 +654,6 @@
         "HU-22"
       ]
     },
-    "met-login-web": {
-      "grupo": "met-acceso",
-      "titulo": "Inicio de sesión · Web",
-      "app": "metodologos",
-      "plataforma": "web",
-      "rol": "metodologo",
-      "pantalla": "met-login",
-      "para": "Entrar a la web del metodólogo.",
-      "contiene": [
-        "Misma pantalla que en móvil, a sangre y sin menú lateral",
-        "Logo animado y formulario de correo y contraseña",
-        "Enlaces «Recuperar», «Política de tratamiento de datos» y «Términos y condiciones»"
-      ],
-      "acciones": [
-        "Iniciar sesión: entra directo y abre Eventos",
-        "Ver u ocultar la contraseña",
-        "Tocar un enlace: avisa que todavía no está disponible"
-      ],
-      "estados": [
-        "Primer arranque: con la animación del logo",
-        "Con la sesión guardada: entra a Eventos sin pedir datos"
-      ],
-      "hu": [
-        "1.1"
-      ]
-    },
     "met-login-movil": {
       "grupo": "met-acceso",
       "titulo": "Inicio de sesión · Móvil",
@@ -729,7 +703,9 @@
       "estados": [
         "Sin enlace a la tienda: sin botón"
       ],
-      "hu": []
+      "hu": [
+        "1.4"
+      ]
     },
     "met-actualizar-movil": {
       "grupo": "met-acceso",
@@ -754,7 +730,9 @@
         "Sin enlace a la tienda (por defecto): sin botón",
         "Con enlace a la tienda: con botón «Actualizar»"
       ],
-      "hu": []
+      "hu": [
+        "1.4"
+      ]
     },
     "met-eventos-web": {
       "grupo": "met-eventos",
@@ -1680,7 +1658,9 @@
         "Con marcas",
         "Sin deportistas con marcas para los filtros"
       ],
-      "hu": []
+      "hu": [
+        "7.9"
+      ]
     },
     "met-notificaciones-web": {
       "grupo": "met-trabajo",

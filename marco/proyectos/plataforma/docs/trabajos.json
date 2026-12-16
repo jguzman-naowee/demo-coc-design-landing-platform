@@ -21,7 +21,13 @@
         "HU-04",
         "HU-05",
         "HU-06",
-        "HU-07"
+        "HU-07",
+        "HU-25",
+        "HU-26",
+        "HU-27",
+        "HU-28",
+        "HU-31",
+        "HU-32"
       ],
       "vistas": [
         "dashboard"
@@ -39,7 +45,11 @@
       "hu": [
         "HU-01",
         "HU-08",
-        "HU-09"
+        "HU-09",
+        "HU-33",
+        "HU-34",
+        "HU-35",
+        "HU-36"
       ],
       "vistas": [
         "eventos",
@@ -63,7 +73,10 @@
         "HU-12",
         "HU-13",
         "HU-21",
-        "HU-22"
+        "HU-22",
+        "HU-24",
+        "HU-37",
+        "HU-38"
       ],
       "vistas": [
         "tab-deportes",
@@ -85,7 +98,8 @@
       "fuente": "Flujos › Medallería",
       "hu": [
         "HU-02",
-        "HU-14"
+        "HU-14",
+        "HU-39"
       ],
       "vistas": [
         "tab-medalleria-comite"
@@ -101,7 +115,8 @@
       "bien": "Se ve qué deportes no tienen metodólogo, cada cambio guarda quién lo hizo y cuándo, y un evento puede tener su propia asignación sin perder la general.",
       "fuente": "Flujos › Asignar deportes a metodólogos",
       "hu": [
-        "HU-15"
+        "HU-15",
+        "HU-40"
       ],
       "vistas": [
         "asignaciones-comite"
@@ -117,7 +132,8 @@
       "bien": "Las cifras salen de las asignaciones vigentes y se pueden filtrar por evento y deporte.",
       "fuente": "Flujos › Seguimiento de evaluaciones",
       "hu": [
-        "HU-17"
+        "HU-17",
+        "HU-41"
       ],
       "vistas": [
         "seguimiento"
@@ -134,7 +150,9 @@
       "fuente": "Historias › HU-19",
       "hu": [
         "HU-19",
-        "HU-20"
+        "HU-20",
+        "HU-29",
+        "HU-30"
       ],
       "vistas": [
         "tab-nominal",
@@ -153,7 +171,15 @@
       "bien": "Los candidatos son los que aún no tienen medalla, la medalla se elige aparte del puesto, y lo registrado suma de inmediato al medallero.",
       "fuente": "Flujos › Medallería",
       "hu": [
-        "HU-03"
+        "HU-03",
+        "HU-42",
+        "HU-43",
+        "HU-44",
+        "HU-45",
+        "HU-46",
+        "HU-47",
+        "HU-48",
+        "HU-49"
       ],
       "vistas": [
         "tab-medalleria-admin"
@@ -170,7 +196,9 @@
       "fuente": "Flujos › Asignar deportes a metodólogos",
       "hu": [
         "HU-16",
-        "HU-18"
+        "HU-18",
+        "HU-50",
+        "HU-51"
       ],
       "vistas": [
         "asignaciones-admin",
@@ -188,12 +216,224 @@
       "fuente": "Historias › HU-23",
       "hu": [
         "HU-20",
-        "HU-23"
+        "HU-23",
+        "HU-52",
+        "HU-53"
       ],
       "vistas": [
         "dashboard",
         "eventos",
         "tab-medalleria-admin"
+      ]
+    },
+    {
+      "id": "T-11",
+      "grupo": "metodologo",
+      "titulo": "Metodólogo: entrar y encontrar mi evento",
+      "cuando": "empieza mi jornada de evaluación",
+      "quiero": "entrar desde el computador o el celular y ver los eventos, filtrados por estado",
+      "para": "llegar rápido al evento que me toca",
+      "bien": "La sesión abre en Eventos, el filtro de estado se adapta al dispositivo y «Conoce más» da el contexto del evento. En la web, cada pantalla dice si carga, falla, no hay conexión o no hay datos.",
+      "fuente": "Flujos › Mi día: entrar y ver qué me toca (web y móvil)",
+      "hu": [
+        "1.1",
+        "1.2",
+        "1.3",
+        "7.13",
+        "1.4"
+      ],
+      "vistas": [
+        "met-login-movil",
+        "met-eventos-web",
+        "met-eventos-movil",
+        "met-evento-web",
+        "met-deportista-web",
+        "met-perfil-web"
+      ]
+    },
+    {
+      "id": "T-12",
+      "grupo": "metodologo",
+      "titulo": "Metodólogo: saber a quién me toca",
+      "cuando": "abro un evento",
+      "quiero": "ver por defecto solo a los deportistas de mis deportes, y poder pasar a todos",
+      "para": "saber el alcance de mi trabajo antes de calificar",
+      "bien": "«Mis deportes» arranca activo, los filtros se limpian de una vez y los deportes de conjunto van aparte. En un evento programado veo a mis atletas pero no puedo calificar.",
+      "fuente": "Flujos › Mi día: entrar y ver qué me toca (web y móvil)",
+      "hu": [
+        "2.1",
+        "2.2",
+        "2.3",
+        "2.4",
+        "2.5",
+        "7.2"
+      ],
+      "vistas": [
+        "met-evento-web",
+        "met-evento-movil",
+        "met-evento-programado-web",
+        "met-evento-programado-movil"
+      ]
+    },
+    {
+      "id": "T-13",
+      "grupo": "metodologo",
+      "titulo": "Metodólogo: calificar una prueba",
+      "cuando": "termina la prueba de un deportista, de un equipo o de un integrante mío",
+      "quiero": "llenar la evaluación técnico-metodológica y enviarla",
+      "para": "dejar registrado su desempeño",
+      "bien": "El formulario valida, pide confirmar y deja la prueba calificada. Lo enviado se abre en solo lectura y se edita dentro del plazo.",
+      "fuente": "Flujos › Calificar a un deportista de punta a punta (web y móvil)",
+      "hu": [
+        "3.1",
+        "3.2",
+        "4.1",
+        "4.2",
+        "4.3",
+        "4.4"
+      ],
+      "vistas": [
+        "met-deportista-web",
+        "met-deportista-movil",
+        "met-deporte-equipo-web",
+        "met-deporte-equipo-movil",
+        "met-integrante-web",
+        "met-integrante-movil",
+        "met-evaluacion-web",
+        "met-evaluacion-movil",
+        "met-evaluacion-conjunto-web",
+        "met-evaluacion-conjunto-movil",
+        "met-evaluacion-lectura-web",
+        "met-evaluacion-lectura-movil",
+        "met-evaluacion-integrante-web",
+        "met-evaluacion-integrante-movil"
+      ]
+    },
+    {
+      "id": "T-14",
+      "grupo": "metodologo",
+      "titulo": "Metodólogo: consultar a un deportista",
+      "cuando": "voy a calificar o a revisar su historia",
+      "quiero": "ver su ficha, su trayectoria, sus evaluaciones y el tablero de mi grupo, y bajar lo que necesite",
+      "para": "entender su recorrido antes de opinar",
+      "bien": "El perfil junta ficha, trayectoria, evaluaciones e historial; el historial se descarga, y en la web la ficha se edita y se baja. «Trayectoria» muestra a todo mi grupo.",
+      "fuente": "Flujos › Seguir a un deportista: ficha, ciclo, progresión y resultados (web y móvil)",
+      "hu": [
+        "3.3",
+        "3.4",
+        "7.4",
+        "7.5",
+        "7.6",
+        "7.9"
+      ],
+      "vistas": [
+        "met-deportista-web",
+        "met-deportista-movil",
+        "met-integrante-web",
+        "met-integrante-movil",
+        "met-trayectoria-web"
+      ]
+    },
+    {
+      "id": "T-15",
+      "grupo": "metodologo",
+      "titulo": "Metodólogo: seguir su evolución",
+      "cuando": "quiero saber si un deportista mejora",
+      "quiero": "ver su progresión de marcas y registrar un resultado nuevo",
+      "para": "apoyar mi concepto con datos",
+      "bien": "Las marcas oficiales y no oficiales se ven en una misma gráfica y el resultado nuevo aparece al guardar.",
+      "fuente": "Flujos › Seguir a un deportista: ficha, ciclo, progresión y resultados (web y móvil)",
+      "hu": [
+        "7.7",
+        "7.8"
+      ],
+      "vistas": [
+        "met-progresion-web",
+        "met-progresion-movil",
+        "met-deportista-web",
+        "met-deportista-movil"
+      ]
+    },
+    {
+      "id": "T-16",
+      "grupo": "metodologo",
+      "titulo": "Metodólogo: clasificar al deportista en el ciclo",
+      "cuando": "un deportista cumple un criterio del Comité",
+      "quiero": "marcarlo como priorizado o estratégico",
+      "para": "que su categoría se vea y se pueda filtrar",
+      "bien": "La categoría se guarda al elegirla y se ve en el perfil y en el evento.",
+      "fuente": "Flujos › Seguir a un deportista: ficha, ciclo, progresión y resultados (web y móvil)",
+      "hu": [
+        "7.3"
+      ],
+      "vistas": [
+        "met-deportista-web",
+        "met-deportista-movil",
+        "met-evento-web",
+        "met-evento-movil"
+      ]
+    },
+    {
+      "id": "T-17",
+      "grupo": "metodologo",
+      "titulo": "Metodólogo: registrar fuera del calendario",
+      "cuando": "hay un chequeo, una competencia no oficial o un enfrentamiento que el calendario no trae",
+      "quiero": "registrar el chequeo con sus resultados y el marcador de los cruces de conjunto",
+      "para": "que quede en la plataforma y sume a la progresión",
+      "bien": "Lo no oficial lleva su etiqueta y suma aparte a la progresión. El marcador valida el ganador. El chequeo solo existe en la web.",
+      "fuente": "Flujos › Registrar fuera del calendario: chequeo no oficial y enfrentamientos",
+      "hu": [
+        "7.10",
+        "7.11",
+        "7.12"
+      ],
+      "vistas": [
+        "met-eventos-web",
+        "met-chequeo-nuevo-web",
+        "met-chequeo-detalle-web",
+        "met-evento-web",
+        "met-evento-movil"
+      ]
+    },
+    {
+      "id": "T-18",
+      "grupo": "metodologo",
+      "titulo": "Metodólogo: recibir avisos de mis deportistas",
+      "cuando": "un deportista mío va a competir o terminó su prueba",
+      "quiero": "recibir un aviso en el celular y abrirlo en su perfil",
+      "para": "calificar sin olvidarme",
+      "bien": "El aviso abre el perfil del deportista, la campana cuenta lo pendiente y la bandeja conserva, marca y (en la web) elimina los avisos.",
+      "fuente": "Flujos › Avisos y notificaciones: del celular a la bandeja",
+      "hu": [
+        "6.1",
+        "6.2",
+        "6.3",
+        "6.4"
+      ],
+      "vistas": [
+        "met-aviso-celular-movil",
+        "met-notificaciones-web",
+        "met-notificaciones-movil"
+      ]
+    },
+    {
+      "id": "T-19",
+      "grupo": "metodologo",
+      "titulo": "Metodólogo: revisar mi carga y mi cuenta",
+      "cuando": "quiero revisar mi carga o salir de la sesión",
+      "quiero": "ver mis deportes asignados con su historial, mi perfil y cerrar sesión",
+      "para": "no depender de que me lo digan",
+      "bien": "Una tarjeta por deporte, solo lectura, con su historial. El perfil muestra mi nombre, rol y correo, y cerrar sesión devuelve al inicio.",
+      "fuente": "Flujos › Mi día: entrar y ver qué me toca (web y móvil)",
+      "hu": [
+        "5.1",
+        "7.1"
+      ],
+      "vistas": [
+        "met-perfil-web",
+        "met-perfil-movil",
+        "met-asignaciones-web",
+        "met-asignaciones-movil"
       ]
     }
   ]

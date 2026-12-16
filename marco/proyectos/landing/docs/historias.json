@@ -381,6 +381,372 @@
         "evento-no-encontrado",
         "ficha-no-encontrada"
       ]
+    },
+    {
+      "id": "HU-13",
+      "grupo": "evento",
+      "titulo": "Filtrar el calendario por deporte, prueba, género y ronda",
+      "como": "aficionado o prensa",
+      "quiero": "reducir el calendario a lo que me interesa",
+      "para": "no recorrer todas las pruebas de la jornada",
+      "criterios": [
+        [
+          "Dado que estoy en Calendario y resultados",
+          "Cuando miro la columna de filtros",
+          "Entonces veo Deporte, Prueba, Género y Ronda, y cada lista solo trae opciones que existen"
+        ],
+        "Un filtro con menos de dos opciones no se muestra.",
+        "Al elegir un deporte, las listas de Prueba, Género y Ronda se ajustan a él; lo que ya no existe se limpia solo.",
+        [
+          "Dado que elijo un deporte o un género",
+          "Cuando el calendario se actualiza",
+          "Entonces salta a la jornada más cercana a hoy que tenga esas pruebas"
+        ],
+        "Deporte y género quedan en el enlace (?deporte= y ?sexo=); Prueba y Ronda no.",
+        "«Limpiar filtros» está deshabilitado mientras no haya filtros y los quita todos al pulsarlo.",
+        [
+          "Dado que ninguna prueba coincide",
+          "Cuando miro la jornada",
+          "Entonces leo «Ninguna prueba coincide con los filtros» y un botón «Limpiar filtros»"
+        ]
+      ],
+      "rol": "visitante",
+      "vistas": [
+        "calendario-resultados"
+      ],
+      "pantallas": [
+        "evento-en-curso"
+      ]
+    },
+    {
+      "id": "HU-14",
+      "grupo": "evento",
+      "titulo": "Saber cuándo una jornada no tiene pruebas del deporte elegido",
+      "como": "aficionado",
+      "quiero": "que el calendario me diga cuándo un deporte no compite en un día",
+      "para": "no creer que falla la página",
+      "criterios": [
+        [
+          "Dado que filtro por un deporte",
+          "Cuando elijo una jornada en la que no compite",
+          "Entonces leo «Colombia no compite este día»"
+        ],
+        "Cada día de la tira dice, para lectores de pantalla, cuántas competencias tiene o «sin competencias».",
+        "Si el enlace no trae jornada, abre hoy o la más cercana que tenga pruebas.",
+        "«Limpiar filtros» o elegir otro día devuelve las pruebas de la jornada."
+      ],
+      "rol": "visitante",
+      "vistas": [
+        "calendario-resultados"
+      ],
+      "pantallas": [
+        "evento-en-curso"
+      ]
+    },
+    {
+      "id": "HU-15",
+      "grupo": "evento",
+      "titulo": "Abrir el resultado completo de una prueba en una ventana",
+      "como": "aficionado o prensa",
+      "quiero": "ver la tabla entera de una prueba sin salir del calendario",
+      "para": "revisar todos los puestos y marcas",
+      "criterios": [
+        [
+          "Dado que una prueba tiene resultado",
+          "Cuando pulso «Ver resultado completo»",
+          "Entonces se abre una ventana con la tabla entera y el calendario queda donde estaba"
+        ],
+        "El encabezado trae la prueba, el género, el estado y la ronda, con enlaces a la ficha de la prueba y de la ronda.",
+        "La ventana se cierra con la X, con Escape o al pulsar fuera, y el foco vuelve al botón que la abrió.",
+        "Un enlace con ?prueba= abre la ventana sobre la jornada de esa prueba.",
+        "Un enlace dentro de la ventana la cierra y lleva a su destino.",
+        [
+          "Dado que la prueba aún no tiene resultados",
+          "Cuando abro la ventana por enlace",
+          "Entonces leo «Esta prueba aún no tiene resultados» y la fecha en que se publicarán"
+        ]
+      ],
+      "rol": "visitante",
+      "vistas": [
+        "resultado-completo",
+        "calendario-resultados"
+      ],
+      "pantallas": [
+        "evento-en-curso"
+      ]
+    },
+    {
+      "id": "HU-16",
+      "grupo": "fichas",
+      "titulo": "Ver una ronda: cuándo, dónde y cómo terminó",
+      "como": "aficionado o familiar",
+      "quiero": "abrir la ficha de una ronda",
+      "para": "saber su fecha, su escenario y su resultado",
+      "criterios": [
+        "La ficha muestra fecha, hora, escenario y deporte; donde el dato falta dice «Por confirmar».",
+        [
+          "Dado que la ronda ya se jugó",
+          "Cuando abro su ficha",
+          "Entonces veo la tabla con puesto, participante, marca y medalla"
+        ],
+        [
+          "Dado que la ronda es un combate",
+          "Cuando abro su ficha",
+          "Entonces veo a los dos participantes con «Ganó» o «Perdió» y el marcador"
+        ],
+        [
+          "Dado que la ronda aún no se juega",
+          "Cuando abro su ficha",
+          "Entonces veo a quién participa o «Aún no hay resultados» con la fecha en que se compite"
+        ],
+        "El subtítulo «de <prueba>» lleva a la prueba, y un chip por cada otra ronda lleva a esa ronda.",
+        "Un enlace lleva al calendario en la jornada de la ronda.",
+        "Una ronda que no existe dice «Ronda no encontrada» y ofrece «Volver a la prueba»."
+      ],
+      "rol": "visitante",
+      "vistas": [
+        "ficha-ronda"
+      ],
+      "pantallas": [
+        "evento-en-curso"
+      ]
+    },
+    {
+      "id": "HU-17",
+      "grupo": "fichas",
+      "titulo": "Ver una prueba con sus medallistas y sus rondas",
+      "como": "aficionado",
+      "quiero": "abrir la ficha de una prueba",
+      "para": "ver quién ganó medalla y cuándo se compite cada ronda",
+      "criterios": [
+        "La ficha trae el deporte, el número de rondas, la fecha y el escenario, o «Por confirmar» si falta.",
+        "Medallistas lista medalla, participante, marca y ronda.",
+        [
+          "Dado que la prueba aún no se juega",
+          "Cuando abro su ficha",
+          "Entonces leo «Aún no hay resultados» y la fecha en que se compite"
+        ],
+        "Rondas lista cada ronda con fecha, hora, escenario y estado, y cada una es un enlace.",
+        "Un enlace lleva al calendario con la prueba abierta.",
+        "Una prueba que no existe dice «Prueba no encontrada» y ofrece «Ver los deportes del evento»."
+      ],
+      "rol": "visitante",
+      "vistas": [
+        "ficha-prueba"
+      ],
+      "pantallas": [
+        "evento-en-curso"
+      ]
+    },
+    {
+      "id": "HU-18",
+      "grupo": "fichas",
+      "titulo": "Recorrer las sedes y los escenarios de un evento",
+      "como": "aficionado",
+      "quiero": "pasar de las sedes del evento a sus escenarios y su programa",
+      "para": "saber dónde se compite cada día",
+      "criterios": [
+        "La pestaña Sedes muestra una tarjeta por sede con los deportes que recibe; el nombre es un enlace.",
+        "El listado de sedes trae cada una con su número de escenarios y de deportes, o «Sin sedes» si no hay.",
+        "La ficha de la sede trae su ciudad (con enlace), escenarios, deportes y rondas; la ubicación dice «Por confirmar».",
+        "La ficha del escenario trae su programa con fecha, hora, prueba, ronda y estado, y sus deportes; la sede solo aparece si se llama distinto.",
+        "Una sede o un escenario que no existen dicen qué no se encontró y ofrecen «Ver las sedes del evento».",
+        "Las sedes y escenarios de los eventos de muestra son ilustrativos; los reales siguen pedidos a dev."
+      ],
+      "rol": "visitante",
+      "vistas": [
+        "sedes",
+        "sedes-listado",
+        "ficha-sede",
+        "ficha-escenario"
+      ],
+      "pantallas": [
+        "evento-en-curso"
+      ]
+    },
+    {
+      "id": "HU-19",
+      "grupo": "fichas",
+      "titulo": "Ver una ciudad con sus eventos y sus sedes",
+      "como": "aficionado",
+      "quiero": "abrir la ciudad donde se juega un evento",
+      "para": "ver qué más pasa allí y dónde",
+      "criterios": [
+        "En la Información del evento, «Lugar» es un enlace a la ciudad cuando la ciudad tiene ficha.",
+        "La ficha trae el país, el número de eventos y una tabla con evento, fechas, estado y sedes.",
+        "Cada evento de la tabla lleva a su ficha, también los próximos.",
+        "Una ciudad que no existe dice «Ciudad no encontrada» y ofrece «Volver a eventos»."
+      ],
+      "rol": "visitante",
+      "vistas": [
+        "ficha-ciudad",
+        "evento-en-curso"
+      ],
+      "pantallas": [
+        "evento-en-curso"
+      ]
+    },
+    {
+      "id": "HU-20",
+      "grupo": "evento",
+      "titulo": "Ver la medallería por deporte y el detalle de cada país",
+      "como": "aficionado o prensa",
+      "quiero": "cambiar el corte de la medallería y abrir un país",
+      "para": "saber en qué deportes ganó cada uno",
+      "criterios": [
+        "«General» y «Por deporte» solo aparecen si hay medallas en dos o más deportes.",
+        [
+          "Dado que elijo «Por deporte»",
+          "Cuando cambio el deporte del selector",
+          "Entonces el podio, el título y la tabla se recalculan para ese deporte"
+        ],
+        [
+          "Dado que estoy en General",
+          "Cuando abro la flecha de la fila de un país",
+          "Entonces veo bajo la fila sus medallas deporte por deporte"
+        ],
+        "El desglose no existe en «Por deporte»: la tabla ya es de un solo deporte.",
+        "Un país sin detalle dice «Esta delegación aún no tiene detalle por deporte»."
+      ],
+      "rol": "visitante",
+      "vistas": [
+        "medalleria"
+      ],
+      "pantallas": [
+        "evento-finalizado"
+      ]
+    },
+    {
+      "id": "HU-21",
+      "grupo": "fichas",
+      "titulo": "Ver una delegación declarada que aún no tiene resultados",
+      "como": "aficionado",
+      "quiero": "abrir un país que participa pero aún no compite",
+      "para": "saber que está inscrito aunque no haya medallas",
+      "criterios": [
+        "La pestaña Delegaciones lista también los países que el evento declara sin resultados, con «—» en puesto y medallas.",
+        [
+          "Dado que abro uno de esos países",
+          "Cuando miro su ficha",
+          "Entonces leo «Sin resultados todavía», puesto «—» y 0 medallas"
+        ],
+        "La ficha lista los eventos donde aparece el país, cada uno con enlace.",
+        "La sección Información dice «Aún no hay más información»."
+      ],
+      "rol": "visitante",
+      "vistas": [
+        "delegaciones",
+        "ficha-delegacion-minima"
+      ]
+    },
+    {
+      "id": "HU-22",
+      "grupo": "fichas",
+      "titulo": "Buscar deportistas y llegar a la lista ya filtrada",
+      "como": "familiar o aficionado",
+      "quiero": "buscar por nombre y combinar deporte y delegación",
+      "para": "encontrar a una persona entre cientos",
+      "criterios": [
+        [
+          "Dado que escribo un nombre o un apellido",
+          "Cuando la lista se reduce",
+          "Entonces conservo el foco y el contador dice cuántas personas quedan «con estos filtros»"
+        ],
+        "La búsqueda ignora tildes y mayúsculas.",
+        "Deporte y Delegación se combinan con el nombre.",
+        "La ficha de una delegación y la de un deporte con más de 12 deportistas llevan a la lista con el filtro ya puesto.",
+        "Las listas largas se muestran de 50 en 50 con «Mostrar más»."
+      ],
+      "rol": "visitante",
+      "vistas": [
+        "deportistas",
+        "ficha-delegacion",
+        "ficha-deporte"
+      ],
+      "pantallas": [
+        "evento-en-curso"
+      ]
+    },
+    {
+      "id": "HU-23",
+      "grupo": "eventos",
+      "titulo": "Entender la portada y el listado cuando no hay eventos en curso",
+      "como": "visitante",
+      "quiero": "que el sitio me explique que hoy nada se juega",
+      "para": "saber qué mirar en su lugar",
+      "criterios": [
+        [
+          "Dado que hoy no hay eventos en competencia",
+          "Cuando elijo «En curso» en la portada",
+          "Entonces leo «Hoy no hay eventos en competencia», cuándo empieza el próximo y dos salidas"
+        ],
+        "«Ver próximos eventos» pasa a Próximamente y «Ver eventos finalizados» abre el listado de finalizados.",
+        [
+          "Dado que no hay eventos en curso ni próximos",
+          "Cuando abro la portada",
+          "Entonces leo «Por ahora no hay eventos en curso ni próximos» con salida a los finalizados"
+        ],
+        "El listado sin ?estado= abre en En curso; si no hay, en Próximamente; si tampoco, en Todos.",
+        "El carrusel muestra los eventos finalizados cuando no hay en curso ni próximos.",
+        "El escenario «Sin eventos en curso» del marco simula este caso."
+      ],
+      "rol": "visitante",
+      "vistas": [
+        "portada",
+        "eventos",
+        "eventos-vacio"
+      ],
+      "pantallas": [
+        "portada"
+      ]
+    },
+    {
+      "id": "HU-24",
+      "grupo": "fichas",
+      "titulo": "Ver la ficha de un deporte: pruebas, medallero y deportistas",
+      "como": "aficionado",
+      "quiero": "abrir un deporte y ver todo lo suyo en una página",
+      "para": "no saltar entre pestañas",
+      "criterios": [
+        "La cabecera trae número de pruebas y de rondas, delegaciones, medallas de Colombia y escenario o escenarios.",
+        "Pruebas lista cada prueba con su género, rondas, estado y escenario, y cada fila lleva a su ficha.",
+        "El medallero del deporte solo aparece si ya hay medallas, con un enlace a la medallería del evento.",
+        "Deportistas muestra 12 y, si hay más, «Ver los N deportistas» abre la lista con el deporte ya filtrado.",
+        "Un deporte que no existe dice «Deporte no encontrado» y ofrece «Ver los deportes del evento»."
+      ],
+      "rol": "visitante",
+      "vistas": [
+        "ficha-deporte"
+      ],
+      "pantallas": [
+        "evento-en-curso"
+      ]
+    },
+    {
+      "id": "HU-25",
+      "grupo": "soporte",
+      "titulo": "Reintentar un reporte que no se envió",
+      "como": "visitante",
+      "quiero": "poder reintentar si el envío falla o se limita",
+      "para": "no perder lo que escribí",
+      "criterios": [
+        "Mientras envía, el botón dice «Enviando…» y no se puede pulsar de nuevo.",
+        [
+          "Dado que el envío falla",
+          "Cuando termina",
+          "Entonces el botón pasa a «Reintentar» y el mensaje explica qué pasó, sin borrar lo escrito"
+        ],
+        [
+          "Dado que hice demasiados envíos",
+          "Cuando termina",
+          "Entonces leo «Has enviado demasiadas solicitudes. Intenta de nuevo en unos minutos.»"
+        ],
+        "En la demo sin servidor, el primer envío falla, el segundo dice «demasiadas solicitudes» y el tercero confirma."
+      ],
+      "rol": "visitante",
+      "vistas": [
+        "reportar-novedad"
+      ]
     }
   ]
 }

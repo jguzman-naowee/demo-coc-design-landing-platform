@@ -11,7 +11,7 @@
       "id": "comite",
       "etiqueta": "Comité Olímpico",
       "ini": "CO",
-      "desc": "Consulta eventos, resultados y medallería.",
+      "desc": "Consulta analítica, eventos, perfiles y medallería; asigna deportes a los metodólogos y sigue su avance.",
       "puede": [
         "dashboard",
         "eventos",
@@ -27,7 +27,7 @@
       "id": "admin",
       "etiqueta": "Admin",
       "ini": "AD",
-      "desc": "Además registra medallas.",
+      "desc": "Ve lo mismo que el Comité, registra medallas y consulta Asignaciones sin poder editarlas.",
       "puede": [
         "dashboard",
         "eventos",
@@ -43,7 +43,7 @@
       "id": "metodologo",
       "etiqueta": "Metodólogo",
       "ini": "ME",
-      "desc": "Califica a los deportistas de un evento.",
+      "desc": "Trabaja en su propia app: ve sus deportes asignados, califica, registra resultados y chequeos y marca la clasificación del ciclo.",
       "puede": [
         "clasificacion-ver",
         "mis-asignaciones",
@@ -245,11 +245,6 @@
             "etiqueta": "Anexos",
             "seccion": "anexos",
             "fuente": "docs/anexos.json"
-          },
-          {
-            "id": "prd-web",
-            "etiqueta": "PRD web Metodólogos",
-            "url": "../../../metodologos/docs/web-prd-calificacion-individual-conjunto.html"
           }
         ]
       }
@@ -616,6 +611,26 @@
         "tipo": "nuevo",
         "texto": "La app móvil de Metodólogos sale también dentro de Plataforma, con selector Web / Móvil / Ambos, y suma la pantalla «Mis asignaciones»",
         "fecha": "2026-12-15",
+        "app": "plataforma"
+      },
+      {
+        "id": "CH-061",
+        "tipo": "nuevo",
+        "texto": "15 casos guiados del Metodólogo en la web para el ciclo olímpico (asignaciones, clasificación, perfil, progresión, trayectoria, chequeos y enfrentamientos), la actualización obligatoria y el ingreso sin login",
+        "fecha": "2026-12-16",
+        "app": "metodologos"
+      },
+      {
+        "id": "CH-062",
+        "tipo": "ajuste",
+        "texto": "Documentación: «Para qué existe» suma los trabajos del Metodólogo, las historias de Comité y Admin pasan de 23 a 53 y la descripción de cada rol dice todo lo que hace",
+        "fecha": "2026-12-16"
+      },
+      {
+        "id": "CH-063",
+        "tipo": "nuevo",
+        "texto": "27 casos guiados nuevos de Comité y Admin (30 en total): dashboard, eventos, medallería, registro de medallas, asignaciones por evento e historial y recorridos entre roles, con rol, historias, flujo y resumen",
+        "fecha": "2026-12-16",
         "app": "plataforma"
       }
     ],

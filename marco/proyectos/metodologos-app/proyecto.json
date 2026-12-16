@@ -11,7 +11,7 @@
       "id": "metodologo",
       "etiqueta": "Metodólogo",
       "ini": "ME",
-      "desc": "Califica a los deportistas de un evento."
+      "desc": "Ve sus deportes asignados, califica a sus deportistas, registra resultados y enfrentamientos y marca la clasificación del ciclo."
     }
   ],
   "capacidades": [],
@@ -211,6 +211,19 @@
         "tipo": "arreglo",
         "texto": "Selectores y campos de texto sin doble borde al enfocarse",
         "fecha": "2026-12-15"
+      },
+      {
+        "id": "CH-020",
+        "tipo": "ajuste",
+        "texto": "Documentación: historia de la actualización obligatoria; la trayectoria del grupo y las funciones solo web quedan ligadas a sus pantallas y trabajos",
+        "fecha": "2026-12-16"
+      },
+      {
+        "id": "CH-021",
+        "tipo": "nuevo",
+        "texto": "14 casos guiados nuevos: actualización obligatoria, ciclo olímpico (asignaciones, clasificación, datos generales, trayectoria del grupo y evaluaciones, progresión, registrar resultado y enfrentamientos) y lo que solo existe en la web",
+        "fecha": "2026-12-16",
+        "app": "metodologos"
       }
     ],
     "versiones": [

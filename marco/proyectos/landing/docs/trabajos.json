@@ -17,7 +17,10 @@
       "bien": "Desde la portada llega al evento en un clic. Si hoy no hay nada en juego, el sitio lo dice y ofrece los próximos o los finalizados en lugar de una página vacía.",
       "hu": [
         "HU-01",
-        "HU-05"
+        "HU-05",
+        "HU-11",
+        "HU-12",
+        "HU-23"
       ],
       "vistas": [
         "portada",
@@ -34,7 +37,10 @@
       "para": "enterarme del resultado sin estar en el escenario",
       "bien": "El calendario abre en la jornada de hoy o en la más cercana, marca lo que está en vivo y deja ver el resultado completo sin salir de la página.",
       "hu": [
-        "HU-06"
+        "HU-06",
+        "HU-13",
+        "HU-14",
+        "HU-15"
       ],
       "vistas": [
         "calendario-resultados",
@@ -49,7 +55,8 @@
       "para": "saber cómo va el nuestro y quién lidera",
       "bien": "El podio, la tabla y el detalle por deporte cuadran entre sí, y Colombia se reconoce a primera vista.",
       "hu": [
-        "HU-02"
+        "HU-02",
+        "HU-20"
       ],
       "vistas": [
         "medalleria",
@@ -65,7 +72,9 @@
       "bien": "Cada nombre que aparece en un resultado o en la medallería lleva a su ficha, y desde ella se llega a su delegación y a su prueba.",
       "hu": [
         "HU-03",
-        "HU-08"
+        "HU-08",
+        "HU-21",
+        "HU-22"
       ],
       "vistas": [
         "deportistas",
@@ -83,7 +92,12 @@
       "bien": "De la ronda se llega al escenario, a su sede y a la ciudad. Lo que aún no está confirmado dice «Por confirmar» en vez de inventarse.",
       "hu": [
         "HU-04",
-        "HU-07"
+        "HU-07",
+        "HU-16",
+        "HU-17",
+        "HU-18",
+        "HU-19",
+        "HU-24"
       ],
       "vistas": [
         "deportes",
@@ -115,7 +129,8 @@
       "para": "que el equipo lo corrija",
       "bien": "El formulario explica cada error junto al campo, conserva lo escrito si falla el envío y confirma con un número de caso.",
       "hu": [
-        "HU-10"
+        "HU-10",
+        "HU-25"
       ],
       "vistas": [
         "reportar-novedad"

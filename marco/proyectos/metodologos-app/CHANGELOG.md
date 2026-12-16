@@ -6,6 +6,8 @@ Generado desde `proyecto.json → cambios` con `npm run cambio`; no se edita a m
 
 ### Demo
 
+- `CH-021` **Nuevo**: 14 casos guiados nuevos: actualización obligatoria, ciclo olímpico (asignaciones, clasificación, datos generales, trayectoria del grupo y evaluaciones, progresión, registrar resultado y enfrentamientos) y lo que solo existe en la web _(metodologos)_ · 2026-12-16
+- `CH-020` **Ajuste**: Documentación: historia de la actualización obligatoria; la trayectoria del grupo y las funciones solo web quedan ligadas a sus pantallas y trabajos · 2026-12-16
 - `CH-018` **Arreglo**: Selectores y campos de texto sin doble borde al enfocarse · 2026-12-15
 - `CH-017` **Ajuste**: Progresión: marcas en tarjetas en la app, sin nombres cortados · 2026-12-15
 - `CH-016` **Ajuste**: Perfil del deportista: «Trayectoria deportiva» y «Evaluaciones» como secciones con línea de tiempo y botón «Ver evaluación» alineado · 2026-12-15

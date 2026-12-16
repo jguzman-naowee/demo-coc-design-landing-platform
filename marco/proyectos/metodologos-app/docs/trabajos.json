@@ -18,7 +18,9 @@
       "hu": [
         "1.1",
         "1.2",
-        "1.3"
+        "1.3",
+        "1.4",
+        "7.13"
       ],
       "vistas": [
         "login",
@@ -81,7 +83,8 @@
         "3.3",
         "3.4",
         "7.4",
-        "7.6"
+        "7.6",
+        "7.5"
       ],
       "vistas": [
         "deportista",
@@ -97,7 +100,8 @@
       "bien": "Las marcas oficiales y no oficiales se ven en una misma gráfica.",
       "hu": [
         "7.7",
-        "7.8"
+        "7.8",
+        "7.9"
       ],
       "vistas": [
         "progresion",
@@ -127,7 +131,8 @@
       "para": "no depender de que me lo digan",
       "bien": "Una tarjeta por deporte, solo lectura.",
       "hu": [
-        "7.1"
+        "7.1",
+        "5.1"
       ],
       "vistas": [
         "asignaciones",
@@ -142,7 +147,9 @@
       "para": "que quede en la plataforma COC",
       "bien": "El cruce pasa a «Registrado» y valida el ganador.",
       "hu": [
-        "7.12"
+        "7.12",
+        "7.10",
+        "7.11"
       ],
       "vistas": [
         "evento"

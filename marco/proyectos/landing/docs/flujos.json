@@ -4,7 +4,7 @@
     {
       "id": "seguir-evento",
       "titulo": "Seguir un evento en curso",
-      "hu": ["HU-01", "HU-02", "HU-03", "HU-04", "HU-05", "HU-06", "HU-07", "HU-08", "HU-11"],
+      "hu": ["HU-01", "HU-02", "HU-03", "HU-04", "HU-05", "HU-06", "HU-07", "HU-08", "HU-11", "HU-13", "HU-15", "HU-16", "HU-17"],
       "carriles": [
         { "id": "visitante", "titulo": "Visitante", "rol": "visitante" }
       ],
@@ -86,7 +86,7 @@
           "et": "Elige deporte y género",
           "vista": "calendario-resultados",
           "ruta": "#/eventos/jja-2026?tab=calendario-resultados&deporte=atletismo&sexo=F",
-          "hu": ["HU-06"],
+          "hu": ["HU-06", "HU-13"],
           "d": "Con Deporte «Atletismo» y Género «Femenino» el calendario salta a la jornada más cercana a hoy que tenga esa prueba. Los filtros Prueba y Ronda también existen, pero no quedan en el enlace. No hay interruptor de Colombia: los datos ya traen solo pruebas con colombianos.",
           "tec": "Ruta ?tab=calendario-resultados&deporte=atletismo&sexo=F. Solo deporte y sexo van en la URL; prueba y ronda viven en memoria (calendario-resultados.js:344-358). El interruptor está apagado (sw='', :383)."
         },
@@ -99,7 +99,7 @@
           "rel": "accion",
           "et": "Ver resultado completo",
           "vista": "resultado-completo",
-          "hu": ["HU-06", "HU-03"],
+          "hu": ["HU-03", "HU-06", "HU-15"],
           "d": "Dentro de una prueba pasada, «Ver resultado completo» abre una ventana con la tabla entera: puestos, marcas y medallas. La fila de Colombia queda resaltada. La página de fondo no cambia.",
           "tec": "Ruta ?tab=calendario-resultados&prueba=atletismo-0 abre el diálogo solo (calendario-resultados.js:280, :530). Esc o clic afuera lo cierran."
         },
@@ -112,7 +112,7 @@
           "rel": "accion",
           "et": "Ficha de la ronda",
           "vista": "ficha-ronda",
-          "hu": ["HU-03", "HU-04"],
+          "hu": ["HU-03", "HU-04", "HU-16"],
           "d": "El nombre de la ronda, en el encabezado de la ventana, lleva a su ficha: fecha, hora (o «Por confirmar»), escenario, deporte y la tabla de resultados.",
           "tec": "Ruta #/eventos/jja-2026/pruebas/atletismo-100-m-f/atletismo-0. La ronda se arma en V.ronda (fichas.js:239)."
         },
@@ -125,7 +125,7 @@
           "rel": "accion",
           "et": "«de 100 m»",
           "vista": "ficha-prueba",
-          "hu": ["HU-03", "HU-07"],
+          "hu": ["HU-03", "HU-07", "HU-17"],
           "d": "Desde la ronda se sube a la prueba completa: medallistas, rondas con su escenario y el enlace al calendario de esa prueba.",
           "tec": "Ruta #/eventos/jja-2026/pruebas/atletismo-100-m-f. El subtítulo «de 100 m» de la ronda es el enlace (fichas.js:205)."
         },
@@ -171,7 +171,7 @@
     {
       "id": "evento-finalizado",
       "titulo": "Consultar un evento finalizado y su medallería",
-      "hu": ["HU-01", "HU-02", "HU-03", "HU-04", "HU-05", "HU-06", "HU-09"],
+      "hu": ["HU-01", "HU-02", "HU-03", "HU-04", "HU-05", "HU-06", "HU-09", "HU-16", "HU-20"],
       "carriles": [
         { "id": "visitante", "titulo": "Visitante", "rol": "visitante" }
       ],
@@ -233,7 +233,7 @@
           "de": "medalleria",
           "et": "Elige «Por deporte»",
           "vista": "medalleria",
-          "hu": ["HU-02"],
+          "hu": ["HU-02", "HU-20"],
           "d": "El selector General | Por deporte recalcula la tabla para un solo deporte, con su propio podio. Este paso no tiene dirección propia: el corte no queda en el enlace. Solo aparece si dos o más deportes tienen medallas.",
           "tec": "Sin URL propia: ui.modo vive en memoria (medalleria.js:10-15). El corte existe con conMed.length > 1 (medalleria.js:14)."
         },
@@ -244,7 +244,7 @@
           "de": "medalleria",
           "et": "Abre la flecha de la fila",
           "vista": "medalleria",
-          "hu": ["HU-02"],
+          "hu": ["HU-02", "HU-20"],
           "d": "En el corte General, la flecha de cada fila abre debajo las medallas de ese país en cada deporte. Este paso no tiene dirección propia.",
           "tec": "Sin URL propia: filas hermanas lp-mdet con hidden, solo en General (medalleria.js:62-80). Ya no hay desglose en «Por deporte» (PROD-63)."
         },
@@ -286,7 +286,7 @@
           "et": "Ronda de la fila",
           "vista": "ficha-ronda",
           "ruta": "#/eventos/copa-coc-cali-2026/pruebas/atletismo-salto-largo-m/atletismo-7",
-          "hu": ["HU-03", "HU-04"],
+          "hu": ["HU-03", "HU-04", "HU-16"],
           "d": "La fila de la ronda del salto largo lleva a su ficha, con la tabla de resultados y el oro de Ariza.",
           "tec": "Ruta #/eventos/copa-coc-cali-2026/pruebas/atletismo-salto-largo-m/atletismo-7."
         },
@@ -335,7 +335,7 @@
     {
       "id": "planear-evento",
       "titulo": "Planear: un evento próximo, sus sedes y escenarios",
-      "hu": ["HU-01", "HU-03", "HU-04", "HU-05", "HU-06", "HU-08"],
+      "hu": ["HU-01", "HU-03", "HU-04", "HU-05", "HU-06", "HU-08", "HU-15", "HU-16", "HU-18", "HU-19"],
       "carriles": [
         { "id": "visitante", "titulo": "Visitante", "rol": "visitante" }
       ],
@@ -384,7 +384,7 @@
           "rel": "accion",
           "et": "Abre un evento en Barranquilla",
           "vista": "evento-en-curso",
-          "hu": ["HU-05", "HU-04"],
+          "hu": ["HU-04", "HU-05", "HU-19"],
           "d": "En la Información de un evento en curso, el dato «Lugar» no es solo texto: «Barranquilla, Colombia» es un enlace.",
           "tec": "Ruta #/eventos/jja-2026. El enlace sale de LPX.ciudad(ev.lugar) (app.js:801, fichas.js:64)."
         },
@@ -397,7 +397,7 @@
           "rel": "accion",
           "et": "Lugar: Barranquilla",
           "vista": "ficha-ciudad",
-          "hu": ["HU-04"],
+          "hu": ["HU-04", "HU-19"],
           "d": "La ciudad reúne los eventos que pasan en ella, con fechas, estado y sedes. Aquí aparece el evento próximo, y su fila sí se puede abrir.",
           "tec": "Ruta #/ciudades/barranquilla. Sin <code> de evento: la ciudad es transversal (fichas.js:440)."
         },
@@ -424,7 +424,7 @@
           "et": "Pestaña Sedes",
           "vista": "sedes",
           "ruta": "#/eventos/intercolegiados-2026?tab=sedes",
-          "hu": ["HU-04"],
+          "hu": ["HU-04", "HU-18"],
           "d": "Las tres sedes del evento como tarjetas, con los deportes que reciben. El nombre de cada sede es un enlace.",
           "tec": "Ruta ?tab=sedes. La pestaña no existe si el evento no declara sedes (app.js:784)."
         },
@@ -438,7 +438,7 @@
           "et": "Nombre de la sede",
           "vista": "ficha-sede",
           "ruta": "#/eventos/intercolegiados-2026/sedes/estadio-metropolitano",
-          "hu": ["HU-04"],
+          "hu": ["HU-04", "HU-18"],
           "d": "La sede muestra su ciudad, cuántos escenarios y deportes tiene, y la lista de escenarios con rondas y días de competencia.",
           "tec": "Ruta #/eventos/intercolegiados-2026/sedes/estadio-metropolitano (fichas.js:420)."
         },
@@ -452,7 +452,7 @@
           "et": "Nombre del escenario",
           "vista": "ficha-escenario",
           "ruta": "#/eventos/intercolegiados-2026/escenarios/estadio-metropolitano",
-          "hu": ["HU-04"],
+          "hu": ["HU-04", "HU-18"],
           "d": "El escenario trae su programa: cada ronda con fecha, hora, prueba y estado. Aún nada tiene resultado: todo figura «Programado».",
           "tec": "Ruta #/eventos/intercolegiados-2026/escenarios/estadio-metropolitano (fichas.js:403)."
         },
@@ -466,7 +466,7 @@
           "et": "Ronda del programa",
           "vista": "ficha-ronda",
           "ruta": "#/eventos/intercolegiados-2026/pruebas/atletismo-100-m-f/atletismo-0",
-          "hu": ["HU-03", "HU-04"],
+          "hu": ["HU-03", "HU-04", "HU-16"],
           "d": "La ronda dice la fecha, «Por confirmar» en la hora y el escenario. En lugar de resultados lista a quién participa, porque aún no se compite.",
           "tec": "Ruta #/eventos/intercolegiados-2026/pruebas/atletismo-100-m-f/atletismo-0. La hora sale de q.hora (null) en V.ronda (fichas.js:239-262)."
         },
@@ -492,7 +492,7 @@
           "et": "Abre una prueba",
           "vista": "resultado-completo",
           "ruta": "#/eventos/intercolegiados-2026?tab=calendario-resultados&prueba=atletismo-0",
-          "hu": ["HU-06"],
+          "hu": ["HU-06", "HU-15"],
           "d": "Al abrir una prueba de ese día, la ventana dice «Esta prueba aún no tiene resultados» y la fecha en que se publicarán.",
           "tec": "Ruta ?tab=calendario-resultados&prueba=atletismo-0. hayResultado(p) falso → mensaje en detalle() (calendario-resultados.js:268)."
         },
@@ -515,7 +515,7 @@
     {
       "id": "explorar-personas",
       "titulo": "Explorar personas: deportistas y delegaciones",
-      "hu": ["HU-02", "HU-03", "HU-05", "HU-07", "HU-08"],
+      "hu": ["HU-02", "HU-03", "HU-05", "HU-07", "HU-08", "HU-21", "HU-22", "HU-24"],
       "carriles": [
         { "id": "visitante", "titulo": "Visitante", "rol": "visitante" }
       ],
@@ -550,7 +550,7 @@
           "de": "deportistas",
           "et": "Escribe un nombre",
           "vista": "deportistas",
-          "hu": ["HU-08"],
+          "hu": ["HU-08", "HU-22"],
           "d": "Escribir «Silva» reduce la lista a quienes llevan ese apellido y el contador dice cuántas quedan «con estos filtros». Este paso no tiene dirección propia.",
           "tec": "Sin URL propia: el texto filtra en memoria (fichas.js:316-325); así no se pierde el foco al escribir."
         },
@@ -562,7 +562,7 @@
           "et": "Elige deporte y delegación",
           "vista": "deportistas",
           "ruta": "#/eventos/jja-2026?tab=deportistas&deporte=atletismo&delegacion=pais-co",
-          "hu": ["HU-08"],
+          "hu": ["HU-08", "HU-22"],
           "d": "Un enlace puede traer los filtros ya puestos: Atletismo y Colombia dejan solo a las atletas colombianas.",
           "tec": "Ruta ?tab=deportistas&deporte=atletismo&delegacion=pais-co (fichas.js:305). Es el destino de «Ver los N deportistas»."
         },
@@ -574,7 +574,7 @@
           "et": "Combina filtros sin cruce",
           "vista": "deportistas",
           "ruta": "#/eventos/jja-2026?tab=deportistas&deporte=natacion&delegacion=pais-uy",
-          "hu": ["HU-08"],
+          "hu": ["HU-08", "HU-22"],
           "d": "Natación y Uruguay no se cruzan: la tabla dice «Ningún deportista coincide» y sugiere otro nombre o filtro.",
           "tec": "Ruta ?tab=deportistas&deporte=natacion&delegacion=pais-uy. Cero filas activa el vacio() de la tabla (fichas.js:316)."
         },
@@ -601,7 +601,7 @@
           "rel": "accion",
           "et": "Chip del deporte",
           "vista": "ficha-deporte",
-          "hu": ["HU-07", "HU-08"],
+          "hu": ["HU-07", "HU-08", "HU-24"],
           "d": "El chip «Atletismo» de la ficha lleva al deporte: sus pruebas, su medallero y los deportistas. Con más de 12 aparece «Ver los N deportistas», que vuelve a la lista ya filtrada.",
           "tec": "Ruta #/eventos/jja-2026/deportes/atletismo (fichas.js:174). El enlace final usa X.href.deportistas(code, {deporte})."
         },
@@ -628,7 +628,7 @@
           "et": "Botón Deportistas",
           "vista": "deportistas",
           "ruta": "#/eventos/jja-2026?tab=deportistas&delegacion=pais-co",
-          "hu": ["HU-08"],
+          "hu": ["HU-08", "HU-22"],
           "d": "«Deportistas» regresa a la lista con la delegación ya elegida en el filtro.",
           "tec": "Ruta ?tab=deportistas&delegacion=pais-co (fichas.js:367)."
         },
@@ -653,7 +653,7 @@
           "et": "Otro evento",
           "vista": "delegaciones",
           "ruta": "#/eventos/intercolegiados-2026?tab=delegaciones",
-          "hu": ["HU-08"],
+          "hu": ["HU-08", "HU-21"],
           "d": "En un evento que aún no arranca hay países declarados sin resultados: la tabla los lista con «—» en puesto y medallas.",
           "tec": "Ruta #/eventos/intercolegiados-2026?tab=delegaciones. delSinIndice agrega los países de data.paises que el índice no conoce (fichas.js:337)."
         },
@@ -664,7 +664,7 @@
           "de": "delegaciones-proximo",
           "et": "País con «—»",
           "vista": "ficha-delegacion-minima",
-          "hu": ["HU-08"],
+          "hu": ["HU-08", "HU-21"],
           "d": "El país declarado sin resultados tiene una ficha mínima: «Sin resultados todavía», los eventos donde aparece y «Aún no hay más información».",
           "tec": "Ruta #/eventos/intercolegiados-2026/delegaciones/pais-cl. delMinima (fichas.js:341)."
         }
@@ -673,7 +673,7 @@
     {
       "id": "deportes-pruebas",
       "titulo": "Conocer los deportes de un evento y sus pruebas",
-      "hu": ["HU-03", "HU-04", "HU-05", "HU-06", "HU-07", "HU-08", "HU-11"],
+      "hu": ["HU-03", "HU-04", "HU-05", "HU-06", "HU-07", "HU-08", "HU-11", "HU-13", "HU-14", "HU-16", "HU-17", "HU-18", "HU-22", "HU-24"],
       "carriles": [
         { "id": "visitante", "titulo": "Visitante", "rol": "visitante" }
       ],
@@ -733,7 +733,7 @@
           "rel": "accion",
           "et": "Ficha del deporte",
           "vista": "ficha-deporte",
-          "hu": ["HU-07"],
+          "hu": ["HU-07", "HU-24"],
           "d": "Todo el deporte en una página: número de pruebas y rondas, delegaciones, medallas de Colombia, tabla de pruebas, medallero del deporte y deportistas.",
           "tec": "Ruta #/eventos/jja-2026/deportes/atletismo (fichas.js:174)."
         },
@@ -747,7 +747,7 @@
           "et": "Calendario y resultados",
           "vista": "calendario-resultados",
           "ruta": "#/eventos/jja-2026?tab=calendario-resultados&deporte=atletismo",
-          "hu": ["HU-06", "HU-07"],
+          "hu": ["HU-06", "HU-07", "HU-13"],
           "d": "«Calendario y resultados» lleva al calendario ya filtrado por ese deporte.",
           "tec": "Ruta ?tab=calendario-resultados&deporte=atletismo (deportes.js:63)."
         },
@@ -759,7 +759,7 @@
           "et": "Elige el 14 de septiembre",
           "vista": "calendario-resultados",
           "ruta": "#/eventos/jja-2026?tab=calendario-resultados&deporte=judo&dia=2026-09-14",
-          "hu": ["HU-06"],
+          "hu": ["HU-06", "HU-14"],
           "d": "Si se elige una jornada en la que el deporte no compite, el calendario lo dice: «Colombia no compite este día». Con Judo, el 14 de septiembre no hay pruebas.",
           "tec": "Ruta ?tab=calendario-resultados&deporte=judo&dia=2026-09-14. delDia vacío con base no vacía (calendario-resultados.js:403)."
         },
@@ -772,7 +772,7 @@
           "rel": "accion",
           "et": "Fila de la prueba",
           "vista": "ficha-prueba",
-          "hu": ["HU-03", "HU-07"],
+          "hu": ["HU-03", "HU-07", "HU-17"],
           "d": "Desde la tabla de pruebas se abre una: medallistas, sus rondas con fecha y escenario, y el enlace al calendario.",
           "tec": "Ruta #/eventos/jja-2026/pruebas/atletismo-100-m-f (fichas.js:205)."
         },
@@ -785,7 +785,7 @@
           "rel": "accion",
           "et": "Fila de la ronda",
           "vista": "ficha-ronda",
-          "hu": ["HU-03", "HU-04"],
+          "hu": ["HU-03", "HU-04", "HU-16"],
           "d": "La ronda trae fecha, hora, escenario y la tabla de resultados, y un chip por cada otra ronda de la prueba.",
           "tec": "Ruta #/eventos/jja-2026/pruebas/atletismo-100-m-f/atletismo-0 (fichas.js:239)."
         },
@@ -799,7 +799,7 @@
           "et": "Escenario: Estadio Metropolitano",
           "vista": "ficha-escenario",
           "ruta": "#/eventos/jja-2026/escenarios/estadio-metropolitano",
-          "hu": ["HU-04"],
+          "hu": ["HU-04", "HU-18"],
           "d": "El escenario de la ronda lleva a su programa y a los deportes que recibe.",
           "tec": "Ruta #/eventos/jja-2026/escenarios/estadio-metropolitano (fichas.js:403). Sede y escenario comparten nombre: no hay fila «Sede»."
         },
@@ -812,7 +812,7 @@
           "rel": "accion",
           "et": "Miga «Sedes»",
           "vista": "sedes-listado",
-          "hu": ["HU-04", "HU-11"],
+          "hu": ["HU-04", "HU-11", "HU-18"],
           "d": "Las migas del escenario suben a «Sedes»: una tabla con cada sede, sus escenarios y deportes.",
           "tec": "Ruta #/eventos/jja-2026/sedes (fichas.js:420, listaSedes)."
         },
@@ -826,7 +826,7 @@
           "et": "Ver los N deportistas",
           "vista": "deportistas",
           "ruta": "#/eventos/jja-2026?tab=deportistas&deporte=atletismo",
-          "hu": ["HU-08"],
+          "hu": ["HU-08", "HU-22"],
           "d": "Con más de 12 deportistas aparece «Ver los N deportistas», que abre la lista con ese deporte ya filtrado.",
           "tec": "Ruta ?tab=deportistas&deporte=atletismo (fichas.js:200)."
         }
@@ -835,7 +835,7 @@
     {
       "id": "buscar-sin-resultado",
       "titulo": "Buscar y no encontrar: vacíos, enlaces rotos y reportar una novedad",
-      "hu": ["HU-01", "HU-05", "HU-06", "HU-07", "HU-08", "HU-10", "HU-11", "HU-12"],
+      "hu": ["HU-01", "HU-05", "HU-06", "HU-07", "HU-08", "HU-10", "HU-11", "HU-12", "HU-14", "HU-23", "HU-25"],
       "carriles": [
         { "id": "visitante", "titulo": "Visitante", "rol": "visitante" }
       ],
@@ -860,7 +860,7 @@
           "query": {
             "hoy": "2026-10-05"
           },
-          "hu": ["HU-01"],
+          "hu": ["HU-01", "HU-23"],
           "d": "Si hoy no hay nada en juego, la pestaña «En curso» (0) dice «Hoy no hay eventos en competencia», cuándo empieza el próximo y un botón para ver los próximos.",
           "tec": "Ruta #/ con ?hoy=2026-10-05 (escenario «Sin eventos en curso»). El texto sale de estadoVacio() (app.js:438-446)."
         },
@@ -884,7 +884,7 @@
           "de": "eventos",
           "et": "Elige «En curso»",
           "vista": "eventos-vacio",
-          "hu": ["HU-01"],
+          "hu": ["HU-01", "HU-23"],
           "d": "La pestaña «En curso» vacía explica por qué y ofrece dos salidas: «Ver próximos eventos» y «Ver eventos finalizados».",
           "tec": "Ruta #/eventos?estado=en-competencia con ?hoy=2026-10-05 (app.js:522-546)."
         },
@@ -899,7 +899,7 @@
             "hoy": "2026-10-05"
           },
           "ruta": "#/eventos?estado=proximos",
-          "hu": ["HU-01"],
+          "hu": ["HU-01", "HU-23"],
           "d": "El botón cambia a la pestaña Próximamente: las tarjetas se ven pero no se pueden abrir. Hay que repetir el escenario para que siga sin eventos en curso.",
           "tec": "Ruta #/eventos?estado=proximos con ?hoy=2026-10-05. El botón llama pick(id) y reescribe el hash con replaceState (app.js:560-570)."
         },
@@ -948,7 +948,7 @@
           "et": "Filtra Judo y elige el 14",
           "vista": "calendario-resultados",
           "ruta": "#/eventos/jja-2026?tab=calendario-resultados&deporte=judo&dia=2026-09-14",
-          "hu": ["HU-06"],
+          "hu": ["HU-06", "HU-14"],
           "d": "Si la jornada elegida no tiene pruebas del deporte filtrado, el calendario avisa «Colombia no compite este día» en lugar de quedar en blanco.",
           "tec": "Ruta ?tab=calendario-resultados&deporte=judo&dia=2026-09-14 (calendario-resultados.js:403)."
         },
@@ -1009,7 +1009,7 @@
           "de": "reportar",
           "et": "Envía con datos completos",
           "vista": "reportar-novedad",
-          "hu": ["HU-10"],
+          "hu": ["HU-10", "HU-25"],
           "d": "En la demo, el primer envío falla («No pudimos enviar tu reporte…») y el segundo dice «Has enviado demasiadas solicitudes». Lo escrito se conserva y el botón pasa a «Reintentar».",
           "tec": "Sin URL propia: sin servidor, enviarTicket() alterna caído, límite y éxito con supportTries % 3 (app.js:591-596)."
         },
@@ -1020,7 +1020,7 @@
           "de": "reportar",
           "et": "Reintenta",
           "vista": "reportar-novedad",
-          "hu": ["HU-10"],
+          "hu": ["HU-10", "HU-25"],
           "d": "El tercer envío confirma «Recibimos tu reporte», con el correo y un número de caso.",
           "tec": "Sin URL propia: el número de caso es CO-<fecha>-<5 dígitos> en la demo (app.js:596, :655)."
         }

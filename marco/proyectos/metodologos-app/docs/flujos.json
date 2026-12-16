@@ -11,7 +11,9 @@
         "2.5",
         "5.1",
         "7.1",
-        "7.2"
+        "7.2",
+        "1.4",
+        "7.13"
       ],
       "carriles": [
         {
@@ -44,7 +46,7 @@
           "d": "Caso aparte: si la versión de la app está vencida solo veo «Nueva versión disponible», sin barra ni salida. El botón «Actualizar» aparece solo si la app tiene enlace a la tienda (en la demo avisa que aquí no hay tienda). Ningún botón lleva aquí: se abre por enlace.",
           "tec": "#/actualizar (y #/actualizar?tienda=1 con botón). actualizar.js:4. No actualiza datos: es el aviso de versión.",
           "hu": [
-            "1.1"
+            "1.4"
           ]
         },
         {
@@ -951,7 +953,9 @@
         "2.3",
         "2.5",
         "7.2",
-        "7.12"
+        "7.12",
+        "7.10",
+        "7.11"
       ],
       "carriles": [
         {
@@ -1109,7 +1113,8 @@
           "d": "Nota: el chequeo y la competencia no oficial (botón «Nuevo chequeo» en Eventos) existen solo en la web. En el celular Eventos no tiene el botón y la dirección #/chequeo/nuevo muestra «Pantalla pendiente».",
           "tec": "index.html no carga js/screens/chequeos.js (solo web.html). router.js:43-46 (pantalla pendiente).",
           "hu": [
-            "7.10"
+            "7.10",
+            "7.11"
           ]
         }
       ]
