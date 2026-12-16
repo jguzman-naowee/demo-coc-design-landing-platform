@@ -72,7 +72,7 @@
 
   /* ── Piezas de página ── */
   var MED = { Oro: 'gold', Plata: 'silver', Bronce: 'bronze' };
-  function medalla(m) { return m && MED[m] ? OLC.medalla(MED[m], 'none', 22) + '<span class="lp-sr">' + m + '</span>' : ''; }
+  function medalla(m, px) { return m && MED[m] ? OLC.medalla(MED[m], 'none', px || 22) + '<span class="lp-sr">' + m + '</span>' : ''; }
   function flagDel(d) {
     if (d.tipo === 'pais') return LPT().flag(d.pais, d.nombre);
     return '<span class="lpx-ini" aria-hidden="true">' + esc(d.nombre.slice(0, 2).toUpperCase()) + '</span>';
@@ -220,8 +220,8 @@
       acts: [accion(calHref(x, { deporte: d.id, sexo: p.sexo }), 'Calendario y resultados', ICO.cal)],
       datos: [['Deporte', depLink(d)], ['Rondas', String(rs.length)], ['Fecha', esc(rango(rs.map(function (q) { return q.fecha; })))],
         ['Escenario', escs.length === 1 ? a(href('escenario', escs[0]), esc(x.escenario(escs[0]).nombre)) : escs.length ? escs.length + ' escenarios' : 'Por confirmar']] }) +
-      sec('Medallistas', conMedalla.length ? tabla('medallistas', { label: 'Medallistas de ' + p.nombre, cols: [{ title: 'Medalla', size: '1fr' }, { title: 'Participante', size: '3fr' }, { title: 'Marca', size: '1.4fr' }, { title: 'Ronda', size: '1.6fr' }],
-        rows: conMedalla.map(function (m) { return { cells: [medalla(m.pp.medalla), refHtml(x, m.pp), esc(m.pp.marca || '—'), a(href('ronda', m.q.id), esc(m.q.ronda))] }; }) })
+      sec('Medallistas', conMedalla.length ? tabla('medallistas', { label: 'Medallistas de ' + p.nombre, cols: [{ title: 'Medalla', size: '80px' }, { title: 'Participante', size: '3fr' }, { title: 'Marca', size: '1.4fr' }, { title: 'Ronda', size: '1.6fr' }],
+        rows: conMedalla.map(function (m) { return { cells: [medalla(m.pp.medalla, 32), refHtml(x, m.pp), esc(m.pp.marca || '—'), a(href('ronda', m.q.id), esc(m.q.ronda))] }; }) })
         : vacio(rs.every(function (q) { return q.estado !== 'Finalizado'; }) ? 'Aún no hay resultados' : 'Sin medallas en esta prueba', rs.every(function (q) { return q.estado !== 'Finalizado'; }) ? 'Se compite el ' + OLC.fechaLarga(rs[0].fecha) + '.' : 'Ninguna de las rondas disputadas entrega medalla.')) +
       sec('Rondas', tabla('rondas', { label: 'Rondas de ' + p.nombre, cols: [{ title: 'Ronda', size: '2fr' }, { title: 'Fecha', size: '1.2fr' }, { title: 'Hora', size: '1fr' }, { title: 'Escenario', size: '2fr' }, { title: 'Estado', size: '1.4fr' }], rows: rows }), calLink(x, p.rondas));
     return { title: p.nombre + ' ' + p.sexoNombre, crumb: migas(x, [['Deportes', '#/eventos/' + encodeURIComponent(x.code) + '?tab=deportes'], [d.nombre, href('deporte', d.id)], [p.nombre + ' · ' + p.sexoNombre]]), body: body };
@@ -475,7 +475,13 @@
       /* La ficha ya se nombra en el h1: las migas terminan en el padre. */
       var cr = (v.crumb || []).length > 1 ? v.crumb.slice(0, -1) : (v.crumb || []);
       var items = cr.map(function (c) { return c[1] ? { label: c[0], route: c[1] } : { label: c[0], active: true }; });
-      if (bc) customElements.whenDefined('nwt-breadcrumb').then(function () { bc.items = items; });
+      /* DC-256: con scroll (.is-stuck) las migas suman la ficha como destino final; app.js alterna entre las dos listas. */
+      var fin = (v.crumb || []).length > 1 ? v.crumb[v.crumb.length - 1] : null;
+      var largo = fin ? items.concat([{ label: fin[0], active: true }]) : items;
+      if (bc) {
+        bc._lpItems = { corto: items, largo: largo };
+        customElements.whenDefined('nwt-breadcrumb').then(function () { bc.items = bc.closest('.lp-crumb').classList.contains('is-stuck') ? largo : items; });
+      }
       app.querySelectorAll('[data-tbl]').forEach(function (el) { if (!el.getAttribute('data-listo')) { el.setAttribute('data-listo', '1'); pintarTabla(el, el.getAttribute('data-tbl')); } });
       if (v.after) v.after(app);
       var h = document.getElementById('lpx-h'); if (h) h.focus({ preventScroll: true });

@@ -89,12 +89,23 @@
       el.querySelectorAll('[data-tg]').forEach(function (b) {
         b.addEventListener('click', function () {
           var c = b.getAttribute('data-tg');
-          ui.foc = '[data-tg="' + c + '"]';
+          ui.foc = '[data-tg="' + c + '"]'; ui.centrar = c !== abierto;
           history.replaceState(history.state, '', ctx.href({ deporte: c === abierto ? '' : c, sexo: '', modal: '' }));
           ctx.go({});
         });
       });
-      if (ui.foc) { var fo = el.querySelector(ui.foc); ui.foc = ''; if (fo) fo.focus(); }
+      if (ui.foc) {
+        var fo = el.querySelector(ui.foc), cen = ui.centrar; ui.foc = ''; ui.centrar = false;
+        if (fo) { fo.focus({ preventScroll: cen }); if (cen) { var it = fo.closest('.lp-ac-it'); requestAnimationFrame(function () { centrar(it); }); } } /* tras el scrollTo del router */
+      }
+      /* DC-252: el deporte abierto se centra en lo visible bajo las barras pegadas; si no cabe, arranca arriba. */
+      function centrar(it) {
+        if (!it) return;
+        var cs = getComputedStyle(document.documentElement), arriba = (parseFloat(cs.getPropertyValue('--lp-hh')) || 0) + (parseFloat(cs.getPropertyValue('--lp-nav-h')) || 0);
+        var r = it.getBoundingClientRect(), libre = window.innerHeight - arriba, holgura = r.height < libre ? (libre - r.height) / 2 : 16;
+        var suave = !(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+        window.scrollTo({ top: Math.max(0, window.scrollY + r.top - arriba - holgura), behavior: suave ? 'smooth' : 'auto' });
+      }
     }
   };
 })();

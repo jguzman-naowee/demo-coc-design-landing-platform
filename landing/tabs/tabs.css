@@ -728,7 +728,7 @@ dialog.lp-dp-m::backdrop { background: rgb(10 10 10 / .6); }
 .lp-ac-btn { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 16px; border: 1px solid color-mix(in srgb, var(--lp-primary) 30%, #fff); border-radius: 999px; background: #fff; font-size: 14px; font-weight: 700; color: var(--lp-primary); text-decoration: none; }
 .lp-ac-btn:hover { border-color: var(--lp-primary); }
 .lp-ac-btn .lp-i { width: 18px; height: 18px; }
-.lp-ac-pr { display: flex; align-items: center; gap: 12px; min-height: 52px; border-bottom: 1px solid color-mix(in srgb, var(--lp-primary) 14%, #fff); color: var(--lp-ink); text-decoration: none; }
+.lp-ac-pr { display: flex; align-items: center; gap: 12px; min-height: 52px; color: var(--lp-ink); text-decoration: none; } /* DC-251: sin divisor entre pruebas */
 .lp-ac-pn { flex: 1; min-width: 0; font-size: 17px; font-weight: 600; overflow-wrap: anywhere; }
 .lp-ac-fs { font-size: 14px; color: var(--lp-muted); white-space: nowrap; }
 .lp-ac-go { flex: 0 0 auto; width: 18px; height: 18px; color: var(--lp-muted); }

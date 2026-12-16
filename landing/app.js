@@ -90,6 +90,11 @@
   var scrolls = {}, lastHash = '', viaHash = false, pos = 0;
   /* Con scroll «manual» el navegador no pisa el que guardamos; al volver se restaura el de esa entrada. */
   if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+  /* F5 vuelve a la misma altura de la misma ruta (el scroll manual de arriba lo impedía). */
+  var SCROLL_KEY = 'coc.landing.scroll', alCargar = (function () {
+    try { var g = JSON.parse(sessionStorage.getItem(SCROLL_KEY) || 'null'); return g && g.h === location.hash ? +g.y || 0 : null; } catch (e) { return null; }
+  })();
+  window.addEventListener('pagehide', function () { try { sessionStorage.setItem(SCROLL_KEY, JSON.stringify({ h: location.hash, y: window.scrollY })); } catch (e) { /* sin almacenamiento */ } });
 
   /* DC-047: con los tabs ya pegados, al cambiar de pestaña el scroll queda donde empieza su contenido; si aún se ve el hero no se mueve. */
   function alInicio(y) {
@@ -114,6 +119,8 @@
     var st = history.state, trav = !!(st && st.lp != null), vuelta = viaHash && trav; viaHash = false;
     if (trav) pos = st.lp; else { pos = lastHash ? pos + 1 : 0; try { history.replaceState({ lp: pos }, ''); } catch (e) { /* sin historial */ } }
     var volver = vuelta ? scrolls[location.hash] : null;
+    if (alCargar != null && !lastHash) { volver = alCargar; var yy = alCargar; setTimeout(function () { if (Math.abs(window.scrollY - yy) > 4) window.scrollTo(0, yy); }, 400); } // los paneles terminan de crecer después
+    alCargar = null;
     /* Mismo evento: solo cambia el panel; la nav pegada y el header no se reemplazan (DC-092). */
     if (!changed && out.panel && document.getElementById('lp-panel') && document.querySelector('.lp-tabnav')) {
       var cambio = out.panel(); window.scrollTo({ top: cambio ? alInicio(y) : y, behavior: 'instant' }); lastPath = r.path; lastHash = location.hash; return;
@@ -354,8 +361,16 @@
     };
     wireSupport();
   }
-  /* DC-246: la cabecera pegada gana sombra cuando la página pasa por debajo; un solo oyente, la cabecera se repinta en cada ruta. */
-  function sombraCabecera() { var h = document.querySelector('.lp-header'); if (h) h.classList.toggle('is-scrolled', window.scrollY > 0); }
+  /* DC-246/253/254: con scroll, la sombra la lleva solo la última barra pegada (cabecera → migas → pestañas);
+     la que tiene otra fija debajo queda sin sombra. */
+  function sombraCabecera() {
+    var h = document.querySelector('.lp-header'), c = document.querySelector('.lp-crumb'), n = document.querySelector('.lp-tabnav'), y = window.scrollY > 0;
+    var navFija = !!(n && y && n.getBoundingClientRect().top <= parseFloat(getComputedStyle(n).top) + 1);
+    var bajoNav = navFija && !!document.querySelector('.lp-mini.is-stuck');
+    if (h) h.classList.toggle('is-scrolled', y && !c);
+    if (c) c.classList.toggle('is-sombra', y && !navFija);
+    if (n) n.classList.toggle('is-sombra', navFija && !bajoNav);
+  }
   window.addEventListener('scroll', sombraCabecera, { passive: true });
   document.addEventListener('keydown', function (e) { if (menuKey) menuKey(e); });
   document.addEventListener('click', function (e) {
@@ -745,7 +760,11 @@
   /* DC-213: las migas se compactan en cuanto la página se desplaza. */
   function crumbStuck() { /* histéresis mayor que lo que se encoge (~28px) para que no rebote */
     var c = document.querySelector('.lp-crumb'), y = window.scrollY; if (!c) return;
+    var antes = c.classList.contains('is-stuck');
     if (y > 32) c.classList.add('is-stuck'); else if (y <= 2) c.classList.remove('is-stuck');
+    var ahora = c.classList.contains('is-stuck'), bc = c.querySelector('nwt-breadcrumb');
+    if (ahora !== antes && bc && bc._lpItems) bc.items = ahora ? bc._lpItems.largo : bc._lpItems.corto; /* DC-256 */
+    sombraCabecera();
   }
   window.addEventListener('scroll', crumbStuck, { passive: true });
   /* DC-212: flechas de las pestañas, visibles solo si no caben. */
@@ -786,6 +805,7 @@
     });
     var tab = orden.indexOf(r.params.tab) >= 0 ? r.params.tab : orden[0];
     var ui = uiStore[ev.code] || (uiStore[ev.code] = {});
+    var etiquetaTab = function (t) { return t === 'calendario-resultados' ? etiquetaCalendario(estado) : TABS[t]; };
     var nav = orden.map(function (t) {
       return '<a href="' + build(r.path, merge(r.params, { tab: t })) + '"' + (t === tab ? ' aria-current="page"' : '') + '>' + (t === 'calendario-resultados' ? etiquetaCalendario(estado) : TABS[t]) + '</a>';
     }).join('');
@@ -804,7 +824,8 @@
       (window.LPX ? window.LPX.sedes(ev.code) : sedes.map(function (x) { return '<li class="lp-chip">' + esc(x) + '</li>'; }).join('')) + '</ul></dd></div>' : '') + '</dl></div></div></section>';
     var html =
       '<div class="lp-crumb"><div class="lp-wrap"><nav aria-label="Migas de pan"><ol><li><a href="#/eventos" aria-label="Volver a eventos">' + IC.prev + 'Eventos</a></li>' +
-      '<li><span class="lp-crumb__sep" aria-hidden="true">/</span><span class="lp-crumb__cur" aria-current="page">' + esc(ev.nombre) + '</span></li></ol></nav></div></div>' +
+      '<li><span class="lp-crumb__sep" aria-hidden="true">/</span><span class="lp-crumb__cur" aria-current="page">' + esc(ev.nombre) + '</span></li>' +
+      '<li class="lp-crumb__aqui" aria-hidden="true"><span class="lp-crumb__sep">/</span><span class="lp-crumb__tab">' + esc(etiquetaTab(tab)) + '</span></li></ol></nav></div></div>' +
       '<h1 class="lp-sr">' + esc(ev.nombre) + '</h1>' + hero +
       '<nav class="lp-tabnav" aria-label="Secciones del evento"><div class="lp-tabnav__rel"><div class="lp-wrap lp-tabnav__row">' +
       '<button type="button" class="lp-ibtn lp-tabnav__ctl" data-tabnav="-1" aria-label="Pestañas anteriores">' + IC.prev + '</button><div class="lp-tabnav__strip">' + nav + '</div>' +
@@ -833,6 +854,7 @@
         if (orden[i] === tab) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
       });
       if (cambioTab) {
+        var aqui = document.querySelector('.lp-crumb__tab'); if (aqui) aqui.textContent = etiquetaTab(tab);
         if (el._lpMiniOff) el._lpMiniOff();
         el.setAttribute('data-tab', tab);
         el.classList.remove('lp-panel--in'); void el.offsetWidth; el.classList.add('lp-panel--in');

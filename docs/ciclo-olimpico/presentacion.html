@@ -151,6 +151,7 @@ textarea:focus{border-color:var(--acc);background:#fff}
 .fuente{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:16px 18px}
 .fuente b{display:block;font-size:14px}.fuente small{color:var(--mut)}
 .pend li{margin-bottom:10px;color:var(--ink2)}.pend li b{color:var(--ink)}
+.llista{display:grid;gap:2px}.lrow{display:grid;grid-template-columns:34px 1fr auto;gap:12px;align-items:center;padding:9px 6px;border-radius:8px;cursor:pointer;color:var(--ink)}.lrow:hover{background:var(--line)}.lnum{font-weight:800;color:var(--ink2)}.ltit small{display:block;color:var(--ink2);font-size:12px}
 .pend a{cursor:pointer;text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px}
 .cta{display:flex;gap:12px;margin-top:8px}
 
@@ -365,10 +366,13 @@ const $=id=>document.getElementById(id);
 function marcoDe(u){const m=/^metodologos\/(index|web)\.html\?[^#]*#(\/[a-z]+)/.exec(u);if(!m)return u;const app=m[1]==='index',pant={'/eventos':'met-eventos','/evento':'met-evento','/deportista':'met-deportista','/perfil':'met-perfil','/asignaciones':'met-asignaciones'}[m[2]];return 'marco/proyecto/?p='+(app?'metodologos-app':'plataforma')+'&app=metodologos&rol=metodologo&plat='+(app?'mobile':'web')+(pant?'&pant='+pant:'')}
 function urlCapa(capa,desp,antes){const todas=desp.concat(antes);let n=todas[0]||'';if(capa==='App Metodólogos'){const a=todas.find(x=>/^metodologos-app/.test(x));if(a)n=a;let u=urlDe(n);return u.replace('metodologos/web.html','metodologos/index.html')}return urlDe(n)}
 function urlDe(n){if(URLS[n])return URLS[n];if(/^dashboard/.test(n))return'platform/dashboards/dashboard-general.html?perfil=comite&rol=comite';if(/^plataforma/.test(n))return'platform/index.html?rol=comite&perfil=comite';if(/^landing/.test(n))return'landing/index.html';if(/^metodologos-web/.test(n))return'metodologos/web.html?sesion=1';if(/^metodologos-app/.test(n))return'metodologos/index.html?sesion=1';if(/^marco/.test(n))return'marco/';return''}
-const P=SEED.map((r,i)=>{const id=i+1,a=AV[id];const desp=(a&&a.despues)||[],antes=ANTES[id]||[];return{id,capa:r[0],t:r[1],hacer:r[2],fuente:r[4],nota:a&&a.nota,desp,antes,estado:a?'ok':(r[3]===2?'pe':'rv'),o:ORIGEN[id],url:urlCapa(r[0],desp,antes)}});
+/* Estado quemado a mano (16-dic): ya no depende de avance.js. «ok» incluye 6 y 37 (no aplica); «pe» espera a Juan Manuel, PMO, cliente o Cristian. */
+const ESTADO={ok:[1,2,3,4,5,6,7,8,9,10,11,12,13,15,16,17,18,19,20,21,23,24,25,26,29,30,31,32,33,35,36,37,38,39,40,41,42,43,44,45],pe:[14,22,27,28,34]};
+const estadoDe=id=>ESTADO.ok.includes(id)?'ok':ESTADO.pe.includes(id)?'pe':'rv';
+const P=SEED.map((r,i)=>{const id=i+1,a=AV[id];const desp=(a&&a.despues)||[],antes=ANTES[id]||[];return{id,capa:r[0],t:r[1],hacer:r[2],fuente:r[4],nota:a&&a.nota,desp,antes,estado:estadoDe(id),o:ORIGEN[id],url:urlCapa(r[0],desp,antes)}});
 const NOM={ok:'Resuelto',pe:'Pendiente de validación por negocio',rv:'Por revisar'};
 const CLIENTE={27:1,28:1}; /* los puntos 27 y 28 (Punto 9 y Punto 10) esperan al cliente; el resto de amarillos, a negocio */
-const nomDe=p=>p.estado==='pe'&&CLIENTE[p.id]?'Pendiente de validación del cliente':NOM[p.estado];
+const nomDe=p=>p.estado==='ok'&&/^No aplica/.test(p.nota||'')?'No aplica':p.estado==='pe'&&CLIENTE[p.id]?'Pendiente de validación del cliente':NOM[p.estado];
 const cuenta=k=>P.filter(p=>p.estado===k).length;
 let cur=0,filtro='todos',vista={};
 const LK='coc-presentacion-comentarios-v1',LS='coc-presentacion-panel';let COM={};try{COM=JSON.parse(localStorage.getItem(LK)||'{}')}catch(e){}
@@ -387,7 +391,7 @@ function lateral(){
   $('sprog').innerHTML='<div class="row"><span>Avance</span><b>'+ok+' de '+n+' resueltos</b></div><div class="bar"><i style="width:'+ok/n*100+'%;background:#3ccf86"></i><i style="width:'+rv/n*100+'%;background:#8392ff"></i><i style="width:'+pe/n*100+'%;background:#f2b33d"></i></div>';
   $('filtros').innerHTML=[['todos','Todos'],['ok','Resueltos'],['rv','Por revisar'],['pe','Pendientes']].map(f=>'<button data-f="'+f[0]+'" class="'+(filtro===f[0]?'on':'')+'">'+f[1]+'</button>').join('');
   const g=[];P.filter(p=>filtro==='todos'||p.estado===filtro).forEach(p=>{let x=g.find(y=>y.n===p.capa);if(!x)g.push(x={n:p.capa,p:[]});x.p.push(p)});
-  $('menu').innerHTML='<a data-i="0" class="'+(cur===0?'on':'')+'"><span class="num">★</span><span>Resumen</span></a>'+g.map(x=>'<h3>'+esc(x.n)+'</h3>'+x.p.map(p=>'<a data-i="'+p.id+'" class="'+(cur===p.id?'on':'')+'"><span class="num">'+p.id+'</span><span class="dot '+p.estado+'"></span><span>'+esc(p.t)+'</span>'+(REV[p.id]?ICO_CHK:'')+'</a>').join('')).join('');
+  $('menu').innerHTML='<a data-i="0" class="'+(cur===0?'on':'')+'"><span class="num">★</span><span>Resumen</span></a><a data-go="lista"><span class="num">≡</span><span>Lista de puntos</span></a>'+g.map(x=>'<h3>'+esc(x.n)+'</h3>'+x.p.map(p=>'<a data-i="'+p.id+'" class="'+(cur===p.id?'on':'')+'"><span class="num">'+p.id+'</span><span class="dot '+p.estado+'"></span><span>'+esc(p.t)+'</span>'+(REV[p.id]?ICO_CHK:'')+'</a>').join('')).join('');
   const on=document.querySelector('.s-list a.on');on&&on.scrollIntoView({block:'nearest'});
 }
 function frame(n,tipo){const u=urlDe(n);return'<div class="frame"><div class="chrome"><i></i><i></i><i></i><span>'+esc(LBL[n]||n)+(u?' · '+esc(u.split('?')[0]):'')+'</span><b class="tag '+(tipo==='antes'?'a':'d')+'">'+(tipo==='antes'?'Antes':'Después')+'</b></div><div class="img" data-src="'+(tipo==='antes'?'antes':'despues')+'/'+esc(n)+'.png" data-t="'+esc((tipo==='antes'?'Antes':'Después')+' · '+(LBL[n]||n))+'"><img src="'+(tipo==='antes'?'antes':'despues')+'/'+esc(n)+'.png" alt="'+esc(LBL[n]||n)+'" loading="lazy"></div></div>'}
@@ -425,15 +429,21 @@ function portada(){
   '<div class="stats"><div class="stat big">'+ring+'<div><div class="n">'+ok+' / '+n+'</div><div class="t">puntos resueltos</div></div></div><div class="stat"><div class="n ok">'+ok+'</div><div class="t">Resueltos</div></div><div class="stat"><div class="n rv">'+cuenta('rv')+'</div><div class="t">Por revisar</div></div><div class="stat"><div class="n pe">'+cuenta('pe')+'</div><div class="t">Pendientes de validación</div></div></div>'+
   '<p class="lbl">De dónde salen los pedidos</p><div class="fuentes"><div class="fuente"><b>Correo de Vanessa Angulo</b><small>«Requerimiento Ajustes Ciclo Olímpico» · 4 dic · puntos 1 a 37</small></div><div class="fuente"><b>Levantamiento COC</b><small>4 dic · puntos 41, 42, 43 y 45</small></div><div class="fuente"><b>Comité de Ejecución</b><small>Portafolio Deportes · 7 dic · punto 44</small></div></div>'+
   '<div class="card pend"><p class="lbl">Pendientes de validación y qué falta</p><ul style="margin:0;padding-left:18px">'+P.filter(p=>p.estado==='pe').map(p=>'<li><a data-go="'+p.id+'"><b>'+p.id+'. '+esc(p.t)+'</b></a> — '+esc(p.fuente)+'</li>').join('')+'</ul></div>'+
-  '<div class="cta"><button class="btn pri" data-go="1">Empezar por el punto 1 →</button><a class="btn" href="'+LOCAL+'platform/index.html?rol=comite&perfil=comite" target="_blank" rel="noopener">Abrir la plataforma en vivo '+ICO_EXT+'</a></div></div>'}
-function show(i){cur=Math.max(0,Math.min(P.length,i));const p=P[cur-1];
+  '<div class="cta"><button class="btn pri" data-go="1">Empezar por el punto 1 →</button><button class="btn" data-go="lista">Ver lista de puntos</button><a class="btn" href="'+LOCAL+'platform/index.html?rol=comite&perfil=comite" target="_blank" rel="noopener">Abrir la plataforma en vivo '+ICO_EXT+'</a></div></div>'}
+function lista(){
+  const fila=p=>'<a class="lrow" data-go="'+p.id+'"><span class="lnum">'+p.id+'</span><span class="ltit">'+esc(p.t)+'<small>'+esc(p.capa)+'</small></span><span class="pill '+p.estado+'">'+nomDe(p)+'</span></a>';
+  const hs=P.filter(p=>p.estado==='ok'),ps=P.filter(p=>p.estado!=='ok');
+  return'<div class="slide"><h2 style="margin:0 0 6px">Lista de puntos</h2><p class="lead" style="margin:0 0 18px">'+hs.length+' de '+P.length+' puntos hechos. Toca uno para abrirlo.</p>'+
+  '<div class="card"><p class="lbl">Hechos ('+hs.length+')</p><div class="llista">'+hs.map(fila).join('')+'</div></div>'+
+  (ps.length?'<div class="card"><p class="lbl">Pendientes ('+ps.length+')</p><div class="llista">'+ps.map(fila).join('')+'</div></div>':'')+'</div>'}
+function show(i){if(i==='lista'){cur=0;$('main').innerHTML=lista();$('main').scrollTop=0;$('crumb').innerHTML='<b>Lista de puntos</b>';$('pos').textContent='— / '+P.length;$('ant').disabled=true;$('sig').disabled=false;lateral();revPinta();return}cur=Math.max(0,Math.min(P.length,i));const p=P[cur-1];
   $('main').innerHTML=cur?punto(p):portada();$('main').scrollTop=0;
   $('crumb').innerHTML=cur?esc(p.capa)+' / <b>'+esc(p.t)+'</b>':'<b>Resumen</b>';
   $('pos').textContent=cur?cur+' / '+P.length:'— / '+P.length;$('ant').disabled=cur===0;$('sig').disabled=cur===P.length;
   lateral();revPinta();history.replaceState(null,'','#'+cur);requestAnimationFrame(ajusta)}
 function panel(abierto){document.body.classList.toggle('cerrado',!abierto);try{localStorage.setItem(LS,abierto?'abierto':'cerrado')}catch(e){}}
 document.addEventListener('click',e=>{
-  const g=e.target.closest('[data-go]');if(g&&!g.disabled)return show(+g.dataset.go);
+  const g=e.target.closest('[data-go]');if(g&&!g.disabled)return show(g.dataset.go==='lista'?'lista':+g.dataset.go);
   const a=e.target.closest('.s-list a');if(a){show(+a.dataset.i);if(innerWidth<760)panel(false);return}
   const f=e.target.closest('[data-f]');if(f){filtro=f.dataset.f;return lateral()}
   const v=e.target.closest('[data-v]');if(v&&!v.disabled){vista[cur]=v.dataset.v;return show(cur)}

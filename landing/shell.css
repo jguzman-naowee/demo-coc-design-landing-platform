@@ -374,7 +374,15 @@ body.lp-lock { overflow: hidden; }
 .lp-crumb.is-stuck a { margin-block: -6px; }
 .lp-crumb.is-stuck nwt-breadcrumb { --naotech-breadcrumb-height: 32px; }
 .lp-crumb.is-stuck :is(.nwt-breadcrumb__link, .nwt-breadcrumb__text) { font-size: 14px; }
-@media (prefers-reduced-motion: reduce) { .lp-crumb .lp-wrap, .lp-crumb ol { transition: none; } }
+/* DC-253/254: sombra solo en la última barra pegada; el JS decide cuál (sombraCabecera). */
+.lp-crumb, .lp-tabnav { transition: box-shadow .2s; }
+.lp-crumb.is-sombra, .lp-tabnav.is-sombra { box-shadow: 0 6px 16px -8px rgb(0 0 0 / .22); }
+/* DC-255: al pegarse, la sección que se visita entra como último tramo de las migas, como en las fichas. */
+.lp-crumb ol:has(> .lp-crumb__aqui) > li + li { flex: 0 1 auto; }
+.lp-crumb li.lp-crumb__aqui { display: none; flex: none; }
+.lp-crumb.is-stuck li.lp-crumb__aqui { display: flex; }
+.lp-crumb__tab { white-space: nowrap; color: var(--lp-ink-soft); }
+@media (prefers-reduced-motion: reduce) { .lp-crumb .lp-wrap, .lp-crumb ol, .lp-crumb, .lp-tabnav { transition: none; } }
 .lp-crumb li { display: flex; align-items: center; min-width: 0; }
 .lp-crumb li + li { flex: 1 1 auto; } /* el nombre toma el resto y trunca; el enlace no se encoge */
 .lp-crumb a { display: inline-flex; align-items: center; gap: 2px; flex: none; min-height: 44px; margin-block: -2px; padding-right: 6px; font-weight: 700; color: var(--lp-primary); } /* 44px táctiles, -2px por lado = franja de 40px */
