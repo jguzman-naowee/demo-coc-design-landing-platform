@@ -92,7 +92,7 @@ html.web.con-menu .appbar,html.web.con-menu .bnav{display:none}
   html.web.con-menu .evd-title{margin:0;font-size:clamp(28px,2.8vw,var(--naotech-sizing-40));line-height:1.1;letter-spacing:-.01em;-webkit-line-clamp:3} /* escala con el ancho: en 1280 no se corta el nombre */
   html.web.con-menu .evd-sub{margin:0;font-size:var(--naotech-sizing-16);color:var(--naotech-app-color-700)}
   /* «‹ Perfil del evento» sobre la tarjeta, como «‹ Perfil del deportista» */
-  html.web.con-menu .evd-hero{overflow:visible;margin-top:var(--naotech-sizing-40)}
+  html.web.con-menu .evd-hero{overflow:visible;margin-top:80px} /* «Volver» a 36 px del divisor, como el resto de pantallas */
   html.web.con-menu .evd-hero-img{border-radius:0 var(--naotech-sizing-20) var(--naotech-sizing-20) 0}
   /* Deportes por calificar: franja compacta bajo el encabezado */
   html.web.con-menu .dsum{width:auto;min-width:22rem;max-width:36rem;margin-top:var(--naotech-sizing-16);height:64px;border-radius:var(--naotech-sizing-16);transition:background-color 140ms ease,transform 140ms var(--mo-out,ease-out)}
@@ -244,10 +244,10 @@ html.web.con-menu .appbar,html.web.con-menu .bnav{display:none}
    El marcado lo genera perfilWeb() en js/screens/deportista.js solo con web ≥ 900 px. */
 @media (min-width:900px){
   html.web .pfw{max-width:var(--web-max);margin:0 auto}
-  html.web .web-volver{display:inline-flex;align-items:center;gap:8px;margin:4px 0 20px -4px;color:var(--orange-700);font-weight:var(--fw-bold);text-decoration:none}
+  html.web .web-volver{display:inline-flex;align-items:center;gap:8px;margin:0 0 20px -4px;color:var(--orange-700);font-weight:var(--fw-bold);text-decoration:none}
   html.web .web-volver:hover{text-decoration:underline}
   /* Unificado: todos los «Volver a…» web llevan flecha + texto 16 px en negrita naranja (perfil, evento, notificaciones) */
-  html.web.con-menu .backlink.evd-hero-back{top:calc(-1 * var(--naotech-sizing-40));left:0;width:auto;height:auto;gap:8px;padding:0;margin:0 0 0 -4px;border-radius:0;background:transparent;color:var(--orange-700);font-weight:var(--fw-bold);font-size:var(--fs-body)}
+  html.web.con-menu .backlink.evd-hero-back{top:-44px;left:0;width:auto;height:auto;gap:8px;padding:0;margin:0 0 0 -4px;border-radius:0;background:transparent;color:var(--orange-700);font-weight:var(--fw-bold);font-size:var(--fs-body)}
   html.web.con-menu .backlink.evd-hero-back:hover{text-decoration:underline}
   html.web .pfw-head{display:flex;flex-direction:column;padding:0;background:var(--white-alpha-100);border:1px solid var(--gray-200);border-radius:var(--r-xlarge);overflow:hidden}
   html.web .pfw-head .pf-avatar{margin:0}
@@ -540,6 +540,7 @@ html.web .pfw-dg-izq>.co-card .co-def{margin-top:var(--naotech-sizing-16);paddin
 
 /* Mismo ancho de contenido entre vistas (lista de eventos, detalle, perfiles): sin relleno lateral y 24 px de margen a cada lado, como la lista */
 @media (min-width:900px){
+  html.web.con-menu .pf{padding-top:36px} /* mismo aire bajo la barra que eventos y notificaciones */
   html.web.con-menu .evd,html.web.con-menu .pf{padding-left:0;padding-right:0;width:min(var(--web-max),calc(100% - 48px));max-width:none;margin-left:auto;margin-right:auto}
 }
 

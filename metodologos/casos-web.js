@@ -102,7 +102,10 @@
     { t: "note", sel: '[data-testid="perfil-prueba-0"]', body: "Ahí está su prueba, lista para calificar." },
     { t: "note", sel: '[data-testid="web-campana-insignia"]', body: "Y el aviso quedó leído: la campana cuenta uno menos." },
   ] }) };
-  web["1.1"].steps = web["1.1"].steps.map((p) => /splash/.test(p.body || "") ? Object.assign({}, p, { body: "La plataforma abre directo en el inicio de sesión (en web no hay splash)." }) : p);
+  web["1.1"] = { soloMovil: true, noAplica: "No está en la versión web" }; /* web sin splash ni login, como Plataforma */
+  const s51 = web["5.1"].steps, ult = s51.length - 1;
+  if (/login-form/.test(s51[ult].sel || "")) s51[ult] = { t: "note", sel: '[data-testid="eventos-lista"]', body: "Como en Plataforma, cerrar sesión vuelve al inicio: el listado de eventos." };
+  web["5.1"].falta = "En web no hay pantalla de inicio de sesión: cerrar sesión solo devuelve al inicio.";
   web["1.3"] = { noAplica: "No está en la versión web" }; /* se quitó «Conoce más» del menú lateral (DC-068) */
   web["6.3"].noAplica = "No aplica para este rol"; /* es un aviso del gestor del comité: el metodólogo no lo recibe */
   /* los avisos llegan a la campana, no a un celular: se quita lo que hablaba de la hora del teléfono */

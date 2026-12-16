@@ -48,7 +48,7 @@
     campana: { act: "web-avisos", testid: "web-campana", insigniaTestid: "web-campana-insignia" },
     accionesHtml: acciones,
     onMenu: (m) => { if (m.route) Router.go(m.route.replace(/^#/, "")); },
-    onLogout: () => { avisos(false); Session.logout(); Router.go("/login"); },
+    onLogout: () => { avisos(false); Router.go("/eventos"); }, /* como Plataforma: no hay login, vuelve al inicio */
     testids: { colapsar: "web-colapsar", logout: "web-cerrar-sesion", nav: (m) => "web-nav-" + m.id },
   });
   /* El panel de avisos es propio (el SDK no trae bandeja de notificaciones): va bajo la campana del shell */
