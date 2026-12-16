@@ -205,112 +205,168 @@
     "historias": "docs/historias.json"
   },
   "cambios": {
-    "pendiente": [
-      {
-        "id": "CH-005",
-        "tipo": "nuevo",
-        "texto": "Clasificación del ciclo olímpico y etiqueta Olímpico en el perfil, las tarjetas y el filtro de deportistas",
-        "fecha": "2026-12-07"
-      },
-      {
-        "id": "CH-006",
-        "tipo": "nuevo",
-        "texto": "Perfil del deportista con trayectoria en línea de tiempo y bloque de evaluaciones",
-        "fecha": "2026-12-07"
-      },
-      {
-        "id": "CH-007",
-        "tipo": "nuevo",
-        "texto": "Mis asignaciones (desde Mi perfil) y filtro «Mis deportes» en el detalle del evento",
-        "fecha": "2026-12-07"
-      },
-      {
-        "id": "CH-008",
-        "tipo": "nuevo",
-        "texto": "Detalle de evento: sección «Enfrentamientos» en «Deportes de conjunto», con marcador y ganador guardados en un registro compartido con la plataforma",
-        "fecha": "2026-12-09"
-      },
-      {
-        "id": "CH-009",
-        "tipo": "nuevo",
-        "texto": "Perfil del deportista: datos generales y foto de muestra",
-        "fecha": "2026-12-09"
-      },
-      {
-        "id": "CH-010",
-        "tipo": "nuevo",
-        "texto": "Perfil del deportista: pestaña «Progresión» con gráfica, tabla, referencias y comparación",
-        "fecha": "2026-12-09"
-      },
-      {
-        "id": "CH-011",
-        "tipo": "nuevo",
-        "texto": "Perfil del deportista: «Registrar resultado» en hoja inferior; la marca aparece en Progresión",
-        "fecha": "2026-12-09"
-      },
-      {
-        "id": "CH-012",
-        "tipo": "nuevo",
-        "texto": "Perfil del deportista: botones «Editar perfil» y «Descargar perfil» (Excel)",
-        "fecha": "2026-12-15"
-      },
-      {
-        "id": "CH-013",
-        "tipo": "nuevo",
-        "texto": "Eventos: «Nuevo chequeo» abre un pop up en la web",
-        "fecha": "2026-12-15"
-      },
-      {
-        "id": "CH-014",
-        "tipo": "ajuste",
-        "texto": "Enfrentamientos: marcador con «Ganador» arriba del nombre o «Empate», sin el bloque verde",
-        "fecha": "2026-12-15"
-      },
-      {
-        "id": "CH-015",
-        "tipo": "ajuste",
-        "texto": "Detalle de evento: un solo aviso cuando no hay deportes de conjunto o asignados; estados vacíos del SDK más pequeños",
-        "fecha": "2026-12-15"
-      },
-      {
-        "id": "CH-016",
-        "tipo": "ajuste",
-        "texto": "Perfil del deportista: «Trayectoria deportiva» y «Evaluaciones» como secciones con línea de tiempo y botón «Ver evaluación» alineado",
-        "fecha": "2026-12-15"
-      },
-      {
-        "id": "CH-017",
-        "tipo": "ajuste",
-        "texto": "Progresión: marcas en tarjetas en la app, sin nombres cortados",
-        "fecha": "2026-12-15"
-      },
-      {
-        "id": "CH-018",
-        "tipo": "arreglo",
-        "texto": "Selectores y campos de texto sin doble borde al enfocarse",
-        "fecha": "2026-12-15"
-      },
-      {
-        "id": "CH-020",
-        "tipo": "ajuste",
-        "texto": "Documentación: historia de la actualización obligatoria; la trayectoria del grupo y las funciones solo web quedan ligadas a sus pantallas y trabajos",
-        "fecha": "2026-12-16"
-      },
-      {
-        "id": "CH-021",
-        "tipo": "nuevo",
-        "texto": "14 casos guiados nuevos: actualización obligatoria, ciclo olímpico (asignaciones, clasificación, datos generales, trayectoria del grupo y evaluaciones, progresión, registrar resultado y enfrentamientos) y lo que solo existe en la web",
-        "fecha": "2026-12-16",
-        "app": "metodologos"
-      },
-      {
-        "id": "CH-022",
-        "tipo": "ajuste",
-        "texto": "Roles: la matriz muestra qué hace el Metodólogo en el celular y, en gris, lo que solo está en la web",
-        "fecha": "2026-12-16"
-      }
-    ],
+    "pendiente": [],
     "versiones": [
+      {
+        "version": "0.2.0",
+        "fecha": "2026-12-16",
+        "cambios": [
+          {
+            "id": "CH-005",
+            "tipo": "nuevo",
+            "texto": "Clasificación del ciclo olímpico y etiqueta Olímpico en el perfil, las tarjetas y el filtro de deportistas",
+            "fecha": "2026-12-07",
+            "commits": [
+              "ab93e46"
+            ]
+          },
+          {
+            "id": "CH-006",
+            "tipo": "nuevo",
+            "texto": "Perfil del deportista con trayectoria en línea de tiempo y bloque de evaluaciones",
+            "fecha": "2026-12-07",
+            "commits": [
+              "ab93e46"
+            ]
+          },
+          {
+            "id": "CH-007",
+            "tipo": "nuevo",
+            "texto": "Mis asignaciones (desde Mi perfil) y filtro «Mis deportes» en el detalle del evento",
+            "fecha": "2026-12-07",
+            "commits": [
+              "ab93e46"
+            ]
+          },
+          {
+            "id": "CH-008",
+            "tipo": "nuevo",
+            "texto": "Detalle de evento: sección «Enfrentamientos» en «Deportes de conjunto», con marcador y ganador guardados en un registro compartido con la plataforma",
+            "fecha": "2026-12-09",
+            "commits": [
+              "ab93e46"
+            ]
+          },
+          {
+            "id": "CH-009",
+            "tipo": "nuevo",
+            "texto": "Perfil del deportista: datos generales y foto de muestra",
+            "fecha": "2026-12-09",
+            "commits": [
+              "ab93e46"
+            ]
+          },
+          {
+            "id": "CH-010",
+            "tipo": "nuevo",
+            "texto": "Perfil del deportista: pestaña «Progresión» con gráfica, tabla, referencias y comparación",
+            "fecha": "2026-12-09",
+            "commits": [
+              "ab93e46"
+            ]
+          },
+          {
+            "id": "CH-011",
+            "tipo": "nuevo",
+            "texto": "Perfil del deportista: «Registrar resultado» en hoja inferior; la marca aparece en Progresión",
+            "fecha": "2026-12-09",
+            "commits": [
+              "ab93e46"
+            ]
+          },
+          {
+            "id": "CH-012",
+            "tipo": "nuevo",
+            "texto": "Perfil del deportista: botones «Editar perfil» y «Descargar perfil» (Excel)",
+            "fecha": "2026-12-15",
+            "commits": [
+              "1035eb1"
+            ]
+          },
+          {
+            "id": "CH-013",
+            "tipo": "nuevo",
+            "texto": "Eventos: «Nuevo chequeo» abre un pop up en la web",
+            "fecha": "2026-12-15",
+            "commits": [
+              "1035eb1"
+            ]
+          },
+          {
+            "id": "CH-014",
+            "tipo": "ajuste",
+            "texto": "Enfrentamientos: marcador con «Ganador» arriba del nombre o «Empate», sin el bloque verde",
+            "fecha": "2026-12-15",
+            "commits": [
+              "1035eb1"
+            ]
+          },
+          {
+            "id": "CH-015",
+            "tipo": "ajuste",
+            "texto": "Detalle de evento: un solo aviso cuando no hay deportes de conjunto o asignados; estados vacíos del SDK más pequeños",
+            "fecha": "2026-12-15",
+            "commits": [
+              "1035eb1"
+            ]
+          },
+          {
+            "id": "CH-016",
+            "tipo": "ajuste",
+            "texto": "Perfil del deportista: «Trayectoria deportiva» y «Evaluaciones» como secciones con línea de tiempo y botón «Ver evaluación» alineado",
+            "fecha": "2026-12-15",
+            "commits": [
+              "1035eb1"
+            ]
+          },
+          {
+            "id": "CH-017",
+            "tipo": "ajuste",
+            "texto": "Progresión: marcas en tarjetas en la app, sin nombres cortados",
+            "fecha": "2026-12-15",
+            "commits": [
+              "1035eb1"
+            ]
+          },
+          {
+            "id": "CH-018",
+            "tipo": "arreglo",
+            "texto": "Selectores y campos de texto sin doble borde al enfocarse",
+            "fecha": "2026-12-15",
+            "commits": [
+              "1035eb1"
+            ]
+          },
+          {
+            "id": "CH-020",
+            "tipo": "ajuste",
+            "texto": "Documentación: historia de la actualización obligatoria; la trayectoria del grupo y las funciones solo web quedan ligadas a sus pantallas y trabajos",
+            "fecha": "2026-12-16",
+            "commits": [
+              "8926cc4"
+            ]
+          },
+          {
+            "id": "CH-021",
+            "tipo": "nuevo",
+            "texto": "14 casos guiados nuevos: actualización obligatoria, ciclo olímpico (asignaciones, clasificación, datos generales, trayectoria del grupo y evaluaciones, progresión, registrar resultado y enfrentamientos) y lo que solo existe en la web",
+            "fecha": "2026-12-16",
+            "app": "metodologos",
+            "commits": [
+              "8926cc4"
+            ]
+          },
+          {
+            "id": "CH-022",
+            "tipo": "ajuste",
+            "texto": "Roles: la matriz muestra qué hace el Metodólogo en el celular y, en gris, lo que solo está en la web",
+            "fecha": "2026-12-16",
+            "commits": [
+              "e07a57a"
+            ]
+          }
+        ]
+      },
       {
         "version": "0.1.0",
         "fecha": "2026-12-04",
